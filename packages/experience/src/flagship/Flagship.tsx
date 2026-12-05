@@ -134,11 +134,11 @@ export default function Flagship({ preset, onInteract, compact, earth = null }: 
           <label>Initial SOC <b>{(c.soc0 * 100).toFixed(0)} %</b><input type="range" min={RANGES.soc0[0]} max={RANGES.soc0[1]} step={0.05} value={c.soc0} onChange={(e) => set({ soc0: +e.target.value })} /></label>
           <label>Nominal capacity <b>{c.capacityWh.toFixed(0)} Wh</b><input type="range" min={RANGES.capacityWh[0]} max={RANGES.capacityWh[1]} step={1} value={c.capacityWh} onChange={(e) => set({ capacityWh: +e.target.value })} /></label>
           <label>Minimum reserve <b>{(c.reserve * 100).toFixed(0)} %</b><input type="range" min={RANGES.reserve[0]} max={RANGES.reserve[1]} step={0.01} value={c.reserve} onChange={(e) => set({ reserve: +e.target.value })} /></label>
-          <label className="ctk-check"><input type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
+          <label className="ctk-toggle"><input type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
           {c.eclipseOverrideMin !== null && <label>Override duration <b>{c.eclipseOverrideMin} min</b> <Badge tone="gold">ARTIFICIAL</Badge><input type="range" min={RANGES.eclipseOverrideMin[0]} max={RANGES.eclipseOverrideMin[1]} step={1} value={c.eclipseOverrideMin} onChange={(e) => set({ eclipseOverrideMin: +e.target.value })} /></label>}
         </>}
         {compact
-          ? <label className="ctk-check"><input type="checkbox" checked={mode === "attitudes"} onChange={(e) => set({ compare: e.target.checked ? "attitudes" : "off" })} /> Compare the four attitudes</label>
+          ? <label className="ctk-toggle"><input type="checkbox" checked={mode === "attitudes"} onChange={(e) => set({ compare: e.target.checked ? "attitudes" : "off" })} /> Compare the four attitudes</label>
           : (
             <div className="ctk-seg" role="radiogroup" aria-label="Comparison">
               {([["off", "No comparison"], ["attitudes", "Compare four attitudes"], ["scenarios", "Compare four scenarios"]] as [CompareMode, string][]).map(([id, label]) => (
@@ -162,7 +162,7 @@ export default function Flagship({ preset, onInteract, compact, earth = null }: 
             <div><span>Safe-mode entries</span><V v={main.metrics.safeEntries} d={0} src="ENGINE" m="safeEntries" /></div>
             <div><span>Unmet demand</span><V v={main.metrics.unmetWh} unit="Wh" src="ENGINE" m="unmetWh" /></div>
             <div><span>Curtailed generation</span><V v={main.metrics.curtailedWh} unit="Wh" d={1} src="ENGINE" m="curtailedWh" /></div>
-            <div><span>Node temperature (L1)</span><span className="ctk-v">{main.metrics.minTemperatureC.toFixed(1)} to {main.metrics.maxTemperatureC.toFixed(1)} °C <span className="ctk-src ctk-src-engine">ENGINE</span></span></div>
+            <div><span>Node temperature (L1)</span><span className="ctk-v"><span className="ctk-v-num">{main.metrics.minTemperatureC.toFixed(1)} to {main.metrics.maxTemperatureC.toFixed(1)}</span><span className="ctk-v-unit"> °C</span><span className="ctk-src ctk-src-engine" aria-label="source: engine">ENGINE</span></span></div>
           </div>
           <LineChart
             title="Battery state of charge over the run"

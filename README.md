@@ -115,7 +115,11 @@ This writes `dist/labs/cubetwin-lab-01-orientation-energy.zip` (byte-identical f
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` describes CI on Ubuntu, macOS and Windows (typecheck, Vitest, uv and pip test runs, web build, a determinism check of the lab ZIP, a clean-environment test of the package, and the browser e2e checks). **It has not been executed**: nothing has been pushed, so there is no CI result yet.
+`.github/workflows/ci.yml` runs on Ubuntu, macOS and Windows (typecheck, Vitest, uv and pip test runs, web build, a determinism check of the lab ZIP, a clean-environment test of the package) plus a Chromium job with the browser e2e checks. The e2e job builds the lab ZIP before the web build, because the Keynote links to it.
+
+## Deploy (Vercel)
+
+`vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve `index.html` for `/platform`, `/keynote`, `/tutorial`, `/lesson/*` and `/experiment/*`; any other unknown path is a real 404. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote shows "Download planned with the public release" and the lesson hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
 
 ## Repository layout
 

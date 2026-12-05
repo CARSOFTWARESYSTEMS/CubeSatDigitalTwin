@@ -34,6 +34,11 @@ export interface StageProps extends Omit<CubeSatProps, "flows"> {
   subjectOffsetY?: number;
   /** Camera distance (m) of the default hero framing; default 0.78. */
   heroDistance?: number;
+  /**
+   * false: a picture, not a control. No camera controls and no pointer or touch handling, so
+   * wheel and swipe gestures scroll the page (e.g. a full-screen hero). Default true.
+   */
+  interactive?: boolean;
   /** Render loop: "never" pauses rendering (e.g. a hero scrolled out of view). Default "always". */
   frameloop?: "always" | "demand" | "never";
   /** Camera preset relative to the spacecraft body (applied when it changes; the user can still orbit). */
@@ -210,10 +215,11 @@ export default function SpacecraftStage(p: StageProps) {
         camera={{ position: p.cameraPosition ?? [0.62, 0.22, 0.7], fov: 38, near: 0.01, far: 6e7 }}
         onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}
         onPointerMissed={() => p.onSelect?.(null)}
+        style={p.interactive === false ? { pointerEvents: "none", touchAction: "auto" } : undefined}
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
         <SceneContent {...p} bodyGroup={bodyGroup} labelEls={labelEls} />
-        <OrbitControls makeDefault enablePan={false} minDistance={0.22} maxDistance={4} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />
+        {p.interactive !== false && <OrbitControls makeDefault enablePan={false} minDistance={0.22} maxDistance={4} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />}
       </Canvas>
       {p.showFaceNormals && (
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>

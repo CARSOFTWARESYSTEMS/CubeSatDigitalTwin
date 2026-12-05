@@ -25,9 +25,9 @@ function oneOrbit(attitude: AttitudeMode, beta: number, extra: Record<string, Re
 }
 const avgBus = (r: SimulationResult) => r.ledger.busJ / r.params.simulation.duration;
 
-export interface LessonProps { earth: EarthTextures | null; packageHref?: string; repositoryHref?: string; tutorialHref?: string }
+export interface LessonProps { earth: EarthTextures | null; packageHref?: string; repositoryHref?: string; tutorialHref?: string; experimentHref?: string; keynoteHref?: string }
 
-export default function OrientationLesson({ earth, packageHref, repositoryHref, tutorialHref }: LessonProps) {
+export default function OrientationLesson({ earth, packageHref, repositoryHref, tutorialHref, experimentHref, keynoteHref }: LessonProps) {
   const [level, setLevel] = useState<Level>("engineering");
   const [attitude, setAttitude] = useState<AttitudeMode>("nadir");
   const [beta, setBeta] = useState(0);
@@ -69,7 +69,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
   return (
     <div className="ctk-lesson">
       <header className="ctk-lesson-head">
-        <div className="ctk-eyebrow">Chapter 5 · Solar Energy Engineering · Lesson 14 {tutorialHref && <a href={tutorialHref}>· all lessons</a>}</div>
+        <div className="ctk-eyebrow">Chapter 5 · Solar Energy Engineering · Lesson 14{tutorialHref && <> · <a href={tutorialHref}>All lessons</a></>}</div>
         <h1>Why does spacecraft orientation determine energy autonomy?</h1>
         <p className="ctk-lede">A short answer first: a body-mounted solar panel only collects the part of sunlight that hits it head-on. Turn the spacecraft and the same Sun delivers less power. Over many orbits, that small loss decides whether the battery keeps up.</p>
         <div className="ctk-seg" role="radiogroup" aria-label="Depth">
@@ -90,7 +90,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
             <label>Attitude<select value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode)}>{ATTITUDE_MODES.map((a) => <option key={a} value={a}>{LABEL[a]}</option>)}</select></label>
             <label>β angle <b>{beta}°</b><input type="range" min={-80} max={80} step={5} value={beta} onChange={(e) => setBeta(+e.target.value)} /></label>
             <label>Orbit time <b>{(t / 60).toFixed(0)} min</b><input type="range" min={0} max={T} step={10} value={t} onChange={(e) => setT(+e.target.value)} /></label>
-            <label className="ctk-check ctk-stage-toggle"><input type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
+            <label className="ctk-toggle ctk-stage-toggle"><input type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
           </div>
           {s && (
             <table className="ctk-faces" aria-label="Per-face incidence and power at this instant (engine)">
@@ -167,22 +167,37 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
           </section>
 
           <section id="stage-8"><h2><span>8</span>Research</h2>
-            <ul>
-              <li>Which attitude maximises energy for a nadir-pointing imager that may roll about its pointing axis?</li>
-              <li>How does β vary over a year at 51.6° inclination, and what does that do to the energy margin? (Needs J2 nodal regression, an L3 model.)</li>
-              <li>Add a cell temperature coefficient (L2) and couple it to the thermal node: how much does a hot sunlit face lose?</li>
-            </ul>
+            <p>Three open questions that start where this lesson stops.</p>
+            <ol className="ctk-research">
+              <li><h3>Rolling about the pointing axis</h3><p>Which attitude maximises energy for a nadir-pointing imager that may roll about its pointing axis?</p></li>
+              <li><h3>β over a year</h3><p>How does β vary over a year at 51.6° inclination, and what does that do to the energy margin?</p><small>Needs J2 nodal regression · L3</small></li>
+              <li><h3>Hot cells lose power</h3><p>Add a cell temperature coefficient and couple it to the thermal node: how much does a hot sunlit face lose?</p><small>Needs a cell temperature coefficient · L2</small></li>
+            </ol>
             {show("research") && (
               sweep ? <LineChart title="Orbit-average bus power against beta angle, for four attitudes" xLabel="β (deg)" yLabel="W" yMin={0} xMin={-80} xMax={80}
                 series={Object.entries(sweep).map(([a, pts]) => ({ id: a, label: LABEL[a as AttitudeMode], color: ({ "sun-face": "#22d3ee", "sun-edge": "#a78bfa", nadir: "#fbbf24", tumbling: "#f472b6" } as Record<string, string>)[a]!, points: pts }))} />
                 : <p className="ctk-muted">Computing a β sweep (68 one-orbit runs)…</p>
             )}
             {show("research") && sweep && <p className="ctk-muted ctk-small">Each point is a one-orbit engine run. Tumbling and Sun-pointing face coincide, as Cauchy’s result predicts.</p>}
-            <div className="ctk-chips">
-              {packageHref && <a className="ctk-cta" href={packageHref}>Download the lab package</a>}
-              {repositoryHref && <a className="ctk-cta" href={repositoryHref} target="_blank" rel="noopener noreferrer">View repository</a>}
+            {(experimentHref || packageHref || keynoteHref || tutorialHref || repositoryHref) && (
+              <nav className="ctk-next" aria-label="Continue">
+                {experimentHref && <a className="primary" href={experimentHref}>Open the full experiment <i aria-hidden="true">→</i></a>}
+                {packageHref && <a href={packageHref}>Download the lab package</a>}
+                {keynoteHref && <a href={keynoteHref}>Keynote</a>}
+                {tutorialHref && <a href={tutorialHref}>All lessons</a>}
+                {repositoryHref && <a href={repositoryHref} target="_blank" rel="noopener noreferrer">View repository</a>}
+              </nav>
+            )}
+            <div className="ctk-refs">
+              <h3>References</h3>
+              <ol>
+                <li>Kopp &amp; Lean (2011), doi:10.1029/2010GL045777</li>
+                <li>USNO approximate solar coordinates</li>
+                <li>NASA TFAWS 2023, On-Orbit Thermal Environments (β angle, eclipse)</li>
+                <li>NASA, State-of-the-Art Small Spacecraft Technology, Power chapter</li>
+              </ol>
+              <p>Verification status of each reference: documentation/11-REFERENCES.md.</p>
             </div>
-            <p className="ctk-muted ctk-small">References: Kopp & Lean (2011) doi:10.1029/2010GL045777 · USNO approximate solar coordinates · NASA TFAWS 2023 On-Orbit Thermal Environments (β angle, eclipse) · NASA SST State-of-the-Art, Power chapter. See documentation/11-REFERENCES.md for verification status.</p>
           </section>
         </article>
       </div>

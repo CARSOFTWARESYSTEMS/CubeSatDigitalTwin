@@ -63,4 +63,7 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .seg { display: flex; gap: 6px; }
 .seg button { flex: 1; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 10px; cursor: pointer; font: 12.5px system-ui, sans-serif; }
 .seg button.on { color: #031018; background: var(--cyan); border-color: var(--cyan); }
-.experiment-body { padding: 18px clamp(18px, 4vw, 64px) 80px; max-width: 1120px; display: grid; gap: 14px; }
+/* Experiment page: header and body share one centred column on wide screens (no empty band on the right). */
+.experiment-page { --exp-pad: max(clamp(18px, 4vw, 64px), calc((100% - 1200px) / 2)); }
+.experiment-page .ctk-lesson-head { padding-left: var(--exp-pad); padding-right: var(--exp-pad); }
+.experiment-body { padding: 26px var(--exp-pad) 80px; display: grid; gap: 16px; }

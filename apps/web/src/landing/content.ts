@@ -4,7 +4,6 @@
 
 export const PLATFORM_HREF = "/platform";
 export const KEYNOTE_HREF = "/keynote";
-export const REPOSITORY_URL = "https://github.com/CARSOFTWARESYSTEMS/CubeSatDigitalTwin";
 
 export const HERO = {
   eyebrow: "Spacecraft Engineering & Digital Twin Research",
@@ -12,18 +11,24 @@ export const HERO = {
   subtitle: "From First Principles to Digital Twins.",
 } as const;
 
+/** The project's name as the page shows it (in bold in running text, at the owner's request). */
+export const BRAND = "CubeSat Digital Twin";
+
 export const INTRODUCTION = [
-  "CubeSatDigitalTwin is an interactive spacecraft engineering and research platform designed to explore, understand, model and simulate CubeSat systems using physics-based, mathematical model-based and data-driven approaches.",
+  "CubeSat Digital Twin is an interactive spacecraft engineering and research platform designed to explore, understand, model and simulate CubeSat systems using physics-based, mathematical model-based and data-driven approaches.",
   "Explore spacecraft hardware, embedded systems, subsystem interactions, orbital mechanics, electrical power, thermal behavior and scientific models through immersive 3D visualization and reproducible engineering experiments.",
   "The platform bridges fundamental science, mathematical modeling, software engineering and experimental research.",
 ] as const;
 
-export const FOUNDATION = ["Physics", "Mathematics", "Data", "Engineering", "Research"] as const;
+/** "AI" added at the owner's request (5 Dec 2026); it matches the Keynote: AI assists analysis inside physical bounds. */
+export const FOUNDATION = ["Physics", "Mathematics", "Data", "AI", "Engineering", "Research"] as const;
 
 /** Researcher: name, designation and link as given by the product owner; photograph from the researcher's own profile page. */
 export const RESEARCHER = {
   name: "Sudarshana Karkala",
-  designation: ["EV.ENGINEER™", "Satellite & Space Systems", "Digital Twins", "Cybersecurity"],
+  /** The engineering identity, shown first, bold and linked (owner's request, 5 Dec 2026). */
+  identity: { label: "EV.ENGINEER™", url: "https://EV.ENGINEER" },
+  designation: ["Satellite & Space Systems", "Digital Twins", "Cybersecurity"],
   profileUrl: "https://aerospace.ishavasyam.org/about/sudarshana-karkala",
   photo: "/landing/researcher/sudarshana-karkala.webp",
 } as const;
@@ -39,7 +44,14 @@ export interface ResearchProject {
   image: string;
   /** The project's own caption for this visual on the Space page. */
   alt: string;
+  /**
+   * The Space page's own animation, recorded as a seamless loop (scripts/capture-project-loops.mjs,
+   * scripts/encode-project-loops.py). Absent where the Space page shows the visual still.
+   */
+  video?: { webm: string; mp4: string };
 }
+
+const loop = (key: string) => ({ webm: `/landing/projects/${key}.webm`, mp4: `/landing/projects/${key}.mp4` });
 
 export const PROJECTS_SOURCE = "https://autonomous.ev.engineer/space";
 
@@ -57,6 +69,7 @@ export const PROJECTS: readonly ResearchProject[] = [
     lead: "Systems architecture and engineering leadership for spacecraft.",
     url: "https://autonomous.ev.engineer/space/satellite-engineering",
     image: "/landing/projects/satellite-engineering.webp",
+    video: loop("satellite-engineering"),
     alt: "A 1U CubeSat, exploded into its subsystems: the Space Academy's own teaching model.",
   },
   {
@@ -66,6 +79,7 @@ export const PROJECTS: readonly ResearchProject[] = [
     lead: "How orbital research stations are designed, powered and operated.",
     url: "https://autonomous.ev.engineer/space/space-station",
     image: "/landing/projects/space-station.webp",
+    video: loop("space-station"),
     alt: "A generic modular station: modules, truss, solar arrays, radiators and a docked vehicle. Not a model of any real station.",
   },
   {
@@ -75,6 +89,7 @@ export const PROJECTS: readonly ResearchProject[] = [
     lead: "Inside a reusable liquid rocket engine, system by system.",
     url: "https://autonomous.ev.engineer/space/rocket-engine-digital-twin",
     image: "/landing/projects/rocket-engine-digital-twin.webp",
+    video: loop("rocket-engine-digital-twin"),
     alt: "The tutorial's own reference engine, cut away. An educational reference architecture, not a real engine.",
   },
   {
@@ -84,6 +99,7 @@ export const PROJECTS: readonly ResearchProject[] = [
     lead: "Pressure monitoring, fault detection and prognostics for a propulsion system.",
     url: "https://autonomous.ev.engineer/space/rocket-engine-digital-twin-advanced",
     image: "/landing/projects/rocket-engine-digital-twin-advanced.webp",
+    video: loop("rocket-engine-digital-twin-advanced"),
     alt: "Pressure sensors (gold) and their harness to the controller (cyan): the measurements a propulsion Digital Twin is built on.",
   },
   {
@@ -103,6 +119,7 @@ export const PROJECTS: readonly ResearchProject[] = [
     lead: "How satellites and space data reach everyday life on the ground.",
     url: "https://autonomous.ev.engineer/space/everyday-applications",
     image: "/landing/projects/space-applications.webp",
+    video: loop("space-applications"),
     alt: "Orbit sizes to scale with Earth; satellites enlarged. Gold: Earth observation, 700 km. Cyan: navigation, 20,200 km.",
   },
   {
@@ -123,21 +140,35 @@ export interface EcosystemOrganisation {
   description: string;
   /** Marked "External" on the partners page: an external organisation, independent of iTelematics®. */
   external?: boolean;
+  /** The organisation's site, as given by the product owner (5 Dec 2026). */
+  url: string;
 }
 
 export const ECOSYSTEM_SOURCE = "https://www.ev.engineer/partners";
 
+/**
+ * iTelematics® runs ev.engineer/partners (the page is "Engineering Ecosystem | iTelematics®", and it lists EV.ENGINEER™
+ * as "Operated by iTelematics®"). The description follows autonomous.ev.engineer/space: commercial engineering
+ * products and services, where applicable, are handled by iTelematics Software Private Limited under explicit agreements.
+ */
+export const ECOSYSTEM_OPERATOR: EcosystemOrganisation = {
+  name: "iTelematics®",
+  relationship: "Operator of EV.ENGINEER™",
+  description: "Commercial engineering products and services, where applicable, under explicit agreements (iTelematics Software Private Limited).",
+  url: "https://itelematics.com/",
+};
+
 /** The nine organisations on ev.engineer/partners, in the page's order, with its relationship labels and descriptions. */
 export const ECOSYSTEM: readonly EcosystemOrganisation[] = [
-  { name: "Gamyaa AeroSystems", relationship: "Engineering Collaboration", description: "Aerospace and defence engineering assurance." },
-  { name: "APEX Rocket Systems", relationship: "Proposed · Concept Stage", description: "Rocket propulsion and launch systems.", external: true },
-  { name: "UFlight™", relationship: "Engineering Ecosystem", description: "Health and usage monitoring (HUMS) for aerospace and autonomous platforms." },
-  { name: "iFab Innovations", relationship: "Engineering & Innovation Ecosystem", description: "Bengaluru engineering solutions. No formal partnership claimed.", external: true },
-  { name: "EV Society™", relationship: "Ecosystem Partner", description: "Technical and engineering community." },
-  { name: "EV.ENGINEER™", relationship: "Operated by iTelematics®", description: "Engineering platform hosting Satellite Engineering resources." },
-  { name: "Thasmai Infotech Private Limited", relationship: "CanSat & Model Rocketry", description: "CanSat and model rocketry engineering research programme: avionics, telemetry, simulation and validation." },
-  { name: "ISHAVASYAM.ORG", relationship: "Space Station Research Initiative", description: "One Universe. Two Ways of Knowing." },
-  { name: "STELLR SPACE", relationship: "Space Education", description: "Space education." },
+  { name: "Gamyaa AeroSystems", relationship: "Engineering Collaboration", description: "Aerospace and defence engineering assurance.", url: "https://aerosystems.gamyaa.in/" },
+  { name: "APEX Rocket Systems", relationship: "Proposed · Concept Stage", description: "Rocket propulsion and launch systems.", external: true, url: "https://aerospace.ev.engineer/space/partners/apexrocketsystems" },
+  { name: "UFlight™", relationship: "Engineering Ecosystem", description: "Health and usage monitoring (HUMS) for aerospace and autonomous platforms.", url: "https://www.uflight.in/" },
+  { name: "iFab Innovations", relationship: "Engineering & Innovation Ecosystem", description: "Bengaluru engineering solutions. No formal partnership claimed.", external: true, url: "https://ifab.tech/" },
+  { name: "EV Society™", relationship: "Ecosystem Partner", description: "Technical and engineering community.", url: "https://www.evsociety.org/" },
+  { name: "EV.ENGINEER™", relationship: "Operated by iTelematics®", description: "Engineering platform hosting Satellite Engineering resources.", url: "https://ev.engineer/" },
+  { name: "Thasmai Infotech Private Limited", relationship: "CanSat & Model Rocketry", description: "CanSat and model rocketry engineering research programme: avionics, telemetry, simulation and validation.", url: "https://www.thasmaiinfotech.com/space-research" },
+  { name: "ISHAVASYAM.ORG", relationship: "Space Station Research Initiative", description: "One Universe. Two Ways of Knowing.", url: "https://ishavasyam.org/" },
+  { name: "STELLR SPACE", relationship: "Space Education", description: "Space education.", url: "https://www.stellrspace.com/" },
 ];
 
 export const DISCLOSURE = "Educational and research software. Simulation-based engineering models. Not flight-qualified software.";

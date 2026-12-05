@@ -104,6 +104,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The app serves the lab ZIP from assets/downloads/ (git-ignored), and the e2e
+      # checks that link, so the package is built before the web app.
+      - name: Build the lab ZIP served at /downloads/
+        run: node scripts/build-labs.mjs > "$RUNNER_TEMP/labs.json"
       - run: npm run build
       - name: Serve the build and run scripts/e2e.mjs
         shell: bash

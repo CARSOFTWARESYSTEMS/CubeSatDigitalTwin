@@ -105,9 +105,9 @@ export default function HeroStage({ earth, reducedMotion, visible, compact, onRe
     <div className={`lp-stage-canvas${fading ? " fading" : ""}`}>
       <SpacecraftStage
         result={result} t={t} earth={earth} quality={compact ? "low" : "high"}
-        subjectOffset={compact ? 0 : 0.25} subjectOffsetY={compact ? -0.1 : -0.04} heroDistance={compact ? 1.05 : 1.12}
+        subjectOffset={compact ? 0 : 0.25} subjectOffsetY={compact ? -0.12 : -0.04} heroDistance={compact ? 1.22 : 1.12}
         autoRotate={false} reducedMotion={reducedMotion}
-        frameloop={visible ? "always" : "never"} showPowerFlow={false}
+        frameloop={visible ? "always" : "never"} showPowerFlow={false} interactive={false}
         label="The CT-REF-3U reference CubeSat in orbit above Earth, lit by the Sun, rendered live from the CubeTwin engine's trajectory."
       >
         <CameraDrift enabled={!reducedMotion && visible} />

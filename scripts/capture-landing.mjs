@@ -18,6 +18,12 @@ for (const vp of [{ n: "desktop-1440", w: 1440, h: 900 }, { n: "tablet-768", w: 
   await page.goto(`${base}/`);
   await page.waitForTimeout(6000);
   await page.screenshot({ path: `${out}/${vp.n}-hero.png` });
+  // A real wheel gesture over the hero must scroll the page (the 3D hero must not capture it).
+  await page.mouse.move(vp.w / 2, vp.h / 2);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(600);
+  const wheelScrolled = await page.evaluate(() => window.scrollY);
+  await page.evaluate(() => window.scrollTo(0, 0));
   const H = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < H; y += Math.round(vp.h * 0.6)) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(180); }
   await page.waitForTimeout(1200);
@@ -37,7 +43,7 @@ for (const vp of [{ n: "desktop-1440", w: 1440, h: 900 }, { n: "tablet-768", w: 
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${out}/${vp.n}-menu.png` });
   }
-  report.push({ viewport: vp.n, overflowX: metrics.scrollWidth > metrics.innerWidth, ...metrics, consoleErrors: errors });
+  report.push({ viewport: vp.n, wheelScrolled, overflowX: metrics.scrollWidth > metrics.innerWidth, ...metrics, consoleErrors: errors });
   await ctx.close();
 }
 await browser.close();

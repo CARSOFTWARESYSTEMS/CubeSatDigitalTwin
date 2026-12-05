@@ -52,6 +52,11 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Explore the CT-REF-3U 3U CubeSat in 3D: exploded and x-ray views, power flow, face normals, thermal and orbit views, all computed by the CubeTwin engine.",
   },
   {
+    path: "/hardware", kind: "app", render: "client", label: "Hardware Explorer", image: "exploded", images: ["subsystems"], updated: D,
+    title: "CubeSat Hardware Explorer: Every Part in 3D | CubeTwin",
+    description: "Every modelled part of the CT-REF-3U reference CubeSat in 3D: boards, panels, battery, wheels and harness, with interfaces, equations and engine telemetry.",
+  },
+  {
     path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", updated: D,
     title: "Digital Twin Keynote: Orbit, Eclipse & Energy | CubeTwin",
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",

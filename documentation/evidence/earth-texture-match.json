@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-05",
+ "method": "Each NASA candidate (9 files) resized with Lanczos to our texture size, compared per pixel in RGB (also with a 180\u00b0 longitude roll). Lowest mean absolute error wins. Script: compare in a scratch folder; NASA files not stored in the repository (D22).",
+ "candidatesCompared": [
+  "land_ocean_ice_2048.jpg",
+  "land_shallow_topo_2048.jpg",
+  "cloud_combined_2048.jpg",
+  "land_ocean_ice_lights_2048.jpg",
+  "earth_lights_lrg.jpg",
+  "world.topo.bathy.200401.3x5400x2700.jpg",
+  "world.topo.bathy.200408.3x5400x2700.jpg",
+  "world.topo.200401.3x5400x2700.jpg",
+  "world.200401.3x5400x2700.jpg"
+ ],
+ "results": [
+  {
+   "texture": "assets/earth/earth-day-2k.jpg",
+   "bestMatch": "world.topo.bathy.200401.3x5400x2700.jpg",
+   "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/january/world.topo.bathy.200401.3x5400x2700.jpg",
+   "sourceSha256": "1684c4f8f51970dcb4a7451302bf3be17bed657aed9fece6f80d7b191e8afa3d",
+   "sourceSize": [
+    5400,
+    2700
+   ],
+   "meanAbsErrorOf255": 3.91,
+   "psnrDb": 27.4,
+   "lumaCorrelation": 0.9915,
+   "pixelsWithin2Levels": 0.5104,
+   "runnerUp": {
+    "candidate": "world.topo.bathy.200408.3x5400x2700.jpg",
+    "meanAbsErrorOf255": 15.97
+   }
+  },
+  {
+   "texture": "assets/earth/earth-day-4k.jpg",
+   "bestMatch": "world.topo.bathy.200401.3x5400x2700.jpg",
+   "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/january/world.topo.bathy.200401.3x5400x2700.jpg",
+   "sourceSha256": "1684c4f8f51970dcb4a7451302bf3be17bed657aed9fece6f80d7b191e8afa3d",
+   "sourceSize": [
+    5400,
+    2700
+   ],
+   "meanAbsErrorOf255": 3.52,
+   "psnrDb": 27.29,
+   "lumaCorrelation": 0.991,
+   "pixelsWithin2Levels": 0.5879,
+   "runnerUp": {
+    "candidate": "world.topo.bathy.200408.3x5400x2700.jpg",
+    "meanAbsErrorOf255": 15.62
+   }
+  },
+  {
+   "texture": "assets/earth/earth-night-2k.jpg",
+   "bestMatch": "earth_lights_lrg.jpg",
+   "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/55000/55167/earth_lights_lrg.jpg",
+   "sourceSha256": "2e38950e8d135a74dce5e5267894fbc6c697e891496a25e1f5c0aeff67ac6a30",
+   "sourceSize": [
+    2400,
+    1200
+   ],
+   "meanAbsErrorOf255": 1.41,
+   "psnrDb": 36.93,
+   "lumaCorrelation": 0.9948,
+   "pixelsWithin2Levels": 0.7538,
+   "runnerUp": {
+    "candidate": "land_ocean_ice_lights_2048.jpg",
+    "meanAbsErrorOf255": 10.87
+   }
+  },
+  {
+   "texture": "assets/earth/earth-clouds-2k.jpg",
+   "bestMatch": "cloud_combined_2048.jpg",
+   "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg",
+   "sourceSha256": "daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793",
+   "sourceSize": [
+    2048,
+    1024
+   ],
+   "meanAbsErrorOf255": 1.26,
+   "psnrDb": 42.61,
+   "lumaCorrelation": 0.9996,
+   "pixelsWithin2Levels": 0.8496,
+   "runnerUp": {
+    "candidate": "land_shallow_topo_2048.jpg",
+    "meanAbsErrorOf255": 62.25
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cubetwin:schema:hardware-registry:1.0.0",
+  "title": "CubeTwin hardware registry document",
+  "description": "CT-REF-3U hardware revision HW-A: every modelled part, its geometry, nets, interfaces, behaviour templates and fidelity. Fields a record shares with its class template hold the string \"$template\" and are read from templates[record.$template]. Educational reference design; not flight hardware.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "spacecraft", "hardwareRevision", "status", "license", "generatedBy", "templates", "records", "interfaces"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0.0" },
+    "spacecraft": { "const": "ct-ref-3u" },
+    "hardwareRevision": { "const": "HW-A" },
+    "status": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "generatedBy": { "type": "string", "minLength": 1 },
+    "templates": { "type": "object", "additionalProperties": { "$ref": "#/$defs/template" } },
+    "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } },
+    "interfaces": { "type": "array", "items": { "$ref": "#/$defs/interface" } }
+  },
+  "$defs": {
+    "ref": { "const": "$template" },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "visual": { "enum": ["V0", "V1", "V2", "V3", "V4"] },
+    "behavioral": { "enum": ["B0", "B1", "B2", "B3", "B4", "B5"] },
+    "valued": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": { "type": "string" },
+        "provenance": { "enum": ["assumption", "cited", "derived", "estimate", "measured"] },
+        "ref": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "principles": { "$ref": "#/$defs/strings" },
+    "equations": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["label", "tex"], "properties": { "label": { "type": "string" }, "tex": { "type": "string" } } }
+    },
+    "failureModes": { "$ref": "#/$defs/strings" },
+    "behaviour": { "type": "string" },
+    "firmware": { "type": ["string", "null"] },
+    "construction": { "type": ["string", "null"] },
+    "operatingRanges": { "type": "object", "additionalProperties": { "$ref": "#/$defs/valued" } },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principles", "equations", "failureModes", "behaviour", "firmware", "construction", "operatingRanges"],
+      "properties": {
+        "principles": { "$ref": "#/$defs/principles" },
+        "equations": { "$ref": "#/$defs/equations" },
+        "failureModes": { "$ref": "#/$defs/failureModes" },
+        "behaviour": { "$ref": "#/$defs/behaviour" },
+        "firmware": { "$ref": "#/$defs/firmware" },
+        "construction": { "$ref": "#/$defs/construction" },
+        "operatingRanges": { "$ref": "#/$defs/operatingRanges" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "level", "kind", "parent", "subsystem", "group", "role", "value", "referenceSources", "hardwareRevision", "geometry", "mass", "nets", "interfaces", "operatingRanges", "parameters", "models", "telemetry", "principles", "equations", "behaviour", "firmware", "construction", "failureModes", "limitations", "verification", "sourceFiles", "license", "fidelity", "conceptual"],
+      "properties": {
+        "$template": { "type": "string" },
+        "id": { "type": "string", "pattern": "^(ct-ref-3u|sys:[a-z0-9-]+|phen:[a-z0-9-]+|[a-z0-9]+(-[a-z0-9]+)*((/[a-z0-9]+(-[a-z0-9]+)*)|(/IF-[A-Z]+-[0-9]{3})|(:[A-Z0-9]+))*(#[a-z0-9]+(-[a-z0-9]+)*)?)$" },
+        "name": { "type": "string", "minLength": 1 },
+        "level": { "enum": [0, 1, 2, 3, 4, 5] },
+        "kind": { "type": "string", "minLength": 1 },
+        "parent": { "type": ["string", "null"] },
+        "subsystem": { "type": ["string", "null"] },
+        "group": { "type": ["string", "null"] },
+        "role": { "type": "string" },
+        "value": { "type": ["string", "null"] },
+        "referenceSources": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": false, "required": ["key", "use"], "properties": { "key": { "type": "string" }, "use": { "type": "string" } } }
+        },
+        "hardwareRevision": { "const": "HW-A" },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "package", "dimensionsMm", "positionMm", "rotationDeg", "side", "asset"],
+          "properties": {
+            "source": { "enum": ["parametric", "layout-generated", "conceptual", "none"] },
+            "package": { "type": ["string", "null"] },
+            "dimensionsMm": { "description": "Axis-aligned extents in the body frame (mm).", "oneOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+            "positionMm": { "description": "Envelope centre in the body frame (mm).", "oneOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+            "rotationDeg": { "type": "number" },
+            "side": { "enum": ["top", "bottom", null] },
+            "asset": { "type": "string" }
+          }
+        },
+        "mass": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["valueG", "basis"],
+              "properties": { "valueG": { "type": "number", "minimum": 0 }, "basis": { "enum": ["computed", "published", "estimate", "rollup"] }, "note": { "type": "string" } }
+            }
+          ]
+        },
+        "nets": { "$ref": "#/$defs/strings" },
+        "interfaces": { "$ref": "#/$defs/strings" },
+        "operatingRanges": { "oneOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/operatingRanges" }] },
+        "parameters": { "$ref": "#/$defs/strings" },
+        "models": { "$ref": "#/$defs/strings" },
+        "telemetry": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": false, "required": ["id", "origin"], "properties": { "id": { "type": "string" }, "origin": { "enum": ["ENGINE", "SYNTHETIC", "PLANNED"] } } }
+        },
+        "principles": { "oneOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/principles" }] },
+        "equations": { "oneOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/equations" }] },
+        "behaviour": { "anyOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/behaviour" }] },
+        "firmware": { "anyOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/firmware" }] },
+        "construction": { "anyOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/construction" }] },
+        "failureModes": { "oneOf": [{ "$ref": "#/$defs/ref" }, { "$ref": "#/$defs/failureModes" }] },
+        "limitations": { "$ref": "#/$defs/strings" },
+        "verification": { "$ref": "#/$defs/strings" },
+        "sourceFiles": { "$ref": "#/$defs/strings" },
+        "license": { "type": "string" },
+        "fidelity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual", "behavioral", "targetVisual", "targetBehavioral", "phase"],
+          "properties": {
+            "visual": { "$ref": "#/$defs/visual" },
+            "behavioral": { "$ref": "#/$defs/behavioral" },
+            "targetVisual": { "$ref": "#/$defs/visual" },
+            "targetBehavioral": { "$ref": "#/$defs/behavioral" },
+            "phase": { "enum": ["H1", "H2", "H3", "H4"] }
+          }
+        },
+        "conceptual": { "type": "boolean" }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "connector", "pin"],
+      "properties": { "component": { "type": "string" }, "connector": { "type": "string" }, "pin": { "type": "string" } }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "name", "from", "to", "net", "protocol", "nominal", "route", "stateSource", "inhibit"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^IF-(PWR|GND|SIG|DATA|RF|MECH|THM)-[0-9]{3}$" },
+        "kind": { "enum": ["PWR", "GND", "SIG", "DATA", "RF", "MECH", "THM"] },
+        "name": { "type": "string" },
+        "from": { "$ref": "#/$defs/endpoint" },
+        "to": { "$ref": "#/$defs/endpoint" },
+        "net": { "type": ["string", "null"] },
+        "protocol": { "type": ["string", "null"] },
+        "nominal": { "type": ["string", "null"] },
+        "route": { "enum": ["harness", "stack-bus", "board", "mechanical", "thermal"] },
+        "stateSource": { "type": "string" },
+        "inhibit": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,19 +1,26 @@
-// CT-REF-3U, procedural and parametric. Authored in BODY coordinates (metres):
-// +Z is the long axis (antenna end), +X/+Y the long-face normals. Every part
-// carries userData.componentId (a stable engineering ID from core/components).
-// The model holds no physics: power-flow intensity, attitude and temperature
-// tint arrive as props from the engine's trajectory.
-import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+// CT-REF-3U hardware model (workstream H1). Every part is generated from the hardware
+// registry and layout tables in @cubetwin/core: structure (CDS Rev 14.1 envelope),
+// PC/104 boards with their parts, panels, battery pack, ADCS actuators, antenna and a
+// harness routed from the interface table. Authored in millimetres in the BODY frame
+// (+Z antenna end, +X/+Y long-face normals); the root group scales to metres.
+// Meshes carry their registry IDs (userData.hwId, or userData.instanceIds per instance).
+// The model holds no physics: power flow, attitude and temperature tint arrive as props.
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { memo, useCallback, useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import {
-  BoxGeometry, CanvasTexture, CatmullRomCurve3, CylinderGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion,
-  RepeatWrapping, TorusGeometry, TubeGeometry, Vector3, type Material, type Object3D,
+  Box3, BoxGeometry, CanvasTexture, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Matrix4, MeshBasicMaterial, MeshStandardMaterial, Plane, RepeatWrapping, Vector3,
+  type InstancedMesh, type Intersection, type Material, type Mesh, type MeshPhysicalMaterial, type Object3D,
 } from "three";
-import { COMPONENTS } from "@cubetwin/core";
-import { createMaterials, disposeMaterials, xrayVariant } from "./materials";
-import { applyUniformMaterial, setOpacity, setTextureOffsetX, setVisible } from "./mutate";
+import { BOARDS, COMPONENTS, FACE_AXES, FACE_KEYS, HARDWARE, PANEL_PARTS, hardwareById, type FaceKey } from "@cubetwin/core";
+import { AntennaElements, BatteryPack, Magnetorquers, ReactionWheels, SensorHead, SolarPanel, StackExtenders } from "./hardware/Assemblies";
+import BoardModel from "./hardware/Board";
+import HarnessModel from "./hardware/Harness";
+import type { Shading } from "./adaptive";
+import { CELL_IRIDESCENCE, createHardwareMaterials, disposeHardwareMaterials, ghostVariant } from "./hardware/materials";
+import StructureModel from "./hardware/Structure";
+import { applyMaterialOverrides, setLocalClipping, setOpacity, setPlane, setTextureOffsetX, setVisible, updateClipPlanes } from "./mutate";
 
-export type FaceKey = "px" | "mx" | "py" | "my";
+export type { FaceKey };
 
 export interface PowerFlows {
   /** Bus power from each long face, W (engine sample). */
@@ -24,9 +31,11 @@ export interface PowerFlows {
 }
 
 export interface CubeSatProps {
+  /** Kept for compatibility; the hardware model is the fixed CT-REF-3U envelope. */
   dimensions?: readonly [number, number, number];
   explode?: number;
   xray?: boolean;
+  /** Selected R1 assembly ID (core/components). */
   selected?: string | null;
   hovered?: string | null;
   onSelect?: (id: string | null) => void;
@@ -43,37 +52,98 @@ export interface CubeSatProps {
    * temperature on the thermal scale) or a plain "digital model" render. null shows the normal materials.
    */
   uniformColor?: string | null;
+  /** Selected part: any hardware registry ID (L2–L4); drawn with its own border. */
+  selectedPart?: string | null;
+  hoveredPart?: string | null;
+  /** Called with the registry ID of the picked part (exact to the instance). */
+  onSelectPart?: (id: string | null) => void;
+  onHoverPart?: (id: string | null) => void;
+  /** Lift parts off their boards, 0–1: the selected assembly's boards, or every board. */
+  localExplode?: number;
+  /** Cut the shell (structure and panels) away over the quadrant facing the camera. */
+  cutaway?: boolean;
+  /** Show internals: wheel rotors, cells under the heater film, parts under the RF shield. */
+  revealInternals?: boolean;
+  /** Ghost every assembly that does not contain this R1 or registry ID. */
+  isolate?: string | null;
+  /** Ground configuration: RBF pin and streamer fitted, antenna elements stowed. */
+  groundConfig?: boolean;
+  quality?: "high" | "low";
+  /** Economy shading drops the cells' thin-film iridescence (set by the stages' adaptive quality). */
+  shading?: Shading;
 }
 
-const FACES: { key: FaceKey; id: string; n: Vector3; w: Vector3 }[] = [
-  { key: "px", id: "solar-px", n: new Vector3(1, 0, 0), w: new Vector3(0, 1, 0) },
-  { key: "mx", id: "solar-mx", n: new Vector3(-1, 0, 0), w: new Vector3(0, -1, 0) },
-  { key: "py", id: "solar-py", n: new Vector3(0, 1, 0), w: new Vector3(-1, 0, 0) },
-  { key: "my", id: "solar-my", n: new Vector3(0, -1, 0), w: new Vector3(1, 0, 0) },
+const R1_IDS = new Set(COMPONENTS.map((c) => c.id));
+/** Registry groups that have no R1 component: reported as the nearest R1 assembly. */
+const R1_FALLBACK: Record<string, string> = { adcs: "adcs-reaction-wheels", "stack-bus": "harness" };
+const STEP: Record<string, number> = Object.fromEntries(COMPONENTS.map((c) => [c.id, c.assemblyStep]));
+
+const recordCache = new Map<string, string | null>();
+/** R1 assembly ID for any registry ID (L4 construction features resolve through their parents). */
+export function assemblyOf(id: string): string | null {
+  const hit = recordCache.get(id);
+  if (hit !== undefined) return hit;
+  let k = id, r = hardwareById(k);
+  while (!r && /[#:/]/.test(k)) { k = k.replace(/[#:/][^#:/]*$/, ""); r = hardwareById(k); }
+  const g = r?.group ?? (r && R1_IDS.has(r.id) ? r.id : null);
+  const out = g ? (R1_IDS.has(g) ? g : R1_FALLBACK[g] ?? null) : null;
+  recordCache.set(id, out);
+  return out;
+}
+
+/** True when `id` is `target` or one of its descendants (by registry ID convention). */
+export function withinPart(id: string, target: string) {
+  return id === target || id.startsWith(`${target}#`) || id.startsWith(`${target}/`) || id.startsWith(`${target}:`);
+}
+
+const matchesTarget = (id: string, target: string) => assemblyOf(id) === target || withinPart(id, target);
+
+interface SceneGroup { key: string; explodeMm: [number, number, number]; hosts: string[] }
+
+/** Physical assemblies that move as one in the exploded view (offsets in mm at explode = 1). */
+const SCENE: SceneGroup[] = [
+  { key: "structure", explodeMm: [0, 0, 0], hosts: ["structure"] },
+  ...FACE_KEYS.map((f): SceneGroup => ({ key: `solar-${f}`, explodeMm: FACE_AXES[f].n.map((v) => v * 95) as [number, number, number], hosts: f === "px" ? [`solar-${f}`, "adcs-sun-sensors"] : [`solar-${f}`] })),
+  { key: "payload-hm", explodeMm: [0, 0, -120], hosts: ["payload-hm"] },
+  { key: "adcs-reaction-wheels", explodeMm: [0, 0, -80], hosts: ["adcs-reaction-wheels"] },
+  { key: "adcs-magnetorquers", explodeMm: [0, 0, -80], hosts: ["adcs-magnetorquers"] },
+  { key: "obc", explodeMm: [0, 0, -40], hosts: ["obc"] },
+  { key: "eps", explodeMm: [0, 0, 0], hosts: ["eps"] },
+  { key: "battery", explodeMm: [0, 0, 40], hosts: ["battery", "bms", "thermal-heater-battery", "thermal-sensors"] },
+  { key: "radio-uhf", explodeMm: [0, 0, 90], hosts: ["radio-uhf"] },
+  { key: "antenna-uhf", explodeMm: [0, 0, 120], hosts: ["antenna-uhf"] },
+  { key: "harness", explodeMm: [0, 0, 0], hosts: ["harness"] },
 ];
+const SCENE_OF: Record<string, string> = Object.fromEntries(SCENE.flatMap((g) => g.hosts.map((h) => [h, g.key])));
 
-/** Exploded offsets (body frame, metres at explode = 1). */
-const EXPLODE: Record<string, [number, number, number]> = {
-  "solar-px": [0.1, 0, 0], "solar-mx": [-0.1, 0, 0], "solar-py": [0, 0.1, 0], "solar-my": [0, -0.1, 0],
-  "adcs-sun-sensors": [0, 0, 0],
-  "payload-hm": [0, 0, -0.17], "adcs-reaction-wheels": [0, 0, -0.105], "adcs-magnetorquers": [0, 0, -0.105],
-  obc: [0, 0, -0.05], eps: [0, 0, 0.004], battery: [0, 0, 0.06], bms: [0, 0, 0.06], "thermal-heater-battery": [0, 0, 0.06],
-  "thermal-sensors": [0, 0, 0.06], "radio-uhf": [0, 0, 0.125], "antenna-uhf": [0, 0, 0.2], structure: [0, 0, 0], harness: [0, 0, 0],
-};
-
-const STEP = Object.fromEntries(COMPONENTS.map((c) => [c.id, c.assemblyStep]));
-
-function Part({ id, children, position }: { id: string; children: ReactNode; position?: [number, number, number] }) {
-  return (
-    <group name={id} userData={{ componentId: id }} position={position}>
-      {children}
-    </group>
-  );
+/** Label anchors (body frame, mm): mean position of each assembly's parts, with readable overrides. */
+function anchorsMm(): Record<string, [number, number, number]> {
+  const sum = new Map<string, [number, number, number, number]>();
+  for (const r of HARDWARE.records) {
+    const p = r.geometry.positionMm;
+    if (!p || r.level < 3) continue;
+    const a = assemblyOf(r.id);
+    if (!a) continue;
+    const s = sum.get(a) ?? [0, 0, 0, 0];
+    sum.set(a, [s[0] + p[0], s[1] + p[1], s[2] + p[2], s[3] + 1]);
+  }
+  const out: Record<string, [number, number, number]> = {};
+  for (const [k, [x, y, z, n]] of sum) out[k] = [x / n, y / n, z / n];
+  const o = PANEL_PARTS.outerMm;
+  return {
+    ...out,
+    structure: [50, 50, 170], harness: [39.5, 46.8, -40],
+    "solar-px": [o, 0, 60], "solar-mx": [-o, 0, -60], "solar-py": [0, o, 20], "solar-my": [0, -o, -20],
+    "adcs-sun-sensors": [o + 1.2, PANEL_PARTS.PD1.u, PANEL_PARTS.PD1.z],
+    "antenna-uhf": [130, 18, 169], "payload-hm": [0, 0, -155], obc: [0, 0, -86], eps: [0, 0, -70], "radio-uhf": [0, 0, -22],
+  };
 }
+const ANCHORS_MM = anchorsMm();
 
-function basisQuaternion(w: Vector3, n: Vector3) {
-  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(w, new Vector3(0, 0, 1), n));
-}
+/** Body-frame anchor points (metres) for labels and camera focus. */
+export const COMPONENT_ANCHORS: Record<string, [number, number, number]> = Object.fromEntries(
+  COMPONENTS.map((c) => [c.id, (ANCHORS_MM[c.id] ?? [0, 0, 0]).map((v) => v / 1000) as [number, number, number]]),
+);
 
 function dashTexture() {
   if (typeof document === "undefined") return null;
@@ -81,7 +151,6 @@ function dashTexture() {
   c.width = 128; c.height = 8;
   const g = c.getContext("2d");
   if (!g) return null;
-  g.clearRect(0, 0, 128, 8);
   const grad = g.createLinearGradient(0, 0, 128, 0);
   grad.addColorStop(0, "rgba(255,255,255,0)");
   grad.addColorStop(0.55, "rgba(255,255,255,0.15)");
@@ -94,382 +163,331 @@ function dashTexture() {
   return t;
 }
 
-interface Route { id: string; points: [number, number, number][]; kind: "array" | "charge" | "discharge" | "load" | "rf"; face?: FaceKey; radius: number; cable: "white" | "orange" }
-
-const ROUTES: Route[] = [
-  { id: "array-px", kind: "array", face: "px", radius: 0.0016, cable: "white", points: [[0.044, 0.028, 0.13], [0.04, 0.034, 0.07], [0.034, 0.034, 0.01], [0.026, 0.028, -0.003]] },
-  { id: "array-mx", kind: "array", face: "mx", radius: 0.0016, cable: "white", points: [[-0.044, -0.028, 0.13], [-0.04, -0.034, 0.07], [-0.034, -0.034, 0.01], [-0.026, -0.028, -0.003]] },
-  { id: "array-py", kind: "array", face: "py", radius: 0.0016, cable: "white", points: [[-0.028, 0.044, -0.13], [-0.034, 0.04, -0.07], [-0.034, 0.034, -0.02], [-0.028, 0.026, -0.006]] },
-  { id: "array-my", kind: "array", face: "my", radius: 0.0016, cable: "white", points: [[0.028, -0.044, -0.13], [0.034, -0.04, -0.07], [0.034, -0.034, -0.02], [0.028, -0.026, -0.006]] },
-  { id: "battery-link", kind: "charge", radius: 0.0022, cable: "orange", points: [[-0.03, 0.03, -0.003], [-0.036, 0.036, 0.015], [-0.03, 0.03, 0.034]] },
-  { id: "load-bus", kind: "load", radius: 0.002, cable: "white", points: [[0.036, -0.036, 0.09], [0.038, -0.038, 0.03], [0.038, -0.038, -0.05], [0.036, -0.036, -0.135]] },
-  { id: "coax", kind: "rf", radius: 0.0012, cable: "white", points: [[0.018, 0.012, 0.1], [0.024, 0.02, 0.135], [0.03, 0.026, 0.167]] },
-];
-
-/** Body-frame anchor points for labels and camera focus. */
-export const COMPONENT_ANCHORS: Record<string, [number, number, number]> = {
-  structure: [0.05, 0.05, 0.17], "solar-px": [0.05, 0, 0.06], "solar-mx": [-0.05, 0, -0.06], "solar-py": [0, 0.05, 0.02], "solar-my": [0, -0.05, -0.02],
-  "payload-hm": [0, 0, -0.135], "adcs-reaction-wheels": [0.02, 0.018, -0.078], "adcs-magnetorquers": [0, -0.035, -0.09], obc: [0, 0, -0.045],
-  eps: [0, 0, -0.005], battery: [0, 0, 0.045], bms: [0.03, -0.03, 0.037], "thermal-heater-battery": [0, 0.01, 0.055], "thermal-sensors": [0.03, 0.01, 0.054],
-  "radio-uhf": [0, 0, 0.095], "antenna-uhf": [0.12, 0.02, 0.17], "adcs-sun-sensors": [0.05, 0, 0.152], harness: [0.036, -0.036, 0.03],
+const FLOW_KIND: Record<string, "array" | "charge" | "load" | "rf"> = {
+  "array-px": "array", "array-mx": "array", "array-py": "array", "array-my": "array", "battery-link": "charge", "load-bus": "load", coax: "rf",
 };
 
-export default function CubeSat({
-  dimensions = [0.1, 0.1, 0.3405], explode = 0, xray = false, selected = null, hovered = null, onSelect, onHover,
-  assemblyStep = null, showHarness = true, flows = null, reducedMotion = false, onAnchors, uniformColor = null,
-}: CubeSatProps) {
-  const mats = useMemo(() => createMaterials(), []);
-  const xrayMats = useMemo(() => {
-    const m = new Map<Material, Material>();
-    for (const k of ["aluminium", "rail", "cell", "panelSubstrate", "glass"] as const) m.set(mats[k], xrayVariant(mats[k]));
-    return m;
-  }, [mats]);
-  useEffect(() => () => {
-    disposeMaterials(mats);
-    xrayMats.forEach((m) => m.dispose());
-  }, [mats, xrayMats]);
+/** IDs carried by a mesh: one per instance, or the nearest hwId up the tree. */
+function meshIds(m: Object3D): string[] {
+  const inst = m.userData.instanceIds as string[] | undefined;
+  if (inst) return inst;
+  let o: Object3D | null = m;
+  while (o && !o.userData.hwId) o = o.parent;
+  return o ? [o.userData.hwId as string] : [];
+}
 
-  const [X, Y, Z] = dimensions;
-  const hx = X / 2, hy = Y / 2, hz = Z / 2;
-  const rail = 0.0085;
+function shownWithin(o: Object3D, root: Object3D) {
+  for (let p: Object3D | null = o; p && p !== root; p = p.parent) if (!p.visible) return false;
+  return true;
+}
+
+const Board = memo(BoardModel);
+const Structure = memo(StructureModel);
+const Harness = memo(HarnessModel);
+const Panel = memo(SolarPanel);
+
+export default function CubeSat({
+  dimensions, explode = 0, xray = false, selected = null, hovered = null, onSelect, onHover,
+  assemblyStep = null, showHarness = true, flows = null, reducedMotion = false, onAnchors, uniformColor = null,
+  selectedPart = null, hoveredPart = null, onSelectPart, onHoverPart, localExplode = 0, cutaway = false, revealInternals = false,
+  isolate = null, groundConfig = false, quality = "high", shading = "full",
+}: CubeSatProps) {
+  void dimensions;
+  const mats = useMemo(() => createHardwareMaterials(), []);
+  useEffect(() => () => disposeHardwareMaterials(mats), [mats]);
+  const gl = useThree((s) => s.gl);
+  useEffect(() => { setLocalClipping(gl, true); }, [gl]);
+
+  const root = useRef<Group>(null);
   const groups = useRef(new Map<string, Group>());
   const animated = useRef(new Map<string, { offset: number; vis: number }>());
-  const root = useRef<Group>(null);
-  const flowMats = useRef(new Map<string, MeshBasicMaterial>());
-  const dash = useMemo(() => dashTexture(), []);
+  const cutSide = useRef<[number, number]>([1, 1]);
+
+  // Shell variants (x-ray ghost, cutaway clip) are cached clones; the originals stay untouched.
+  const clip = useMemo(() => ({ local: [new Plane(new Vector3(-1, 0, 0), 0), new Plane(new Vector3(0, -1, 0), 0)], world: [new Plane(), new Plane()] }), []);
+  const variants = useMemo(() => new Map<string, Material>(), []);
+  const ghosts = useMemo(() => new Map<Material, Material>(), []);
+  useEffect(() => () => { variants.forEach((m) => m.dispose()); ghosts.forEach((m) => m.dispose()); }, [variants, ghosts]);
+  // Economy shading: the cells (and their cached x-ray/cutaway clones) drop the thin film.
+  useEffect(() => {
+    const film = shading === "full" && quality === "high" ? CELL_IRIDESCENCE : 0;
+    const set = (m: Material | undefined) => { const p = m as MeshPhysicalMaterial | undefined; if (p && "iridescence" in p && p.iridescence !== film) { p.iridescence = film; p.needsUpdate = true; } };
+    set(mats.cell); set(ghosts.get(mats.cell));
+    variants.forEach((v, key) => { if (key.startsWith(`${mats.cell.uuid}|`)) set(v); });
+  }, [mats, shading, quality, variants, ghosts]);
+  const shell = useCallback((m: Material): Material => {
+    if (!xray && !cutaway) return m;
+    const key = `${m.uuid}|${xray ? "x" : ""}${cutaway ? "c" : ""}`;
+    let v = variants.get(key);
+    if (!v) {
+      v = xray ? ghostVariant(m, 0.12) : m.clone();
+      if (cutaway) { v.clippingPlanes = clip.world; v.clipIntersection = true; v.clipShadows = true; v.side = DoubleSide; }
+      variants.set(key, v);
+    }
+    return v;
+  }, [xray, cutaway, variants, clip]);
+  const ghostOf = useCallback((m: Material) => {
+    let g = ghosts.get(m);
+    if (!g) { g = ghostVariant(m, 0.1); g.clippingPlanes = m.clippingPlanes; g.clipIntersection = m.clipIntersection; ghosts.set(m, g); }
+    return g;
+  }, [ghosts]);
+
   const uniformMat = useMemo(() => new MeshStandardMaterial({ color: "#888888", roughness: 0.7, metalness: 0, emissiveIntensity: 0.18 }), []);
   useEffect(() => () => uniformMat.dispose(), [uniformMat]);
-  // Runs after every render so parts that mount later (assembly steps) are covered too.
+
+  // Material overrides and per-part assembly visibility after every render (parts can mount later).
   useEffect(() => {
-    if (root.current) applyUniformMaterial(root.current, uniformColor ? uniformMat : null, uniformColor);
+    const r = root.current;
+    if (!r) return;
+    if (uniformColor) { uniformMat.color.set(uniformColor); uniformMat.emissive.set(uniformColor); }
+    applyMaterialOverrides(
+      r,
+      (m, own) => {
+        if (uniformColor) return uniformMat;
+        if (!isolate) return null;
+        if (meshIds(m).some((id) => matchesTarget(id, isolate))) return null;
+        return Array.isArray(own) ? own.map(ghostOf) : ghostOf(own);
+      },
+      assemblyStep === null ? () => true : (m) => {
+        const ids = meshIds(m);
+        if (ids.length !== 1) return true;
+        const a = assemblyOf(ids[0]!);
+        return !a || (STEP[a] ?? 1) <= assemblyStep;
+      },
+    );
   });
 
   useEffect(() => {
     if (!root.current || !onAnchors) return;
     const anchors = new Map<string, Object3D>();
-    for (const [id, p] of Object.entries(COMPONENT_ANCHORS)) {
-      const g = groups.current.get(id);
+    for (const [id, p] of Object.entries(ANCHORS_MM)) {
+      if (!R1_IDS.has(id)) continue;
+      const g = groups.current.get(SCENE_OF[id] ?? "") ?? root.current;
       const o = new Group();
       o.position.set(...p);
-      (g ?? root.current).add(o);
-      if (g) o.position.sub(new Vector3(0, 0, 0));
+      g.add(o);
       anchors.set(id, o);
     }
     onAnchors(anchors);
     return () => anchors.forEach((o) => o.removeFromParent());
   }, [onAnchors]);
 
-  // Animated explode / assembly, frame-rate independent damping.
-  useFrame((_, dt) => {
-    const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 6);
-    for (const [id, g] of groups.current) {
-      const off = EXPLODE[id] ?? [0, 0, 0];
-      const step = STEP[id] ?? 1;
-      const visibleTarget = assemblyStep === null || step <= assemblyStep ? 1 : 0;
-      const enteringBoost = assemblyStep !== null && step === assemblyStep ? 1.6 : 0;
-      const st = animated.current.get(id) ?? { offset: explode + enteringBoost, vis: visibleTarget };
-      st.offset += (explode + (assemblyStep !== null && step > assemblyStep ? 1.6 : 0) - st.offset) * k;
-      st.vis += (visibleTarget - st.vis) * k;
-      animated.current.set(id, st);
-      g.position.set(off[0] * st.offset, off[1] * st.offset, off[2] * st.offset);
-      setVisible(g, id === "harness" ? showHarness && st.vis > 0.02 && explode < 0.35 : st.vis > 0.02);
+  // Power-flow dash materials (one per overlay), animated from engine power below.
+  const dash = useMemo(() => dashTexture(), []);
+  useEffect(() => () => dash?.dispose(), [dash]);
+  const flowMats = useRef(new Map<string, MeshBasicMaterial>());
+  const flowRefs = useMemo(() => {
+    const refs = new Map<string, (m: MeshBasicMaterial | null) => void>();
+    for (const id of Object.keys(FLOW_KIND)) refs.set(id, (m) => {
+      if (!m) { flowMats.current.delete(id); return; }
+      if (!m.map && dash) { m.map = dash.clone(); m.map.needsUpdate = true; m.map.repeat.set(6, 1); }
+      flowMats.current.set(id, m);
+    });
+    return refs;
+  }, [dash]);
+  const flowMaterial = useCallback((id: string) => (FLOW_KIND[id] === "rf" ? null : flowRefs.get(id) ?? null), [flowRefs]);
+
+  useFrame(({ camera }, dt) => {
+    const r = root.current;
+    if (r && cutaway) {
+      // The cut opens the shell quadrant that faces the camera (with a 5 mm dead band against flicker).
+      const c = tmpCam.copy(camera.position).applyMatrix4(tmpInvRoot.copy(r.matrixWorld).invert());
+      if (Math.abs(c.x) > 5) cutSide.current[0] = Math.sign(c.x);
+      if (Math.abs(c.y) > 5) cutSide.current[1] = Math.sign(c.y);
+      setPlane(clip.local[0]!, -cutSide.current[0], 0);
+      setPlane(clip.local[1]!, 0, -cutSide.current[1]);
+      updateClipPlanes(clip.world, clip.local, r.matrixWorld);
     }
-    // Power-flow dashes: speed and opacity from engine power (no physics here).
+    const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 6);
+    for (const [key, g] of groups.current) {
+      const sg = SCENE.find((s) => s.key === key);
+      const off = sg?.explodeMm ?? [0, 0, 0];
+      const step = STEP[key] ?? 1;
+      const visibleTarget = assemblyStep === null || step <= assemblyStep ? 1 : 0;
+      const pending = assemblyStep !== null && step > assemblyStep ? 1.6 : 0;
+      const st = animated.current.get(key) ?? { offset: explode + (assemblyStep !== null && step === assemblyStep ? 1.6 : 0), vis: visibleTarget };
+      st.offset += (explode + pending - st.offset) * k;
+      st.vis += (visibleTarget - st.vis) * k;
+      animated.current.set(key, st);
+      // Fly-in distance for assembly steps: at least 60 mm even where the explode offset is zero.
+      const dir = new Vector3(...off);
+      if (dir.lengthSq() === 0 && st.offset > explode + 1e-3) dir.set(0, 0, key === "harness" ? 0 : 60);
+      g.position.set(dir.x * st.offset, dir.y * st.offset, dir.z * st.offset);
+      setVisible(g, key === "harness" ? showHarness && st.vis > 0.02 && explode < 0.35 : st.vis > 0.02);
+    }
     const t = performance.now() / 1000;
-    for (const r of ROUTES) {
-      const m = flowMats.current.get(r.id);
-      if (!m || !m.map) continue;
+    for (const [id, m] of flowMats.current) {
+      if (!m.map) continue;
+      const kind = FLOW_KIND[id];
       let p = 0;
       if (flows) {
-        if (r.kind === "array" && r.face) p = flows.faceW[r.face];
-        else if (r.kind === "charge") p = flows.chargeW > 0 ? flows.chargeW : flows.dischargeW;
-        else if (r.kind === "load") p = flows.servedW;
-        else if (r.kind === "rf") p = 0;
+        if (kind === "array") p = flows.faceW[id.slice(6) as FaceKey] ?? 0;
+        else if (kind === "charge") p = flows.chargeW > 0 ? flows.chargeW : flows.dischargeW;
+        else if (kind === "load") p = flows.servedW;
       }
-      const reverse = r.kind === "charge" && flows !== null && flows.chargeW <= 0 && flows.dischargeW > 0;
+      const reverse = kind === "charge" && flows !== null && flows.chargeW <= 0 && flows.dischargeW > 0;
       setOpacity(m, flows ? Math.min(0.95, 0.15 + p / 6) * (p > 1e-6 ? 1 : 0) : 0);
-      m.color.set(r.kind === "array" ? "#5eead4" : r.kind === "charge" ? (reverse ? "#fbbf24" : "#4ade80") : "#93c5fd");
+      m.color.set(kind === "array" ? "#5eead4" : kind === "charge" ? (reverse ? "#fbbf24" : "#4ade80") : "#93c5fd");
       if (!reducedMotion) setTextureOffsetX(m.map, (reverse ? 1 : -1) * t * (0.3 + p * 0.25));
     }
   });
 
-  const reg = (id: string) => (g: Group | null) => {
-    if (g) groups.current.set(id, g);
-    else groups.current.delete(id);
+  const reg = (key: string) => (g: Group | null) => {
+    if (g) groups.current.set(key, g);
+    else groups.current.delete(key);
   };
-  const M = (m: Material) => (xray ? xrayMats.get(m) ?? m : m);
-  const pick = (e: { stopPropagation: () => void; object: Object3D }) => {
+
+  /** First pickable part under the pointer: skips ghosts, x-ray shells, cut-away regions and hidden parts. */
+  const resolve = (hits: Intersection[]): string | null => {
+    const r = root.current;
+    for (const it of hits) {
+      const o = it.object as Mesh;
+      if (!o.isMesh || o.userData.keepMaterial || (r && !shownWithin(o, r))) continue;
+      const mat = (Array.isArray(o.material) ? o.material[0] : o.material) as Material | undefined;
+      if (mat?.transparent && mat.opacity < 0.3) continue;
+      if (mat?.clippingPlanes?.length && mat.clipIntersection && mat.clippingPlanes.every((p) => p.distanceToPoint(it.point) < 0)) continue;
+      const inst = o.userData.instanceIds as string[] | undefined;
+      const id = inst && it.instanceId !== undefined ? inst[it.instanceId] : meshIds(o)[0];
+      if (id) return id;
+    }
+    return null;
+  };
+  const lastHover = useRef<string | null>(null);
+  const click = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
-    let o: Object3D | null = e.object;
-    while (o && !o.userData.componentId) o = o.parent;
-    onSelect?.(o ? (o.userData.componentId as string) : null);
+    if (e.delta > 4) return;
+    const id = resolve(e.intersections);
+    onSelect?.(id ? assemblyOf(id) : null);
+    onSelectPart?.(id);
   };
-  const hover = (e: { stopPropagation: () => void; object: Object3D }) => {
+  const move = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
-    let o: Object3D | null = e.object;
-    while (o && !o.userData.componentId) o = o.parent;
-    onHover?.(o ? (o.userData.componentId as string) : null);
+    if (!onHover && !onHoverPart) return;
+    const id = resolve(e.intersections);
+    if (id === lastHover.current) return;
+    lastHover.current = id;
+    onHover?.(id ? assemblyOf(id) : null);
+    onHoverPart?.(id);
+  };
+  const leave = () => {
+    if (lastHover.current === null) return;
+    lastHover.current = null;
+    onHover?.(null);
+    onHoverPart?.(null);
   };
 
-  const box = (w: number, h: number, d: number) => new BoxGeometry(w, h, d);
-  const geo = useMemo(() => ({
-    rail: box(rail, rail, Z),
-    frameX: box(X - 2 * rail, 0.004, 0.006),
-    frameY: box(0.004, Y - 2 * rail, 0.006),
-    panel: box(X - 2 * rail - 0.001, Z - 0.014, 0.0016),
-    cell: new PlaneGeometry(0.039, 0.0565),
-    board: box(0.086, 0.086, 0.0016),
-    chip: box(0.014, 0.014, 0.0018),
-    chipS: box(0.007, 0.005, 0.0014),
-    conn: box(0.05, 0.006, 0.006),
-    rod: new CylinderGeometry(0.0015, 0.0015, Z - 0.01, 12),
-    cell18650: new CylinderGeometry(0.009, 0.009, 0.065, 40),
-    cap18650: new CylinderGeometry(0.0062, 0.0062, 0.0012, 24),
-    heater: new CylinderGeometry(0.0096, 0.0096, 0.05, 40, 1, true, 0, Math.PI),
-    wheel: new CylinderGeometry(0.0135, 0.0135, 0.011, 40),
-    wheelRim: new TorusGeometry(0.0128, 0.0012, 10, 40),
-    torquer: new CylinderGeometry(0.0042, 0.0042, 0.062, 24),
-    torquerCore: new CylinderGeometry(0.0025, 0.0025, 0.068, 16),
-    coil: new TorusGeometry(0.034, 0.0028, 12, 64),
-    can: box(0.05, 0.04, 0.008),
-    tape: box(0.17, 0.0045, 0.0003),
-    endPlate: box(X - 2 * rail, Y - 2 * rail, 0.002),
-    window: new CylinderGeometry(0.009, 0.009, 0.0016, 32),
-    sensorHead: new CylinderGeometry(0.008, 0.01, 0.018, 32),
-    sun: box(0.011, 0.011, 0.0018),
-    dot: box(0.004, 0.004, 0.0006),
-    inductor: new CylinderGeometry(0.0045, 0.0045, 0.005, 20),
-    burn: box(0.012, 0.006, 0.004),
-  }), [X, Y, Z]);
-  useEffect(() => () => Object.values(geo).forEach((g) => g.dispose()), [geo]);
+  const reveal = cutaway || revealInternals;
+  const liftFor = (boardId: string) => (localExplode > 0 && (!selected || assemblyOf(boardId) === selected) ? localExplode * 8 : 0);
+  const board = (id: string) => {
+    const b = BOARDS.find((x) => x.id === id);
+    return b ? <Board board={b} mats={mats} lift={liftFor(b.id)} revealShielded={reveal} quality={quality} /> : null;
+  };
 
-  const tubes = useMemo(() => ROUTES.map((r) => ({
-    r,
-    geo: new TubeGeometry(new CatmullRomCurve3(r.points.map((p) => new Vector3(...p))), 40, r.radius, 10, false),
-    flowGeo: new TubeGeometry(new CatmullRomCurve3(r.points.map((p) => new Vector3(...p))), 40, r.radius * 1.35, 10, false),
-  })), []);
-  useEffect(() => () => tubes.forEach((t) => { t.geo.dispose(); t.flowGeo.dispose(); }), [tubes]);
+  const content: Record<string, ReactNode> = {
+    structure: <Structure mats={mats} shell={shell} groundConfig={groundConfig} />,
+    ...Object.fromEntries(FACE_KEYS.map((f) => [`solar-${f}`, <Panel face={f} mats={mats} shell={shell} />])),
+    "payload-hm": <>{board("payload-hm")}<SensorHead mats={mats} /></>,
+    "adcs-reaction-wheels": <>{board("adcs")}<ReactionWheels mats={mats} reveal={reveal} reducedMotion={reducedMotion} /></>,
+    "adcs-magnetorquers": <Magnetorquers mats={mats} />,
+    obc: board("obc"),
+    eps: board("eps"),
+    battery: <>{board("battery")}<BatteryPack mats={mats} reveal={reveal} /><StackExtenders mats={mats} /></>,
+    "radio-uhf": board("radio-uhf"),
+    "antenna-uhf": <>{board("antenna-uhf")}{!groundConfig && <AntennaElements mats={mats} />}</>,
+    harness: <Harness mats={mats} flowMaterial={flowMaterial} dash={dash !== null} />,
+  };
 
-  const cellPos: [number, number][] = [];
-  for (const cx of [-0.0205, 0.0205]) for (const cy of [-0.117, -0.039, 0.039, 0.117]) cellPos.push([cx, cy]);
-  const railPos: [number, number][] = [[hx - rail / 2, hy - rail / 2], [-hx + rail / 2, hy - rail / 2], [hx - rail / 2, -hy + rail / 2], [-hx + rail / 2, -hy + rail / 2]];
-  const frameZs = [hz - 0.003, -hz + 0.003, 0.0567, -0.0567];
-
-  const board = (id: string, z: number, mat: Material, extra?: ReactNode) => (
-    <group position={[0, 0, z]}>
-      <mesh geometry={geo.board} material={M(mat)} />
-      {extra}
-    </group>
-  );
-
-  const parts: { id: string; node: ReactNode }[] = [
-    {
-      id: "structure",
-      node: (
-        <>
-          {railPos.map(([x, y], i) => <mesh key={i} geometry={geo.rail} material={M(mats.rail)} position={[x, y, 0]} />)}
-          {frameZs.map((z, i) => (
-            <group key={i} position={[0, 0, z]}>
-              <mesh geometry={geo.frameX} material={M(mats.aluminium)} position={[0, hy - 0.002 - 0.0005, 0]} />
-              <mesh geometry={geo.frameX} material={M(mats.aluminium)} position={[0, -hy + 0.002 + 0.0005, 0]} />
-              <mesh geometry={geo.frameY} material={M(mats.aluminium)} position={[hx - 0.002 - 0.0005, 0, 0]} />
-              <mesh geometry={geo.frameY} material={M(mats.aluminium)} position={[-hx + 0.002 + 0.0005, 0, 0]} />
-            </group>
-          ))}
-          {[[0.04, 0.04], [-0.04, 0.04], [0.04, -0.04], [-0.04, -0.04]].map(([x, y], i) => (
-            <mesh key={`rod${i}`} geometry={geo.rod} material={M(mats.aluminium)} position={[x!, y!, 0]} rotation={[Math.PI / 2, 0, 0]} />
-          ))}
-          <mesh geometry={geo.endPlate} material={M(mats.aluminium)} position={[0, 0, -hz + 0.001]} />
-        </>
-      ),
-    },
-    ...FACES.map((f) => ({
-      id: f.id,
-      node: (
-        <group position={f.n.clone().multiplyScalar(hx - 0.0012).toArray() as [number, number, number]} quaternion={basisQuaternion(f.w, f.n)}>
-          <mesh geometry={geo.panel} material={M(mats.panelSubstrate)} />
-          {cellPos.map(([cx, cy], i) => <mesh key={i} geometry={geo.cell} material={M(mats.cell)} position={[cx, cy, 0.00085]} />)}
-        </group>
-      ),
-    })),
-    {
-      id: "adcs-sun-sensors",
-      node: FACES.map((f) => (
-        <group key={f.key} position={f.n.clone().multiplyScalar(hx).toArray() as [number, number, number]} quaternion={basisQuaternion(f.w, f.n)}>
-          <mesh geometry={geo.sun} material={mats.glass} position={[0, 0.152, 0.0005]} />
-        </group>
-      )),
-    },
-    {
-      id: "payload-hm",
-      node: board("payload-hm", -0.135, mats.pcbBlue, <>
-        <mesh geometry={geo.chip} material={mats.chip} position={[0.012, 0.01, 0.0017]} />
-        <mesh geometry={geo.chipS} material={mats.chip} position={[-0.02, 0.02, 0.0016]} />
-        <mesh geometry={geo.conn} material={mats.connector} position={[0, -0.036, 0.004]} />
-        <mesh geometry={geo.sensorHead} material={mats.wheel} position={[0, 0, -0.012]} rotation={[Math.PI / 2, 0, 0]} />
-        <mesh geometry={geo.window} material={mats.glass} position={[0, 0, -0.0315]} rotation={[Math.PI / 2, 0, 0]} />
-      </>),
-    },
-    {
-      id: "adcs-reaction-wheels",
-      node: (
-        <group position={[0, 0, -0.095]}>
-          <mesh geometry={geo.board} material={mats.pcbBlack} />
-          {([[-0.02, 0.018, 0.012, [0, 0, Math.PI / 2]], [0.022, 0.018, 0.012, [0, 0, 0]], [0, -0.016, 0.009, [Math.PI / 2, 0, 0]]] as const).map(([x, y, z, rot], i) => (
-            <group key={i} position={[x, y, z]} rotation={rot as unknown as [number, number, number]}>
-              <mesh geometry={geo.wheel} material={mats.wheel} />
-              <mesh geometry={geo.wheelRim} material={mats.shieldCan} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.0056, 0]} />
-            </group>
-          ))}
-        </group>
-      ),
-    },
-    {
-      id: "adcs-magnetorquers",
-      node: (
-        <group position={[0, 0, -0.095]}>
-          <group position={[0, -0.036, 0.006]} rotation={[0, 0, Math.PI / 2]}>
-            <mesh geometry={geo.torquer} material={mats.copper} />
-            <mesh geometry={geo.torquerCore} material={mats.ferrite} />
-          </group>
-          <group position={[0.036, -0.004, 0.006]}>
-            <mesh geometry={geo.torquer} material={mats.copper} />
-            <mesh geometry={geo.torquerCore} material={mats.ferrite} />
-          </group>
-          <mesh geometry={geo.coil} material={mats.copper} position={[0, 0, -0.008]} />
-        </group>
-      ),
-    },
-    {
-      id: "obc",
-      node: board("obc", -0.045, mats.pcbGreen, <>
-        <mesh geometry={geo.chip} material={mats.chip} position={[0, 0, 0.0017]} />
-        <mesh geometry={geo.chipS} material={mats.chip} position={[0.022, 0.012, 0.0016]} />
-        <mesh geometry={geo.chipS} material={mats.chip} position={[0.022, -0.006, 0.0016]} />
-        <mesh geometry={geo.chipS} material={mats.chip} position={[-0.022, 0.016, 0.0016]} />
-        <mesh geometry={geo.conn} material={mats.connector} position={[0, 0.036, 0.004]} />
-      </>),
-    },
-    {
-      id: "eps",
-      node: board("eps", -0.005, mats.pcbBlack, <>
-        {[[-0.02, 0.02], [0, 0.02], [0.02, 0.02], [-0.02, -0.004]].map(([x, y], i) => (
-          <mesh key={i} geometry={geo.inductor} material={mats.ferrite} position={[x!, y!, 0.0033]} rotation={[Math.PI / 2, 0, 0]} />
-        ))}
-        <mesh geometry={geo.chip} material={mats.chip} position={[0.018, -0.012, 0.0017]} />
-        <mesh geometry={geo.conn} material={mats.connector} position={[0, -0.036, 0.004]} />
-      </>),
-    },
-    {
-      id: "battery",
-      node: board("battery", 0.035, mats.pcbGreen, <>
-        {[-0.0105, 0.0105].map((y, i) => (
-          <group key={i} position={[0, y, 0.0098]} rotation={[0, 0, Math.PI / 2]}>
-            <mesh geometry={geo.cell18650} material={mats.batteryWrap} />
-            <mesh geometry={geo.cap18650} material={mats.nickel} position={[0, 0.0326, 0]} />
-            <mesh geometry={geo.cap18650} material={mats.nickel} position={[0, -0.0326, 0]} />
-          </group>
-        ))}
-      </>),
-    },
-    { id: "bms", node: <group position={[0.03, -0.03, 0.0368]}><mesh geometry={geo.chip} material={mats.chip} /></group> },
-    {
-      id: "thermal-heater-battery",
-      node: [-0.0105, 0.0105].map((y, i) => (
-        <mesh key={i} geometry={geo.heater} material={mats.kapton} position={[0, y, 0.0448]} rotation={[0, 0, Math.PI / 2]} />
-      )),
-    },
-    {
-      id: "thermal-sensors",
-      node: <>
-        <mesh geometry={geo.dot} material={mats.sensorWhite} position={[0.012, 0.0105, 0.0542]} />
-        <mesh geometry={geo.dot} material={mats.sensorWhite} position={[-0.012, -0.0105, 0.0542]} />
-      </>,
-    },
-    {
-      id: "radio-uhf",
-      node: board("radio-uhf", 0.095, mats.pcbBlue, <>
-        <mesh geometry={geo.can} material={mats.shieldCan} position={[-0.008, -0.01, 0.0048]} />
-        <mesh geometry={geo.conn} material={mats.connector} position={[0, 0.036, 0.004]} />
-      </>),
-    },
-    {
-      id: "antenna-uhf",
-      node: (
-        <group position={[0, 0, hz - 0.0015]}>
-          <mesh geometry={geo.board} material={mats.pcbBlack} />
-          {([[0, 0], [Math.PI / 2, 1], [Math.PI, 2], [-Math.PI / 2, 3]] as const).map(([a, i]) => (
-            <group key={i} rotation={[0, 0, a]}>
-              <mesh geometry={geo.tape} material={mats.tape} position={[0.043 + 0.085, 0.018, 0.0012]} />
-              <mesh geometry={geo.burn} material={mats.chip} position={[0.036, 0.018, 0.0022]} />
-            </group>
-          ))}
-        </group>
-      ),
-    },
-    {
-      id: "harness",
-      node: tubes.map(({ r, geo: g, flowGeo }) => (
-        <group key={r.id}>
-          <mesh geometry={g} material={r.cable === "orange" ? mats.cableOrange : mats.cableWhite} />
-          {dash && r.kind !== "rf" && (
-            <mesh geometry={flowGeo} renderOrder={5} userData={{ keepMaterial: true }}>
-              <meshBasicMaterial
-                ref={(m: MeshBasicMaterial | null) => { if (m) { if (!m.map) { m.map = dash.clone(); m.map.needsUpdate = true; m.map.repeat.set(4, 1); } flowMats.current.set(r.id, m); } }}
-                transparent opacity={0} depthWrite={false} toneMapped={false}
-              />
-            </mesh>
-          )}
-        </group>
-      )),
-    },
-  ];
+  const borders: { target: string; mode: "assembly" | "part"; strong: boolean }[] = [];
+  if (selectedPart) borders.push({ target: selectedPart, mode: "part", strong: true });
+  else if (selected) borders.push({ target: selected, mode: "assembly", strong: true });
+  const hov = hoveredPart ?? hovered;
+  if (hov && hov !== selectedPart && hov !== selected) borders.push({ target: hov, mode: hoveredPart ? "part" : "assembly", strong: false });
 
   return (
-    <group ref={root} onPointerDown={pick} onPointerOver={hover} onPointerOut={() => onHover?.(null)}>
-      {parts.map(({ id, node }) => (
-        <group key={id} ref={reg(id)}>
-          <Part id={id}>{node}</Part>
-          {(selected === id || hovered === id) && <SelectionBox target={id} groups={groups} strong={selected === id} />}
+    <group ref={root} scale={0.001} onClick={click} onPointerMove={move} onPointerLeave={leave}>
+      {SCENE.map((g) => (
+        <group key={g.key} ref={reg(g.key)} name={g.key} userData={{ componentId: g.key }}>
+          {content[g.key]}
         </group>
       ))}
+      {borders.map((b) => <SelectionBorder key={`${b.mode}|${b.target}`} root={root} {...b} />)}
     </group>
   );
 }
 
-/** Animated cyan bounding-box border around the selected component (no filled highlight). */
-function SelectionBox({ target, groups, strong }: { target: string; groups: React.MutableRefObject<Map<string, Group>>; strong: boolean }) {
-  const ref = useRef<Mesh>(null);
-  const mat = useMemo(() => new MeshBasicMaterial({ color: "#22d3ee", wireframe: true, transparent: true, opacity: strong ? 0.9 : 0.4, depthTest: false }), [strong]);
-  useEffect(() => () => mat.dispose(), [mat]);
-  useFrame(({ clock }) => {
-    const g = groups.current.get(target);
-    const m = ref.current;
-    if (!g || !m) return;
-    const inner = g.children[0];
-    if (!inner) return;
-    const b = new Vector3(), c = new Vector3();
-    const box3 = new (class { min = new Vector3(Infinity, Infinity, Infinity); max = new Vector3(-Infinity, -Infinity, -Infinity); })();
-    inner.updateWorldMatrix(true, true);
-    const inv = new Matrix4().copy(g.matrixWorld).invert();
-    inner.traverse((o) => {
-      const mesh = o as Mesh;
-      if (!mesh.isMesh || !mesh.geometry) return;
-      mesh.geometry.computeBoundingBox();
-      const bb = mesh.geometry.boundingBox!;
-      for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
-        const p = new Vector3(x, y, z).applyMatrix4(mesh.matrixWorld).applyMatrix4(inv);
-        box3.min.min(p); box3.max.max(p);
-      }
-    });
-    if (!Number.isFinite(box3.min.x)) return;
-    b.subVectors(box3.max, box3.min).addScalar(0.004);
-    c.addVectors(box3.max, box3.min).multiplyScalar(0.5);
-    m.position.copy(c);
-    m.scale.copy(b);
-    mat.opacity = (strong ? 0.65 : 0.3) + 0.25 * Math.sin(clock.elapsedTime * 3);
+/** World-space bounds of an assembly (R1 ID) or part (registry ID) under `root`; empty if hidden or unknown. */
+export function computeTargetBox(root: Object3D, target: string, out = new Box3()): Box3 {
+  out.makeEmpty();
+  const mode = R1_IDS.has(target) ? "assembly" : "part";
+  const test = (id: string) => (mode === "assembly" ? assemblyOf(id) === target : withinPart(id, target));
+  const m4 = new Matrix4(), b = new Box3();
+  root.updateWorldMatrix(true, true);
+  root.traverse((o) => {
+    const m = o as Mesh;
+    if (!m.isMesh || m.userData.keepMaterial || !shownWithin(m, root)) return;
+    const g = m.geometry;
+    const inst = m.userData.instanceIds as string[] | undefined;
+    if (inst) {
+      inst.forEach((id, i) => {
+        if (!test(id)) return;
+        if (!g.boundingBox) g.computeBoundingBox();
+        (m as unknown as InstancedMesh).getMatrixAt(i, m4);
+        out.union(b.copy(g.boundingBox!).applyMatrix4(m4.premultiply(m.matrixWorld)));
+      });
+    } else if (meshIds(m).some(test)) {
+      if (!g.boundingBox) g.computeBoundingBox();
+      out.union(b.copy(g.boundingBox!).applyMatrix4(m.matrixWorld));
+    }
   });
-  return <mesh ref={ref} geometry={UNIT_BOX} material={mat} renderOrder={10} raycast={() => null} userData={{ keepMaterial: true }} />;
+  return out;
 }
 
-const UNIT_BOX = new BoxGeometry(1, 1, 1);
+const tmpCam = new Vector3(), tmpInvRoot = new Matrix4();
+
+const EDGE_BOX = new EdgesGeometry(new BoxGeometry(1, 1, 1));
+const tmpM = new Matrix4(), tmpInv = new Matrix4(), tmpInst = new Matrix4(), tmpB = new Box3(), tmpBox = new Box3(), tmpC = new Vector3(), tmpS = new Vector3();
+
+/** Animated border (box edges, no fill) around an assembly or a single part. */
+function SelectionBorder({ root, target, mode, strong }: { root: RefObject<Group | null>; target: string; mode: "assembly" | "part"; strong: boolean }) {
+  const ref = useRef<LineSegments>(null);
+  const mat = useMemo(() => new LineBasicMaterial({ color: strong ? "#22d3ee" : "#a5f3fc", transparent: true, opacity: 0.8, depthTest: false, toneMapped: false }), [strong]);
+  useEffect(() => () => mat.dispose(), [mat]);
+  const entries = useRef<{ mesh: Mesh; index: number }[] | null>(null);
+  useEffect(() => { entries.current = null; });
+  useFrame(({ clock }) => {
+    const r = root.current, l = ref.current;
+    if (!r || !l) return;
+    if (!entries.current) {
+      const out: { mesh: Mesh; index: number }[] = [];
+      const test = (id: string) => (mode === "assembly" ? assemblyOf(id) === target : withinPart(id, target));
+      r.traverse((o) => {
+        const m = o as Mesh;
+        if (!m.isMesh || m.userData.keepMaterial) return;
+        const inst = m.userData.instanceIds as string[] | undefined;
+        if (inst) inst.forEach((id, i) => { if (test(id)) out.push({ mesh: m, index: i }); });
+        else if (meshIds(m).some(test)) out.push({ mesh: m, index: -1 });
+      });
+      entries.current = out;
+    }
+    tmpBox.makeEmpty();
+    tmpInv.copy(r.matrixWorld).invert();
+    for (const { mesh, index } of entries.current) {
+      if (!shownWithin(mesh, r)) continue;
+      const g = mesh.geometry;
+      if (!g.boundingBox) g.computeBoundingBox();
+      tmpM.multiplyMatrices(tmpInv, mesh.matrixWorld);
+      if (index >= 0) { (mesh as unknown as InstancedMesh).getMatrixAt(index, tmpInst); tmpM.multiply(tmpInst); }
+      tmpB.copy(g.boundingBox!).applyMatrix4(tmpM);
+      tmpBox.union(tmpB);
+    }
+    if (tmpBox.isEmpty()) { setVisible(l, false); return; }
+    setVisible(l, true);
+    const pad = mode === "assembly" ? 3 : 1.2;
+    tmpBox.getCenter(tmpC);
+    tmpBox.getSize(tmpS).addScalar(pad);
+    l.position.copy(tmpC);
+    l.scale.copy(tmpS);
+    setOpacity(mat, (strong ? 0.7 : 0.35) + 0.25 * Math.sin(clock.elapsedTime * 3));
+  });
+  return <lineSegments ref={ref} geometry={EDGE_BOX} material={mat} renderOrder={10} raycast={() => null} userData={{ keepMaterial: true }} />;
+}

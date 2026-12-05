@@ -3,7 +3,7 @@
 // Every line is drawn from the same sources the apps use (slide titles, lesson stages, component
 // registry, engine metrics); nothing here describes a feature the page does not have.
 import type { ReactElement } from "react";
-import { COMPONENTS, REFERENCE_SCENARIOS } from "@cubetwin/core";
+import { COMPONENTS, HARDWARE, REFERENCE_SCENARIOS } from "@cubetwin/core";
 import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
 import { routeMeta } from "../../seo/routes";
 import { engineFigures, num } from "../engine";
@@ -83,8 +83,21 @@ export function ExperimentSummary() {
     related={[["/docs/battery", "Battery model"], ["/docs/fault-scenarios", "Fault scenarios and safe mode"], ["/docs/electrical-power-system", "Electrical power system"], ["/lesson/orientation-energy-autonomy", "Lesson"]]} />;
 }
 
+export function HardwareSummary() {
+  const parts = HARDWARE.records.filter((r) => r.level >= 3 && !r.id.startsWith("phen:")).length;
+  return <Summary path="/hardware" h1="CubeTwin Hardware Explorer: CT-REF-3U part by part"
+    intro={`An interactive 3D model of the CT-REF-3U educational reference design (hardware revision HW-A), generated from its hardware registry: ${parts} modelled parts and construction features and ${HARDWARE.interfaces.length} interfaces. Not flight hardware; values are labelled cited, derived, estimate or assumption.`}
+    items={[
+      "Physical and functional hierarchy with search; selection synchronised between the tree, the 3D model and the inspector",
+      "Exploded view, part lift, cutaway, x-ray, internals, isolate, ground configuration and a guided assembly sequence",
+      "Component Engineering Inspector: overview, hardware, internal construction, specifications, interfaces, schematic, physics, mathematics, behaviour, firmware, telemetry, faults, source, verification and references",
+    ]}
+    related={[["/docs/cubesat-architecture", "CubeSat architecture"], ["/docs/electrical-power-system", "Electrical power system"], ["/platform", "Platform"]]} />;
+}
+
 export const APP_SUMMARIES: Record<string, () => ReactElement> = {
   "/platform": PlatformSummary,
+  "/hardware": HardwareSummary,
   "/keynote": KeynoteSummary,
   "/lesson/orientation-energy-autonomy": LessonSummary,
   "/experiment/eclipse-survival": ExperimentSummary,

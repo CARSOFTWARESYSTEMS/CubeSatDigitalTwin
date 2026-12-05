@@ -1,5 +1,6 @@
 // @cubetwin/three — rendering only. Reads engine state; computes no physics.
-export { default as CubeSat, COMPONENT_ANCHORS, type CubeSatProps, type PowerFlows, type FaceKey } from "./CubeSat";
+export { default as CubeSat, COMPONENT_ANCHORS, assemblyOf, withinPart, computeTargetBox, type CubeSatProps, type PowerFlows, type FaceKey } from "./CubeSat";
+export { default as HardwareStage, type HardwareStageProps } from "./HardwareStage";
 export { default as Earth, type EarthTextures } from "./Earth";
 export { Stars, SunGlow } from "./Space";
 export { default as SpacecraftStage, flowsAt, type StageProps, type ViewPreset } from "./SpacecraftStage";

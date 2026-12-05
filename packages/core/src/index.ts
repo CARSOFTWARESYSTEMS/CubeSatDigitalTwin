@@ -18,3 +18,4 @@ export * from "./prng";
 export * from "./components";
 export * from "./synthetic";
 export * from "./estimation";
+export * from "./hardware";

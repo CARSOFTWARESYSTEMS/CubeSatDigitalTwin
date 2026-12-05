@@ -15,6 +15,7 @@ const ExperimentPage = lazy(() => import("./ExperimentPage"));
 const KeynotePage = lazy(() => import("./KeynotePage"));
 const LessonPage = lazy(() => import("./KeynotePage").then((m) => ({ default: m.LessonPage })));
 const TutorialPage = lazy(() => import("./TutorialPage"));
+const HardwarePage = lazy(() => import("./HardwarePage"));
 
 // Inside a downloaded lab package the root opens the platform directly (the landing
 // page, its images and the documentation are not part of the package).
@@ -25,6 +26,7 @@ const DocsPage = IN_PACKAGE ? null : lazy(() => import("./docs/DocsPage"));
 const path = window.location.pathname.replace(/\/+$/, "");
 const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/platform" ? App
+  : path === "/hardware" ? HardwarePage
   : path === "/keynote" ? KeynotePage
   : path === "/tutorial" ? TutorialPage
   : path.startsWith("/lesson/") ? LessonPage

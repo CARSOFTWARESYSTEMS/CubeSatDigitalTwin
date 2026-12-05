@@ -4,10 +4,11 @@
 // computes no orbit, attitude or power.
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import { ACESFilmicToneMapping, ArrowHelper, Color, Group, PMREMGenerator, Quaternion, Vector3 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { positionAt, quaternionAt, R_EARTH, sampleIndexAt, type SimulationResult } from "@cubetwin/core";
+import { useAdaptiveQuality } from "./adaptive";
 import CubeSat, { type CubeSatProps, type PowerFlows } from "./CubeSat";
 import Earth, { type EarthTextures } from "./Earth";
 import { bodyQuaternionToScene, eciToScene } from "./frames";
@@ -51,10 +52,10 @@ export interface StageProps extends Omit<CubeSatProps, "flows"> {
 
 /** Body-frame face centres and outward normals of the four long (cell-carrying) faces, in engine face order. */
 const LONG_FACES: { id: string; c: [number, number, number]; n: [number, number, number] }[] = [
-  { id: "+X", c: [0.0508, 0, 0], n: [1, 0, 0] },
-  { id: "-X", c: [-0.0508, 0, 0], n: [-1, 0, 0] },
-  { id: "+Y", c: [0, 0.0508, 0], n: [0, 1, 0] },
-  { id: "-Y", c: [0, -0.0508, 0], n: [0, -1, 0] },
+  { id: "+X", c: [0.0516, 0, 0], n: [1, 0, 0] },
+  { id: "-X", c: [-0.0516, 0, 0], n: [-1, 0, 0] },
+  { id: "+Y", c: [0, 0.0516, 0], n: [0, 1, 0] },
+  { id: "-Y", c: [0, -0.0516, 0], n: [0, -1, 0] },
 ];
 const NORMAL_LEN = 0.1;
 
@@ -84,14 +85,14 @@ function LabelProjector({ group, els }: { group: RefObject<Group | null>; els: R
   return null;
 }
 
-function Environment({ intensity }: { intensity: number }) {
+export function Environment({ intensity, background = "#02040a" }: { intensity: number; background?: string | null }) {
   const { gl, scene } = useThree();
   useEffect(() => {
     const pmrem = new PMREMGenerator(gl);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    setSceneEnvironment(scene, env, intensity, new Color("#02040a"));
+    setSceneEnvironment(scene, env, intensity, background ? new Color(background) : null);
     return () => { env.dispose(); pmrem.dispose(); setSceneEnvironment(scene, null, 1, null); };
-  }, [gl, scene, intensity]);
+  }, [gl, scene, intensity, background]);
   return null;
 }
 
@@ -201,7 +202,7 @@ export default function SpacecraftStage(p: StageProps) {
   // when the measured frame rate falls below the display's refresh bounds.
   // Never above the device's own pixel ratio (a fixed dpr value is absolute).
   const maxDpr = Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, p.quality === "low" ? 1.25 : 1.5); // 1.5: measured 60 fps at DPR 2 on an M1 (1.75 measured 53–54 fps)
-  const [dpr, setDpr] = useState(maxDpr);
+  const q = useAdaptiveQuality(maxDpr);
   const bodyGroup = useRef<Group>(null);
   const labelEls = useRef<(HTMLDivElement | null)[]>([]);
   const s = p.result.samples[sampleIndexAt(p.result.samples, p.t)]!;
@@ -210,15 +211,15 @@ export default function SpacecraftStage(p: StageProps) {
     <div className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas
         frameloop={p.frameloop ?? "always"}
-        dpr={dpr}
+        dpr={q.dpr}
         gl={{ antialias: true, logarithmicDepthBuffer: true, powerPreference: "high-performance" }}
         camera={{ position: p.cameraPosition ?? [0.62, 0.22, 0.7], fov: 38, near: 0.01, far: 6e7 }}
         onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}
         onPointerMissed={() => p.onSelect?.(null)}
         style={p.interactive === false ? { pointerEvents: "none", touchAction: "auto" } : undefined}
       >
-        <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
-        <SceneContent {...p} bodyGroup={bodyGroup} labelEls={labelEls} />
+        <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
+        <SceneContent {...p} shading={p.shading ?? q.shading} bodyGroup={bodyGroup} labelEls={labelEls} />
         {p.interactive !== false && <OrbitControls makeDefault enablePan={false} minDistance={0.22} maxDistance={4} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />}
       </Canvas>
       {p.showFaceNormals && (

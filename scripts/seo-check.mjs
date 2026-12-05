@@ -119,7 +119,7 @@ check("images: Open Graph image cached for a day", (og.headers.get("cache-contro
 
 // ---------------------------------------------------------------- browser
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const browserPaths = ["/", "/platform", "/keynote", "/tutorial", "/lesson/orientation-energy-autonomy", "/experiment/eclipse-survival", "/docs", "/docs/orbit-and-eclipse", "/docs/battery", "/about", "/does-not-exist"];
+const browserPaths = ["/", "/platform", "/hardware", "/keynote", "/tutorial", "/lesson/orientation-energy-autonomy", "/experiment/eclipse-survival", "/docs", "/docs/orbit-and-eclipse", "/docs/battery", "/about", "/does-not-exist"];
 const sizes = [{ n: "desktop", width: 1440, height: 900 }, { n: "tablet", width: 768, height: 1024 }, { n: "phone", width: 390, height: 844 }];
 const errors = {};
 const overflow = {};
@@ -131,7 +131,7 @@ for (const s of sizes) {
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 200)); });
     page.on("pageerror", (e) => errs.push(`pageerror: ${String(e).slice(0, 200)}`));
     await page.goto(`${base}${p}`, { waitUntil: "load" });
-    await page.waitForTimeout(p === "/" || p === "/platform" || p.startsWith("/experiment") || p.startsWith("/lesson") ? 3500 : 1200);
+    await page.waitForTimeout(p === "/" || p === "/platform" || p === "/hardware" || p.startsWith("/experiment") || p.startsWith("/lesson") ? 3500 : 1200);
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     // A missing resource (the 404 page's own status) is not an error of the page.
     errors[`${s.n} ${p}`] = errs.filter((e) => !(p === "/does-not-exist" && /404/.test(e)));
@@ -146,7 +146,7 @@ check("browser: no horizontal overflow at 1440, 768 and 390 px", Object.values(o
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const seen = {};
-  for (const p of ["/", "/tutorial", "/docs/thermal-control", "/about", "/platform"]) {
+  for (const p of ["/", "/tutorial", "/docs/thermal-control", "/about", "/platform", "/hardware"]) {
     await page.goto(`${base}${p}`, { waitUntil: "load" });
     seen[p] = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent?.trim().slice(0, 60) ?? null, visibleText: document.body.innerText.length }));
   }

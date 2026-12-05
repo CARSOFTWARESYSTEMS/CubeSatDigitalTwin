@@ -11,3 +11,5 @@ export { useWebGL, useReducedMotion } from "./ui/capabilities";
 export { default as OrientationLesson, type LessonProps } from "./lesson/OrientationLesson";
 export { default as CurriculumMap } from "./lesson/CurriculumMap";
 export { CURRICULUM } from "./curriculum";
+export { default as HardwareExplorer, type HardwareExplorerProps } from "./hardware/HardwareExplorer";
+export { hardwareSelection, useHardwareSelection } from "./hardware/model";

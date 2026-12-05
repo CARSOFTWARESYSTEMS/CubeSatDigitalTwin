@@ -174,7 +174,7 @@ function OrbitScene(p: OrbitStageProps) {
       {p.showSpacecraft !== false && (
         <group position={r}>
           <group quaternion={orientation} scale={scModel}>
-            <CubeSat reducedMotion={p.reducedMotion} showHarness={false} />
+            <CubeSat reducedMotion={p.reducedMotion} showHarness={false} quality="low" />
           </group>
           <Marker lit={!s.shadow} />
         </group>

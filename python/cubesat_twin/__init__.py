@@ -7,6 +7,7 @@ Educational and research software: simulated data, not flight software.
 from .constants import AU, J_PER_WH, MU_EARTH, R_EARTH, STEFAN_BOLTZMANN
 from .eclipse import critical_beta_deg, eclipse_fraction, in_cylindrical_shadow, sphere_view_factor_to_earth
 from .geometry import geometry_at, geometry_context, power_at, shadow_at
+from .hardware import HardwareRegistry, expand_registry_document, load_hardware
 from .mission import apply_overrides, load_parameter_file, load_parameters, validate_parameters
 from .orbit import (angular_momentum, circular_orbit, circular_speed, orbit_normal, orbital_period, propagate_two_body,
                     semi_major_axis, specific_energy)

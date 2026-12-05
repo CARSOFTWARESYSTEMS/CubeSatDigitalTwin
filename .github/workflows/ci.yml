@@ -70,10 +70,13 @@ jobs:
       - name: Build the lab ZIP twice and check it is byte-identical
         if: matrix.os != 'windows-latest'
         shell: bash
+        # The package MANIFEST records `git status`, so nothing may be written into the
+        # checkout between the two builds: the build reports go to $RUNNER_TEMP.
         run: |
-          node scripts/build-labs.mjs > first.json
+          echo "working tree before the builds:"; git status --porcelain
+          node scripts/build-labs.mjs > "$RUNNER_TEMP/first.json"
           first=$(shasum -a 256 dist/labs/cubetwin-lab-01-orientation-energy.zip | cut -d' ' -f1)
-          node scripts/build-labs.mjs > second.json
+          node scripts/build-labs.mjs > "$RUNNER_TEMP/second.json"
           second=$(shasum -a 256 dist/labs/cubetwin-lab-01-orientation-energy.zip | cut -d' ' -f1)
           echo "first=$first second=$second"
           test "$first" = "$second"

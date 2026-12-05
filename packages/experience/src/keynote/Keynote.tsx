@@ -226,7 +226,7 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
           <button onClick={() => setOverlay("transcript")}>Transcript</button>
           <button onClick={() => setOverlay("details")}>Scientific details</button>
           <button onClick={() => setOverlay("overview")}>Overview</button>
-          <button onClick={() => window.open(`${window.location.pathname}?presenter=1${window.location.hash}`, "cubetwin-presenter", "width=980,height=720")}>Presenter</button>
+          <button className="ctk-tool-presenter" onClick={() => window.open(`${window.location.pathname}?presenter=1${window.location.hash}`, "cubetwin-presenter", "width=980,height=720")}>Presenter</button>
           <button onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
           {links.exit && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
         </div>

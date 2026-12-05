@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "../../../packages/experience/src/experience.css";
 import "./app.css";
 import LandingPage from "./landing/LandingPage";
+import { routeMeta } from "./seo";
 
 // Route-level code splitting: the landing page loads first; the platform, Keynote,
 // lessons and experiment (three.js, KaTeX, the experience package) load on demand.
@@ -25,13 +26,8 @@ const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/experiment/eclipse-survival" ? ExperimentPage
   : App;
 
-const TITLES: Record<string, string> = {
-  "/platform": "CubeTwin Platform — CT-REF-3U Digital Twin Research Platform",
-  "/keynote": "CubeTwin Keynote — Can we understand a spacecraft without touching it?",
-  "/tutorial": "CubeTwin Tutorial — Spacecraft engineering curriculum",
-  "/experiment/eclipse-survival": "CubeTwin Experiment — Will the spacecraft survive its next eclipse?",
-};
-const title = TITLES[path] ?? (path.startsWith("/lesson/") ? "CubeTwin Lesson — Why does spacecraft orientation determine energy autonomy?" : path === "" && IN_PACKAGE ? TITLES["/platform"] : undefined);
+// Titles come from the same table as the build-time search and social metadata (seo.ts).
+const title = (path === "" && IN_PACKAGE ? routeMeta("/platform") : routeMeta(path))?.title;
 if (title) document.title = title;
 
 createRoot(document.getElementById("root")!).render(

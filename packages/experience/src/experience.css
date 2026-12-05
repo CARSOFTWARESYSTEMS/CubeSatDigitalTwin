@@ -205,12 +205,12 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 .ctk-verdict.good { border-color: rgba(52,211,153,0.5); background: rgba(52,211,153,0.07); }
 .ctk-verdict.warn { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.07); }
 .ctk-verdict.bad { border-color: rgba(248,113,113,0.6); background: rgba(248,113,113,0.08); }
-.ctk-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.ctk-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 8px; }
 .ctk-kpis > div { background: rgba(12,23,34,0.7); border: 1px solid var(--ctk-line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; }
 .ctk-kpis > div > span:first-child { font-size: 12px; line-height: 1.35; color: var(--ctk-muted); }
 .ctk-kpis .ctk-v { white-space: normal; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; }
 .ctk-kpis .ctk-v-num { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ctk-text); }
-.ctk-kpis .ctk-v-unit { font-size: 13px; margin-right: 2px; }
+.ctk-kpis .ctk-v-unit { font-size: 13px; margin-left: 4px; }
 .ctk-ledger summary { cursor: pointer; color: var(--ctk-cyan-2); font-size: 13px; }
 .ctk-ledger table { border-collapse: collapse; font: 12.5px var(--ctk-mono-f); margin-top: 8px; }
 .ctk-ledger th { text-align: left; color: var(--ctk-muted); font-weight: 400; padding: 3px 16px 3px 0; }
@@ -330,7 +330,7 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 
 /* ---------- Flagship experiment: concepts, comparison, instant explorer, capacity, export */
 .ctk-span { grid-column: 1 / -1; margin: 0; }
-.ctk-concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.ctk-concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
 .ctk-concepts article { background: rgba(12,23,34,0.7); border: 1px solid var(--ctk-line); border-left: 3px solid rgba(148,163,184,0.35); border-radius: 12px; padding: 12px 14px; }
 .ctk-concepts article.ok { border-left-color: rgba(52,211,153,0.75); }
 .ctk-concepts article.no { border-left-color: rgba(248,113,113,0.8); }
@@ -343,9 +343,9 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 .ctk-tag.na { color: var(--ctk-faint); border-color: var(--ctk-line); }
 .ctk-table-wrap { overflow-x: auto; }
 .ctk-compare { width: 100%; border-collapse: collapse; font: 12.5px var(--ctk-mono-f); }
-.ctk-compare th, .ctk-compare td { padding: 6px 8px; border-bottom: 1px solid var(--ctk-line); text-align: right; white-space: nowrap; }
+.ctk-compare th, .ctk-compare td { padding: 7px 6px; border-bottom: 1px solid var(--ctk-line); text-align: right; white-space: nowrap; }
 .ctk-compare thead th { color: var(--ctk-faint); font-weight: 400; white-space: normal; vertical-align: bottom; line-height: 1.3; }
-.ctk-compare tbody th { text-align: left; font: 13px var(--ctk-sans-f); color: var(--ctk-text); }
+.ctk-compare tbody th { text-align: left; font: 13px/1.35 var(--ctk-sans-f); color: var(--ctk-text); white-space: normal; min-width: 128px; }
 .ctk-compare tbody th i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
 .ctk-compare td.neg { color: var(--ctk-red); }
 .ctk-instant { display: grid; gap: 12px; border-top: 1px solid var(--ctk-line); padding-top: 12px; }
@@ -425,6 +425,27 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 @media (max-width: 640px) {
   .ctk-research li { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   .ctk-research li::before { grid-row: auto; justify-self: start; padding: 3px 8px; }
-  .ctk-next a { flex: 1 1 100%; justify-content: center; }
   .ctk-lesson-text > section > h2 { font-size: 23px; }
+}
+
+/* Display equations scroll inside their own box on narrow screens instead of being cut off. */
+.ctk-lesson .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; margin: 14px 0; }
+@media (max-width: 640px) {
+  .ctk-lesson .katex-display > .katex { font-size: 1.02em; }
+  .ctk-next a { flex: 1 1 auto; justify-content: center; }
+  .ctk-next a.primary { flex-basis: 100%; }
+}
+
+/* Keynote on phones and narrow windows: the exit stays visible at the start of the scrolling toolbar,
+   the bottom navigation gets a backdrop, and the scale note sits above it. */
+@media (max-width: 900px) {
+  .ctk-tools { gap: 6px; padding-right: 24px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); scrollbar-width: none; }
+  .ctk-tools::-webkit-scrollbar { display: none; }
+  .ctk-tools > * { flex: 0 0 auto; }
+  .ctk-tools .ctk-exit { order: -1; position: sticky; left: 0; z-index: 1; background: rgba(5,10,16,0.96); color: var(--ctk-text); }
+  .ctk-nav { bottom: 0; padding: 22px 0 14px; background: linear-gradient(180deg, rgba(5,10,16,0), rgba(5,10,16,0.92) 42%); }
+  .ctk-scale-note { bottom: 76px; }
+}
+@media (max-width: 640px) {
+  .ctk-tools .ctk-tool-presenter { display: none; }
 }

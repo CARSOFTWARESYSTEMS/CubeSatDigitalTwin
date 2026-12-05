@@ -121,6 +121,10 @@ This writes `dist/labs/cubetwin-lab-01-orientation-energy.zip` (byte-identical f
 
 `vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve `index.html` for `/platform`, `/keynote`, `/tutorial`, `/lesson/*` and `/experiment/*`; any other unknown path is a real 404. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote shows "Download planned with the public release" and the lesson hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
 
+### Search and social metadata
+
+`apps/web/src/seo.ts` holds each route's title and description; the browser uses it for page titles and the build (a plugin in `apps/web/vite.config.ts`) writes the head tags: description, Open Graph and Twitter card with the share image `assets/og/cubetwin-og.jpg` (1200 × 630), and JSON-LD (`WebSite`, `SoftwareApplication`) on the landing page. Each route also gets its own HTML file (`platform/index.html`, `keynote/index.html`, …), because link previews do not run JavaScript; `vercel.json` serves those files. Canonical URLs, `og:url`, absolute image URLs and `sitemap.xml` need the public origin: `SITE_URL` if set, otherwise Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Local builds emit relative URLs and no sitemap. `robots.txt` allows everything. Re-create the share image and icons with `node scripts/build-seo-images.mjs`.
+
 ## Repository layout
 
 ```

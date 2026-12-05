@@ -95,8 +95,9 @@ const webTmp = join(root, "dist/labs/.web");
 rmSync(webTmp, { recursive: true, force: true });
 run("npx", ["vite", "build", "--outDir", webTmp, "--emptyOutDir"], { cwd: join(root, "apps/web"), env: { ...process.env, VITE_CUBETWIN_PACKAGE: "1" } });
 // The landing page's images (researcher portrait, EV.ENGINEER project visuals) are not MIT and stay out of the package;
+// the social share image (og/) serves only the hosted site, so it stays out too;
 // inside the package "/" opens the platform.
-cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") });
+cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !/\/og(\/|$)/.test(s) });
 for (const r of ["platform", "lesson/orientation-energy-autonomy", "keynote", "tutorial", "experiment/eclipse-survival"]) {
   mkdirSync(join(out, "web", r), { recursive: true });
   cpSync(join(out, "web/index.html"), join(out, "web", r, "index.html"));

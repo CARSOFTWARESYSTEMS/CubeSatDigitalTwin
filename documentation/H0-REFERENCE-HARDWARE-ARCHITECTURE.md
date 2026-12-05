@@ -21,8 +21,9 @@ Companion documents: [H0-HARDWARE-FIDELITY-AUDIT](H0-HARDWARE-FIDELITY-AUDIT.md)
 | AZUR SPACE 3G30-Advanced 4x8 [AZUR-3G30-4x8] | Cell format, build-up (CIC), electrical points, temperature coefficients | Solar cell geometry and the cell model's fitting targets | © AZUR SPACE: facts cited; PDF/STEP not redistributed |
 | ISISPACE ICEPS2 [ISIS-ICEPS2] | Commercial compact EPS architecture | Benchmark: confirms the partition (conditioning, battery, distribution), per-panel MPPT, protection, load switching | All rights reserved: paraphrase only, no values or files reused |
 | PyCubed [PYCUBED] | Open avionics/EPS/battery boards in KiCad | Study reference for an integrated avionics board; optional derivative source for the OBC (HD6) | Hardware CC BY-SA 4.0, software MIT |
-| UPSat [UPSAT] | Open 2U spacecraft: EPS with software MPPT, STM32F4 OBC, CC1120 UHF | Study reference for subsystem partition and software MPPT | CERN-OHL (v1.2 in repositories, v2 on the project page: resolve per repository), GPL-3.0 software |
-| PC/104 outline [PC104] | 90.17 × 95.89 mm module outline, four-corner mounting | Board outline (HD1) | Hole pattern to verify against the Consortium specification |
+| UPSat [UPSAT] | Open 2U spacecraft: EPS with software MPPT, STM32F4 OBC, CC1120 UHF | Study reference for subsystem partition and software MPPT | Per repository: hardware CERN OHL v1.2 (EPS, ADCS, COMMS), software GPLv3 |
+| PC/104 Specification v2.6 [PC104] | Module outline, hole pattern, pads, board thickness, component heights, standoff height | Board outline and holes (HD1) | © PC/104 Embedded Consortium: dimensions cited, document not redistributed |
+| LibreCube Board Specification [LIBRECUBE-BOARD] | Open CubeSat board standard: two 52-pin stack headers, 16 mm board spacing, component height limits, bus pin map | Stack spacing and height envelope (HD1); pin-map ideas | CC BY 4.0 documentation: cite and attribute |
 
 ## 3. System overview
 
@@ -94,10 +95,11 @@ flowchart LR
 
 ### 4.2 Stack (HD1)
 
-- **Board outline:** PC/104 90.17 × 95.89 mm (3.550 × 3.775 in), corner notches for the rails, four mounting holes on the PC/104 pattern (coordinates **to verify** against the PC/104 Consortium specification or the LibreCube board specification before H1 geometry is frozen).
-- **Stack:** four threaded rods through the mounting holes with spacers between boards; board-to-board power and data through stack-through headers (two 2 × 26-pin headers in the CubeSat-Kit style is the working assumption, **to verify**). The pin map in §5.6 is CT-REF-3U's own and is not presented as any standard.
+- **Board outline:** PC/104 90.17 × 95.89 mm (3.550 × 3.775 in), 1.57 mm thick, with corner notches for the rails. Four Ø3.18 mm holes on Ø6.35 mm pads at (5.08, 5.08), (5.08, 85.09), (90.81, 8.89) and (90.81, 82.55) mm from the bus-connector corner [PC104]. A search-result excerpt of the LibreCube page gave the same four coordinates with the axes swapped; its drawing itself was not read.
+- **Stack:** four threaded rods through the mounting holes with spacers between boards; board-to-board power and data through two 52-pin stack-through headers H1 and H2, as in the LibreCube specification [LIBRECUBE-BOARD] (pin tables 1–52 each; the 2 × 26 physical arrangement is shown only in a drawing: **to verify**). LibreCube's power pins assume a single-cell battery (2.5–4.2 V) and 5 V switched lines, so CT-REF-3U, with a 2S bus, keeps its own pin map (§5.6) and reuses LibreCube pin positions only where the function matches (RBF, deployment switch, data buses).
 - **Order along +Z** (unchanged from R1 so lessons and screenshots stay valid): payload (−Z end, with the sensor window) → ADCS board → OBC → EPS → battery pack → UHF transceiver → antenna end-cap (+Z).
-- **Board pitch:** set by the chosen header height (to verify) plus spacers; positions in the registry are given as stack slots, and the millimetre values are derived, not typed.
+- **Board pitch:** published options are 15.24 mm (PC/104 standoff, 0.600 ± 0.005 in [PC104]), 15 mm (CubeSat Kit "normal inter-module height" [CSK]) and 16 mm (LibreCube, with components ≤ 8.5 mm above and ≤ 4.5 mm below each board [LIBRECUBE-BOARD]). Recommendation (HD1): the LibreCube 16 mm pitch and height envelope, because it is an open CubeSat-specific standard. Positions in the registry are stack slots; millimetre values are derived from the pitch, not typed.
+- **Tall assemblies:** an 18650 cell lying flat is 18 mm high, above both the 8.5 mm LibreCube and the 11.05 mm PC/104 top-side limits, so the battery carrier occupies a double slot. The reaction-wheel assemblies are checked the same way in H3.
 
 ### 4.3 Solar panels (HD2)
 
@@ -110,6 +112,7 @@ flowchart LR
 ### 4.4 Battery pack (HD3)
 
 - **2S1P** Li-ion, 18650 format (18 × 65 mm, [SOA-POWER]), generic cells of 2.8 Ah rated capacity and 3.6 V nominal (assumption; no part number). Pack nominal energy 2 × 3.6 V × 2.8 Ah = 20.2 Wh, satisfying D5 (20 Wh nominal). `battery.nominalVoltage` 7.2 V is unchanged.
+- Context: the SOA power chapter lists flight-heritage 18650 cells of 3350 mAh (243 Wh/kg) and 3500 mAh (260 Wh/kg) [SOA-POWER]. A 2S1P pack of such cells would hold about 24–25 Wh; HD3 deliberately keeps the smaller representative cell so that D5 holds.
 - Carrier board in the stack: cell holders or bonded cradles, nickel strip interconnects, insulation (fish paper/Kapton), per-cell thermistors, cell-voltage sense wires, film heater bonded to the cells, pack connector to the EPS.
 - Power-limit consistency: `maxChargePower` 10 W ≈ 1.4 A ≈ 0.5 C; `maxDischargePower` 20 W ≈ 2.8 A ≈ 1 C at 7.2 V. Both plausible for the assumed cells.
 
@@ -125,7 +128,7 @@ The R1 parameter `structure.mass` = 4 kg is a whole-spacecraft assumption, and `
 | --- | --- | --- |
 | Solar input (×4) | 6S1P string per long face; Vmp ≈ 14.5 V, Imp ≈ 0.50 A, Pmp ≈ 7.3 W at 28 °C BOL, AM0 1367 W/m² | 6 × [AZUR-3G30-4x8] Vmp 2.411 V, Imp 504 mA |
 | MPPT (×4) | Synchronous buck converter per face, perturb-and-observe in the EPS MCU firmware, output to the battery bus through ideal-diode ORing | Per-panel tracking as in [ISIS-ICEPS2] and [UPSAT] (software MPPT); buck because the string voltage exceeds the 2S battery voltage |
-| Battery bus | Unregulated VBAT 6.0–8.4 V (2S, 3.0–4.2 V per cell: generic Li-ion limits, assumption) | A single low-voltage bus is typical for CubeSats [SOA-POWER] |
+| Battery bus | Unregulated VBAT 6.0–8.4 V (2S, 3.0–4.2 V per cell: generic Li-ion limits, assumption) | A single low-voltage bus is typical for CubeSats; "Traditional small spacecraft EPS operate with a main battery bus voltage of 8.2 V" with regulated 5.0 V and 3.3 V outputs [SOA-POWER §3.6] |
 | Charge control | MPPT channels limit output current/voltage for CC-CV charging (4.2 V/cell); BMS enforces cell limits | Design choice |
 | Protection | Back-to-back MOSFETs (charge/discharge), fuse, cell OV/UV/OC/OT thresholds, passive balancing | Standard Li-ion practice [PLETT2015]; partition benchmarked on [ISIS-ICEPS2] |
 | Inhibits | Deployment switches, RBF, and switched RF and release paths, arranged as in §5.7 | CDS 2.3.1–2.3.8 |
@@ -177,7 +180,7 @@ UHF transceiver (437 MHz amateur-satellite band, assumption consistent with the 
 
 ### 5.6 Stack bus (CT-REF-3U definition, not a standard)
 
-Pin groups on the stack headers: VBAT (several pins in parallel), 5 V, 3.3 V, switched channels LSW1–LSW6, GND (several), I²C housekeeping (SDA, SCL), I²C/SPI ADCS bus, UART radio, SPI payload, deployment-switch sense, RBF sense, reset lines. The exact pin numbers are allocated in H1 from the header pin count once verified, and published in the registry; geometry and schematic both read that table.
+Pin groups on the stack headers: VBAT (several pins in parallel), 5 V, 3.3 V, switched channels LSW1–LSW6, GND (several), I²C housekeeping (SDA, SCL), I²C/SPI ADCS bus, UART radio, SPI payload, deployment-switch sense, RBF sense, reset lines. Pin numbers on the two 52-pin headers are allocated in H1 and published in the registry; geometry and schematic both read that table.
 
 ### 5.7 Inhibit scheme (representative; CDS 2.3.1–2.3.8)
 
@@ -216,7 +219,7 @@ The L1 one-node model remains the verified baseline. The multi-node model (L2) i
 
 | ID | Decision | Recommendation | Consequence |
 | --- | --- | --- | --- |
-| HD1 | Board outline and stack | PC/104 90.17 × 95.89 mm, rail notches, four-rod stack; hole pattern and header type verified before geometry freeze | Boards match the registry envelope; existing 86 mm squares retire |
+| HD1 | Board outline and stack | PC/104 outline and hole pattern (verified, §4.2); two 52-pin stack headers; LibreCube 16 mm pitch and height envelope; battery carrier in a double slot; CT-REF-3U's own pin map | Boards match the registry envelope; existing 86 mm squares retire |
 | HD2 | Solar panel format | Six 4 × 8 cm triple-junction cells per long face, 6S1P, bypass diode per cell; update `cellAreaPerLongFace` 0.018 → 0.018108 m² in H2 with regenerated fixtures | +0.6 % array area; documented, versioned parameter change |
 | HD3 | Battery cells | 2S1P generic 18650, 2.8 Ah rated, 20.2 Wh nominal (D5 kept) | No change to mission parameters |
 | HD4 | Power architecture | Per-face buck MPPT → unregulated 2S bus → 5 V/3.3 V buck rails → current-limited load switches; inhibit scheme of §5.7 (two deployment switches, RBF, switched RF and release paths) | Defines the H2 EPS flagship |
@@ -226,3 +229,4 @@ The L1 one-node model remains the verified baseline. The multi-node model (L2) i
 | HD8 | Circuit solver | In-browser TypeScript component models as default; ngspice [NGSPICE] local cross-check; EEcircuit-engine (MIT) [EECIRCUIT] WASM optional after its bundled-ngspice licence check | Offline, free, reproducible |
 | HD9 | Attitude dynamics | Rigid body + wheels as opt-in L2; kinematic L1 stays default; geomagnetic field as a tilted dipole first, IGRF later | Clear separation of kinematic and dynamic modes |
 | HD10 | Fidelity labels | Show V and B levels in the inspector and in exports | Users see what is modelled |
+| HD11 | OCV–SOC curve of the representative cell | Use the LG M50 electrode open-circuit potentials from PyBaMM's `Chen2020` parameter set (BSD-3-Clause) [PYBAMM], cite [CHEN2020], and label the curve "OCV of a published commercial NMC811/graphite–SiOx 21700 cell, used as a representative shape" | Credible, citable shape. The source article is CC BY-NC-ND 4.0, so its text and figures are cited, never reproduced; if the owner prefers no dependence on that work, the alternative is a labelled parametric curve with no source data |

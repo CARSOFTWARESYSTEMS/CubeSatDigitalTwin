@@ -1,0 +1,312 @@
+{
+ "browser": "Playwright Chromium 151.0.7922.34",
+ "port": "3100",
+ "routes": [
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/keynote#1",
+   "status": 200,
+   "h1": "Can we understand a spacecraft without touching it?",
+   "canvases": 1,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/keynote#2.5",
+   "status": 200,
+   "h1": "A Digital Twin is more than a simulation.",
+   "canvases": 1,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": "Digital twin ILLUSTRATION",
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/keynote#8.4",
+   "status": 200,
+   "h1": "Will it survive the next eclipse — and the next fifty?",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/keynote#9.4",
+   "status": 200,
+   "h1": "How do we know the model is credible?",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 6,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/keynote#10.4",
+   "status": 200,
+   "h1": "Build. Experiment. Reproduce.",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/tutorial",
+   "status": 200,
+   "h1": "From first principles to Digital Twins.",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 0,
+   "errors": []
+  },
+  {
+   "host": "autonomous.ev.engineer",
+   "path": "/space/cubesat/tutorial/orientation-energy-autonomy",
+   "status": 200,
+   "h1": "Why does spacecraft orientation determine energy autonomy?",
+   "canvases": 2,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 4,
+   "checksFail": 0,
+   "flagshipMeanBusW": "2.2618048860522237",
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/keynote#1",
+   "status": 200,
+   "h1": "Can we understand a spacecraft without touching it?",
+   "canvases": 1,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/keynote#2.5",
+   "status": 200,
+   "h1": "A Digital Twin is more than a simulation.",
+   "canvases": 1,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": "Digital twin ILLUSTRATION",
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/keynote#8.4",
+   "status": 200,
+   "h1": "Will it survive the next eclipse — and the next fifty?",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/keynote#9.4",
+   "status": 200,
+   "h1": "How do we know the model is credible?",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 6,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/keynote#10.4",
+   "status": 200,
+   "h1": "Build. Experiment. Reproduce.",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/tutorial",
+   "status": 200,
+   "h1": "From first principles to Digital Twins.",
+   "canvases": 0,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 0,
+   "checksFail": 0,
+   "flagshipMeanBusW": null,
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 0,
+   "errors": []
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "path": "/space/cubesat/tutorial/orientation-energy-autonomy",
+   "status": 200,
+   "h1": "Why does spacecraft orientation determine energy autonomy?",
+   "canvases": 2,
+   "loginGate": false,
+   "loginPrompt": false,
+   "checksPass": 4,
+   "checksFail": 0,
+   "flagshipMeanBusW": "2.2618048860522237",
+   "githubLinks": 0,
+   "stateCard": null,
+   "workers": 1,
+   "errors": []
+  }
+ ],
+ "showcase": [
+  {
+   "host": "autonomous.ev.engineer",
+   "status": 200,
+   "links": [
+    {
+     "text": "Explore CubeTwin",
+     "href": "/space/cubesat"
+    },
+    {
+     "text": "Keynote",
+     "href": "/space/cubesat/keynote"
+    },
+    {
+     "text": "Explore CubeTwin Platform  (opens in a new tab)",
+     "href": "https://cubetwin.ev.engineer/"
+    }
+   ],
+   "githubLinksNearRow": 0
+  },
+  {
+   "host": "aerospace.ev.engineer",
+   "status": 200,
+   "links": [
+    {
+     "text": "Explore CubeTwin",
+     "href": "/space/cubesat"
+    },
+    {
+     "text": "Keynote",
+     "href": "/space/cubesat/keynote"
+    },
+    {
+     "text": "Explore CubeTwin Platform  (opens in a new tab)",
+     "href": "https://cubetwin.ev.engineer/"
+    }
+   ],
+   "githubLinksNearRow": 0
+  },
+  {
+   "host": "aerospace.stellrspace.com",
+   "status": 200,
+   "links": [
+    {
+     "text": "Explore CubeTwin",
+     "href": "/space/cubesat"
+    },
+    {
+     "text": "Keynote",
+     "href": "/space/cubesat/keynote"
+    },
+    {
+     "text": "Explore CubeTwin Platform  (opens in a new tab)",
+     "href": "https://cubetwin.ev.engineer/"
+    }
+   ],
+   "githubLinksNearRow": 0
+  },
+  {
+   "host": "aerospace.ishavasyam.org",
+   "status": 200,
+   "links": [
+    {
+     "text": "Explore CubeTwin",
+     "href": "/space/cubesat"
+    },
+    {
+     "text": "Keynote",
+     "href": "/space/cubesat/keynote"
+    },
+    {
+     "text": "Explore CubeTwin Platform  (opens in a new tab)",
+     "href": "https://cubetwin.ev.engineer/"
+    }
+   ],
+   "githubLinksNearRow": 0
+  }
+ ],
+ "gate": {
+  "path": "/space/cubesat (signed out)",
+  "loginGateShown": true
+ }
+}

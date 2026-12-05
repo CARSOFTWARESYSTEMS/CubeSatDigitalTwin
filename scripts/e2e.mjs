@@ -72,7 +72,7 @@ const speechInit = () => {
 {
   const page = await newPage("keynote", {}, speechInit);
   await page.goto(`${base}${R.keynote}#1`);
-  await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+  await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
   await safely("keynote: keyboard navigation", async () => {
     const seen = [];
     for (const key of ["ArrowRight", " ", "ArrowLeft", "5", "End", "Home", "ArrowDown", "PageUp"]) { await page.keyboard.press(key); await sleep(250); seen.push([key, await hashOf(page)]); }
@@ -81,16 +81,17 @@ const speechInit = () => {
   });
   await safely("keynote: deep links", async () => {
     const out = [];
-    for (const [h, slide, title] of [["#3", 3, TITLES[2]], ["#8.3", 8, TITLES[7]], ["#10.4", 10, TITLES[9]]]) {
+    for (const [h, chapter, title] of [["#3", 3, TITLES[2]], ["#8.3", 8, TITLES[7]], ["#10.4", 10, TITLES[9]]]) {
       await page.goto(`${base}${R.keynote}${h}`);
-      await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+      await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
       const label = await page.locator("section.ctk-slide").getAttribute("aria-label");
-      out.push({ h, label, ok: label === `Slide ${slide} of 10: ${title}` && (await hashOf(page)) === h });
+      const part = h.includes(".") ? h.split(".")[1] : "1";
+      out.push({ h, label, ok: label?.startsWith(`Chapter ${chapter} of 10: ${title} Part ${part} of `) && (await hashOf(page)) === h });
     }
-    check("keynote: deep links #n and #n.b open the slide and build", out.every((o) => o.ok), { out });
+    check("keynote: deep links #n and #n.s open the chapter and sub-slide", out.every((o) => o.ok), { out });
   });
   await page.goto(`${base}${R.keynote}#1`);
-  await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+  await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
   await safely("keynote: overlays", async () => {
     const out = {};
     for (const [key, name] of [["o", "overview"], ["d", "details"], ["t", "transcript"], ["?", "help"]]) {
@@ -110,7 +111,7 @@ const speechInit = () => {
     const on = await cap.isVisible(), text = on ? (await cap.innerText()).trim() : "";
     await page.keyboard.press("c");
     const off = !(await cap.isVisible());
-    check("keynote: captions toggle with C and show the build text", on && text.length > 20 && off, { on, text: text.slice(0, 120), off });
+    check("keynote: captions toggle with C and show the sub-slide text", on && text.length > 20 && off, { on, text: text.slice(0, 120), off });
   });
   await safely("keynote: narration", async () => {
     await page.keyboard.press("n");
@@ -122,16 +123,16 @@ const speechInit = () => {
   });
   await safely("keynote: autoplay advances", async () => {
     await page.goto(`${base}${R.keynote}#1`);
-    await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+    await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
     await page.keyboard.press("k");
     const t0 = Date.now();
     await page.waitForFunction(() => location.hash !== "#1", null, { timeout: 20000 });
     const ms = Date.now() - t0;
     await page.keyboard.press("k");
-    check("keynote: autoplay (K) advances to the next build", true, { advancedAfterMs: ms, hash: await hashOf(page) });
+    check("keynote: autoplay (K) advances to the next sub-slide", true, { advancedAfterMs: ms, hash: await hashOf(page) });
   });
   await safely("keynote: autoplay pauses on interaction", async () => {
-    await page.goto(`${base}${R.keynote}#3`);
+    await page.goto(`${base}${R.keynote}#3.3`);
     await page.waitForSelector(".ctk-slider input", { timeout: 60000 });
     await page.keyboard.press("k");
     const before = await page.locator(".ctk-tools button").first().innerText();
@@ -141,7 +142,7 @@ const speechInit = () => {
     await sleep(8000);
     const hash = await hashOf(page);
     await page.keyboard.press("k");
-    check("keynote: a scientific interaction pauses autoplay", before === "Pause" && after === "Resume" && hash === "#3", { before, after, hashAfter8s: hash });
+    check("keynote: a scientific interaction pauses autoplay", before === "Pause" && after === "Resume" && hash === "#3.3", { before, after, hashAfter8s: hash });
   });
   await safely("keynote: full screen", async () => {
     await page.keyboard.press("f");
@@ -152,12 +153,12 @@ const speechInit = () => {
     const off = await page.evaluate(() => !document.fullscreenElement);
     check("keynote: F enters and leaves full screen", on && off, { on, off });
   });
-  await safely("keynote: slide 10 lab package link", async () => {
-    await page.goto(`${base}${R.keynote}#10.4`);
-    await page.waitForSelector(".ctk-pillar", { timeout: 60000 });
-    const link = page.locator("a.ctk-cta", { hasText: "Download local package" });
+  await safely("keynote: chapter 10 lab package link", async () => {
+    await page.goto(`${base}${R.keynote}#10.5`);
+    await page.waitForSelector(".ctk-ctas", { timeout: 60000 });
+    const link = page.locator("a.ctk-cta", { hasText: "Download the lab package" });
     const count = await link.count();
-    if (site === "autonomousev") { check("keynote: website shows no package link and labels source download as planned", count === 0 && (await page.getByText("Download planned with the public release").count()) === 1, { count }); return; }
+    if (site === "autonomousev") { check("keynote: website shows no package link on the closing sub-slide", count === 0, { count }); return; }
     const href = await link.getAttribute("href");
     const zip = await page.request.get(new URL(href, base).toString());
     const body = await zip.body();
@@ -175,7 +176,7 @@ const speechInit = () => {
 {
   const page = await newPage("reduced-motion", { reducedMotion: "reduce" });
   await page.goto(`${base}${R.keynote}#1`);
-  await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+  await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
   check("reduced motion: the keynote switches to its reduced-motion mode", (await page.locator(".ctk-keynote.reduced").count()) === 1);
   await page.context().close();
 }
@@ -188,7 +189,7 @@ const speechInit = () => {
   };
   const page = await newPage("no-webgl", {}, noWebGL);
   await page.goto(`${base}${R.keynote}#1`);
-  await page.waitForSelector(".ctk-builds li", { timeout: 60000 });
+  await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
   const keynoteFallback = await page.locator(".ctk-fallback").first().innerText().catch(() => "");
   await page.goto(`${base}${R.lesson}`);
   await page.waitForSelector(".ctk-lesson-stage", { timeout: 60000 });

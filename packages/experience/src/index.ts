@@ -1,5 +1,6 @@
 // @cubetwin/experience — Keynote, flagship experiment, lessons and shared UI.
-export { default as Keynote, type KeynoteProps } from "./keynote/Keynote";
+export { default as Keynote } from "./keynote/Keynote";
+export type { KeynoteProps } from "./keynote/types";
 export { SLIDES } from "./keynote/content";
 export type { KeynoteLinks } from "./keynote/types";
 export { default as Flagship, presetConfig, paramsFor, verdict, firstEclipse } from "./flagship/Flagship";

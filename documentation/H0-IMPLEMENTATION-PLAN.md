@@ -1,13 +1,13 @@
 # H0 · Implementation plan (workstream H)
 
-4 December 2026 · Status: plan for review. Turns the H0 findings into phases H1–H6 with deliverables, dependencies, measurable acceptance criteria and risks. Nothing is implemented until the product owner approves decisions **HD1–HD10** ([H0-REFERENCE-HARDWARE-ARCHITECTURE §8](H0-REFERENCE-HARDWARE-ARCHITECTURE.md)).
+4 December 2026 · Status: plan for review. Turns the H0 findings into phases H1–H6 with deliverables, dependencies, measurable acceptance criteria and risks. Nothing is implemented until the product owner approves decisions **HD1–HD11** ([H0-REFERENCE-HARDWARE-ARCHITECTURE §8](H0-REFERENCE-HARDWARE-ARCHITECTURE.md)).
 
 Inputs: [H0-HARDWARE-FIDELITY-AUDIT](H0-HARDWARE-FIDELITY-AUDIT.md) (findings, inventory, references §8), [H0-COMPONENT-REGISTRY](H0-COMPONENT-REGISTRY.md) (IDs, schema, hierarchy), [H0-BEHAVIORAL-MODEL-STRATEGY](H0-BEHAVIORAL-MODEL-STRATEGY.md) (tiers, models, coupling), [H0-3D-ASSET-PIPELINE](H0-3D-ASSET-PIPELINE.md) (geometry sources, licences, budgets).
 
 ## 1. Relation to R1 and other work
 
 - **R1 completion continues separately** (JSON Schema for parameters, browser end-to-end tests, CI workflow written but not run, lab package rebuild, AutonomousEV resync and regression, R1 reports). Workstream H does not change R1 deliverables and does not block them.
-- **H1 starts only after the owner approves HD1–HD10.** Decisions that change verified mission values (HD2 array area, HD7 mass and heat capacity) are applied as versioned parameter changes with regenerated fixtures, never silently.
+- **H1 starts only after the owner approves HD1–HD11.** Decisions that change verified mission values (HD2 array area, HD7 mass and heat capacity) are applied as versioned parameter changes with regenerated fixtures, never silently.
 - **The L1 engine stays the mission baseline.** Every H milestone re-runs the full R1 verification suite (TypeScript and Python, cross-runtime agreement) and must leave it unchanged and passing.
 - **Landing page and routes** are being reworked in a separate task; H work plugs into whatever route hosts the engineering platform and does not edit landing-page files.
 - **Nothing is committed, pushed or deployed without approval** (D13).
@@ -16,16 +16,31 @@ Inputs: [H0-HARDWARE-FIDELITY-AUDIT](H0-HARDWARE-FIDELITY-AUDIT.md) (findings, i
 
 | # | Task | Why | Output |
 | --- | --- | --- | --- |
-| E1 | Owner decisions HD1–HD10 | Freeze outline, cells, battery, power architecture, licences, OBC origin, mass policy, solver, attitude, labels | Decision log entry in `documentation/10-RISKS-AND-DECISIONS.md` |
+| E1 | Owner decisions HD1–HD11 | Freeze outline, cells, battery, power architecture, licences, OBC origin, mass policy, solver, attitude, labels, OCV curve | Decision log entry in `documentation/10-RISKS-AND-DECISIONS.md` |
 | E2 | Verify the PC/104 hole pattern, hole diameter and stack-through header (pin count, height, board pitch) from the PC/104 Consortium specification or the LibreCube board specification (now on Codeberg) | HD1 geometry freeze; [PC104] is secondary only | Cited values in the registry |
 | E3 | Read the NASA SST-SOA 2026 chapter PDFs for Power (bus voltage, cell table), Structures, Thermal, Avionics, GNC, Communications | Several SOA facts came from a summary [SOA-*] | Verified quotes in the audit §8 table |
 | E4 | Confirm licences: KiCad libraries (footprints and 3D models, and the exception for designs), CadQuery, FreeCAD, gltf-transform and any compression tool, ngspice `COPYING` in the current release, EEcircuit-engine's bundled ngspice | Asset and solver licensing (§6 of the pipeline) | Licence register entries |
 | E5 | Read the PyCubed v05 schematic and BOM; resolve UPSat's per-repository licence (CERN OHL v1.2 vs v2) and EDA format | HD6; study references | Notes in the audit §8 table |
 | E6 | Local tool installs: KiCad 9 or newer, ngspice, PyBaMM (Python, project-local environment) | **D11: no system-wide installs without approval**; the owner approves each install and where it goes | Install record and versions |
-| E7 | Select a citable OCV–SOC curve for the representative Li-ion cell (or approve a labelled parametric curve) | ECM must not present an invented curve as a specific cell | Parameter file with provenance |
+| E7 | Select a citable OCV–SOC curve for the representative Li-ion cell (or approve a labelled parametric curve); now decision HD11 | ECM must not present an invented curve as a specific cell | Parameter file with provenance |
 | E8 | Confirm the textbook references (Erickson & Maksimović, Plett, Markley & Crassidis, Gilmore, Balanis, Villalva et al.) bibliographically | They are "to verify" in the audit | Updated reference status |
 
 Nothing marked "to verify" may be shown in the product as a cited fact until its entry task is done.
+
+### 2.1 Entry-task status (5 December 2026)
+
+Results are recorded in the audit's reference table ([H0-HARDWARE-FIDELITY-AUDIT §8](H0-HARDWARE-FIDELITY-AUDIT.md)) and applied in the architecture.
+
+| # | Status | Result | Still open |
+| --- | --- | --- | --- |
+| E1 | Waiting for the owner | Decisions now HD1–HD11 (HD11 added for the OCV curve) | All eleven decisions |
+| E2 | **Done** | PC/104 v2.6 read: outline 90.17 × 95.89 mm, 1.57 mm board, four Ø3.18 mm holes on Ø6.35 mm pads at (5.08, 5.08), (5.08, 85.09), (90.81, 8.89), (90.81, 82.55) mm, 15.24 mm standoffs, top components ≤ 11.05 mm. LibreCube: two 52-pin headers, 16 mm pitch, components ≤ 8.5 mm top / ≤ 4.5 mm bottom. CubeSat Kit: 15 mm inter-module height | Physical 2 × 26 header arrangement (LibreCube drawing not read) |
+| E3 | **Partly done** | Power chapter read in full (HTML): 8.2 V bus with 5.0 V and 3.3 V outputs; Li-ion 150–270 Wh/kg at 3.6 V; 18650 table values | Chapters 5–9 (GNC, structures, thermal, avionics, communications) |
+| E4 | **Mostly done** | KiCad libraries CC BY-SA 4.0 with a waiver for designs; CadQuery Apache-2.0; FreeCAD LGPL-2.1; glTF-Transform MIT; meshoptimizer MIT; ngspice Modified BSD with listed per-file exceptions | Whether EEcircuit-engine's npm `dist` contains the ngspice WebAssembly binary and ngspice's COPYING; tail of ngspice COPYING against a release tarball |
+| E5 | **Mostly done** | PyCubed v05 BOM read (parts listed in the audit); UPSat per-repository licences: hardware CERN OHL v1.2, software GPLv3 | UPSat OBC hardware, ADCS software and structural repositories; EDA formats |
+| E6 | Waiting for the owner | — | Approval for KiCad 9+, ngspice and PyBaMM installs (D11) |
+| E7 | **Researched → HD11** | Chen et al. 2020 (LG M50, GITT OCV; article CC BY-NC-ND 4.0); PyBaMM ships its fitted electrode OCP functions under BSD-3-Clause. NASA PCoE battery sets: no licence stated, no low-rate OCV. Battery Archive and data.matr.io: licence pages not machine-readable | Owner choice (HD11); full-text check of the Chen et al. fitted equations |
+| E8 | **Mostly done** | Confirmed: Erickson & Maksimović 2020, Markley & Crassidis 2014, Gilmore 2002 (corrected to the Crossref record), Balanis 2016, Villalva et al. 2009 | Plett 2015–2016 (no record found yet) |
 
 ## 3. Phases
 
@@ -51,7 +66,7 @@ Depends on E1, E2, E4, E5 (and E6 for the KiCad spike).
 
 ### H2 — Electrical Power System flagship (XL): the first mandatory prototype (brief §29)
 
-Depends on H1 (registry, inspector, harness, EPS board geometry), E6 (ngspice, PyBaMM), E7 (OCV curve).
+Depends on H1 (registry, inspector, harness, EPS board geometry), E6 (ngspice, PyBaMM), HD11 (OCV curve).
 
 Models (details in the behavioural strategy §4.1–4.5):
 

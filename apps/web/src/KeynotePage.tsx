@@ -16,7 +16,11 @@ export default function KeynotePage() {
       earth={EARTH}
       links={{
         tutorial: "/tutorial",
+        lesson: "/lesson/orientation-energy-autonomy",
+        experiment: "/experiment/eclipse-survival",
         localPackage: PACKAGE_HREF,
+        // The documentation pages are not part of the lab package.
+        docs: IN_PACKAGE ? undefined : "/docs",
         exit: "/",
       }}
     />

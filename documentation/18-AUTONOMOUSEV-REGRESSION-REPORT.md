@@ -60,3 +60,23 @@ After the last resync (vendored packages identical to the CubeSatDigitalTwin sou
 | The 7 failing files rerun alone | 217 | 216 | 1 | — |
 
 Seven full-run failures stalled for about 51 s each, and one more failed in a file where an earlier test had stalled. All of them pass when their files run alone. The only failure that remains in isolation is the satellite-explorer EXPLODE analytics assertion, which also fails on `main` without any CubeTwin change (baseline). No failure involves a CubeTwin file. TypeScript check: clean. Evidence: `evidence/autonomousev-r1/full-suite-2026-12-05.json`.
+
+## Resync to commit `61312bd`, 5 December 2026
+
+The vendored copy committed in AutonomousEV (`653319c`, still based on `2d124ca` plus uncommitted changes) lacked the later UI fixes in `packages/experience` and the new `SpacecraftStage` props. It was regenerated from the clean CubeSatDigitalTwin checkout at `61312bd` (`MANIFEST.json`: base `61312bd`, `workingTree: clean`, tree digest `11ba8543…`). These AutonomousEV changes are **uncommitted**:
+
+- 7 vendored files and `MANIFEST.json` (`experience.css`, `Flagship.tsx`, `Keynote.tsx`, `OrientationLesson.tsx`, `SpacecraftStage.tsx`, `THIRD_PARTY_NOTICES.md`);
+- `src/app/space/cubesat/_cubetwin/experience.tsx`: the lesson receives the new `keynoteHref` prop.
+
+| Check | Result |
+| --- | --- |
+| Vendored files vs source | All 65 files under `packages/` and `spec/` byte-identical to `61312bd`; same file list (tests excluded); `THIRD_PARTY_NOTICES.md` identical. `SpacecraftStage.tsx` includes the optional `heroDistance`, `frameloop` and `interactive` props |
+| Type check | 0 errors |
+| Scoped lint | 79 files, 0 errors, 0 warnings |
+| CubeTwin tests (manifest integrity, routes, `/space` page, legacy `src/lib/cubetwin`) | 5 files, 110 passed |
+| Production build | Success (one retry: the first attempt could not fetch Google Fonts, the known `next/font` network issue) |
+| Hosts (autonomous.ev.engineer, aerospace.stellrspace.com; keynote `#1`, `#2.5`, `#8.4`, `#9.4`, `#10.4`, tutorial, lesson) | All HTTP 200; no login gate or prompt after 5 min; simulation worker running; slide 9 checks 6/0, lesson checks 4/0; lesson flagship 2.2618 W on both hosts; 0 GitHub links; 0 console errors |
+| `/space` CubeTwin row on four hosts | Explore CubeTwin, Keynote and Explore CubeTwin Platform (new tab); no repository link |
+| `/space/cubesat` signed out | Still gated |
+
+Evidence: `evidence/autonomousev-r1/resync-61312bd/routes-report.json`. Committing and deploying this resync changes the Keynote and lesson UI on the live `/space/cubesat` routes, so it waits for the owner's decision.

@@ -1,39 +1,42 @@
 "use client";
 // CubeTwin Keynote controller. Independently implemented (decision D1).
-//  - Exactly 10 slides; Next reveals the next build before changing slide.
-//  - URL hash "#3" or "#3.2" (1-based) mirrored with replaceState.
-//  - Keys: → ↓ PageDown Space next · ← ↑ PageUp previous · Home/End · 1–9, 0 = slide 10 ·
-//    F full screen · Esc closes overlays (the browser exits full screen) · O overview ·
-//    D details · T transcript · C captions · N narration · K autoplay · P presenter window.
+//  - Ten chapters (the owner-approved titles), each a sequence of sub-slides with at most
+//    three text items. Detail lives in the speaker notes (Presenter view, P).
+//  - URL hash "#3" (chapter 3, its opener) or "#3.4" (its fourth sub-slide), mirrored with replaceState.
+//  - Keys: → ↓ PageDown Space next · ← ↑ PageUp previous · Home/End · 1–9, 0 = chapter 10 ·
+//    F full screen · Esc closes overlays · O overview · D details · T transcript · C captions ·
+//    N narration · K autoplay · P presenter window · ? keyboard shortcuts.
+//  - A click on empty space advances; a horizontal swipe moves on touch screens.
 //  - Autoplay pauses on any scientific interaction until resumed.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import {
-  circularSpeed, J_PER_WH, MODEL_REGISTRY, orbitalPeriod, parameterAnnotation, referenceMission, semiMajorAxis, solarArray, boxFaces,
-} from "@cubetwin/core";
-import type { EarthTextures } from "@cubetwin/three";
-import { SLIDES, type KeynoteFacts } from "./content";
-import { SlideBuild, SlideDefinitions, SlideInside, SlidePhysics, SlideUnderstand } from "./slides-a";
-import { SlideCredible, SlideLawsToCode, SlideReality, SlideReproduce, SlideSurvive } from "./slides-b";
+import { MODEL_REGISTRY, parameterAnnotation } from "@cubetwin/core";
+import { CHAPTERS, n, sayFor, STEPS, words, type KeynoteFacts } from "./content";
+import { computeFacts } from "./facts";
+import { Ch1Visual, Ch2Visual, Ch3Visual, Ch4Visual, Ch5Visual } from "./slides-a";
+import { Ch6Visual, Ch7Visual, Ch8Visual, Ch9Visual } from "./slides-b";
 import { useScenario } from "../useSimulation";
 import { Tex } from "../ui/primitives";
-import { setHash, useHash, useReducedMotion, useWebGL } from "../ui/capabilities";
-import type { KeynoteLinks, SlideCtx, SlideProps } from "./types";
+import { setHash, useHash, useMedia, useReducedMotion, useWebGL } from "../ui/capabilities";
+import type { Chapter, ChapterVisualProps, KeynoteLinks, KeynoteProps, Scene, SlideCtx, Step } from "./types";
 
-const RENDER: ((p: SlideProps) => ReactNode)[] = [SlideUnderstand, SlideDefinitions, SlidePhysics, SlideInside, SlideBuild, SlideLawsToCode, SlideReality, SlideSurvive, SlideCredible, SlideReproduce];
-if (RENDER.length !== 10 || SLIDES.length !== 10) throw new Error("The Keynote must have exactly 10 slides.");
+const VISUALS: (((p: ChapterVisualProps) => ReactNode) | null)[] = [Ch1Visual, Ch2Visual, Ch3Visual, Ch4Visual, Ch5Visual, Ch6Visual, Ch7Visual, Ch8Visual, Ch9Visual, null];
+/** Sub-slides with no chapter visual ("none") keep the animated orbit from chapter 1 behind the words, dimmed. */
+const BACKDROP = (p: ChapterVisualProps) => <Ch1Visual {...p} scene={{ ...p.scene, visual: "orbit" }} />;
+const LAST = CHAPTERS.length - 1;
+if (CHAPTERS.length !== 10 || VISUALS.length !== 10) throw new Error("The Keynote must have exactly 10 chapters.");
 
-type Pos = { slide: number; build: number };
-type Act = { type: "next" } | { type: "prev" } | { type: "goto"; slide: number; build?: number };
-const lastBuild = (s: number) => SLIDES[s]!.builds.length - 1;
+type Pos = { ch: number; step: number };
+type Act = { type: "next" } | { type: "prev" } | { type: "goto"; ch: number; step?: number };
+const lastStep = (c: number) => STEPS[c]!.length - 1;
 
 function reducer(p: Pos, a: Act): Pos {
   switch (a.type) {
-    case "next": return p.build < lastBuild(p.slide) ? { ...p, build: p.build + 1 } : p.slide < 9 ? { slide: p.slide + 1, build: 0 } : p;
-    case "prev": return p.build > 0 ? { ...p, build: p.build - 1 } : p.slide > 0 ? { slide: p.slide - 1, build: lastBuild(p.slide - 1) } : p;
+    case "next": return p.step < lastStep(p.ch) ? { ...p, step: p.step + 1 } : p.ch < LAST ? { ch: p.ch + 1, step: 0 } : p;
+    case "prev": return p.step > 0 ? { ...p, step: p.step - 1 } : p.ch > 0 ? { ch: p.ch - 1, step: lastStep(p.ch - 1) } : p;
     case "goto": {
-      const s = Math.max(0, Math.min(9, a.slide));
-      const b = Math.max(0, Math.min(lastBuild(s), a.build ?? 0));
-      return s === p.slide && b === p.build ? p : { slide: s, build: b }; // same object: no echo between windows
+      const c = Math.max(0, Math.min(LAST, a.ch));
+      const s = Math.max(0, Math.min(lastStep(c), a.step ?? 0));
+      return c === p.ch && s === p.step ? p : { ch: c, step: s }; // same object: no echo between windows
     }
   }
 }
@@ -41,28 +44,23 @@ function reducer(p: Pos, a: Act): Pos {
 function parseHash(h: string): Pos | null {
   const m = h.replace(/^#/, "").match(/^(\d{1,2})(?:\.(\d{1,2}))?$/);
   if (!m) return null;
-  return reducer({ slide: 0, build: 0 }, { type: "goto", slide: +m[1]! - 1, build: m[2] ? +m[2] - 1 : 0 });
+  return reducer({ ch: 0, step: 0 }, { type: "goto", ch: +m[1]! - 1, step: m[2] ? +m[2] - 1 : 0 });
 }
 
-const toHash = (p: Pos) => `#${p.slide + 1}${p.build ? `.${p.build + 1}` : ""}`;
+const toHash = (p: Pos) => `#${p.ch + 1}${p.step ? `.${p.step + 1}` : ""}`;
 
-export interface KeynoteProps {
-  earth: EarthTextures | null;
-  links: KeynoteLinks;
-  /** Brand line shown in the corner (host branding is supplied by the host page). */
-  brand?: ReactNode;
-  className?: string;
-}
+const presenterUrl = () => `${window.location.pathname}?presenter=1${window.location.hash}`;
 
 export default function Keynote({ earth, links, brand, className }: KeynoteProps) {
   // The URL hash is the single source of truth for the position (an external store),
   // so deep links, reloads and the presenter window all agree without effects.
   const hash = useHash();
-  const pos = useMemo(() => parseHash(hash) ?? { slide: 0, build: 0 }, [hash]);
+  const pos = useMemo(() => parseHash(hash) ?? { ch: 0, step: 0 }, [hash]);
   const posRef = useRef(pos);
   useEffect(() => { posRef.current = pos; }, [pos]);
   const [overlay, setOverlay] = useState<null | "overview" | "details" | "transcript" | "help">(null);
-  // Captions duplicate the on-screen build text, so they default off and turn on with narration.
+  const [more, setMore] = useState(false);
+  // Captions duplicate the on-screen words, so they default off and turn on with narration.
   const [captions, setCaptions] = useState(false);
   const [narration, setNarration] = useState(false);
   const [autoplay, setAutoplay] = useState(false);
@@ -70,6 +68,7 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
   const [idle, setIdle] = useState(false);
   const webgl = useWebGL();
   const reducedMotion = useReducedMotion();
+  const narrow = useMedia("(max-width: 900px)");
   const rootRef = useRef<HTMLDivElement>(null);
   const presenter = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("presenter") === "1";
   // Presenter sync: the channel is owned by an effect so React's mount/unmount cycles never reuse a closed channel.
@@ -83,58 +82,45 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
     if (next === posRef.current) return;
     posRef.current = next;
     setHash(toHash(next));
-    try { channelRef.current?.postMessage({ type: "pos", ...next }); } catch { /* window closing */ }
+    try { channelRef.current?.postMessage({ type: "pos2", ...next }); } catch { /* window closing */ }
   }, []);
 
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
     const ch = new BroadcastChannel("cubetwin-keynote");
-    ch.onmessage = (e: MessageEvent<{ type: string; slide: number; build: number }>) => {
-      if (e.data.type !== "pos") return;
-      const next = reducer(posRef.current, { type: "goto", slide: e.data.slide, build: e.data.build });
+    ch.onmessage = (e: MessageEvent<{ type: string; ch: number; step: number }>) => {
+      if (e.data.type !== "pos2") return;
+      const next = reducer(posRef.current, { type: "goto", ch: e.data.ch, step: e.data.step });
       if (next !== posRef.current) { posRef.current = next; setHash(toHash(next)); } // no re-broadcast: no echo
     };
     channelRef.current = ch;
     return () => { channelRef.current = null; ch.close(); };
   }, []);
 
-  const facts: KeynoteFacts | null = useMemo(() => {
-    if (!nominal || !nadir) return null;
-    const p = referenceMission();
-    const a = semiMajorAxis(p.orbit.altitude);
-    const faces = boxFaces(p.structure.dimensions, p.solar.cellAreaPerLongFace);
-    const one = solarArray(faces, [1, 0, 0, 0, 0, 0], false, { irradianceWm2: p.environment.solarIrradiance, cellEfficiency: p.solar.cellEfficiency, conversionEfficiency: p.solar.conversionEfficiency });
-    const o1 = nominal.orbits[0]!, n1 = nadir.orbits[0]!;
-    let drop = 0, inside = false;
-    for (const s of nominal.samples) { if (s.shadow) { inside = true; drop += -Math.min(0, s.storedW) * s.dt; } else if (inside) break; }
-    return {
-      altitudeKm: p.orbit.altitude / 1000, periodMin: orbitalPeriod(a) / 60, speedKmS: circularSpeed(a) / 1000, eclipseMin: o1.eclipseS / 60,
-      betaDeg: nominal.samples[0]!.betaDeg, faceW: one.busW,
-      sunFaceAvgW: (o1.generatedWh * J_PER_WH) / (o1.endS - o1.startS), nadirAvgW: (n1.generatedWh * J_PER_WH) / (n1.endS - n1.startS),
-      loadAvgW: nominal.metrics.meanServedW, eclipseDod: drop / (p.battery.nominalEnergy * J_PER_WH * p.initial.soh), batteryWh: p.battery.nominalEnergy,
-      irradianceWm2: p.environment.solarIrradiance, dimsCm: p.structure.dimensions.map((d) => d * 100) as [number, number, number],
-    };
-  }, [nominal, nadir]);
+  const facts: KeynoteFacts | null = useMemo(() => (nominal && nadir ? computeFacts(nominal, nadir) : null), [nominal, nadir]);
 
-  const caption = facts ? SLIDES[pos.slide]!.builds[pos.build]!(facts) : "";
+  const C = CHAPTERS[pos.ch]!;
+  const step = STEPS[pos.ch]![pos.step]!;
+  const scene = C.scenes[step.scene]!;
+  const say = facts ? sayFor(C, step, facts) : scene.kind === "opener" ? C.title : "";
 
   // Narration (browser speech synthesis, opt-in; starts only after a user gesture).
   useEffect(() => {
-    if (!narration || !caption || typeof speechSynthesis === "undefined") return;
+    if (!narration || !say || typeof speechSynthesis === "undefined") return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(caption);
+    const u = new SpeechSynthesisUtterance(say);
     u.rate = 0.98;
     speechSynthesis.speak(u);
     return () => speechSynthesis.cancel();
-  }, [narration, caption]);
+  }, [narration, say]);
 
-  // Autoplay: advance after the caption has had time to be read; paused by interaction.
+  // Autoplay: advance after the words have had time to be read; paused by interaction.
   useEffect(() => {
-    if (!autoplay || pausedByInteraction || overlay || !caption) return;
-    const ms = Math.max(5500, caption.split(/\s+/).length * 420);
+    if (!autoplay || pausedByInteraction || overlay || !say) return;
+    const ms = Math.max(4800, say.split(/\s+/).length * 420);
     const id = window.setTimeout(() => dispatch({ type: "next" }), ms);
     return () => window.clearTimeout(id);
-  }, [autoplay, pausedByInteraction, overlay, caption, pos, dispatch]);
+  }, [autoplay, pausedByInteraction, overlay, say, pos, dispatch]);
 
   const onInteract = useCallback(() => { if (autoplay) setPausedByInteraction(true); }, [autoplay]);
 
@@ -144,6 +130,9 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
     if (document.fullscreenElement) void document.exitFullscreen();
     else void el.requestFullscreen?.().catch(() => undefined);
   }, []);
+  const openPresenter = useCallback(() => { window.open(presenterUrl(), "cubetwin-presenter", "width=1100,height=760"); }, []);
+  const toggleAutoplay = () => { setAutoplay((a) => !a); setPausedByInteraction(false); };
+  const toggleNarration = () => { setNarration((x) => !x); setCaptions(true); };
 
   // Keyboard.
   useEffect(() => {
@@ -154,23 +143,23 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
       const k = e.key;
       if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " ") { e.preventDefault(); dispatch({ type: "next" }); }
       else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); dispatch({ type: "prev" }); }
-      else if (k === "Home") dispatch({ type: "goto", slide: 0 });
-      else if (k === "End") dispatch({ type: "goto", slide: 9 });
-      else if (/^[0-9]$/.test(k)) dispatch({ type: "goto", slide: k === "0" ? 9 : +k - 1 });
+      else if (k === "Home") dispatch({ type: "goto", ch: 0 });
+      else if (k === "End") dispatch({ type: "goto", ch: LAST });
+      else if (/^[0-9]$/.test(k)) dispatch({ type: "goto", ch: k === "0" ? 9 : +k - 1 });
       else if (k === "f" || k === "F") toggleFullscreen();
-      else if (k === "Escape") setOverlay(null);
+      else if (k === "Escape") { setOverlay(null); setMore(false); }
       else if (k === "o" || k === "O") setOverlay((o) => (o === "overview" ? null : "overview"));
       else if (k === "d" || k === "D") setOverlay((o) => (o === "details" ? null : "details"));
       else if (k === "t" || k === "T") setOverlay((o) => (o === "transcript" ? null : "transcript"));
       else if (k === "?") setOverlay((o) => (o === "help" ? null : "help"));
       else if (k === "c" || k === "C") setCaptions((c) => !c);
-      else if (k === "n" || k === "N") { setNarration((n) => !n); setCaptions(true); } // same as the Narration button
+      else if (k === "n" || k === "N") { setNarration((x) => !x); setCaptions(true); } // same as the Narration button
       else if (k === "k" || k === "K") { setAutoplay((a) => !a); setPausedByInteraction(false); }
-      else if (k === "p" || k === "P") window.open(`${window.location.pathname}?presenter=1${window.location.hash}`, "cubetwin-presenter", "width=980,height=720");
+      else if (k === "p" || k === "P") openPresenter();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggleFullscreen, dispatch]);
+  }, [toggleFullscreen, dispatch, openPresenter]);
 
   // Swipe (ignored when it starts on a canvas or a control, so 3D and sliders keep their gestures).
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -185,6 +174,19 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
     touch.current = null;
   };
 
+  // Click on empty space advances (not on controls, not after a drag, not inside an interactive scene's visual).
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const onSlideClick = (e: React.MouseEvent) => {
+    const t = e.target as HTMLElement;
+    if (overlay || more) { setMore(false); return; }
+    if (t.closest("button, a, input, select, textarea, label, summary, details, [role='button'], [data-interactive], .ctk-sheet")) return;
+    if (scene.interactive && t.closest(".ctk-layer-visual")) return;
+    const d = down.current;
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
+    if (window.getSelection()?.toString()) return;
+    dispatch({ type: "next" });
+  };
+
   // Hide chrome after 2.8 s without pointer movement.
   useEffect(() => {
     let id = 0;
@@ -194,77 +196,86 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
     return () => { window.removeEventListener("pointermove", wake); window.clearTimeout(id); };
   }, []);
 
-  const ctx: SlideCtx = { earth, webgl, reducedMotion, quality: "high", onInteract, links };
-  const S = SLIDES[pos.slide]!;
-  const Render = RENDER[pos.slide]!;
+  if (presenter) return <PresenterView pos={pos} facts={facts} dispatch={dispatch} links={links} />;
 
-  if (presenter) return <PresenterView pos={pos} facts={facts} dispatch={dispatch} />;
+  const ctx: SlideCtx = { earth, webgl, reducedMotion, quality: "high", onInteract, links, narrow };
+  const backdrop = scene.visual === "none" || !VISUALS[pos.ch];
+  const Visual = backdrop ? BACKDROP : VISUALS[pos.ch]!;
+  // A backdrop is always dimmed behind the words; it is decoration, so it is inert.
+  const dim = backdrop ? "dim" : scene.dim;
+  const steps = STEPS[pos.ch]!;
 
   return (
-    <div ref={rootRef} className={`ctk-keynote${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+    <div ref={rootRef} className={`ctk-keynote ctk-deck${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
       aria-roledescription="presentation">
       <a className="ctk-skip" href="#ctk-transcript-anchor" onClick={(e) => { e.preventDefault(); setOverlay("transcript"); }}>Skip to the text transcript</a>
-      <section key={pos.slide} className="ctk-slide" aria-roledescription="slide" aria-label={`Slide ${pos.slide + 1} of 10: ${S.title}`}>
-        <div className="ctk-visual">{facts && nominal ? <Render build={pos.build} facts={facts} nominal={nominal} ctx={ctx} /> : <div className="ctk-loading" role="status">Computing the reference mission…</div>}</div>
-        <header className="ctk-titleblock">
-          <div className="ctk-eyebrow">{String(pos.slide + 1).padStart(2, "0")} / 10</div>
-          <h1>{S.title}</h1>
-          <ol className="ctk-builds">
-            {/* Minimal text: the current build, with the previous one dimmed for context. */}
-            {facts && S.builds.slice(0, pos.build + 1).map((b, i) => (i >= pos.build - 1 ? <li key={i} className={i === pos.build ? "now" : ""}>{b(facts)}</li> : null))}
-          </ol>
-        </header>
+      <section key={pos.ch} className="ctk-slide" aria-roledescription="slide" data-kind={scene.kind} data-scene={scene.id} data-steps={steps.length} data-ready={facts ? "" : undefined}
+        aria-label={`Chapter ${pos.ch + 1} of 10: ${C.title}${/[.?!]$/.test(C.title) ? "" : "."} Part ${pos.step + 1} of ${steps.length}.`}
+        onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY }; }} onClick={onSlideClick}>
+        <div className="ctk-layer-visual" data-dim={dim ?? "none"} inert={dim !== undefined}>
+          {facts && nominal ? <Visual key={backdrop ? "backdrop" : "chapter"} scene={scene} reveal={step.reveal} facts={facts} nominal={nominal} ctx={ctx} />
+            : scene.kind !== "opener" && <div className="ctk-loading" role="status">Computing the reference mission…</div>}
+        </div>
+        <div className="ctk-layer-text" data-kind={scene.kind} data-visual={dim ?? "shown"} key={step.scene}>
+          <SceneWords ch={C} scene={scene} reveal={step.reveal} facts={facts} links={links} />
+        </div>
       </section>
 
       <div className="ctk-chrome">
         <div className="ctk-brand">{brand ?? <><b>CubeTwin</b> Digital Twin Research Platform</>}</div>
         <div className="ctk-tools" role="toolbar" aria-label="Presentation controls">
-          <button onClick={() => { setAutoplay((a) => !a); setPausedByInteraction(false); }} aria-pressed={autoplay}>{autoplay ? (pausedByInteraction ? "Resume" : "Pause") : "Autoplay"}</button>
-          <button onClick={() => dispatch({ type: "goto", slide: pos.slide, build: 0 })} aria-label="Replay this slide">Replay</button>
-          <button onClick={() => { setNarration((n) => !n); setCaptions(true); }} aria-pressed={narration}>{narration ? "Narration on" : "Narration"}</button>
+          <button onClick={toggleAutoplay} aria-pressed={autoplay}>{autoplay ? (pausedByInteraction ? "Resume" : "Pause") : "Autoplay"}</button>
           <button onClick={() => setCaptions((c) => !c)} aria-pressed={captions}>Captions</button>
-          <button onClick={() => setOverlay("transcript")}>Transcript</button>
-          <button onClick={() => setOverlay("details")}>Scientific details</button>
           <button onClick={() => setOverlay("overview")}>Overview</button>
-          <button className="ctk-tool-presenter" onClick={() => window.open(`${window.location.pathname}?presenter=1${window.location.hash}`, "cubetwin-presenter", "width=980,height=720")}>Presenter</button>
+          <div className="ctk-more">
+            <button aria-expanded={more} aria-controls="ctk-more-menu" onClick={() => setMore((m) => !m)}>More</button>
+            {more && (
+              <div id="ctk-more-menu" className="ctk-more-menu" role="group" aria-label="More presentation controls" onClick={() => setMore(false)}>
+                <button onClick={() => dispatch({ type: "goto", ch: pos.ch, step: 0 })}>Replay chapter</button>
+                <button onClick={toggleNarration} aria-pressed={narration}>{narration ? "Narration on" : "Narration"}</button>
+                <button onClick={() => setOverlay("transcript")}>Transcript</button>
+                <button onClick={() => setOverlay("details")}>Scientific details</button>
+                <button className="ctk-tool-presenter" onClick={openPresenter}>Presenter view</button>
+                <button onClick={() => setOverlay("help")}>Keyboard shortcuts</button>
+              </div>
+            )}
+          </div>
           <button onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
           {links.exit && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
         </div>
-        {captions && <div className="ctk-caption" aria-live="polite">{caption}</div>}
-        <div className="ctk-nav">
+        {captions && <div className="ctk-caption">{say}</div>}
+        <nav className="ctk-nav" aria-label="Keynote navigation">
           <button onClick={() => dispatch({ type: "prev" })} aria-label="Previous">‹</button>
-          <div className="ctk-progress" aria-hidden="true">{SLIDES.map((_, i) => <span key={i} className={i < pos.slide ? "done" : i === pos.slide ? "now" : ""} />)}</div>
+          <div className="ctk-progress" aria-hidden="true">
+            {CHAPTERS.map((c, i) => (
+              <span key={c.id} title={`${i + 1}. ${c.title}`} className={i < pos.ch ? "done" : i === pos.ch ? "now" : ""} onClick={() => dispatch({ type: "goto", ch: i })}>
+                <i style={{ transform: `scaleX(${i < pos.ch ? 1 : i === pos.ch ? (pos.step + 1) / steps.length : 0})` }} />
+              </span>
+            ))}
+          </div>
           <button onClick={() => dispatch({ type: "next" })} aria-label="Next">›</button>
-        </div>
+        </nav>
+        <p className="ctk-honest">Simulated data · Educational</p>
       </div>
+      <div className="ctk-sr" aria-live="polite" aria-atomic="true">{scene.kind === "opener" ? `Chapter ${pos.ch + 1}: ${C.title}` : say}</div>
 
       {overlay && (
         <div className="ctk-overlay" role="dialog" aria-modal="true" aria-label={overlay}>
           <button className="ctk-x" onClick={() => setOverlay(null)} aria-label="Close">×</button>
           {overlay === "overview" && (
             <div className="ctk-overview">
-              {SLIDES.map((s, i) => (
-                <button key={s.id} className={i === pos.slide ? "on" : ""} onClick={() => { dispatch({ type: "goto", slide: i }); setOverlay(null); }}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>{s.title}
+              {CHAPTERS.map((c, i) => (
+                <button key={c.id} className={i === pos.ch ? "on" : ""} onClick={() => { dispatch({ type: "goto", ch: i }); setOverlay(null); }}>
+                  <span>{String(i + 1).padStart(2, "0")} · {STEPS[i]!.length} parts</span>{c.title}
                 </button>
               ))}
             </div>
           )}
-          {overlay === "details" && <Details slide={pos.slide} />}
-          {overlay === "transcript" && facts && (
-            <div className="ctk-transcript" id="ctk-transcript-anchor">
-              <h2>Transcript</h2>
-              {SLIDES.map((s, i) => (
-                <section key={s.id}>
-                  <h3>{i + 1}. {s.title}</h3>
-                  {s.builds.map((b, j) => <p key={j}>{b(facts)}</p>)}
-                </section>
-              ))}
-            </div>
-          )}
+          {overlay === "details" && <Details ch={C} />}
+          {overlay === "transcript" && facts && <Transcript facts={facts} />}
           {overlay === "help" && (
             <dl className="ctk-help">
-              {[["→ / Space", "Next"], ["←", "Previous"], ["1–9, 0", "Go to slide"], ["F", "Full screen"], ["O", "Overview"], ["D", "Scientific details"], ["T", "Transcript"], ["C", "Captions"], ["N", "Narration"], ["K", "Autoplay"], ["P", "Presenter window"], ["Esc", "Close"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {[["→ / Space / click", "Next"], ["←", "Previous"], ["1–9, 0", "Go to chapter"], ["Home / End", "First / last chapter"], ["F", "Full screen"], ["O", "Overview"], ["D", "Scientific details"], ["T", "Transcript"], ["C", "Captions"], ["N", "Narration"], ["K", "Autoplay"], ["P", "Presenter window"], ["Esc", "Close"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
           )}
         </div>
@@ -273,13 +284,97 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
   );
 }
 
-function Details({ slide }: { slide: number }) {
-  const s = SLIDES[slide]!;
-  const cards = MODEL_REGISTRY.filter((m) => s.models.includes(m.id));
+/* --------------------------------------------------------------- words on screen */
+
+function SceneWords({ ch, scene, reveal, facts, links }: { ch: Chapter; scene: Scene; reveal: number; facts: KeynoteFacts | null; links: KeynoteLinks }) {
+  // The chapter title is always the slide's heading; it is visible only on the opener.
+  // "Physics. Mathematics. Data." is set one sentence per line; the text itself is unchanged.
+  const parts = ch.title.split(/(?<=\.)\s+/);
+  const lines = parts.length > 1 && parts.every((x) => x.length <= 16);
+  const title = (
+    <h1 className={scene.kind === "opener" ? `ctk-opener${lines ? " lines" : ""}` : "ctk-sr"}>
+      {lines && scene.kind === "opener" ? parts.map((x, i) => <span key={i} className="ctk-line">{x}{i < parts.length - 1 ? " " : ""}</span>) : ch.title}
+    </h1>
+  );
+  if (scene.kind === "opener") return title;
+  if (!facts) return title;
+  const f = facts;
+  switch (scene.kind) {
+    case "caption":
+      return <>{title}<div className="ctk-w ctk-w-caption"><p>{words(scene.text, f)}</p>{scene.tag && <span className="ctk-tagline">{scene.tag}</span>}</div></>;
+    case "term":
+      return <>{title}<div className="ctk-w ctk-w-term"><h2>{scene.term}</h2><p>{words(scene.line, f)}</p>{scene.tag && <span className="ctk-tagline">{scene.tag}</span>}</div></>;
+    case "hero":
+      return (
+        <>{title}
+          <div className={`ctk-w ctk-w-hero n${scene.values.length}`}>
+            <div className="ctk-hero-values">
+              {scene.values.map((v, i) => (
+                <div key={i} className="ctk-hero-v" title="Computed by the CubeTwin engine">
+                  {v.label && <span className="ctk-hero-label">{v.label}</span>}
+                  <span className="ctk-hero-num"><span className="ctk-hero-digits">{v.value(f)}</span>{v.unit && <span className="ctk-hero-unit"> {v.unit}</span>}</span>
+                </div>
+              ))}
+            </div>
+            <p className="ctk-hero-line">{words(scene.line, f)}</p>
+          </div>
+        </>
+      );
+    case "points":
+      return (
+        <>{title}
+          <ol className="ctk-w ctk-w-points">
+            {scene.points.map((p, i) => (
+              <li key={i} className={i < reveal - 1 ? "on" : i === reveal - 1 ? "on now" : ""} aria-hidden={i >= reveal}>{words(p, f)}</li>
+            ))}
+          </ol>
+        </>
+      );
+    case "statement":
+      return <>{title}<div className="ctk-w ctk-w-statement"><p>{words(scene.text, f)}</p></div></>;
+    case "closing": {
+      const ctas = [
+        links.lesson && { href: links.lesson, label: "Start the lesson", primary: true },
+        links.experiment && { href: links.experiment, label: "Run the experiment" },
+        links.localPackage && { href: links.localPackage, label: "Download the lab package" },
+        links.tutorial && { href: links.tutorial, label: "Explore the tutorial" },
+      ].filter(Boolean).slice(0, 3) as { href: string; label: string; primary?: boolean }[];
+      return (
+        <>{title}
+          <div className="ctk-w ctk-w-closing">
+            <p>{words(scene.text, f)}</p>
+            {!!ctas.length && <div className="ctk-ctas">{ctas.map((c, i) => <a key={c.href} href={c.href} className={`ctk-cta${c.primary || (i === 0) ? " primary" : ""}`}>{c.label}</a>)}</div>}
+          </div>
+        </>
+      );
+    }
+  }
+}
+
+/* --------------------------------------------------------------- overlays */
+
+function Transcript({ facts }: { facts: KeynoteFacts }) {
+  return (
+    <div className="ctk-transcript" id="ctk-transcript-anchor">
+      <h2>Transcript</h2>
+      {CHAPTERS.map((c, i) => (
+        <section key={c.id}>
+          <h3>{i + 1}. {c.title}</h3>
+          {c.scenes.map((s, j) => s.kind === "opener" ? null
+            : s.kind === "points" ? <ul key={j}>{s.points.map((p, k) => <li key={k}>{words(p, facts)}</li>)}</ul>
+            : <p key={j}>{sayFor(c, { scene: j, reveal: 1 }, facts)}</p>)}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Details({ ch }: { ch: Chapter }) {
+  const cards = MODEL_REGISTRY.filter((m) => ch.models.includes(m.id));
   return (
     <div className="ctk-details">
-      <h2>Scientific details · {s.title}</h2>
-      {!cards.length && !s.parameters.length && <p className="ctk-muted">This slide makes no quantitative claim; see the notes.</p>}
+      <h2>Scientific details · {ch.title}</h2>
+      {!cards.length && !ch.parameters.length && <p className="ctk-muted">This chapter makes no quantitative claim; see the notes.</p>}
       {cards.map((m) => (
         <section key={m.id}>
           <h3>{m.name} <span className="ctk-mono ctk-small">{m.id} v{m.version}</span></h3>
@@ -290,12 +385,12 @@ function Details({ slide }: { slide: number }) {
           <p className="ctk-small"><b>Verification:</b> {m.verification} · <b>Validation:</b> {m.validation} · spec <span className="ctk-mono">{m.spec}</span></p>
         </section>
       ))}
-      {!!s.parameters.length && (
+      {!!ch.parameters.length && (
         <section>
           <h3>Parameters and provenance</h3>
           <table className="ctk-table">
             <tbody>
-              {s.parameters.map((k) => {
+              {ch.parameters.map((k) => {
                 const [sec, key] = k.split(".");
                 const a = parameterAnnotation(sec!, key!);
                 return <tr key={k}><th className="ctk-mono">{k}</th><td>{JSON.stringify(a?.value)} {a?.unit}</td><td>{a?.source}{a?.ref ? ` · ${a.ref}` : ""}</td><td className="ctk-small">{a?.note}</td></tr>;
@@ -304,27 +399,46 @@ function Details({ slide }: { slide: number }) {
           </table>
         </section>
       )}
-      <p className="ctk-small ctk-muted">Notes: {s.notes}</p>
+      <p className="ctk-small ctk-muted">Notes: {ch.notes}</p>
     </div>
   );
 }
 
-function PresenterView({ pos, facts, dispatch }: { pos: Pos; facts: KeynoteFacts | null; dispatch: (a: Act) => void }) {
+/* --------------------------------------------------------------- presenter */
+
+function PresenterView({ pos, facts, dispatch, links }: { pos: Pos; facts: KeynoteFacts | null; dispatch: (a: Act) => void; links: KeynoteLinks }) {
   const [start] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(id); }, []);
-  const s = SLIDES[pos.slide]!, next = SLIDES[Math.min(9, pos.slide + 1)]!;
+  const c = CHAPTERS[pos.ch]!, steps = STEPS[pos.ch]!, step = steps[pos.step]!, scene = c.scenes[step.scene]!;
+  const nextPos = reducer(pos, { type: "next" });
+  const nextC = CHAPTERS[nextPos.ch]!, nextStep: Step = STEPS[nextPos.ch]![nextPos.step]!;
   const el = Math.floor((now - start) / 1000);
+  const say = (ch: Chapter, s: Step) => (facts ? sayFor(ch, s, facts) : ch.title);
   return (
     <div className="ctk-presenter">
-      <div className="ctk-mono">{String(Math.floor(el / 60)).padStart(2, "0")}:{String(el % 60).padStart(2, "0")} · slide {pos.slide + 1}/10 · build {pos.build + 1}/{s.builds.length}</div>
-      <h1>{s.title}</h1>
-      <p className="ctk-now">{facts ? s.builds[pos.build]!(facts) : ""}</p>
+      <div className="ctk-mono ctk-presenter-head">
+        <span>{String(Math.floor(el / 60)).padStart(2, "0")}:{String(el % 60).padStart(2, "0")}</span>
+        <span>Chapter {pos.ch + 1}/10 · part {pos.step + 1}/{steps.length}</span>
+      </div>
+      <h1>{c.title}</h1>
+      <h2>On screen</h2>
+      <p className="ctk-now">{say(c, step)}</p>
       <h2>Notes</h2>
-      <p>{s.notes}</p>
+      <p className="ctk-notes">{facts ? words(scene.notes, facts) : ""}</p>
+      <p className="ctk-notes ctk-muted">{c.notes}</p>
+      {!!scene.docs?.length && (
+        <>
+          <h2>Go deeper</h2>
+          <p className="ctk-docs">{scene.docs.map(([slug, label]) => links.docs
+            ? <a key={slug} href={`${links.docs}/${slug}`} target="_blank" rel="noopener noreferrer">{label}</a>
+            : <span key={slug}>{label}</span>)}</p>
+        </>
+      )}
       <h2>Next</h2>
-      <p>{pos.build < s.builds.length - 1 && facts ? s.builds[pos.build + 1]!(facts) : next.title}</p>
+      <p>{nextPos === pos ? "End of the keynote." : nextPos.ch !== pos.ch ? `Chapter ${nextPos.ch + 1}: ${nextC.title}` : say(nextC, nextStep)}</p>
       <div className="ctk-row"><button onClick={() => dispatch({ type: "prev" })}>Previous</button><button onClick={() => dispatch({ type: "next" })}>Next</button></div>
+      {facts && <p className="ctk-small ctk-muted">Reference run: {n(facts.runHours, 0)} h, {facts.runOrbits} orbits, computed in this browser.</p>}
     </div>
   );
 }

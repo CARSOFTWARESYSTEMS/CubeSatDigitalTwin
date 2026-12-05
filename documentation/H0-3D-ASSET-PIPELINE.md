@@ -51,7 +51,7 @@ Either way the textures show the board's actual copper and silkscreen; the rando
 ## 3. Mechanical pipeline
 
 - Parametric TypeScript stays for the structure because it already shares parameters with the engine. H1 adds rounded rails (≥ 1 mm), end standoffs, ribs, tapped holes, fasteners (instanced), deployment-switch pockets, spring plungers and the RBF feature.
-- Detailed parts are authored as scripts (CadQuery or FreeCAD, licences to confirm in H1) so that sources are text, diffable and reproducible. Each script exports STEP (for download and for engineering review) and a GLB (for the viewer). The exported GLB is a build artefact, regenerated in CI.
+- Detailed parts are authored as scripts (CadQuery, Apache-2.0, or FreeCAD, LGPL-2.1 [TOOLS]) so that sources are text, diffable and reproducible. Each script exports STEP (for download and for engineering review) and a GLB (for the viewer). The exported GLB is a build artefact, regenerated in CI.
 - Units: metres in glTF; the body frame (+Z long axis, ±X/±Y long faces) is the scene frame of every asset, so assets drop in without per-asset rotation fixes.
 
 ## 4. Scene organisation and semantic zoom
@@ -78,11 +78,13 @@ Technique already in place and reused: logarithmic depth buffer (true-scale Eart
 | --- | --- | --- | --- |
 | CT-REF-3U boards and CAD (ours) | Proposed CERN-OHL-P-2.0 (HD5) | All | Notice and licence file in each package |
 | PyCubed hardware [PYCUBED] | CC BY-SA 4.0 (hardware), MIT (software) | Study; derivation only if HD6 chooses it | Attribution; derived hardware files must be CC BY-SA 4.0 |
-| UPSat hardware [UPSAT] | CERN-OHL v1.2 (repository files) / v2 (project page) — resolve per repository | Study; derivation only after the licence of the specific repository is confirmed | Reciprocal licence obligations for modified designs |
-| KiCad library footprints and 3D models | To verify in H1 (library licence and its exception for designs) | Expected: use in our boards | As the library licence states |
+| UPSat hardware [UPSAT] | Per repository: `upsat-eps-hardware`, `upsat-adcs-hardware`, `upsat-comms-hardware` CERN OHL v1.2; software repositories GPLv3; others to verify | Study; derivation only from a repository whose licence has been confirmed | CERN OHL v1.2 reciprocal obligations for modified designs |
+| KiCad library footprints and 3D models [KICAD-LIB] | CC BY-SA 4.0 with an exception waiving article 3 for designs and generated files that use the libraries | Use in our boards and in the exported board geometry | Keep the library licence on any redistributed library collection (we do not redistribute the libraries themselves) |
 | AZUR SPACE data sheet and STEP [AZUR-3G30-4x8] | © AZUR SPACE; STEP "on request" | Cite published dimensions and electrical values; build our own parametric cell | Do not redistribute the PDF or any STEP file |
 | ISISPACE data and STEP [ISIS-ICEPS2] | All rights reserved | Benchmark in paraphrase only | Never copy values, figures or files |
 | NASA Blue Marble / Black Marble | Public domain (NASA) | Earth textures (existing) | Credit; record provenance |
+
+Build tools are used, not shipped: CadQuery (Apache-2.0), FreeCAD (LGPL-2.1), glTF-Transform (MIT) and meshoptimizer (MIT) [TOOLS]; ngspice (Modified BSD with per-file exceptions [NGSPICE]) runs locally only. If any tool is ever bundled (e.g. a WebAssembly ngspice through EEcircuit-engine), its licence files ship with it.
 
 Every asset gets an entry in `THIRD_PARTY_NOTICES.md` (or "ours, CERN-OHL-P-2.0") and a provenance field in the registry. A test fails if a GLB node or texture has no provenance.
 

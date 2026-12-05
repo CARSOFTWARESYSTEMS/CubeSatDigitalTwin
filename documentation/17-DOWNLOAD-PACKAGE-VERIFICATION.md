@@ -6,9 +6,9 @@
 | --- | --- |
 | Built by | `node scripts/build-labs.mjs` |
 | Location | `dist/labs/cubetwin-lab-01-orientation-energy.zip`, copied with its `.sha256` to `assets/downloads/` (served by the standalone app at `/downloads/…`) |
-| Size | 5,071,956 bytes, 138 files including `MANIFEST.json` (built after the landing page was final; the app is code-split per route) |
-| SHA-256 | `e174d63c9b8213b5a09e72da0832777ecfe52549f9735acc407f889ea8838d2f` (rebuilt 5 Dec 2026 after the landing page and the provenance update in `THIRD_PARTY_NOTICES.md`; the 4 Dec build was `1a7d37cb…`) |
-| Status | **Local package, not released.** It was generated from an uncommitted working tree (`MANIFEST.json`: base commit `2d124ca`, `workingTree: dirty`). There is no GitHub release and no public download link; the AutonomousEV website labels source download as planned with the public release. |
+| Size | 6,160,463 bytes, 155 files including `MANIFEST.json` (current build, 5 Dec 2026, from commit `61312bd`; it now also carries the images of the docs and SEO pages added in that commit) |
+| SHA-256 | `9ff6c3c4d9ec7e727a22fbac49acd21b783cb5d0705247596bc93ad53b8cff54` (earlier builds: `1a7d37cb…` on 4 Dec, `e174d63c…` and `8f527c67…` on 5 Dec from uncommitted trees) |
+| Status | **Local package, not released.** Built from the committed and pushed commit `61312bd`; `MANIFEST.json` still says `workingTree: dirty` because an untracked `.claude/launch.json` (local tool settings, not packaged) was present. There is no GitHub release and no public download link: the hosted site returns 404 for the ZIP by design, and the AutonomousEV website labels source download as planned with the public release. |
 
 ## Checks
 
@@ -38,3 +38,14 @@ The package was rebuilt after the landing page (decision D18) and the provenance
 | Contents | `web/platform/index.html` route folder present; no `landing` files (portrait and project images stay out of the MIT package); updated notices included |
 | Python tests from the extracted package | 89 passed (`python -I -B -m pytest python/tests`, run with the repository's project-local environment rather than a fresh one, because the Python sources did not change since the clean-environment run of 4 Dec) |
 | Offline web (`python -m http.server` on the extracted `web/`, all non-local requests blocked) | `/`, `/platform/`, `/keynote/#8`, `/tutorial/`, the lesson and the experiment render; 0 blocked requests; 0 console errors; inside the package `/` opens the platform — `evidence/package-offline-check-2026-12-05.json` |
+
+## Rebuild from commit `61312bd`, 5 December 2026
+
+| Check | Result |
+| --- | --- |
+| Determinism | Two consecutive builds: identical SHA-256 `9ff6c3c4…` (6,160,463 bytes); the copy in `assets/downloads/` and its `.sha256` match |
+| Landing page excluded | No landing files; the packaged web build contains no repository URL, researcher image or `/landing/` reference; `/` opens the platform (D18) |
+| Clean environment | Fresh venv, `pip install --require-hashes -r python/requirements.txt`, **89 passed**; notebook executed (exit 0) with its three result files |
+| Offline web | `/`, `/platform/`, the lesson, `/keynote/#8`, `/tutorial/`, the experiment: rendered with every non-local request blocked; 0 blocked requests; 0 console errors |
+
+Evidence: `evidence/package-verification-61312bd.json`, `evidence/package-offline-check-61312bd.json`.

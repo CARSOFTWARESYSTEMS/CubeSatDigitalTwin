@@ -11,7 +11,7 @@ An open, reproducible environment for understanding a CubeSat from first princip
 
 - `packages/core`: the L1 scientific engine in TypeScript (orbit, Sun and β modes, cylindrical eclipse, attitude, body-mounted solar array, battery energy reservoir, EPS modes, one-node thermal ledger, event handling).
 - `python/cubesat_twin`: an independent Python reference implementation of the same specifications (standard library only).
-- `packages/three` and `packages/experience`: the CT-REF-3U 3D model, orbit view, Keynote (10 slides), the flagship lesson and the flagship experiment *"Will the spacecraft survive its next eclipse — and the next fifty?"*.
+- `packages/three` and `packages/experience`: the CT-REF-3U 3D model, orbit view, Keynote (10 chapters of short sub-slides), the flagship lesson and the flagship experiment *"Will the spacecraft survive its next eclipse — and the next fifty?"*.
 - `apps/web`: the standalone Vite app, offline after installation.
 - `labs/` and `scripts/build-labs.mjs`: Lab 01 as a deterministic, independently runnable ZIP.
 - `spec/`: model specifications, the versioned parameter file and its JSON Schema, and independent verification fixtures.
@@ -82,7 +82,7 @@ uv run pytest -q
 | --- | --- |
 | `/` | Landing page |
 | `/platform` | 3D lab view: assembled, exploded, x-ray, guided assembly, power flow, camera presets, face normals with cos θ, one-node thermal view, orbit stage |
-| `/keynote` | The 10-slide Keynote (keyboard, touch, deep links `#n` and `#n.b`, captions, transcript, optional narration and autoplay, Scientific Details, presenter view) |
+| `/keynote` | The Keynote: 10 chapters, each a short sequence of sub-slides with at most three items on screen (keyboard, click, touch, deep links `#n` and `#n.s`, captions, transcript, optional narration and autoplay, Scientific Details, presenter view with speaker notes) |
 | `/tutorial` | Curriculum map: 12 chapters, 36 lessons, with an honest available/planned status |
 | `/lesson/orientation-energy-autonomy` | The flagship lesson (Concept, Engineering and Research levels) |
 | `/experiment/eclipse-survival` | The flagship experiment: 1 orbit to 14 days, attitude and scenario comparison, orbit view, per-face power, mode timeline, CSV/JSON export and validated JSON import |
@@ -119,7 +119,7 @@ This writes `dist/labs/cubetwin-lab-01-orientation-energy.zip` (byte-identical f
 
 ## Deploy (Vercel)
 
-`vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve `index.html` for `/platform`, `/keynote`, `/tutorial`, `/lesson/*` and `/experiment/*`; any other unknown path is a real 404. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote shows "Download planned with the public release" and the lesson hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
+`vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve `index.html` for `/platform`, `/keynote`, `/tutorial`, `/lesson/*` and `/experiment/*`; any other unknown path is a real 404. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote's closing sub-slide offers the lesson and the experiment instead, and the lesson hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
 
 ### Search and social metadata
 

@@ -36,3 +36,12 @@ export function setHash(h: string) {
   window.history.replaceState(null, "", h);
   hashListeners.forEach((l) => l());
 }
+
+/** A CSS media query as an external store (false on the server). */
+export function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (cb) => { const mq = window.matchMedia(query); mq.addEventListener("change", cb); return () => mq.removeEventListener("change", cb); },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}

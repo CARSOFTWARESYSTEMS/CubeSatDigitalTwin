@@ -55,8 +55,10 @@ export function firstEclipse(r: SimulationResult) {
   return { start, end: end ?? r.samples.at(-1)!.t, socStart, minSoc, dod: drawJ / capJ, unmetWh: unmetJ / J_PER_WH };
 }
 
-export default function Flagship({ preset, onInteract, compact, earth = null }: {
+export default function Flagship({ preset, onInteract, compact, earth = null, stage }: {
   preset?: Partial<FlagshipConfig> & { scenario?: string }; onInteract?: () => void; compact?: boolean; earth?: EarthTextures | null;
+  /** Keynote stage: only the live state-of-charge chart, optionally with the attitude and battery-health controls. */
+  stage?: { controls: boolean; height: number; fluid: boolean };
 }) {
   const [touched, setTouched] = useState(false);
   const [c, setC] = useState<FlagshipConfig>(() => ({ ...presetConfig(preset?.scenario ?? "nominal"), ...preset }));
@@ -108,6 +110,37 @@ export default function Flagship({ preset, onInteract, compact, earth = null }: 
   const bands = main && hours <= 5 ? bandsOf(main) : undefined;
   const durationId = DURATIONS.find((d) => (d.days ? d.days === c.days : !c.days && d.orbits === c.orbits))?.id;
   const ecl = main ? firstEclipse(main) : null;
+
+  const socChart = main && (
+    <LineChart
+      title="Battery state of charge over the run"
+      xLabel={xUnitDays ? "days" : "hours"} yLabel="SOC %" yMin={0} yMax={100} xMax={xUnitDays ? hours / 24 : hours} bands={bands}
+      height={stage ? stage.height : compact ? 190 : 260} fluid={stage ? stage.fluid : !compact}
+      thresholds={[
+        { y: main.params.operations.reserveSoc * 100, label: "reserve", color: "#fbbf24" },
+        { y: main.params.operations.safeEntrySoc * 100, label: "safe-mode entry", color: "#f87171" },
+      ]}
+      series={mode !== "off" && comp.length
+        ? comp.map((x) => socSeries(x.r, x.id, x.label, x.color))
+        : [socSeries(main, "soc", `${ATT_LABEL[main.params.operations.attitude]}`, ATT_COLORS[main.params.operations.attitude])]}
+    />
+  );
+
+  if (stage) return (
+    <div className="ctk-flagship stage" aria-busy={busy}>
+      {stage.controls && (
+        <div className="ctk-stage-mini" role="group" aria-label="Experiment parameters">
+          <label>Attitude
+            <select value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })}>
+              {ATTITUDE_MODES.map((a) => <option key={a} value={a}>{ATT_LABEL[a]}</option>)}
+            </select>
+          </label>
+          <label>Battery health <b>{(c.soh * 100).toFixed(0)} %</b><input type="range" min={RANGES.soh[0]} max={RANGES.soh[1]} step={0.05} value={c.soh} onChange={(e) => set({ soh: +e.target.value })} /></label>
+        </div>
+      )}
+      {socChart ?? <p className="ctk-muted" role="status">Computing…</p>}
+    </div>
+  );
 
   return (
     <div className={`ctk-flagship${compact ? " compact" : ""}`} aria-busy={busy}>
@@ -164,17 +197,7 @@ export default function Flagship({ preset, onInteract, compact, earth = null }: 
             <div><span>Curtailed generation</span><V v={main.metrics.curtailedWh} unit="Wh" d={1} src="ENGINE" m="curtailedWh" /></div>
             <div><span>Node temperature (L1)</span><span className="ctk-v"><span className="ctk-v-num">{main.metrics.minTemperatureC.toFixed(1)} to {main.metrics.maxTemperatureC.toFixed(1)}</span><span className="ctk-v-unit"> °C</span><span className="ctk-src ctk-src-engine" aria-label="source: engine">ENGINE</span></span></div>
           </div>
-          <LineChart
-            title="Battery state of charge over the run"
-            xLabel={xUnitDays ? "days" : "hours"} yLabel="SOC %" yMin={0} yMax={100} xMax={xUnitDays ? hours / 24 : hours} bands={bands} height={compact ? 190 : 260} fluid={!compact}
-            thresholds={[
-              { y: main.params.operations.reserveSoc * 100, label: "reserve", color: "#fbbf24" },
-              { y: main.params.operations.safeEntrySoc * 100, label: "safe-mode entry", color: "#f87171" },
-            ]}
-            series={mode !== "off" && comp.length
-              ? comp.map((x) => socSeries(x.r, x.id, x.label, x.color))
-              : [socSeries(main, "soc", `${ATT_LABEL[main.params.operations.attitude]}`, ATT_COLORS[main.params.operations.attitude])]}
-          />
+          {socChart}
           {!compact && mode !== "off" && comp.length > 0 && <CompareTable rows={comp} mode={mode} />}
           {!compact && <InstantExplorer r={main} earth={earth} />}
           {!compact && <OrbitBalance r={main} />}

@@ -186,7 +186,7 @@ AutonomousEV (`npm run dev` → port 3000): `http://localhost:3000/space/cubesat
 
 ## 18. Local ZIP package location
 
-`/Users/ananth/Developer/CubeSatDigitalTwin/dist/labs/cubetwin-lab-01-orientation-energy.zip` (5,072,574 bytes, 138 files, SHA-256 `e174d63c9b8213b5a09e72da0832777ecfe52549f9735acc407f889ea8838d2f`, rebuilt 5 Dec 2026; see 17-DOWNLOAD-PACKAGE-VERIFICATION), also served by the standalone app at `/downloads/cubetwin-lab-01-orientation-energy.zip`. Local package only; not released.
+`/Users/ananth/Developer/CubeSatDigitalTwin/dist/labs/cubetwin-lab-01-orientation-energy.zip` (6,160,463 bytes, 155 files, SHA-256 `9ff6c3c4d9ec7e727a22fbac49acd21b783cb5d0705247596bc93ad53b8cff54`, built 5 Dec 2026 from commit `61312bd`; see 17-DOWNLOAD-PACKAGE-VERIFICATION), also served by the standalone app at `/downloads/cubetwin-lab-01-orientation-energy.zip`. Local package only; not released.
 
 ## 19. Existing functionality preservation
 

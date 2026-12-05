@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-05",
+ "builtFrom": "61312bd (MANIFEST says dirty: the only change is an untracked .claude/launch.json, which is not packaged)",
+ "zip": "dist/labs/cubetwin-lab-01-orientation-energy.zip",
+ "zipSha256": "9ff6c3c4d9ec7e727a22fbac49acd21b783cb5d0705247596bc93ad53b8cff54",
+ "zipBytes": 6160463,
+ "files": 155,
+ "determinism": "two consecutive builds gave identical SHA-256; assets/downloads copy and .sha256 match",
+ "landingExcluded": "no landing files; no repository URL, researcher image or /landing/ reference in the packaged web build",
+ "newSince4Dec": "web/images/docs/* and web/images/seo/* (images added with the docs and SEO pages in 61312bd)",
+ "cleanEnvironment": {
+  "python": "fresh venv, system python3, pip install --require-hashes -r python/requirements.txt",
+  "pytest": "89 passed (python -I -B -m pytest)",
+  "notebook": "jupyter-execute: exit 0; results/orbit_average_vs_beta.png, soc_fifty_orbits.csv, soc_fifty_orbits.png"
+ },
+ "offlineWeb": "6 routes rendered with every non-localhost request blocked; 0 blocked requests; 0 console errors (package-offline-check-61312bd.json)"
+}

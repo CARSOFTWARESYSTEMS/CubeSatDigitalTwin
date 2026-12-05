@@ -86,7 +86,7 @@ Semiconductor internals at L4 (die cross-sections) are conceptual drawings with 
 ### 4.4 Battery cell, pack and BMS (H2)
 
 - **Cell ECM (Thevenin, one RC):** dSOC/dt = −I/(3600 Q); dv₁/dt = −v₁/(R₁C₁) + I/C₁; V = OCV(SOC, T) − I R₀ − v₁; heat q = I² R₀ + v₁²/R₁ (entropic term optional, only with a cited coefficient). Integrated exactly for constant current over a step.
-- **OCV–SOC:** a published representative curve with its source; if none can be licensed, a labelled parametric curve ("representative Li-ion shape, not a specific cell"). The choice is an H2 entry task.
+- **OCV–SOC:** decision HD11. Recommended: the LG M50 electrode open-circuit potentials from PyBaMM's `Chen2020` parameter set (BSD-3-Clause) [PYBAMM], combined over the cell's stoichiometry window into a full-cell OCV and cited to [CHEN2020] (GITT-measured, NMC811/graphite–SiOx 21700), labelled as a representative shape for the generic 18650. Alternative: a labelled parametric curve ("representative Li-ion shape, not a specific cell").
 - **Parameters:** Q (2.8 Ah rated, HD3), R₀, R₁, C₁ as assumptions with stated ranges; optionally fitted to a cited dataset; PyBaMM's Thevenin model [PYBAMM] used locally as a cross-check of the implementation, not as a data source.
 - **Pack:** 2S cells with capacity and resistance spread (seeded, deterministic), passive balancing, current limits.
 - **BMS state machine:** idle, charging (CC/CV), discharging, balancing, faults (OV, UV, OC, OT, UT-charge), latched/recover; thresholds are parameters with provenance; protection FET states drive the circuit.

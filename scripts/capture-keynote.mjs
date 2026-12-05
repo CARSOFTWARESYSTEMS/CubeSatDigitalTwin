@@ -1,6 +1,6 @@
 // Visual QA for the Keynote (chapters and sub-slides): a screenshot of every sub-slide at
 // desktop, tablet and phone sizes, an automated layout audit, console errors, and one
-// contact sheet per chapter and size. Usage:
+// contact sheet (JPEG) per chapter and size. Usage:
 //   node scripts/capture-keynote.mjs [baseUrl] [--out=dir] [--sheets=dir] [--chapters=1,2] [--sizes=desktop,phone]
 // Expects the app running (npm run dev, or npm run preview). Full captures go to --out
 // (default artifacts/keynote, not committed); contact sheets and report.json go to --sheets
@@ -108,7 +108,7 @@ for (const [key, list] of Object.entries(shots)) {
   await sp.setContent(`<body style="margin:0;padding:12px;background:#111;font:12px system-ui;color:#aaa;display:flex;flex-wrap:wrap;gap:12px;width:1576px">${tiles}</body><style>figure{margin:0}img{display:block;border:1px solid #333}figcaption{padding:4px 0}</style>`);
   const h = await sp.evaluate(() => document.body.scrollHeight);
   await sp.setViewportSize({ width: 1600, height: h });
-  await sp.screenshot({ path: `${sheets}/${sizeName}-chapter-${c.padStart(2, "0")}.png` });
+  await sp.screenshot({ path: `${sheets}/${sizeName}-chapter-${c.padStart(2, "0")}.jpg`, type: "jpeg", quality: 80 });
 }
 await browser.close();
 writeFileSync(`${sheets}/report.json`, JSON.stringify(report.map((r) => ({ ...r, file: r.file?.replace(/^.*\//, "") })), null, 1));

@@ -54,7 +54,7 @@ export const ROUTES: readonly RouteMeta[] = [
   {
     path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", updated: D,
     title: "Digital Twin Keynote: Orbit, Eclipse & Energy | CubeTwin",
-    description: "Can we understand a spacecraft without touching it? A 10-slide interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",
+    description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",
   },
   {
     path: "/lesson/orientation-energy-autonomy", kind: "learning", render: "client", label: "Lesson: orientation and energy", image: "faceNormals", updated: D,

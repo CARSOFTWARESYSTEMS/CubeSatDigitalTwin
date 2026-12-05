@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T17:36:00.528Z",
+ "run": "2026-12-05T12:24:45.908Z",
  "base": "http://localhost:4173",
  "site": "standalone",
  "browser": "Playwright Chromium 151.0.7922.34",
@@ -79,22 +79,22 @@
    ]
   },
   {
-   "name": "keynote: deep links #n and #n.b open the slide and build",
+   "name": "keynote: deep links #n and #n.s open the chapter and sub-slide",
    "pass": true,
    "out": [
     {
      "h": "#3",
-     "label": "Slide 3 of 10: Physics. Mathematics. Data.",
+     "label": "Chapter 3 of 10: Physics. Mathematics. Data. Part 1 of 9.",
      "ok": true
     },
     {
      "h": "#8.3",
-     "label": "Slide 8 of 10: Will it survive the next eclipse — and the next fifty?",
+     "label": "Chapter 8 of 10: Will it survive the next eclipse — and the next fifty? Part 3 of 12.",
      "ok": true
     },
     {
      "h": "#10.4",
-     "label": "Slide 10 of 10: Build. Experiment. Reproduce.",
+     "label": "Chapter 10 of 10: Build. Experiment. Reproduce. Part 4 of 5.",
      "ok": true
     }
    ]
@@ -114,24 +114,24 @@
    "helpClosed": true
   },
   {
-   "name": "keynote: captions toggle with C and show the build text",
+   "name": "keynote: captions toggle with C and show the sub-slide text",
    "pass": true,
    "on": true,
-   "text": "500 km up, the spacecraft completes an orbit every 94.6 minutes at 7.61 km/s.",
+   "text": "Can we understand a spacecraft without touching it?",
    "off": true
   },
   {
    "name": "keynote: narration speaks the caption through browser speech synthesis (stubbed)",
    "pass": true,
    "spoken": [
-    "500 km up, the spacecraft completes an orbit every 94.6 minutes at 7.61 km/s."
+    "Can we understand a spacecraft without touching it?"
    ],
-   "caption": "500 km up, the spacecraft completes an orbit every 94.6 minutes at 7.61 km/s."
+   "caption": "Can we understand a spacecraft without touching it?"
   },
   {
-   "name": "keynote: autoplay (K) advances to the next build",
+   "name": "keynote: autoplay (K) advances to the next sub-slide",
    "pass": true,
-   "advancedAfterMs": 5890,
+   "advancedAfterMs": 4815,
    "hash": "#1.2"
   },
   {
@@ -139,7 +139,7 @@
    "pass": true,
    "before": "Pause",
    "after": "Resume",
-   "hashAfter8s": "#3"
+   "hashAfter8s": "#3.3"
   },
   {
    "name": "keynote: F enters and leaves full screen",
@@ -152,9 +152,9 @@
    "pass": true,
    "href": "/downloads/cubetwin-lab-01-orientation-energy.zip",
    "status": 200,
-   "bytes": 5071956,
-   "sha256": "1a7d37cb66f1fee9f6aa7745059d68c9b099d6465da55028de0ca470c285a4b0",
-   "expected": "1a7d37cb66f1fee9f6aa7745059d68c9b099d6465da55028de0ca470c285a4b0"
+   "bytes": 6168397,
+   "sha256": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672",
+   "expected": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672"
   },
   {
    "name": "keynote: GitHub links in the UI",
@@ -225,7 +225,7 @@
    "name": "flagship: 14-day run with a four-scenario comparison completes",
    "pass": true,
    "rows": 4,
-   "ms": 1949
+   "ms": 3209
   },
   {
    "name": "flagship: 3D orbit view, per-face table and full-screen control are present",

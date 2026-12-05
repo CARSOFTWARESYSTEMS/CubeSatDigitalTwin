@@ -309,12 +309,16 @@ function SceneWords({ ch, scene, reveal, facts, links }: { ch: Chapter; scene: S
         <>{title}
           <div className={`ctk-w ctk-w-hero n${scene.values.length}`}>
             <div className="ctk-hero-values">
-              {scene.values.map((v, i) => (
-                <div key={i} className="ctk-hero-v" title="Computed by the CubeTwin engine">
-                  {v.label && <span className="ctk-hero-label">{v.label}</span>}
-                  <span className="ctk-hero-num"><span className="ctk-hero-digits">{v.value(f)}</span>{v.unit && <span className="ctk-hero-unit"> {v.unit}</span>}</span>
-                </div>
-              ))}
+              {scene.values.map((v, i) => {
+                const value = v.value(f);
+                // Long values (e.g. 9.5 × 10⁻¹²) step down a size so they fit a phone screen.
+                return (
+                  <div key={i} className={`ctk-hero-v${value.length > 7 ? " long" : ""}`} title="Computed by the CubeTwin engine">
+                    {v.label && <span className="ctk-hero-label">{v.label}</span>}
+                    <span className="ctk-hero-num"><span className="ctk-hero-digits">{value}</span>{v.unit && <span className="ctk-hero-unit"> {v.unit}</span>}</span>
+                  </div>
+                );
+              })}
             </div>
             <p className="ctk-hero-line">{words(scene.line, f)}</p>
           </div>

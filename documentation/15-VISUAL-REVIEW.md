@@ -1,6 +1,8 @@
 # 15 · Visual review report (R1)
 
-4 December 2026. Every screenshot below was taken from the running application, not drawn from source code. Browser: Playwright Chromium (headless, Apple M1 GPU through ANGLE/Metal) unless stated. Device scale factor 1.
+4 December 2026. Every screenshot below was taken from the running application, not drawn from source code.
+
+> **Update, 5 December 2026:** the Keynote was redesigned as ten chapters of sub-slides (see [KEYNOTE-REDESIGN.md](KEYNOTE-REDESIGN.md)). `evidence/keynote/` now holds per-chapter contact sheets of the new design at three sizes. The 73 captures of the ten-slide Keynote described below remain in git history at commit `61312bd`. Browser: Playwright Chromium (headless, Apple M1 GPU through ANGLE/Metal) unless stated. Device scale factor 1.
 
 ## 1. What was captured
 

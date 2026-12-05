@@ -1,526 +1,2261 @@
 [
  {
   "size": "desktop-1440",
-  "slide": 1,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s01-b1.png",
-  "issues": []
+  "chapter": 1,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c01-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 1,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s01-b2.png",
-  "issues": []
+  "chapter": 1,
+  "step": 2,
+  "scene": "orbit",
+  "file": "desktop-1440-c01-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 1,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s01-b3.png",
-  "issues": []
+  "chapter": 1,
+  "step": 3,
+  "scene": "period",
+  "file": "desktop-1440-c01-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 1,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s01-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 4,
+  "scene": "craft",
+  "file": "desktop-1440-c01-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b1.png",
-  "issues": []
+  "chapter": 1,
+  "step": 5,
+  "scene": "sources",
+  "file": "desktop-1440-c01-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b2.png",
-  "issues": []
+  "chapter": 1,
+  "step": 6,
+  "scene": "sources",
+  "file": "desktop-1440-c01-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b3.png",
-  "issues": []
+  "chapter": 1,
+  "step": 7,
+  "scene": "sources",
+  "file": "desktop-1440-c01-s07.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 8,
+  "scene": "twin",
+  "file": "desktop-1440-c01-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 86.4
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 5,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b5.png",
-  "issues": []
+  "chapter": 2,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c02-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 2,
-  "build": 6,
-  "file": "documentation/evidence/keynote/desktop-1440-s02-b6.png",
-  "issues": []
+  "chapter": 2,
+  "step": 2,
+  "scene": "model",
+  "file": "desktop-1440-c02-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 3,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s03-b1.png",
-  "issues": []
+  "chapter": 2,
+  "step": 3,
+  "scene": "simulator",
+  "file": "desktop-1440-c02-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 3,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s03-b2.png",
-  "issues": []
+  "chapter": 2,
+  "step": 4,
+  "scene": "emulator",
+  "file": "desktop-1440-c02-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 3,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s03-b3.png",
-  "issues": []
+  "chapter": 2,
+  "step": 5,
+  "scene": "shadow",
+  "file": "desktop-1440-c02-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 3,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s03-b4.png",
-  "issues": []
+  "chapter": 2,
+  "step": 6,
+  "scene": "twin",
+  "file": "desktop-1440-c02-s06.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 3,
-  "build": 5,
-  "file": "documentation/evidence/keynote/desktop-1440-s03-b5.png",
-  "issues": []
+  "chapter": 2,
+  "step": 7,
+  "scene": "today",
+  "file": "desktop-1440-c02-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 86.4
  },
  {
   "size": "desktop-1440",
-  "slide": 4,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s04-b1.png",
-  "issues": []
+  "chapter": 2,
+  "step": 8,
+  "scene": "needs",
+  "file": "desktop-1440-c02-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 4,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s04-b2.png",
-  "issues": []
+  "chapter": 2,
+  "step": 9,
+  "scene": "needs",
+  "file": "desktop-1440-c02-s09.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 4,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s04-b3.png",
-  "issues": []
+  "chapter": 2,
+  "step": 10,
+  "scene": "needs",
+  "file": "desktop-1440-c02-s10.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 4,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s04-b4.png",
-  "issues": []
+  "chapter": 3,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c03-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 5,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s05-b1.png",
-  "issues": []
+  "chapter": 3,
+  "step": 2,
+  "scene": "sunlight",
+  "file": "desktop-1440-c03-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 5,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s05-b2.png",
-  "issues": []
+  "chapter": 3,
+  "step": 3,
+  "scene": "angle",
+  "file": "desktop-1440-c03-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 5,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s05-b3.png",
-  "issues": []
+  "chapter": 3,
+  "step": 4,
+  "scene": "equation",
+  "file": "desktop-1440-c03-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 5,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s05-b4.png",
-  "issues": []
+  "chapter": 3,
+  "step": 5,
+  "scene": "prediction",
+  "file": "desktop-1440-c03-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 6,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s06-b1.png",
-  "issues": []
+  "chapter": 3,
+  "step": 6,
+  "scene": "measured",
+  "file": "desktop-1440-c03-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 6,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s06-b2.png",
-  "issues": []
+  "chapter": 3,
+  "step": 7,
+  "scene": "learn",
+  "file": "desktop-1440-c03-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 6,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s06-b3.png",
-  "issues": []
+  "chapter": 3,
+  "step": 8,
+  "scene": "learn",
+  "file": "desktop-1440-c03-s08.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 6,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s06-b4.png",
-  "issues": []
+  "chapter": 3,
+  "step": 9,
+  "scene": "learn",
+  "file": "desktop-1440-c03-s09.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 56.16
  },
  {
   "size": "desktop-1440",
-  "slide": 7,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s07-b1.png",
-  "issues": []
+  "chapter": 4,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c04-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 7,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s07-b2.png",
-  "issues": []
+  "chapter": 4,
+  "step": 2,
+  "scene": "size",
+  "file": "desktop-1440-c04-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 7,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s07-b3.png",
-  "issues": []
+  "chapter": 4,
+  "step": 3,
+  "scene": "parts",
+  "file": "desktop-1440-c04-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 7,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s07-b4.png",
-  "issues": []
+  "chapter": 4,
+  "step": 4,
+  "scene": "power",
+  "file": "desktop-1440-c04-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 8,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s08-b1.png",
-  "issues": []
+  "chapter": 4,
+  "step": 5,
+  "scene": "select",
+  "file": "desktop-1440-c04-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 8,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s08-b2.png",
-  "issues": []
+  "chapter": 5,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c05-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 8,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s08-b3.png",
-  "issues": []
+  "chapter": 5,
+  "step": 2,
+  "scene": "concept",
+  "file": "desktop-1440-c05-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 8,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s08-b4.png",
-  "issues": []
+  "chapter": 5,
+  "step": 3,
+  "scene": "hardware",
+  "file": "desktop-1440-c05-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 9,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s09-b1.png",
-  "issues": []
+  "chapter": 5,
+  "step": 4,
+  "scene": "software",
+  "file": "desktop-1440-c05-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 9,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s09-b2.png",
-  "issues": []
+  "chapter": 5,
+  "step": 5,
+  "scene": "integration",
+  "file": "desktop-1440-c05-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 9,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s09-b3.png",
-  "issues": []
+  "chapter": 6,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c06-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
  },
  {
   "size": "desktop-1440",
-  "slide": 9,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s09-b4.png",
-  "issues": []
+  "chapter": 6,
+  "step": 2,
+  "scene": "orbit",
+  "file": "desktop-1440-c06-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 10,
-  "build": 1,
-  "file": "documentation/evidence/keynote/desktop-1440-s10-b1.png",
-  "issues": []
+  "chapter": 6,
+  "step": 3,
+  "scene": "power",
+  "file": "desktop-1440-c06-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 10,
-  "build": 2,
-  "file": "documentation/evidence/keynote/desktop-1440-s10-b2.png",
-  "issues": []
+  "chapter": 6,
+  "step": 4,
+  "scene": "balance",
+  "file": "desktop-1440-c06-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
  },
  {
   "size": "desktop-1440",
-  "slide": 10,
-  "build": 3,
-  "file": "documentation/evidence/keynote/desktop-1440-s10-b3.png",
-  "issues": []
+  "chapter": 6,
+  "step": 5,
+  "scene": "residual",
+  "file": "desktop-1440-c06-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
  },
  {
   "size": "desktop-1440",
-  "slide": 10,
-  "build": 4,
-  "file": "documentation/evidence/keynote/desktop-1440-s10-b4.png",
-  "issues": []
+  "chapter": 6,
+  "step": 6,
+  "scene": "thermal",
+  "file": "desktop-1440-c06-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 6,
+  "step": 7,
+  "scene": "select",
+  "file": "desktop-1440-c06-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c07-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 2,
+  "scene": "pipeline",
+  "file": "desktop-1440-c07-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 3,
+  "scene": "model",
+  "file": "desktop-1440-c07-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 4,
+  "scene": "noisy",
+  "file": "desktop-1440-c07-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 5,
+  "scene": "kalman",
+  "file": "desktop-1440-c07-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 6,
+  "scene": "uncertainty",
+  "file": "desktop-1440-c07-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 7,
+  "step": 7,
+  "scene": "honest",
+  "file": "desktop-1440-c07-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 86.4
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c08-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 2,
+  "scene": "shadow",
+  "file": "desktop-1440-c08-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 3,
+  "scene": "cost",
+  "file": "desktop-1440-c08-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 4,
+  "scene": "orbit1",
+  "file": "desktop-1440-c08-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 5,
+  "scene": "pointing",
+  "file": "desktop-1440-c08-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 6,
+  "scene": "attitudes",
+  "file": "desktop-1440-c08-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 7,
+  "scene": "fifty",
+  "file": "desktop-1440-c08-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 8,
+  "scene": "degraded",
+  "file": "desktop-1440-c08-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 9,
+  "scene": "try",
+  "file": "desktop-1440-c08-s09.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 10,
+  "scene": "lessons",
+  "file": "desktop-1440-c08-s10.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 11,
+  "scene": "lessons",
+  "file": "desktop-1440-c08-s11.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 8,
+  "step": 12,
+  "scene": "lessons",
+  "file": "desktop-1440-c08-s12.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c09-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 2,
+  "scene": "verification",
+  "file": "desktop-1440-c09-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 3,
+  "scene": "checks",
+  "file": "desktop-1440-c09-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 4,
+  "scene": "validation",
+  "file": "desktop-1440-c09-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43.2
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 5,
+  "scene": "residuals",
+  "file": "desktop-1440-c09-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 6,
+  "scene": "maturity",
+  "file": "desktop-1440-c09-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.64
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 9,
+  "step": 7,
+  "scene": "evidence",
+  "file": "desktop-1440-c09-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 86.4
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 10,
+  "step": 1,
+  "scene": "opener",
+  "file": "desktop-1440-c10-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 109.44
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 10,
+  "step": 2,
+  "scene": "offer",
+  "file": "desktop-1440-c10-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 10,
+  "step": 3,
+  "scene": "offer",
+  "file": "desktop-1440-c10-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 10,
+  "step": 4,
+  "scene": "offer",
+  "file": "desktop-1440-c10-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 56.16
+ },
+ {
+  "size": "desktop-1440",
+  "chapter": 10,
+  "step": 5,
+  "scene": "close",
+  "file": "desktop-1440-c10-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 86.4
  },
  {
   "size": "desktop-1440",
   "consoleErrors": []
  },
  {
-  "size": "laptop-1280",
-  "slide": 1,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s01-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c01-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
  },
  {
-  "size": "laptop-1280",
-  "slide": 2,
-  "build": 6,
-  "file": "documentation/evidence/keynote/laptop-1280-s02-b6.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 2,
+  "scene": "orbit",
+  "file": "tablet-820-c01-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
  },
  {
-  "size": "laptop-1280",
-  "slide": 3,
-  "build": 5,
-  "file": "documentation/evidence/keynote/laptop-1280-s03-b5.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 3,
+  "scene": "period",
+  "file": "tablet-820-c01-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
  },
  {
-  "size": "laptop-1280",
-  "slide": 4,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s04-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 4,
+  "scene": "craft",
+  "file": "tablet-820-c01-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
  },
  {
-  "size": "laptop-1280",
-  "slide": 5,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s05-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 5,
+  "scene": "sources",
+  "file": "tablet-820-c01-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 43
  },
  {
-  "size": "laptop-1280",
-  "slide": 6,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s06-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 6,
+  "scene": "sources",
+  "file": "tablet-820-c01-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43
  },
  {
-  "size": "laptop-1280",
-  "slide": 7,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s07-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 7,
+  "scene": "sources",
+  "file": "tablet-820-c01-s07.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43
  },
  {
-  "size": "laptop-1280",
-  "slide": 8,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s08-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 1,
+  "step": 8,
+  "scene": "twin",
+  "file": "tablet-820-c01-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 60
  },
  {
-  "size": "laptop-1280",
-  "slide": 9,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s09-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c02-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
  },
  {
-  "size": "laptop-1280",
-  "slide": 10,
-  "build": 4,
-  "file": "documentation/evidence/keynote/laptop-1280-s10-b4.png",
-  "issues": []
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 2,
+  "scene": "model",
+  "file": "tablet-820-c02-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
  },
  {
-  "size": "laptop-1280",
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 3,
+  "scene": "simulator",
+  "file": "tablet-820-c02-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 4,
+  "scene": "emulator",
+  "file": "tablet-820-c02-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 5,
+  "scene": "shadow",
+  "file": "tablet-820-c02-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 6,
+  "scene": "twin",
+  "file": "tablet-820-c02-s06.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 7,
+  "scene": "today",
+  "file": "tablet-820-c02-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 60
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 8,
+  "scene": "needs",
+  "file": "tablet-820-c02-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 9,
+  "scene": "needs",
+  "file": "tablet-820-c02-s09.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 2,
+  "step": 10,
+  "scene": "needs",
+  "file": "tablet-820-c02-s10.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c03-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 2,
+  "scene": "sunlight",
+  "file": "tablet-820-c03-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 3,
+  "scene": "angle",
+  "file": "tablet-820-c03-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 4,
+  "scene": "equation",
+  "file": "tablet-820-c03-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 5,
+  "scene": "prediction",
+  "file": "tablet-820-c03-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 6,
+  "scene": "measured",
+  "file": "tablet-820-c03-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 7,
+  "scene": "learn",
+  "file": "tablet-820-c03-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 8,
+  "scene": "learn",
+  "file": "tablet-820-c03-s08.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 3,
+  "step": 9,
+  "scene": "learn",
+  "file": "tablet-820-c03-s09.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 4,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c04-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 4,
+  "step": 2,
+  "scene": "size",
+  "file": "tablet-820-c04-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 4,
+  "step": 3,
+  "scene": "parts",
+  "file": "tablet-820-c04-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 4,
+  "step": 4,
+  "scene": "power",
+  "file": "tablet-820-c04-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 4,
+  "step": 5,
+  "scene": "select",
+  "file": "tablet-820-c04-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 5,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c05-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 5,
+  "step": 2,
+  "scene": "concept",
+  "file": "tablet-820-c05-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 5,
+  "step": 3,
+  "scene": "hardware",
+  "file": "tablet-820-c05-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 5,
+  "step": 4,
+  "scene": "software",
+  "file": "tablet-820-c05-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 5,
+  "step": 5,
+  "scene": "integration",
+  "file": "tablet-820-c05-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c06-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 2,
+  "scene": "orbit",
+  "file": "tablet-820-c06-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 3,
+  "scene": "power",
+  "file": "tablet-820-c06-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 4,
+  "scene": "balance",
+  "file": "tablet-820-c06-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 5,
+  "scene": "residual",
+  "file": "tablet-820-c06-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 6,
+  "scene": "thermal",
+  "file": "tablet-820-c06-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 6,
+  "step": 7,
+  "scene": "select",
+  "file": "tablet-820-c06-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c07-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 2,
+  "scene": "pipeline",
+  "file": "tablet-820-c07-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 3,
+  "scene": "model",
+  "file": "tablet-820-c07-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 4,
+  "scene": "noisy",
+  "file": "tablet-820-c07-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 5,
+  "scene": "kalman",
+  "file": "tablet-820-c07-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 6,
+  "scene": "uncertainty",
+  "file": "tablet-820-c07-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 7,
+  "step": 7,
+  "scene": "honest",
+  "file": "tablet-820-c07-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 60
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c08-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 2,
+  "scene": "shadow",
+  "file": "tablet-820-c08-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 3,
+  "scene": "cost",
+  "file": "tablet-820-c08-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 4,
+  "scene": "orbit1",
+  "file": "tablet-820-c08-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 5,
+  "scene": "pointing",
+  "file": "tablet-820-c08-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 6,
+  "scene": "attitudes",
+  "file": "tablet-820-c08-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 7,
+  "scene": "fifty",
+  "file": "tablet-820-c08-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 8,
+  "scene": "degraded",
+  "file": "tablet-820-c08-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 9,
+  "scene": "try",
+  "file": "tablet-820-c08-s09.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 10,
+  "scene": "lessons",
+  "file": "tablet-820-c08-s10.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 11,
+  "scene": "lessons",
+  "file": "tablet-820-c08-s11.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 8,
+  "step": 12,
+  "scene": "lessons",
+  "file": "tablet-820-c08-s12.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c09-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 2,
+  "scene": "verification",
+  "file": "tablet-820-c09-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 3,
+  "scene": "checks",
+  "file": "tablet-820-c09-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 4,
+  "scene": "validation",
+  "file": "tablet-820-c09-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 5,
+  "scene": "residuals",
+  "file": "tablet-820-c09-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 6,
+  "scene": "maturity",
+  "file": "tablet-820-c09-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 34
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 9,
+  "step": 7,
+  "scene": "evidence",
+  "file": "tablet-820-c09-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 60
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 10,
+  "step": 1,
+  "scene": "opener",
+  "file": "tablet-820-c10-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 62.32
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 10,
+  "step": 2,
+  "scene": "offer",
+  "file": "tablet-820-c10-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 10,
+  "step": 3,
+  "scene": "offer",
+  "file": "tablet-820-c10-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 10,
+  "step": 4,
+  "scene": "offer",
+  "file": "tablet-820-c10-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 43
+ },
+ {
+  "size": "tablet-820",
+  "chapter": 10,
+  "step": 5,
+  "scene": "close",
+  "file": "tablet-820-c10-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 60
+ },
+ {
+  "size": "tablet-820",
   "consoleErrors": []
  },
  {
-  "size": "tablet-768",
-  "slide": 1,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s01-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 2,
-  "build": 6,
-  "file": "documentation/evidence/keynote/tablet-768-s02-b6.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 3,
-  "build": 5,
-  "file": "documentation/evidence/keynote/tablet-768-s03-b5.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 4,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s04-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 5,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s05-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 6,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s06-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 7,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s07-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 8,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s08-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 9,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s09-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "slide": 10,
-  "build": 4,
-  "file": "documentation/evidence/keynote/tablet-768-s10-b4.png",
-  "issues": []
- },
- {
-  "size": "tablet-768",
-  "consoleErrors": []
+  "size": "phone-390",
+  "chapter": 1,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c01-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
  },
  {
   "size": "phone-390",
-  "slide": 1,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s01-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 2,
+  "scene": "orbit",
+  "file": "phone-390-c01-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
  },
  {
   "size": "phone-390",
-  "slide": 2,
-  "build": 6,
-  "file": "documentation/evidence/keynote/phone-390-s02-b6.png",
-  "issues": []
+  "chapter": 1,
+  "step": 3,
+  "scene": "period",
+  "file": "phone-390-c01-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
  },
  {
   "size": "phone-390",
-  "slide": 3,
-  "build": 5,
-  "file": "documentation/evidence/keynote/phone-390-s03-b5.png",
-  "issues": []
+  "chapter": 1,
+  "step": 4,
+  "scene": "craft",
+  "file": "phone-390-c01-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
  },
  {
   "size": "phone-390",
-  "slide": 4,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s04-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 5,
+  "scene": "sources",
+  "file": "phone-390-c01-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 32
  },
  {
   "size": "phone-390",
-  "slide": 5,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s05-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 6,
+  "scene": "sources",
+  "file": "phone-390-c01-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 32
  },
  {
   "size": "phone-390",
-  "slide": 6,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s06-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 7,
+  "scene": "sources",
+  "file": "phone-390-c01-s07.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 32
  },
  {
   "size": "phone-390",
-  "slide": 7,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s07-b4.png",
-  "issues": []
+  "chapter": 1,
+  "step": 8,
+  "scene": "twin",
+  "file": "phone-390-c01-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 40
  },
  {
   "size": "phone-390",
-  "slide": 8,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s08-b4.png",
-  "issues": []
+  "chapter": 2,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c02-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
  },
  {
   "size": "phone-390",
-  "slide": 9,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s09-b4.png",
-  "issues": []
+  "chapter": 2,
+  "step": 2,
+  "scene": "model",
+  "file": "phone-390-c02-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
  },
  {
   "size": "phone-390",
-  "slide": 10,
-  "build": 4,
-  "file": "documentation/evidence/keynote/phone-390-s10-b4.png",
-  "issues": []
+  "chapter": 2,
+  "step": 3,
+  "scene": "simulator",
+  "file": "phone-390-c02-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 4,
+  "scene": "emulator",
+  "file": "phone-390-c02-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 5,
+  "scene": "shadow",
+  "file": "phone-390-c02-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 6,
+  "scene": "twin",
+  "file": "phone-390-c02-s06.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 7,
+  "scene": "today",
+  "file": "phone-390-c02-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 40
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 8,
+  "scene": "needs",
+  "file": "phone-390-c02-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 9,
+  "scene": "needs",
+  "file": "phone-390-c02-s09.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 2,
+  "step": 10,
+  "scene": "needs",
+  "file": "phone-390-c02-s10.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c03-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 2,
+  "scene": "sunlight",
+  "file": "phone-390-c03-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 3,
+  "scene": "angle",
+  "file": "phone-390-c03-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 4,
+  "scene": "equation",
+  "file": "phone-390-c03-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 5,
+  "scene": "prediction",
+  "file": "phone-390-c03-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 6,
+  "scene": "measured",
+  "file": "phone-390-c03-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 7,
+  "scene": "learn",
+  "file": "phone-390-c03-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 8,
+  "scene": "learn",
+  "file": "phone-390-c03-s08.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 3,
+  "step": 9,
+  "scene": "learn",
+  "file": "phone-390-c03-s09.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 4,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c04-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 4,
+  "step": 2,
+  "scene": "size",
+  "file": "phone-390-c04-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 4,
+  "step": 3,
+  "scene": "parts",
+  "file": "phone-390-c04-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 4,
+  "step": 4,
+  "scene": "power",
+  "file": "phone-390-c04-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 4,
+  "step": 5,
+  "scene": "select",
+  "file": "phone-390-c04-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 5,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c05-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 5,
+  "step": 2,
+  "scene": "concept",
+  "file": "phone-390-c05-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 5,
+  "step": 3,
+  "scene": "hardware",
+  "file": "phone-390-c05-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 5,
+  "step": 4,
+  "scene": "software",
+  "file": "phone-390-c05-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 5,
+  "step": 5,
+  "scene": "integration",
+  "file": "phone-390-c05-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c06-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 2,
+  "scene": "orbit",
+  "file": "phone-390-c06-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 3,
+  "scene": "power",
+  "file": "phone-390-c06-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 4,
+  "scene": "balance",
+  "file": "phone-390-c06-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 5,
+  "scene": "residual",
+  "file": "phone-390-c06-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 6,
+  "scene": "thermal",
+  "file": "phone-390-c06-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 6,
+  "step": 7,
+  "scene": "select",
+  "file": "phone-390-c06-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c07-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 2,
+  "scene": "pipeline",
+  "file": "phone-390-c07-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 3,
+  "scene": "model",
+  "file": "phone-390-c07-s03.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 4,
+  "scene": "noisy",
+  "file": "phone-390-c07-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 5,
+  "scene": "kalman",
+  "file": "phone-390-c07-s05.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 6,
+  "scene": "uncertainty",
+  "file": "phone-390-c07-s06.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 7,
+  "step": 7,
+  "scene": "honest",
+  "file": "phone-390-c07-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 40
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c08-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 2,
+  "scene": "shadow",
+  "file": "phone-390-c08-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 3,
+  "scene": "cost",
+  "file": "phone-390-c08-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 4,
+  "scene": "orbit1",
+  "file": "phone-390-c08-s04.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 5,
+  "scene": "pointing",
+  "file": "phone-390-c08-s05.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 6,
+  "scene": "attitudes",
+  "file": "phone-390-c08-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 7,
+  "scene": "fifty",
+  "file": "phone-390-c08-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 8,
+  "scene": "degraded",
+  "file": "phone-390-c08-s08.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 9,
+  "scene": "try",
+  "file": "phone-390-c08-s09.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 10,
+  "scene": "lessons",
+  "file": "phone-390-c08-s10.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 11,
+  "scene": "lessons",
+  "file": "phone-390-c08-s11.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 8,
+  "step": 12,
+  "scene": "lessons",
+  "file": "phone-390-c08-s12.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c09-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 2,
+  "scene": "verification",
+  "file": "phone-390-c09-s02.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 3,
+  "scene": "checks",
+  "file": "phone-390-c09-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 4,
+  "scene": "validation",
+  "file": "phone-390-c09-s04.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 5,
+  "scene": "residuals",
+  "file": "phone-390-c09-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 6,
+  "scene": "maturity",
+  "file": "phone-390-c09-s06.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 27
+ },
+ {
+  "size": "phone-390",
+  "chapter": 9,
+  "step": 7,
+  "scene": "evidence",
+  "file": "phone-390-c09-s07.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 40
+ },
+ {
+  "size": "phone-390",
+  "chapter": 10,
+  "step": 1,
+  "scene": "opener",
+  "file": "phone-390-c10-s01.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 44.85
+ },
+ {
+  "size": "phone-390",
+  "chapter": 10,
+  "step": 2,
+  "scene": "offer",
+  "file": "phone-390-c10-s02.jpg",
+  "issues": [],
+  "items": 1,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 10,
+  "step": 3,
+  "scene": "offer",
+  "file": "phone-390-c10-s03.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 10,
+  "step": 4,
+  "scene": "offer",
+  "file": "phone-390-c10-s04.jpg",
+  "issues": [],
+  "items": 3,
+  "minFont": 32
+ },
+ {
+  "size": "phone-390",
+  "chapter": 10,
+  "step": 5,
+  "scene": "close",
+  "file": "phone-390-c10-s05.jpg",
+  "issues": [],
+  "items": 2,
+  "minFont": 40
  },
  {
   "size": "phone-390",

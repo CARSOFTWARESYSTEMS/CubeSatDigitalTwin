@@ -17,7 +17,7 @@ export const FEATURES: readonly string[] = [
   "Orbit view with sunlight and eclipse computed by a cylindrical-shadow model",
   "Reference scenarios and five attitude modes: sun-face, sun-edge, nadir, inertial, tumbling",
   "Eclipse-survival experiment from one orbit to 14 days with CSV and JSON export",
-  "Ten-slide interactive Keynote with values computed live by the engine",
+  "Ten-chapter interactive Keynote with values computed live by the engine",
   "Lesson: why spacecraft orientation determines energy autonomy",
   "Numerically verified L1 models with credibility cards (verification G2; not physically validated)",
 ];

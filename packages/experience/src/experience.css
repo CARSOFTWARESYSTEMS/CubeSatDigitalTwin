@@ -429,6 +429,7 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 .ctk-hero-values { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: clamp(28px, 7vw, 150px); }
 .ctk-hero-num { display: block; font-size: clamp(80px, 15vw, 232px); line-height: 0.95; letter-spacing: -0.055em; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ctk-w-hero.n2 .ctk-hero-num { font-size: clamp(60px, 10vw, 172px); }
+.ctk-hero-v.long .ctk-hero-num { font-size: clamp(56px, 11vw, 190px); }
 .ctk-hero-digits { background: linear-gradient(180deg, #ffffff 35%, #bdf4fc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ctk-hero-unit { font-size: 0.26em; letter-spacing: -0.015em; font-weight: 560; color: var(--ctk-cyan-2); margin-left: 0.12em; }
 .ctk-hero-label { display: block; margin-bottom: 0.4em; font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.01em; font-weight: 500; color: var(--ink-2); }
@@ -510,6 +511,7 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
   .ctk-w-points li { font-size: 32px; }
   .ctk-hero-num { font-size: 88px; }
   .ctk-w-hero.n2 .ctk-hero-num { font-size: 62px; }
+  .ctk-hero-v.long .ctk-hero-num { font-size: min(62px, 15vw); }
   .ctk-hero-values { gap: 22px; }
   .ctk-w-statement p, .ctk-w-closing p { font-size: 40px; }
   .ctk-deck .ctk-progress { gap: 4px; }
@@ -637,3 +639,7 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
   .ctk-mstrip li.here span { font-size: 13px; }
 }
 .ctk-deck.reduced .ctk-parts-toggle, .ctk-deck.reduced .ctk-checks-btn, .ctk-deck.reduced .ctk-gnode.can rect, .ctk-deck.reduced .ctk-mstrip li.here { animation: none; }
+/* Edges of the model graph appear with their nodes (arrowheads included). */
+.ctk-deck .ctk-edge { opacity: 0; transition: opacity 0.5s; }
+.ctk-deck .ctk-edge.on { opacity: 1; }
+.ctk-deck.reduced .ctk-edge { transition: none; }

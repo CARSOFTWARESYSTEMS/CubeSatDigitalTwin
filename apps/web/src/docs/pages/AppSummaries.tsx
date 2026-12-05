@@ -50,10 +50,10 @@ export function PlatformSummary() {
 
 export function KeynoteSummary() {
   return <Summary path="/keynote" h1="Can we understand a spacecraft without touching it?"
-    intro="A ten-slide interactive keynote on orbit, sunlight, eclipse and the energy balance of a CubeSat. Every number on the slides is computed live by the CubeTwin engine."
+    intro="A ten-chapter interactive keynote on orbit, sunlight, eclipse and the energy balance of a CubeSat, told in short sub-slides with at most three points on screen. Every number is computed live by the CubeTwin engine."
     items={[
-      ...SLIDES.map((s, i) => `Slide ${i + 1}: ${s.title}`),
-      "Keyboard and touch navigation, deep links to any slide and build, captions, transcript, optional narration, Scientific Details and a presenter view",
+      ...SLIDES.map((s, i) => `Chapter ${i + 1}: ${s.title}`),
+      "Keyboard, click and touch navigation, deep links to any chapter and sub-slide, captions, transcript, optional narration, Scientific Details and a presenter view with speaker notes",
     ]}
     related={[["/docs/orbit-and-eclipse", "Orbit and eclipse"], ["/docs/solar-array", "Solar array"], ["/docs/verification-and-validation", "Verification and validation"], ["/tutorial", "Tutorial"]]} />;
 }

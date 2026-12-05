@@ -1,0 +1,136 @@
+{
+ "schema": "cubetwin.e2e-trace/1",
+ "base": "http://localhost:4173",
+ "site": "standalone",
+ "cases": [
+  {
+   "label": "initial",
+   "config": {
+    "scenario": "nominal",
+    "attitude": "sun-face",
+    "payloadDuty": 0.3,
+    "soh": 1,
+    "soc0": 0.8,
+    "capacityWh": 20,
+    "reserve": 0.4,
+    "orbits": 1,
+    "days": null,
+    "eclipseOverrideMin": null,
+    "compare": "off"
+   },
+   "dom": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.666045234662101,
+    "meanBusW": 3.840646466580723,
+    "meanServedW": 2.1500000000000004,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 20
+   },
+   "csvDataRows": 572,
+   "runMetrics": {
+    "periodS": 5676.978028525859,
+    "orbits": 1,
+    "minSoc": 0.8,
+    "maxSoc": 0.9214387425206523,
+    "finalSoc": 0.9214387425206523,
+    "firstTimeBelowReserveS": null,
+    "timeInSafeS": 0,
+    "safeEntries": 0,
+    "safeExits": 0,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "minTemperatureC": -10.707045611996932,
+    "maxTemperatureC": 6.458575636456089,
+    "heaterDuty": 0,
+    "meanBusW": 3.840646466580723,
+    "meanServedW": 2.1500000000000004,
+    "meanOrbitBalanceWh": 2.666045234662101,
+    "eclipseFraction": 0.37788143596744733
+   }
+  },
+  {
+   "label": "degraded battery, 15 orbits",
+   "config": {
+    "scenario": "degraded-battery",
+    "attitude": "nadir",
+    "payloadDuty": 0.6,
+    "soh": 0.6,
+    "soc0": 0.8,
+    "capacityWh": 20,
+    "reserve": 0.4,
+    "orbits": 15,
+    "days": null,
+    "eclipseOverrideMin": null,
+    "compare": "off"
+   },
+   "dom": {
+    "firstEclipseDodPct": 14.881448462031669,
+    "meanOrbitBalanceWh": -0.0583843674076198,
+    "meanBusW": 2.3710300600898577,
+    "meanServedW": 2.408053934695471,
+    "minSocPct": 27.42072776470853,
+    "safeEntries": 4,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 12
+   }
+  },
+  {
+   "label": "degraded battery, 15 orbits, SOH 0.5 (slider)",
+   "config": {
+    "scenario": "degraded-battery",
+    "attitude": "nadir",
+    "payloadDuty": 0.6,
+    "soh": 0.5,
+    "soc0": 0.8,
+    "capacityWh": 20,
+    "reserve": 0.4,
+    "orbits": 15,
+    "days": null,
+    "eclipseOverrideMin": null,
+    "compare": "off"
+   },
+   "dom": {
+    "firstEclipseDodPct": 17.857738154438003,
+    "meanOrbitBalanceWh": -0.045803677287435667,
+    "meanBusW": 2.2921625072266285,
+    "meanServedW": 2.321208460444347,
+    "minSocPct": 27.469188501023595,
+    "safeEntries": 3,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 10
+   }
+  },
+  {
+   "label": "14 days, four-scenario comparison (main run)",
+   "config": {
+    "scenario": "nominal",
+    "attitude": "sun-face",
+    "payloadDuty": 0.3,
+    "soh": 1,
+    "soc0": 0.8,
+    "capacityWh": 20,
+    "reserve": 0.4,
+    "orbits": 1,
+    "days": 14,
+    "eclipseOverrideMin": null,
+    "compare": "scenarios"
+   },
+   "dom": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.490868655902624,
+    "meanBusW": 3.8414244853470465,
+    "meanServedW": 2.261399331587693,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 501.5575015388488,
+    "effectiveWh": 20
+   }
+  }
+ ]
+}

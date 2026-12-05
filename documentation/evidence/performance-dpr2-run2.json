@@ -1,0 +1,21 @@
+{
+ "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE Metal)",
+ "results": [
+  {
+   "scene": "Keynote slide 1 hero, DPR 2",
+   "path": "/keynote#1",
+   "viewport": "1440x900",
+   "deviceScaleFactor": 2,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "frames": 361,
+   "seconds": 6.007099999997765,
+   "fps": 60.09555359493505,
+   "meanFrameMs": 16.64016620497996,
+   "p95FrameMs": 16.80000000000109,
+   "drawCallsPerFrame": 266,
+   "trianglesPerFrame": 139880,
+   "jsHeapMB": 124.93133544921875,
+   "effectiveDpr": 1.5
+  }
+ ]
+}

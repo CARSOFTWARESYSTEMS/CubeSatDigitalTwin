@@ -1,0 +1,15 @@
+{
+ "runtime": "CPython 3.12.12",
+ "results": [
+  {
+   "case": "nominal, 24 h",
+   "samples": 8716,
+   "medianS": 0.43040162499892176
+  },
+  {
+   "case": "nadir-science, 50 orbits",
+   "samples": 28593,
+   "medianS": 1.525151083998935
+  }
+ ]
+}

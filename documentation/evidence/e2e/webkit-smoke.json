@@ -1,0 +1,11 @@
+{
+ "engine": "Playwright WebKit 26.5 (not native Safari)",
+ "base": "http://localhost:4173",
+ "checks": {
+  "webgl": true,
+  "keynoteArrowNavigates": true,
+  "keynoteCanvas": 1,
+  "lessonCanvas": 1
+ },
+ "consoleErrors": []
+}

@@ -1,0 +1,354 @@
+{
+  "id": "eclipse",
+  "model": "environment.eclipse.cylindrical.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "Cylindrical shadow on a circular orbit: f = acos(sqrt(h^2+2Rh)/(a cos beta))/pi (spec/models/eclipse.md)",
+  "cases": [
+    {
+      "name": "critical beta at 300 km",
+      "inputs": {
+        "altitudeM": 300000.0
+      },
+      "expected": {
+        "criticalBetaDeg": 72.76108371599754
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Closed form."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=0",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 0
+      },
+      "expected": {
+        "fraction": 0.404228242866653,
+        "eclipseSecondsPerOrbit": 2195.4351876127284
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=30",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 30
+      },
+      "expected": {
+        "fraction": 0.3888268162231221,
+        "eclipseSecondsPerOrbit": 2111.7873114701447
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=45",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 45
+      },
+      "expected": {
+        "fraction": 0.3623415174377344,
+        "eclipseSecondsPerOrbit": 1967.940962448317
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=60",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 60
+      },
+      "expected": {
+        "fraction": 0.2980565877213682,
+        "eclipseSecondsPerOrbit": 1618.7981224239534
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=66",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 66
+      },
+      "expected": {
+        "fraction": 0.24016164220240846,
+        "eclipseSecondsPerOrbit": 1304.3604184281555
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=300 km beta=70",
+      "inputs": {
+        "altitudeM": 300000.0,
+        "betaDeg": 70
+      },
+      "expected": {
+        "fraction": 0.16637104977919137,
+        "eclipseSecondsPerOrbit": 903.5906405129556
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "critical beta at 500 km",
+      "inputs": {
+        "altitudeM": 500000.0
+      },
+      "expected": {
+        "criticalBetaDeg": 68.01867381444686
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Closed form."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=0",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 0
+      },
+      "expected": {
+        "fraction": 0.37788152119137147,
+        "eclipseSecondsPerOrbit": 2145.2250931893445
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=30",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 30
+      },
+      "expected": {
+        "fraction": 0.35773410563059077,
+        "eclipseSecondsPerOrbit": 2030.8486577192125
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=45",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 45
+      },
+      "expected": {
+        "fraction": 0.3224372208489933,
+        "eclipseSecondsPerOrbit": 1830.4690183386747
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=60",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 60
+      },
+      "expected": {
+        "fraction": 0.23072217360047745,
+        "eclipseSecondsPerOrbit": 1309.8047102236394
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=66",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 66
+      },
+      "expected": {
+        "fraction": 0.12797525509791494,
+        "eclipseSecondsPerOrbit": 726.5127113858549
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=500 km beta=70",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "betaDeg": 70
+      },
+      "expected": {
+        "fraction": 0.0,
+        "eclipseSecondsPerOrbit": 0.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "critical beta at 1000 km",
+      "inputs": {
+        "altitudeM": 1000000.0
+      },
+      "expected": {
+        "criticalBetaDeg": 59.821606375259265
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Closed form."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=0",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 0
+      },
+      "expected": {
+        "fraction": 0.33234225764032926,
+        "eclipseSecondsPerOrbit": 2096.122302829296
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=30",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 30
+      },
+      "expected": {
+        "fraction": 0.3028723611590352,
+        "eclipseSecondsPerOrbit": 1910.252146818732
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=45",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 45
+      },
+      "expected": {
+        "fraction": 0.24828029841674404,
+        "eclipseSecondsPerOrbit": 1565.933488445128
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=60",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 60
+      },
+      "expected": {
+        "fraction": 0.0,
+        "eclipseSecondsPerOrbit": 0.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=66",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 66
+      },
+      "expected": {
+        "fraction": 0.0,
+        "eclipseSecondsPerOrbit": 0.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    },
+    {
+      "name": "eclipse fraction h=1000 km beta=70",
+      "inputs": {
+        "altitudeM": 1000000.0,
+        "betaDeg": 70
+      },
+      "expected": {
+        "fraction": 0.0,
+        "eclipseSecondsPerOrbit": 0.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-12,
+        "eventSecondsPerOrbit": 0.004
+      },
+      "justification": "Closed form for the fraction. Located events: 1 ms bisection per transition, two transitions, plus margin -> 4 ms per orbit."
+    }
+  ]
+}

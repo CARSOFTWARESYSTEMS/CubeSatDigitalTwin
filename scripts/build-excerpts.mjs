@@ -1,0 +1,29 @@
+// Extract "#region excerpt:<name>" blocks from the TS and Python sources into
+// packages/experience/src/generated/excerpts.json, so the Keynote and lessons
+// show the REAL source (with file and line numbers) without bundler raw imports.
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { relative } from "node:path";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const files = [
+  "packages/core/src/solar.ts", "packages/core/src/eclipse.ts", "packages/core/src/orbit.ts", "packages/core/src/simulate.ts",
+  "packages/core/src/thermal.ts", "packages/core/src/spacecraft.ts", "packages/core/src/sun.ts",
+  "python/cubesat_twin/solar.py", "python/cubesat_twin/eclipse.py", "python/cubesat_twin/orbit.py", "python/cubesat_twin/simulate.py",
+  "python/cubesat_twin/thermal.py", "python/cubesat_twin/spacecraft.py", "python/cubesat_twin/sun.py",
+];
+const out = {};
+for (const f of files) {
+  const lines = readFileSync(root + f, "utf8").split("\n");
+  const lang = f.endsWith(".py") ? "py" : "ts";
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/#region excerpt:([\w-]+)/);
+    if (!m) continue;
+    const end = lines.findIndex((l, k) => k > i && l.includes(`#endregion excerpt:${m[1]}`));
+    if (end < 0) throw new Error(`Unclosed excerpt ${m[1]} in ${f}`);
+    (out[m[1]] ??= {})[lang] = { path: relative(root, root + f), firstLine: i + 2, lastLine: end, code: lines.slice(i + 1, end).join("\n") };
+  }
+}
+const sorted = Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]]));
+writeFileSync(root + "packages/experience/src/generated/excerpts.json", JSON.stringify(sorted, null, 1) + "\n");
+console.log("excerpts:", Object.keys(sorted).join(", "));

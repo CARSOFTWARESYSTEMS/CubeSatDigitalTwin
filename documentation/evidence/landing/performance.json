@@ -1,0 +1,20 @@
+{
+  "page": "/ (landing hero, live CT-REF-3U stage)",
+  "date": "2026-12-04",
+  "machine": "Apple M1, Chromium (Playwright) with ANGLE Metal; development server (Vite)",
+  "method": "requestAnimationFrame count over 6 s after a 7 s settle; main-thread script time from the CDP Performance domain",
+  "before_optimisation": {
+    "note": "trajectory time pushed to React every frame",
+    "desktop_1440x900_dpr2": { "fps": 58.4, "p95FrameMs": 18.6, "scriptMsPerS": 302, "canvas": "2160x1350" },
+    "desktop_1440x900_dpr2_earlier_run": { "fps": 54.2, "p95FrameMs": 33.4, "canvas": "1800x1125 (adaptive DPR had stepped down)" },
+    "reduced_motion_dpr2": { "fps": 60.1, "p95FrameMs": 18.4, "scriptMsPerS": 138.3 }
+  },
+  "after_optimisation": {
+    "note": "trajectory time pushed at 15 Hz; camera drift per frame",
+    "desktop_1440x900_dpr2": { "fps": 60.0, "p95FrameMs": 16.8, "scriptMsPerS": 220.1, "canvas": "2160x1350" },
+    "desktop_1440x900_dpr1": { "fps": 60.1, "p95FrameMs": 16.8, "canvas": "1440x900" },
+    "phone_390x844_dpr3_emulated": { "fps": 60.0, "p95FrameMs": 16.8, "canvas": "487x675", "caveat": "viewport emulation on the M1; not a measurement on a phone" },
+    "reduced_motion_dpr2": { "fps": 60.0, "p95FrameMs": 18.6, "scriptMsPerS": 88.5 }
+  },
+  "not_measured": ["native Safari", "real mobile devices", "production build (measured on the dev server)"]
+}

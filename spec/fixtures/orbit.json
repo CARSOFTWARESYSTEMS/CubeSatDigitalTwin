@@ -1,0 +1,138 @@
+{
+  "id": "orbit",
+  "model": "orbit.circular.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "T = 2*pi*sqrt(a^3/mu); r = R3(raan) R1(i) R3(u) [a,0,0]",
+  "cases": [
+    {
+      "name": "circular period and speed at 300 km",
+      "inputs": {
+        "altitudeM": 300000.0
+      },
+      "expected": {
+        "periodS": 5431.177129147207,
+        "speedMS": 7725.760232077137,
+        "specificEnergyJKg": -29843685.581772283,
+        "angularMomentumM2S": 51593685258.962906
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Same closed forms evaluated in double precision with a few operations; differences come only from rounding."
+    },
+    {
+      "name": "circular period and speed at 500 km",
+      "inputs": {
+        "altitudeM": 500000.0
+      },
+      "expected": {
+        "periodS": 5676.9780285258585,
+        "speedMS": 7612.608173223869,
+        "specificEnergyJKg": -28975901.599517427,
+        "angularMomentumM2S": 52360561942.7535
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Same closed forms evaluated in double precision with a few operations; differences come only from rounding."
+    },
+    {
+      "name": "circular period and speed at 1000 km",
+      "inputs": {
+        "altitudeM": 1000000.0
+      },
+      "expected": {
+        "periodS": 6307.119406698447,
+        "speedMS": 7350.138629613315,
+        "specificEnergyJKg": -27012268.937266953,
+        "angularMomentumM2S": 54230329778.2793
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Same closed forms evaluated in double precision with a few operations; differences come only from rounding."
+    },
+    {
+      "name": "state at t=0.0 s (h=500 km, i=51.6, raan=0.0, u0=0.0)",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 0.0,
+        "argumentOfLatitudeDeg": 0.0,
+        "t": 0.0
+      },
+      "expected": {
+        "r": [
+          6878137.0,
+          0.0,
+          0.0
+        ],
+        "v": [
+          0.0,
+          4728.554668926529,
+          5965.951218540759
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-06
+      },
+      "justification": "Rotation-matrix route vs the engines' expanded trigonometry; agreement to rounding. abs 1e-6 m/(m/s) for near-zero components."
+    },
+    {
+      "name": "state at t=1234.5 s (h=500 km, i=51.6, raan=30.0, u0=10.0)",
+      "inputs": {
+        "altitudeM": 500000.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 30.0,
+        "argumentOfLatitudeDeg": 10.0,
+        "t": 1234.5
+      },
+      "expected": {
+        "r": [
+          -1956901.792970202,
+          3801244.154581709,
+          5387935.304056407
+        ],
+        "v": [
+          -6660.531658355534,
+          -3682.0139968289363,
+          178.5893452430398
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-06
+      },
+      "justification": "Rotation-matrix route vs the engines' expanded trigonometry; agreement to rounding. abs 1e-6 m/(m/s) for near-zero components."
+    },
+    {
+      "name": "state at t=5000.0 s (h=700 km, i=97.4, raan=200.0, u0=300.0)",
+      "inputs": {
+        "altitudeM": 700000.0,
+        "inclinationDeg": 97.4,
+        "raanDeg": 200.0,
+        "argumentOfLatitudeDeg": 300.0,
+        "t": 5000.0
+      },
+      "expected": {
+        "r": [
+          3223786.8794914144,
+          303444.84640463925,
+          -6294056.146204804
+        ],
+        "v": [
+          -6176.905925771506,
+          -2703.498985226202,
+          -3294.1223643490775
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-06
+      },
+      "justification": "Rotation-matrix route vs the engines' expanded trigonometry; agreement to rounding. abs 1e-6 m/(m/s) for near-zero components."
+    }
+  ]
+}

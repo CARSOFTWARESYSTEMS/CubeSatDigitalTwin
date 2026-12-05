@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-05",
+  "context": "AutonomousEV main with the uncommitted CubeTwin integration; vendored snapshot identical to CubeSatDigitalTwin packages (diff -rq clean); dev servers stopped",
+  "fullRun": {
+    "files": 683,
+    "tests": 2521,
+    "passed": 2511,
+    "failed": 9,
+    "skipped": 1,
+    "failures": [
+      {
+        "file": "src/app/aerospace/page.test.tsx",
+        "title": "shows exactly one mobile-only Expression of Interest hero CTA, positioned before Explore Learning",
+        "durationMs": 51196
+      },
+      {
+        "file": "src/app/internships/page.test.tsx",
+        "title": "is headed for every track, not only EV and battery",
+        "durationMs": 50880
+      },
+      {
+        "file": "src/components/aqip/aqip.test.tsx",
+        "title": "lists every term, filters as the reader types and reports no search text",
+        "durationMs": 50801
+      },
+      {
+        "file": "src/components/aqip/aqip.test.tsx",
+        "title": "exposes the title as plain text and as an expandable control, with the body always in the document",
+        "durationMs": 53
+      },
+      {
+        "file": "src/components/propulsion-twin-advanced/AdvancedTwinPage.test.tsx",
+        "title": "scores readiness by the weakest category and never as a certification",
+        "durationMs": 51918
+      },
+      {
+        "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/page.test.tsx",
+        "title": "hides an unknown fault's root cause until it is revealed",
+        "durationMs": 50917
+      },
+      {
+        "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/page.test.tsx",
+        "title": "starts empty, gates on the safety screen, and keeps job-card data out of analytics",
+        "durationMs": 5248
+      },
+      {
+        "file": "src/app/space/space-station/page.test.tsx",
+        "title": "renders every FAQ and filters them by search",
+        "durationMs": 50874
+      },
+      {
+        "file": "src/components/satellite-explorer/ui/ui.test.tsx",
+        "title": "offers EXPLODE, a 0\u2013100 scrubber and X-RAY",
+        "durationMs": 17
+      }
+    ]
+  },
+  "isolatedRerunOfFailingFiles": {
+    "tests": 217,
+    "passed": 216,
+    "failed": 1,
+    "failures": [
+      {
+        "file": "src/components/satellite-explorer/ui/ui.test.tsx",
+        "title": "offers EXPLODE, a 0\u2013100 scrubber and X-RAY",
+        "durationMs": 25
+      }
+    ]
+  },
+  "interpretation": "Seven of the nine full-run failures stalled for about 51 s (and one aqip test failed after its file's earlier test stalled); all pass when their files run alone. The remaining failure is the satellite-explorer EXPLODE analytics assertion, which also fails on main without CubeTwin changes (baseline). No failure involves CubeTwin files."
+}

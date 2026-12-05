@@ -1,0 +1,116 @@
+# CubeTwin continuous integration.
+# STATUS: written locally for review (decision D13). It has NOT been pushed or executed,
+# so no CI result exists yet; do not report it as passing until it has run.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install JavaScript dependencies (package-lock.json)
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: TypeScript tests (engine, schema, flagship, cross-runtime reference, traceability)
+        run: npx vitest run
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.12" # the version that wrote python/uv.lock
+
+      - name: Python tests (uv.lock)
+        working-directory: python
+        run: |
+          uv sync --all-groups --locked
+          uv run pytest -q
+
+      - name: Python tests (plain pip, hashed requirements.txt)
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          python -m venv .venv-pip
+          .venv-pip/bin/pip install --require-hashes -r python/requirements.txt
+          cd python && ../.venv-pip/bin/python -m pytest -q
+
+      - name: Build the standalone web app
+        run: npm run build
+
+      # The lab package builder uses the `zip` and `python3` commands, which a stock
+      # Windows runner does not provide under those names.
+      - name: Build the lab ZIP twice and check it is byte-identical
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: |
+          node scripts/build-labs.mjs > first.json
+          first=$(shasum -a 256 dist/labs/cubetwin-lab-01-orientation-energy.zip | cut -d' ' -f1)
+          node scripts/build-labs.mjs > second.json
+          second=$(shasum -a 256 dist/labs/cubetwin-lab-01-orientation-energy.zip | cut -d' ' -f1)
+          echo "first=$first second=$second"
+          test "$first" = "$second"
+
+      - name: Test the lab package in a clean environment
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: |
+          tmp=$(mktemp -d)
+          unzip -q dist/labs/cubetwin-lab-01-orientation-energy.zip -d "$tmp"
+          cd "$tmp/cubetwin-lab-01-orientation-energy"
+          python -m venv .venv
+          .venv/bin/pip install --require-hashes -r python/requirements.txt
+          .venv/bin/python -m pytest -q python/tests
+
+  e2e:
+    name: browser e2e (Chromium)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Serve the build and run scripts/e2e.mjs
+        shell: bash
+        run: |
+          (cd apps/web && npx vite preview --port 4173 --strictPort &) 
+          for i in $(seq 1 60); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          node scripts/e2e.mjs http://localhost:4173
+          npx vitest run scripts/e2e-trace.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-evidence
+          path: documentation/evidence/e2e/

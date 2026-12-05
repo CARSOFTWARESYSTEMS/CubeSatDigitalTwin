@@ -1,0 +1,8 @@
+{
+ "command": "npx eslint src/vendor/cubetwin src/app/space/cubesat src/app/space/components/showcase (AutonomousEV eslint.config.mjs, React Compiler rules)",
+ "date": "2026-12-04",
+ "files": 79,
+ "errors": 0,
+ "warnings": 0,
+ "fixedBeforeThisRun": "17 react-hooks/refs errors (refs inside the props object) and, after the landing-page pass, 1 react-hooks/exhaustive-deps warning (HeroCamera distance); both fixed at source in packages/three/src/SpacecraftStage.tsx and resynced"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "attitude",
+  "model": "attitude.kinematic.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "Cauchy: mean projected area of a convex body = surface area / 4",
+  "cases": [
+    {
+      "name": "Cauchy mean projected area of the 3U box",
+      "inputs": {
+        "dimensionsM": [
+          0.1,
+          0.1,
+          0.3405
+        ],
+        "samples": 1000000,
+        "seed": 20261204
+      },
+      "expected": {
+        "meanProjectedAreaM2": 0.03905
+      },
+      "tolerance": {
+        "sigmas": 3
+      },
+      "justification": "Monte Carlo estimate compared within 3 standard errors of its own sample."
+    }
+  ]
+}

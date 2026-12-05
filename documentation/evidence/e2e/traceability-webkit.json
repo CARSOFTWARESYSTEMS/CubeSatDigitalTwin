@@ -1,0 +1,35 @@
+{
+ "schema": "cubetwin.e2e-trace/1",
+ "base": "http://localhost:4173",
+ "site": "standalone",
+ "engine": "Playwright WebKit 26.5 (not native Safari)",
+ "cases": [
+  {
+   "label": "initial (WebKit)",
+   "config": {
+    "scenario": "nominal",
+    "attitude": "sun-face",
+    "payloadDuty": 0.3,
+    "soh": 1,
+    "soc0": 0.8,
+    "capacityWh": 20,
+    "reserve": 0.4,
+    "orbits": 1,
+    "days": null,
+    "eclipseOverrideMin": null,
+    "compare": "off"
+   },
+   "dom": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.666045234662101,
+    "meanBusW": 3.840646466580723,
+    "meanServedW": 2.1500000000000004,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 20
+   }
+  }
+ ]
+}

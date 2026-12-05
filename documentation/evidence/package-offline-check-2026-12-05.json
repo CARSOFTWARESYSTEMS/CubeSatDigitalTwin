@@ -1,0 +1,47 @@
+{
+ "blockedExternalRequests": [],
+ "results": [
+  {
+   "path": "/",
+   "h1": null,
+   "canvases": 1,
+   "text": 1724,
+   "errors": []
+  },
+  {
+   "path": "/platform/",
+   "h1": null,
+   "canvases": 1,
+   "text": 1724,
+   "errors": []
+  },
+  {
+   "path": "/keynote/#8",
+   "h1": "Will it survive the next eclipse — and the next fifty?",
+   "canvases": 0,
+   "text": 1049,
+   "errors": []
+  },
+  {
+   "path": "/tutorial/",
+   "h1": "From first principles to Digital Twins.",
+   "canvases": 0,
+   "text": 3042,
+   "errors": []
+  },
+  {
+   "path": "/lesson/orientation-energy-autonomy/",
+   "h1": "Why does spacecraft orientation determine energy autonomy?",
+   "canvases": 2,
+   "text": 11305,
+   "errors": []
+  },
+  {
+   "path": "/experiment/eclipse-survival/",
+   "h1": "Will the spacecraft survive its next eclipse — and the next fifty?",
+   "canvases": 1,
+   "text": 4821,
+   "errors": []
+  }
+ ]
+}

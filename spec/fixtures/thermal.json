@@ -1,0 +1,105 @@
+{
+  "id": "thermal",
+  "model": "thermal.one-node.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "C dT/dt = -eps sigma A T^4 (exact solution) and equilibrium (H/(eps sigma A))^(1/4)",
+  "cases": [
+    {
+      "name": "radiative cooling to t=600 s",
+      "inputs": {
+        "T0K": 300.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85,
+        "heatCapacityJK": 3600,
+        "t": 600.0
+      },
+      "expected": {
+        "TK": 290.4749013475593
+      },
+      "tolerance": {
+        "rel": 1e-09
+      },
+      "justification": "Exact solution of C dT/dt = -k T^4; RK4 at 10 s has relative error far below 1e-9 (time constant ~1e4 s)."
+    },
+    {
+      "name": "radiative cooling to t=3600 s",
+      "inputs": {
+        "T0K": 300.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85,
+        "heatCapacityJK": 3600,
+        "t": 3600.0
+      },
+      "expected": {
+        "TK": 255.97414864553187
+      },
+      "tolerance": {
+        "rel": 1e-09
+      },
+      "justification": "Exact solution of C dT/dt = -k T^4; RK4 at 10 s has relative error far below 1e-9 (time constant ~1e4 s)."
+    },
+    {
+      "name": "radiative cooling to t=21600 s",
+      "inputs": {
+        "T0K": 300.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85,
+        "heatCapacityJK": 3600,
+        "t": 21600.0
+      },
+      "expected": {
+        "TK": 179.62252632218775
+      },
+      "tolerance": {
+        "rel": 1e-09
+      },
+      "justification": "Exact solution of C dT/dt = -k T^4; RK4 at 10 s has relative error far below 1e-9 (time constant ~1e4 s)."
+    },
+    {
+      "name": "equilibrium for H=5.0 W",
+      "inputs": {
+        "heatW": 5.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85
+      },
+      "expected": {
+        "TeqK": 160.53309476084416
+      },
+      "tolerance": {
+        "abs": 1e-06
+      },
+      "justification": "Closed form; the engine runs 50 time constants."
+    },
+    {
+      "name": "equilibrium for H=20.0 W",
+      "inputs": {
+        "heatW": 20.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85
+      },
+      "expected": {
+        "TeqK": 227.02807982051107
+      },
+      "tolerance": {
+        "abs": 1e-06
+      },
+      "justification": "Closed form; the engine runs 50 time constants."
+    },
+    {
+      "name": "equilibrium for H=40.0 W",
+      "inputs": {
+        "heatW": 40.0,
+        "areaM2": 0.1562,
+        "emissivity": 0.85
+      },
+      "expected": {
+        "TeqK": 269.9834078279574
+      },
+      "tolerance": {
+        "abs": 1e-06
+      },
+      "justification": "Closed form; the engine runs 50 time constants."
+    }
+  ]
+}

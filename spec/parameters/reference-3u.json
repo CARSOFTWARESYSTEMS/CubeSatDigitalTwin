@@ -1,0 +1,360 @@
+{
+  "$schema": "./reference-3u.schema.json",
+  "id": "CT-REF-3U",
+  "name": "CubeTwin Reference 3U",
+  "version": "0.3.0",
+  "status": "draft-educational",
+  "notice": "Fictional teaching spacecraft. Every value is an educational assumption, a derived value or a cited typical value; none is a manufacturer specification, a qualification value or a flight limit.",
+  "epochUtc": "2027-03-20T00:00:00Z",
+  "orbit": {
+    "altitude": {
+      "value": 500000,
+      "unit": "m",
+      "source": "assumption",
+      "note": "Brief §10: circular LEO at 500 km."
+    },
+    "inclination": {
+      "value": 51.6,
+      "unit": "deg",
+      "source": "assumption",
+      "note": "Continuity with the existing CubeTwin scenario (decision D10)."
+    },
+    "raan": {
+      "value": 0,
+      "unit": "deg",
+      "source": "assumption",
+      "note": "With the near-equinox epoch this puts the Sun almost in the orbit plane (beta close to 0), the longest-eclipse case."
+    },
+    "argumentOfLatitudeAtEpoch": {
+      "value": 0,
+      "unit": "deg",
+      "source": "assumption",
+      "note": "Starts at orbit noon, in sunlight."
+    }
+  },
+  "environment": {
+    "sunModel": {
+      "value": "beta",
+      "unit": "-",
+      "source": "assumption",
+      "note": "\"beta\": analytical experiment, Sun fixed at the given beta angle, in-plane direction at orbit noon u = 0. \"ephemeris\": Sun from the USNO approximate solar coordinates at the epoch. The reference scenarios use beta = 0 (longest eclipse); spec/models/sun.md explains both."
+    },
+    "betaAngle": {
+      "value": 0,
+      "unit": "deg",
+      "source": "assumption",
+      "note": "Used only when sunModel is \"beta\"; must be null for \"ephemeris\"."
+    },
+    "solarIrradiance": {
+      "value": 1361,
+      "unit": "W/m2",
+      "source": "cited",
+      "ref": "KoppLean2011",
+      "note": "Kopp & Lean (2011) report 1360.8 +/- 0.5 W/m2 at the 2008 solar minimum (doi:10.1029/2010GL045777). NASA TFAWS 2023 course material uses the older 1367 W/m2; the difference is 0.44 %."
+    },
+    "scaleIrradianceWithDistance": {
+      "value": false,
+      "unit": "-",
+      "source": "assumption",
+      "note": "L1 uses a constant irradiance; true scales by 1/r^2 for the date."
+    },
+    "earthInfrared": {
+      "value": 236,
+      "unit": "W/m2",
+      "source": "cited",
+      "ref": "Rickman2023",
+      "note": "Planetary infrared flux at Earth surface radius used in the NASA TFAWS 2023 worked example (p. 124). Engineering extremes for high-inclination orbits span about 97 to 350 W/m2 depending on averaging time (p. 78)."
+    },
+    "albedo": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "cited",
+      "ref": "Rickman2023",
+      "note": "Albedo used in the NASA TFAWS 2023 worked example (p. 124) and planetary heat balance (p. 64). Extremes span about 0.06 to 0.50 (p. 78)."
+    }
+  },
+  "structure": {
+    "dimensions": {
+      "value": [
+        0.1,
+        0.1,
+        0.3405
+      ],
+      "unit": "m",
+      "source": "cited",
+      "ref": "CDS14.1",
+      "note": "3U envelope X, Y, Z (Z is the long axis). The 340.5 mm length appears in the CDS Rev. 14.1 change history (CP-CDS-R14.1, Feb 2022); the Appendix B drawing values are graphics and were not extracted as text."
+    },
+    "mass": {
+      "value": 4,
+      "unit": "kg",
+      "source": "assumption",
+      "note": "Mass allocation. CDS Rev. 14.1 Table 1 (section 2.2.10) gives 6.00 kg as the typical maximum for 3U."
+    }
+  },
+  "solar": {
+    "cellAreaPerLongFace": {
+      "value": 0.018,
+      "unit": "m2",
+      "source": "assumption",
+      "note": "Active cell area on each of the four 100 x 340.5 mm faces. End faces carry no cells."
+    },
+    "cellEfficiency": {
+      "value": 0.28,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Generic triple-junction cell at reference temperature; range to verify against NASA SST State of the Art (Power)."
+    },
+    "conversionEfficiency": {
+      "value": 0.9,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Array-to-bus conversion including MPPT."
+    }
+  },
+  "battery": {
+    "nominalEnergy": {
+      "value": 20,
+      "unit": "Wh",
+      "source": "assumption",
+      "note": "Brief §10; decision D5."
+    },
+    "nominalVoltage": {
+      "value": 7.2,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Generic 2S Li-ion pack; display only in L1."
+    },
+    "socMin": {
+      "value": 0.1,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Lower end of the usable window."
+    },
+    "socMax": {
+      "value": 1,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Upper end of the usable window."
+    },
+    "chargeEfficiency": {
+      "value": 0.95,
+      "unit": "-",
+      "source": "assumption"
+    },
+    "dischargeEfficiency": {
+      "value": 0.95,
+      "unit": "-",
+      "source": "assumption"
+    },
+    "maxChargePower": {
+      "value": 10,
+      "unit": "W",
+      "source": "assumption"
+    },
+    "maxDischargePower": {
+      "value": 20,
+      "unit": "W",
+      "source": "assumption"
+    }
+  },
+  "thermal": {
+    "absorptivity": {
+      "value": 0.9,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Uniform solar absorptivity of the whole outer surface (L1 one-node assumption)."
+    },
+    "emissivity": {
+      "value": 0.85,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Uniform infrared emissivity of the whole outer surface."
+    },
+    "heatCapacity": {
+      "value": 3600,
+      "unit": "J/K",
+      "source": "assumption",
+      "note": "4 kg at about 900 J/(kg K), an aluminium-like average."
+    },
+    "initialTemperature": {
+      "value": 0,
+      "unit": "degC",
+      "source": "assumption"
+    },
+    "heaterEnabled": {
+      "value": false,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Off in the reference mission. In a one-node model the thermostat sees the whole-spacecraft mean temperature, which a 1 W battery heater cannot meaningfully change, so the heater would run almost continuously in cold attitudes and overstate heater energy. Realistic heater energy needs a separate battery node (L2). Enable only for the labelled illustration of thermal-electrical coupling (13-SCIENTIFIC-CORRECTIONS 13.9)."
+    },
+    "heaterPower": {
+      "value": 1,
+      "unit": "W",
+      "source": "assumption"
+    },
+    "heaterOnBelow": {
+      "value": 0,
+      "unit": "degC",
+      "source": "assumption",
+      "note": "Thermostat; in L1 the battery is assumed to be at the spacecraft node temperature."
+    },
+    "heaterOffAbove": {
+      "value": 3,
+      "unit": "degC",
+      "source": "assumption"
+    }
+  },
+  "loads": {
+    "obc": {
+      "value": 0.4,
+      "unit": "W",
+      "source": "assumption",
+      "component": "obc"
+    },
+    "epsOverhead": {
+      "value": 0.2,
+      "unit": "W",
+      "source": "assumption",
+      "component": "eps"
+    },
+    "adcsPointing": {
+      "value": 0.8,
+      "unit": "W",
+      "source": "assumption",
+      "component": "adcs-reaction-wheels"
+    },
+    "adcsSafe": {
+      "value": 0.5,
+      "unit": "W",
+      "source": "assumption",
+      "component": "adcs-magnetorquers",
+      "note": "Sun-safe pointing with magnetorquers and sun sensors."
+    },
+    "radioReceive": {
+      "value": 0.3,
+      "unit": "W",
+      "source": "assumption",
+      "component": "radio-uhf"
+    },
+    "radioTransmit": {
+      "value": 4,
+      "unit": "W",
+      "source": "assumption",
+      "component": "radio-uhf",
+      "note": "DC input while transmitting, added to receive."
+    },
+    "radioRfFraction": {
+      "value": 0.25,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Fraction of transmit DC power that leaves the spacecraft as RF instead of heat."
+    },
+    "safeBeaconDuty": {
+      "value": 0.01,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Average transmit duty of the safe-mode beacon."
+    },
+    "payload": {
+      "value": 1.5,
+      "unit": "W",
+      "source": "assumption",
+      "component": "payload-hm"
+    }
+  },
+  "operations": {
+    "attitude": {
+      "value": "sun-face",
+      "unit": "-",
+      "source": "assumption",
+      "note": "One of sun-face, sun-edge, nadir, inertial, tumbling."
+    },
+    "safeAttitude": {
+      "value": "sun-face",
+      "unit": "-",
+      "source": "assumption",
+      "note": "Sun-safe attitude in safe mode."
+    },
+    "payloadDuty": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Fraction of each orbit with the payload on."
+    },
+    "payloadPhase": {
+      "value": 0,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Orbit phase (0 to 1) at which the payload window opens."
+    },
+    "passesPerDay": {
+      "value": 4,
+      "unit": "1/day",
+      "source": "assumption",
+      "note": "Scheduled ground contacts, evenly spaced. Geometric visibility arrives in R3."
+    },
+    "passDuration": {
+      "value": 600,
+      "unit": "s",
+      "source": "assumption"
+    },
+    "firstPassOffset": {
+      "value": 7200,
+      "unit": "s",
+      "source": "assumption"
+    },
+    "reserveSoc": {
+      "value": 0.4,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Below this the payload is deferred."
+    },
+    "safeEntrySoc": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "assumption"
+    },
+    "recoverySoc": {
+      "value": 0.5,
+      "unit": "-",
+      "source": "assumption"
+    },
+    "recoveryDwell": {
+      "value": 600,
+      "unit": "s",
+      "source": "assumption"
+    }
+  },
+  "initial": {
+    "soc": {
+      "value": 0.8,
+      "unit": "-",
+      "source": "assumption"
+    },
+    "soh": {
+      "value": 1,
+      "unit": "-",
+      "source": "assumption",
+      "note": "State of health: usable capacity as a fraction of nominal."
+    }
+  },
+  "simulation": {
+    "duration": {
+      "value": 86400,
+      "unit": "s",
+      "source": "assumption"
+    },
+    "step": {
+      "value": 10,
+      "unit": "s",
+      "source": "assumption"
+    },
+    "eclipseOverride": {
+      "value": null,
+      "unit": "s",
+      "source": "assumption",
+      "note": "When set, replaces the geometric eclipse with a fixed duration per orbit centred on orbit midnight. Labelled as an override wherever shown."
+    }
+  }
+}

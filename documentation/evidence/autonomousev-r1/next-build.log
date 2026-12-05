@@ -1,0 +1,166 @@
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/ananth/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/ananth/Developer/AutonomousEV/package-lock.json
+
+▲ Next.js 16.2.3 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.1s
+  Running TypeScript ...
+  Finished TypeScript in 27.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/148) ...
+  Generating static pages using 7 workers (37/148) 
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+  Generating static pages using 7 workers (74/148) 
+`z-index` is currently not supported.
+`z-index` is currently not supported.
+  Generating static pages using 7 workers (111/148) 
+✓ Generating static pages using 7 workers (148/148) in 1499ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /about/sudarshana-karkala
+├ ○ /about/sudarshana-karkala/opengraph-image
+├ ○ /aerospace
+├ ○ /aerospace/og-image.jpg
+├ ○ /aerospace/uflight-3d
+├ ○ /aerospace/uflight-3d/opengraph-image
+├ ○ /av-concepts
+├ ○ /challenges
+├ ○ /consulting
+├ ○ /contact
+├ ○ /corporate-training
+├ ○ /cybersecurity
+├ ○ /design-development
+├ ○ /design-development/airport-cargo
+├ ○ /design-development/passenger-taxi
+├ ○ /design-development/passenger-taxi/battery-cybersecurity
+├ ○ /developer-portal
+├ ○ /ecosystem
+├ ○ /ecosystem/singapore
+├ ○ /ev-battery-talent-network
+├ ○ /ev-career
+├ ○ /gamyaa-aerospace
+├ ○ /insights/customer-discovery-toolkit
+├ ○ /internships
+├ ○ /internships/AegisCAN
+├ ○ /internships/AegisCAN/opengraph-image
+├ ○ /internships/aerospace-quality-intelligence-platform
+├ ○ /internships/aerospace-quality-intelligence-platform/opengraph-image
+├ ○ /internships/battery-aadhaar
+├ ○ /internships/battery-circular-economy
+├ ○ /internships/battery-cybersecurity
+├ ○ /internships/battery-diagnostics-12-week-plan
+├ ○ /internships/battery-fire-prevention
+├ ○ /internships/battery-pack-design
+├ ○ /internships/cybersecurity-engineers
+├ ○ /internships/ev-battery-health-diagnostics-toolkit
+├ ○ /internships/ev-battery-health-diagnostics-toolkit/opengraph-image
+├ ○ /internships/ev-battery-health-diagnostics-toolkit/vehicles/eveium
+├ ○ /internships/ev-help-agent
+├ ○ /internships/ev-help-agent/usecases
+├ ○ /internships/evAutoRickshaw
+├ ○ /internships/evAutoRickshaw/opengraph-image
+├ ○ /internships/marketing-sales
+├ ○ /internships/marketing-sales/accounts
+├ ○ /internships/marketing-sales/case-study
+├ ○ /internships/marketing-sales/close
+├ ○ /internships/marketing-sales/customer
+├ ○ /internships/marketing-sales/marketing
+├ ○ /internships/marketing-sales/opengraph-image
+├ ○ /internships/marketing-sales/pilot
+├ ○ /internships/marketing-sales/pipeline
+├ ○ /internships/marketing-sales/revenue
+├ ○ /internships/marketing-sales/sales
+├ ○ /internships/marketing-sales/today
+├ ○ /internships/miscellaneous/startup
+├ ○ /internships/roadmap
+├ ○ /internships/training-internship
+├ ○ /internships/wireless-ev-charging-digital-twin
+├ ○ /ishavasyam-space
+├ ○ /ishavasyam-space/og-image.png
+├ ○ /robots.txt
+├ ○ /si-ems
+├ ○ /sitemap.xml
+├ ○ /space
+├ ○ /space/2026-INSPACe-ROCKETRY-059
+├ ○ /space/2026-INSPACe-ROCKETRY-059/opengraph-image
+├ ○ /space/academy
+├ ● /space/academy/[track]
+│ ├ /space/academy/space-technology
+│ ├ /space/academy/spacecraft-systems
+│ ├ /space/academy/satellite-engineering
+│ └ [+4 more paths]
+├ ○ /space/academy/missions/build-your-first-cubesat
+├ ○ /space/academy/missions/stable-model-rocket
+├ ○ /space/academy/missions/survive-the-eclipse
+├ ○ /space/academy/opengraph-image
+├ ○ /space/cubesat
+├ ○ /space/cubesat/icon.svg
+├ ○ /space/cubesat/keynote
+├ ○ /space/cubesat/opengraph-image
+├ ○ /space/cubesat/tutorial
+├ ○ /space/cubesat/tutorial/orientation-energy-autonomy
+├ ○ /space/everyday-applications
+├ ○ /space/everyday-applications/icon.svg
+├ ○ /space/everyday-applications/opengraph-image
+├ ○ /space/model-rocketry
+├ ○ /space/model-rocketry/icon.svg
+├ ○ /space/model-rocketry/opengraph-image
+├ ○ /space/opengraph-image
+├ ○ /space/partners/apexrocketsystems
+├ ○ /space/partners/apexrocketsystems/apple-icon.png
+├ ○ /space/partners/apexrocketsystems/build-validate
+├ ○ /space/partners/apexrocketsystems/company
+├ ○ /space/partners/apexrocketsystems/digital-twin
+├ ○ /space/partners/apexrocketsystems/ecosystem
+├ ○ /space/partners/apexrocketsystems/engine
+├ ○ /space/partners/apexrocketsystems/icon.png
+├ ○ /space/partners/apexrocketsystems/roadmap
+├ ○ /space/partners/apexrocketsystems/system
+├ ○ /space/rocket-engine-digital-twin
+├ ○ /space/rocket-engine-digital-twin-advanced
+├ ○ /space/rocket-engine-digital-twin-advanced/opengraph-image
+├ ○ /space/rocket-engine-digital-twin/opengraph-image
+├ ○ /space/satellite-energy-academy
+├ ○ /space/satellite-energy-academy/opengraph-image
+├ ○ /space/satellite-engineering
+├ ○ /space/satellite-engineering/icon.svg
+├ ○ /space/satellite-engineering/interactive-3d
+├ ○ /space/satellite-engineering/interactive-3d/opengraph-image
+├ ○ /space/satellite-engineering/opengraph-image
+├ ○ /space/space-station
+├ ○ /space/space-station/opengraph-image
+├ ● /stellrspace-space/[...path]
+│ ├ /stellrspace-space/space
+│ ├ /stellrspace-space/space/academy
+│ ├ /stellrspace-space/space/academy/space-technology
+│ └ [+17 more paths]
+├ ○ /stellrspace-space/og-image.png
+├ ● /stellrspace-space/og/[image]
+│ ├ /stellrspace-space/og/academy.png
+│ ├ /stellrspace-space/og/cubesat.png
+│ ├ /stellrspace-space/og/everyday-applications.png
+│ └ /stellrspace-space/og/model-rocketry.png
+├ ○ /stellrspace-space/robots.txt
+├ ○ /stellrspace-space/sitemap.xml
+├ ○ /technical-concepts
+├ ○ /trust-center
+└ ○ /workshop-gallery
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

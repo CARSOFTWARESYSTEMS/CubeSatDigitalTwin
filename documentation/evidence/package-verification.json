@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-04",
+ "build": "after the landing page was final (decision D18)",
+ "zip": "dist/labs/cubetwin-lab-01-orientation-energy.zip",
+ "zipSha256": "1a7d37cb66f1fee9f6aa7745059d68c9b099d6465da55028de0ca470c285a4b0",
+ "zipBytes": 5071956,
+ "files": 138,
+ "determinism": "two consecutive builds gave identical SHA-256",
+ "landingExcluded": "no landing images and no repository URL or researcher image reference in the packaged web build; '/' opens the lab view (D18)",
+ "cleanEnvironment": {
+  "python": "system python3 (3.10) venv, pip install --require-hashes -r python/requirements.txt",
+  "pytest": "89 passed",
+  "notebook": "jupyter-execute lab01_orientation_energy.ipynb: exit 0; results/orbit_average_vs_beta.png, soc_fifty_orbits.csv, soc_fifty_orbits.png"
+ },
+ "offlineWeb": "python3 -m http.server --directory web; every non-localhost request blocked; 6 pages rendered, 0 console errors, 0 blocked external requests (package-offline-check.json)"
+}

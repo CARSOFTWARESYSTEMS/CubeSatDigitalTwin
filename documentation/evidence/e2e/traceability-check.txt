@@ -1,0 +1,12 @@
+traceability-autonomousev.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-autonomousev.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-autonomousev.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-webkit.json · initial (WebKit): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · 14 days, four-scenario comparison (main run): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+      Tests  12 passed (12)

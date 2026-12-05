@@ -1,0 +1,70 @@
+{
+  "id": "battery",
+  "model": "battery.energy.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "E(t) = E0 - P t / eta_d; E(t) = E0 + eta_c P t",
+  "cases": [
+    {
+      "name": "constant discharge 5.0 W, SOH 1.0",
+      "inputs": {
+        "nominalEnergyWh": 20,
+        "soh": 1.0,
+        "soc0": 0.8,
+        "dischargeW": 5.0,
+        "dischargeEfficiency": 0.95,
+        "socMin": 0.1
+      },
+      "expected": {
+        "timeToMinSocS": 9576.0,
+        "energyAtHalfTimeJ": 32400.0,
+        "unmetAfterLimitW": 5.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-09
+      },
+      "justification": "Linear energy decrease under constant power; exact."
+    },
+    {
+      "name": "constant discharge 3.0 W, SOH 0.6",
+      "inputs": {
+        "nominalEnergyWh": 20,
+        "soh": 0.6,
+        "soc0": 0.8,
+        "dischargeW": 3.0,
+        "dischargeEfficiency": 0.9,
+        "socMin": 0.1
+      },
+      "expected": {
+        "timeToMinSocS": 9072.0,
+        "energyAtHalfTimeJ": 19440.0,
+        "unmetAfterLimitW": 3.0
+      },
+      "tolerance": {
+        "rel": 1e-12,
+        "abs": 1e-09
+      },
+      "justification": "Linear energy decrease under constant power; exact."
+    },
+    {
+      "name": "constant charge 4.0 W",
+      "inputs": {
+        "nominalEnergyWh": 20,
+        "soh": 1.0,
+        "soc0": 0.5,
+        "chargeW": 4.0,
+        "chargeEfficiency": 0.95,
+        "socMax": 1.0
+      },
+      "expected": {
+        "timeToMaxSocS": 9473.684210526317,
+        "curtailedAfterLimitW": 4.0
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Linear energy increase under constant power; exact."
+    }
+  ]
+}

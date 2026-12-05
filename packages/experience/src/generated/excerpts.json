@@ -1,0 +1,100 @@
+{
+ "attitude": {
+  "ts": {
+   "path": "packages/core/src/spacecraft.ts",
+   "firstLine": 103,
+   "lastLine": 113,
+   "code": "export function faceIllumination(mode: AttitudeMode, faces: readonly Face[], bodyToEci: Mat3, sunDir: Vec3): number[] {\n  if (mode === \"tumbling\") return faces.map(() => 0.25);\n  return faces.map((f) => {\n    const n: Vec3 = [\n      bodyToEci[0][0] * f.normalBody[0] + bodyToEci[0][1] * f.normalBody[1] + bodyToEci[0][2] * f.normalBody[2],\n      bodyToEci[1][0] * f.normalBody[0] + bodyToEci[1][1] * f.normalBody[1] + bodyToEci[1][2] * f.normalBody[2],\n      bodyToEci[2][0] * f.normalBody[0] + bodyToEci[2][1] * f.normalBody[1] + bodyToEci[2][2] * f.normalBody[2],\n    ];\n    return Math.max(0, dot(n, sunDir));\n  });\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/spacecraft.py",
+   "firstLine": 78,
+   "lastLine": 81,
+   "code": "def face_illumination(mode, faces, body_to_eci, sun_dir):\n    if mode == \"tumbling\":\n        return [0.25 for _ in faces]\n    return [max(0.0, dot(_rotate(body_to_eci, f[\"normal\"]), sun_dir)) for f in faces]"
+  }
+ },
+ "battery": {
+  "ts": {
+   "path": "packages/core/src/simulate.ts",
+   "firstLine": 562,
+   "lastLine": 575,
+   "code": "export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters) {\n  const b = p.battery;\n  const tol = 1e-9 * Math.max(1, eMax);\n  if (requestW < 0) {\n    const surplus = -requestW;\n    const accepted = energyJ >= eMax - tol ? 0 : Math.min(surplus, b.maxChargePower);\n    return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW: (1 - b.chargeEfficiency) * accepted, dEdtW: b.chargeEfficiency * accepted };\n  }\n  if (requestW > 0) {\n    const delivered = energyJ <= eMin + tol ? 0 : Math.min(requestW, b.maxDischargePower);\n    return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW: delivered * (1 / b.dischargeEfficiency - 1), dEdtW: -delivered / b.dischargeEfficiency };\n  }\n  return { chargeW: 0, dischargeW: 0, curtailedW: 0, unmetW: 0, lossW: 0, dEdtW: 0 };\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/simulate.py",
+   "firstLine": 40,
+   "lastLine": 52,
+   "code": "def battery_rates(energy_j, request_w, e_min, e_max, p):\n    b = p[\"battery\"]\n    tol = 1e-9 * max(1.0, e_max)\n    if request_w < 0:\n        surplus = -request_w\n        accepted = 0.0 if energy_j >= e_max - tol else min(surplus, b[\"maxChargePower\"])\n        return {\"charge\": accepted, \"discharge\": 0.0, \"curtailed\": surplus - accepted, \"unmet\": 0.0,\n                \"loss\": (1 - b[\"chargeEfficiency\"]) * accepted, \"dEdt\": b[\"chargeEfficiency\"] * accepted}\n    if request_w > 0:\n        delivered = 0.0 if energy_j <= e_min + tol else min(request_w, b[\"maxDischargePower\"])\n        return {\"charge\": 0.0, \"discharge\": delivered, \"curtailed\": 0.0, \"unmet\": request_w - delivered,\n                \"loss\": delivered * (1 / b[\"dischargeEfficiency\"] - 1), \"dEdt\": -delivered / b[\"dischargeEfficiency\"]}\n    return {\"charge\": 0.0, \"discharge\": 0.0, \"curtailed\": 0.0, \"unmet\": 0.0, \"loss\": 0.0, \"dEdt\": 0.0}"
+  }
+ },
+ "eclipse": {
+  "ts": {
+   "path": "packages/core/src/eclipse.ts",
+   "firstLine": 35,
+   "lastLine": 41,
+   "code": "export function eclipseFraction(a: number, betaDeg: number, radius = R_EARTH): number {\n  const h = a - radius;\n  const beta = (betaDeg * Math.PI) / 180;\n  if (Math.abs(betaDeg) >= criticalBetaDeg(a, radius)) return 0;\n  const arg = Math.sqrt(h * h + 2 * radius * h) / (a * Math.cos(beta));\n  return Math.acos(Math.min(1, arg)) / Math.PI;\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/eclipse.py",
+   "firstLine": 20,
+   "lastLine": 25,
+   "code": "def eclipse_fraction(a, beta_deg, radius=R_EARTH):\n    h = a - radius\n    if abs(beta_deg) >= critical_beta_deg(a, radius):\n        return 0.0\n    arg = math.sqrt(h * h + 2 * radius * h) / (a * math.cos(math.radians(beta_deg)))\n    return math.acos(min(1.0, arg)) / math.pi"
+  }
+ },
+ "orbit": {
+  "ts": {
+   "path": "packages/core/src/orbit.ts",
+   "firstLine": 36,
+   "lastLine": 50,
+   "code": "export function circularOrbit(el: CircularOrbitElements, t: number): OrbitState {\n  if (!(el.altitudeM > 0)) throw new Error(\"Altitude must be positive.\");\n  const a = semiMajorAxis(el.altitudeM);\n  const n = meanMotion(a);\n  const u = el.argumentOfLatitudeDeg * DEG + n * t;\n  const O = el.raanDeg * DEG;\n  const i = el.inclinationDeg * DEG;\n  const cO = Math.cos(O), sO = Math.sin(O), ci = Math.cos(i), si = Math.sin(i);\n  const cu = Math.cos(u), su = Math.sin(u);\n  const v = circularSpeed(a);\n  return {\n    r: [a * (cO * cu - sO * su * ci), a * (sO * cu + cO * su * ci), a * su * si],\n    v: [v * (-cO * su - sO * cu * ci), v * (-sO * su + cO * cu * ci), v * cu * si],\n  };\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/orbit.py",
+   "firstLine": 31,
+   "lastLine": 44,
+   "code": "def circular_orbit(el, t):\n    if not el[\"altitude_m\"] > 0:\n        raise ValueError(\"Altitude must be positive.\")\n    a = semi_major_axis(el[\"altitude_m\"])\n    n = mean_motion(a)\n    u = el[\"argument_of_latitude_deg\"] * DEG + n * t\n    O = el[\"raan_deg\"] * DEG\n    i = el[\"inclination_deg\"] * DEG\n    cO, sO, ci, si = math.cos(O), math.sin(O), math.cos(i), math.sin(i)\n    cu, su = math.cos(u), math.sin(u)\n    v = circular_speed(a)\n    r = (a * (cO * cu - sO * su * ci), a * (sO * cu + cO * su * ci), a * su * si)\n    vv = (v * (-cO * su - sO * cu * ci), v * (-sO * su + cO * cu * ci), v * cu * si)\n    return r, vv"
+  }
+ },
+ "solar": {
+  "ts": {
+   "path": "packages/core/src/solar.ts",
+   "firstLine": 22,
+   "lastLine": 31,
+   "code": "export function solarArray(faces: readonly Face[], illumination: readonly number[], inShadow: boolean, p: SolarParams): SolarOutput {\n  if (illumination.length !== faces.length) throw new Error(\"One illumination factor per face is required.\");\n  const perFaceW = faces.map((f, i) => {\n    const c = illumination[i] ?? 0;\n    if (c < 0 || c > 1 + 1e-12) throw new Error(\"Illumination factors must lie in [0, 1].\");\n    return inShadow ? 0 : p.irradianceWm2 * f.cellAreaM2 * p.cellEfficiency * c;\n  });\n  const rawW = perFaceW.reduce((s, x) => s + x, 0);\n  return { perFaceW, rawW, busW: rawW * p.conversionEfficiency };\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/solar.py",
+   "firstLine": 5,
+   "lastLine": 14,
+   "code": "def solar_array(faces, illumination, in_shadow, irradiance, cell_efficiency, conversion_efficiency):\n    if len(illumination) != len(faces):\n        raise ValueError(\"One illumination factor per face is required.\")\n    per_face = []\n    for f, c in zip(faces, illumination):\n        if c < 0 or c > 1 + 1e-12:\n            raise ValueError(\"Illumination factors must lie in [0, 1].\")\n        per_face.append(0.0 if in_shadow else irradiance * f[\"cell_area\"] * cell_efficiency * c)\n    raw = sum(per_face)\n    return {\"per_face_w\": per_face, \"raw_w\": raw, \"bus_w\": raw * conversion_efficiency}"
+  }
+ },
+ "sun": {
+  "ts": {
+   "path": "packages/core/src/sun.ts",
+   "firstLine": 28,
+   "lastLine": 38,
+   "code": "export function sunPosition(jd: number): SunState {\n  const D = jd - JD_J2000;\n  const g = (357.529 + 0.98560028 * D) * DEG;\n  const q = 280.459 + 0.98564736 * D;\n  const Ldeg = q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g);\n  const L = Ldeg * DEG;\n  const R = 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);\n  const e = (23.439 - 0.00000036 * D) * DEG;\n  const direction: Vec3 = [Math.cos(L), Math.cos(e) * Math.sin(L), Math.sin(e) * Math.sin(L)];\n  return { direction, distanceM: R * AU, eclipticLongitudeDeg: ((Ldeg % 360) + 360) % 360 };\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/sun.py",
+   "firstLine": 15,
+   "lastLine": 24,
+   "code": "def sun_position(jd: float):\n    D = jd - JD_J2000\n    g = (357.529 + 0.98560028 * D) * DEG\n    q = 280.459 + 0.98564736 * D\n    L_deg = q + 1.915 * math.sin(g) + 0.02 * math.sin(2 * g)\n    L = L_deg * DEG\n    R = 1.00014 - 0.01671 * math.cos(g) - 0.00014 * math.cos(2 * g)\n    e = (23.439 - 0.00000036 * D) * DEG\n    direction = (math.cos(L), math.cos(e) * math.sin(L), math.sin(e) * math.sin(L))\n    return {\"direction\": direction, \"distance_m\": R * AU, \"ecliptic_longitude_deg\": ((L_deg % 360) + 360) % 360}"
+  }
+ },
+ "thermal": {
+  "ts": {
+   "path": "packages/core/src/thermal.ts",
+   "firstLine": 29,
+   "lastLine": 34,
+   "code": "export function thermalRate(tempK: number, q: ThermalInputs, p: ThermalParams): number {\n  if (!(tempK > 0)) throw new Error(\"Temperature must be positive kelvin.\");\n  const emitted = p.emissivity * STEFAN_BOLTZMANN * p.totalAreaM2 * tempK ** 4;\n  const net = q.solarAbsorbedW + q.albedoAbsorbedW + q.infraredAbsorbedW - q.batteryStoredW - q.rfRadiatedW - emitted;\n  return net / p.heatCapacityJPerK;\n}"
+  },
+  "py": {
+   "path": "python/cubesat_twin/thermal.py",
+   "firstLine": 6,
+   "lastLine": 11,
+   "code": "def thermal_rate(temp_k, q, p):\n    if not temp_k > 0:\n        raise ValueError(\"Temperature must be positive kelvin.\")\n    emitted = p[\"emissivity\"] * STEFAN_BOLTZMANN * p[\"total_area_m2\"] * temp_k ** 4\n    net = q[\"solar\"] + q[\"albedo\"] + q[\"infrared\"] - q[\"battery_stored\"] - q[\"rf\"] - emitted\n    return net / p[\"heat_capacity\"]"
+  }
+ }
+}

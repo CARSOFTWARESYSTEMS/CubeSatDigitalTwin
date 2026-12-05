@@ -1,0 +1,47 @@
+{
+  "name": "cubesat-digital-twin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CubeTwin: interactive spacecraft engineering and Digital Twin research laboratory",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "preview": "npm run preview -w apps/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:py": "python/.venv/bin/python -m pytest python/tests -q",
+    "fixtures": "python3 -I scripts/generate_fixtures.py",
+    "sync:autonomousev": "node scripts/sync-to-autonomousev.mjs"
+  },
+  "devDependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.0.5",
+    "ajv": "^8.20.0",
+    "fast-check": "^4.11.0",
+    "jsdom": "30.0.1",
+    "katex": "^0.16.22",
+    "playwright": "^1.62.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "^0.186.1",
+    "typescript": "^5",
+    "vite": "^8.4.1",
+    "vitest": "4.1.10"
+  }
+}

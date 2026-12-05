@@ -1,0 +1,25 @@
+{
+ "run": "AutonomousEV full vitest after the final resync (vendored digest d4fe6f26…), 4 Dec 2026",
+ "command": "npx vitest run",
+ "totals": {
+  "files": 683,
+  "tests": 2521,
+  "passed": 2519,
+  "failed": 1,
+  "skipped": 1
+ },
+ "failures": [
+  {
+   "file": "src/components/satellite-explorer/ui/ui.test.tsx",
+   "title": "offers EXPLODE, a 0–100 scrubber and X-RAY",
+   "durationMs": 14
+  }
+ ],
+ "baseline": {
+  "tests": 2515,
+  "passed": 2513,
+  "failed": 1,
+  "skipped": 1,
+  "failure": "src/components/satellite-explorer/ui/ui.test.tsx: offers EXPLODE, a 0–100 scrubber and X-RAY"
+ }
+}

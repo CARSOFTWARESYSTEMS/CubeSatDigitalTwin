@@ -1,0 +1,162 @@
+[
+ {
+  "host": "autonomous.ev.engineer",
+  "path": "/space/cubesat/keynote#1",
+  "status": 200,
+  "h1": "Can we understand a spacecraft without touching it?",
+  "canvases": 1,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": null,
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "autonomous.ev.engineer",
+  "path": "/space/cubesat/keynote#8.4",
+  "status": 200,
+  "h1": "Will it survive the next eclipse — and the next fifty?",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": "Safe mode at T+7.2 h (orbit 5): the plan is not sustainable.",
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "autonomous.ev.engineer",
+  "path": "/space/cubesat/keynote#9.4",
+  "status": 200,
+  "h1": "How do we know the model is credible?",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 6,
+  "fail": 0,
+  "verdict": null,
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "autonomous.ev.engineer",
+  "path": "/space/cubesat/tutorial",
+  "status": 200,
+  "h1": "From first principles to Digital Twins.",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": null,
+  "workers": [],
+  "errors": []
+ },
+ {
+  "host": "autonomous.ev.engineer",
+  "path": "/space/cubesat/tutorial/orientation-energy-autonomy",
+  "status": 200,
+  "h1": "Why does spacecraft orientation determine energy autonomy?",
+  "canvases": 1,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 4,
+  "fail": 0,
+  "verdict": "Safe mode at T+20.1 h (orbit 13): the plan is not sustainable.",
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "aerospace.stellrspace.com",
+  "path": "/space/cubesat/keynote#1",
+  "status": 200,
+  "h1": "Can we understand a spacecraft without touching it?",
+  "canvases": 1,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": null,
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "aerospace.stellrspace.com",
+  "path": "/space/cubesat/keynote#8.4",
+  "status": 200,
+  "h1": "Will it survive the next eclipse — and the next fifty?",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": "Safe mode at T+7.2 h (orbit 5): the plan is not sustainable.",
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "aerospace.stellrspace.com",
+  "path": "/space/cubesat/keynote#9.4",
+  "status": 200,
+  "h1": "How do we know the model is credible?",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 6,
+  "fail": 0,
+  "verdict": null,
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "host": "aerospace.stellrspace.com",
+  "path": "/space/cubesat/tutorial",
+  "status": 200,
+  "h1": "From first principles to Digital Twins.",
+  "canvases": 0,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 0,
+  "fail": 0,
+  "verdict": null,
+  "workers": [],
+  "errors": []
+ },
+ {
+  "host": "aerospace.stellrspace.com",
+  "path": "/space/cubesat/tutorial/orientation-energy-autonomy",
+  "status": 200,
+  "h1": "Why does spacecraft orientation determine energy autonomy?",
+  "canvases": 1,
+  "loginGate": false,
+  "prompt": false,
+  "pass": 4,
+  "fail": 0,
+  "verdict": "Safe mode at T+20.1 h (orbit 13): the plan is not sustainable.",
+  "workers": [
+   "turbopack-worker-0sjn--fhq~1cg.js#params=%5B%5B%22%2F_next%2Fstatic%2Fchunks%2Fturbopack-0uo0muchi-yhk.js%22%2C%22%2F_next%2Fstatic%2Fchunks%2F0ywvo3fixsw7c.js%22%5D%2C%22%22%2Cnull%2Cnull%5D"
+  ],
+  "errors": []
+ },
+ {
+  "path": "/space/cubesat anonymous",
+  "loginGate": true
+ }
+]

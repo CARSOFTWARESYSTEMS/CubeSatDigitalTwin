@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+test-results/
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.tsbuildinfo
+/artifacts/
+.tools/
+/artifacts/
+/dist/
+/assets/downloads/

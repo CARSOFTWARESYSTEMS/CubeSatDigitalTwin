@@ -1,0 +1,118 @@
+{
+  "id": "sun",
+  "model": "environment.sun.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "External reference instants (USNO) and the beta-mode definition",
+  "cases": [
+    {
+      "name": "March equinox 2024",
+      "inputs": {
+        "utc": "2024-03-20T03:06:00Z"
+      },
+      "expected": {
+        "eclipticLongitudeDeg": 0.0
+      },
+      "tolerance": {
+        "abs": 0.03,
+        "wrapDegrees": true
+      },
+      "source": "USNO Earth's Seasons and Apsides, 2024 (UT)",
+      "justification": "USNO formula accuracy about 1 arcminute (0.017 deg) plus rounding of the published minute."
+    },
+    {
+      "name": "March equinox 2027",
+      "inputs": {
+        "utc": "2027-03-20T20:25:00Z"
+      },
+      "expected": {
+        "eclipticLongitudeDeg": 0.0
+      },
+      "tolerance": {
+        "abs": 0.03,
+        "wrapDegrees": true
+      },
+      "source": "USNO Earth's Seasons and Apsides, 2027 (UT)",
+      "justification": "As above."
+    },
+    {
+      "name": "June solstice 2027",
+      "inputs": {
+        "utc": "2027-06-21T14:11:00Z"
+      },
+      "expected": {
+        "eclipticLongitudeDeg": 90.0
+      },
+      "tolerance": {
+        "abs": 0.03,
+        "wrapDegrees": true
+      },
+      "source": "USNO Earth's Seasons and Apsides, 2027 (UT)",
+      "justification": "As above."
+    },
+    {
+      "name": "beta-mode construction beta=-60.0",
+      "inputs": {
+        "betaDeg": -60.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 25.0
+      },
+      "expected": {
+        "betaDeg": -60.0,
+        "sunDotQ": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "Definition of the beta-mode Sun vector; abs tolerance for a near-zero dot product."
+    },
+    {
+      "name": "beta-mode construction beta=0.0",
+      "inputs": {
+        "betaDeg": 0.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 25.0
+      },
+      "expected": {
+        "betaDeg": 0.0,
+        "sunDotQ": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "Definition of the beta-mode Sun vector; abs tolerance for a near-zero dot product."
+    },
+    {
+      "name": "beta-mode construction beta=30.0",
+      "inputs": {
+        "betaDeg": 30.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 25.0
+      },
+      "expected": {
+        "betaDeg": 30.0,
+        "sunDotQ": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "Definition of the beta-mode Sun vector; abs tolerance for a near-zero dot product."
+    },
+    {
+      "name": "beta-mode construction beta=66.0",
+      "inputs": {
+        "betaDeg": 66.0,
+        "inclinationDeg": 51.6,
+        "raanDeg": 25.0
+      },
+      "expected": {
+        "betaDeg": 66.0,
+        "sunDotQ": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "Definition of the beta-mode Sun vector; abs tolerance for a near-zero dot product."
+    }
+  ]
+}

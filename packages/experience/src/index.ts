@@ -1,0 +1,12 @@
+// @cubetwin/experience — Keynote, flagship experiment, lessons and shared UI.
+export { default as Keynote, type KeynoteProps } from "./keynote/Keynote";
+export { SLIDES } from "./keynote/content";
+export type { KeynoteLinks } from "./keynote/types";
+export { default as Flagship, presetConfig, paramsFor, verdict, firstEclipse } from "./flagship/Flagship";
+export { validateImport, configExport, runExport, samplesCsv, capacitySummary, DURATIONS, CONFIG_SCHEMA, RUN_SCHEMA, type FlagshipConfig, type CompareMode } from "./flagship/config";
+export { runSimulation, useSimulation, useScenario } from "./useSimulation";
+export { LineChart, Tex, V, Badge, Code, FullscreenFrame } from "./ui/primitives";
+export { useWebGL, useReducedMotion } from "./ui/capabilities";
+export { default as OrientationLesson, type LessonProps } from "./lesson/OrientationLesson";
+export { default as CurriculumMap } from "./lesson/CurriculumMap";
+export { CURRICULUM } from "./curriculum";

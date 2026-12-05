@@ -1,0 +1,26 @@
+[project]
+name = "cubesat-twin"
+version = "0.1.0"
+description = "CubeTwin L1 spacecraft models: Python reference implementation (educational and research software, simulated data)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+test = ["pytest>=8", "hypothesis>=6"]
+notebooks = ["jupyter-client>=8", "nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6.29", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cubesat_twin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+default-groups = ["test"]

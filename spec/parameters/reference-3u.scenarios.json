@@ -1,0 +1,51 @@
+{
+  "mission": "CT-REF-3U",
+  "version": "0.3.0",
+  "scenarios": [
+    {
+      "id": "nominal",
+      "name": "Nominal",
+      "question": "Does the spacecraft keep a positive energy balance in its normal operating plan?",
+      "overrides": {}
+    },
+    {
+      "id": "nadir-science",
+      "name": "Increased demand, nadir",
+      "question": "What happens when the spacecraft points its payload at Earth and runs it twice as often?",
+      "overrides": {
+        "operations": {
+          "attitude": "nadir",
+          "payloadDuty": 0.6
+        }
+      }
+    },
+    {
+      "id": "degraded-battery",
+      "name": "Degraded battery",
+      "question": "With the same deficit, how much sooner does a battery at 60 % health reach its reserve?",
+      "overrides": {
+        "operations": {
+          "attitude": "nadir",
+          "payloadDuty": 0.6
+        },
+        "initial": {
+          "soh": 0.6
+        }
+      }
+    },
+    {
+      "id": "reduced-load",
+      "name": "Reduced power",
+      "question": "Does a reduced-power plan make the nadir-pointing spacecraft energy-positive again?",
+      "overrides": {
+        "operations": {
+          "attitude": "nadir",
+          "payloadDuty": 0
+        },
+        "loads": {
+          "adcsPointing": 0.5
+        }
+      }
+    }
+  ]
+}

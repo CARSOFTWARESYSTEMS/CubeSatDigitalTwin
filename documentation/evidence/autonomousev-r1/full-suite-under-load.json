@@ -1,0 +1,122 @@
+{
+  "run": "AutonomousEV full vitest, 4 Dec 2026, with CubeTwin R1 changes, machine under concurrent load (Vite dev server + browser)",
+  "totals": {
+    "files": 683,
+    "tests": 2521,
+    "passed": 2501,
+    "failed": 19,
+    "pending": 1
+  },
+  "failures": [
+    {
+      "file": "src/app/aerospace/page.test.tsx",
+      "title": "has a skip link and a main landmark",
+      "durationMs": 6309
+    },
+    {
+      "file": "src/app/space/page.test.tsx",
+      "title": "shows the Space Applications card before the Model Rocketry card in the simulations section",
+      "durationMs": 7446
+    },
+    {
+      "file": "src/app/space/page.test.tsx",
+      "title": "shows a researcher attribution card linking to the canonical profile",
+      "durationMs": 6279
+    },
+    {
+      "file": "src/components/aqip/aqip.test.tsx",
+      "title": "gives phones every entity as an expandable item with its summary in the page",
+      "durationMs": 5379
+    },
+    {
+      "file": "src/app/internships/aerospace-quality-intelligence-platform/page.test.tsx",
+      "title": "credits the design and keeps the four names' roles distinct",
+      "durationMs": 14607
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/page.test.tsx",
+      "title": "reports x-ray, exploded, thermal, cell and BMS views",
+      "durationMs": 6016
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/page.test.tsx",
+      "title": "starts empty, gates on the safety screen, and keeps job-card data out of analytics",
+      "durationMs": 5303
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/release.test.tsx",
+      "title": "labels the guided case as a simulated case and keeps its conclusion out of the real workflow",
+      "durationMs": 5339
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/release.test.tsx",
+      "title": "shows the reference-logic notice where diagnosis begins and where repair decisions are made",
+      "durationMs": 8016
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/release.test.tsx",
+      "title": "stops normal diagnosis for Swelling until acknowledged, then decides UNSAFE — QUARANTINE / ESCALATE",
+      "durationMs": 6227
+    },
+    {
+      "file": "src/app/internships/ev-battery-health-diagnostics-toolkit/release.test.tsx",
+      "title": "never sends registration numbers, serials, names, notes, measurements, cell values or report contents",
+      "durationMs": 5855
+    },
+    {
+      "file": "src/app/space/space-station/page.test.tsx",
+      "title": "renders one H1 with the hero copy and both CTAs",
+      "durationMs": 10248
+    },
+    {
+      "file": "src/app/space/space-station/page.test.tsx",
+      "title": "replaces EV.ENGINEER and UFlight with ISHAVASYAM.ORG and iTelematics in header, footer and page",
+      "durationMs": 5414
+    },
+    {
+      "file": "src/app/space/space-station/page.test.tsx",
+      "title": "opens a simulator full screen from the Simulation Lab and returns",
+      "durationMs": 6199
+    },
+    {
+      "file": "src/app/space/space-station/page.test.tsx",
+      "title": "jumps to popular questions and keeps source lists collapsible",
+      "durationMs": 18549
+    },
+    {
+      "file": "src/app/space/space-station/simulators.test.tsx",
+      "title": "every simulator frame labels itself as an educational model and exposes transparency",
+      "durationMs": 6109
+    },
+    {
+      "file": "src/components/satellite-explorer/ui/ui.test.tsx",
+      "title": "offers EXPLODE, a 0–100 scrubber and X-RAY",
+      "durationMs": 52
+    },
+    {
+      "file": "src/app/internships/marketing-sales/pipeline/page.test.tsx",
+      "title": "will not let a pilot pass without predefined criteria and a baseline",
+      "durationMs": 5058
+    },
+    {
+      "file": "src/app/internships/evAutoRickshaw/components/drawing/drawing.test.tsx",
+      "title": "updates the drawing's battery callout when the battery capacity override changes",
+      "durationMs": 5920
+    }
+  ],
+  "isolatedReruns": [
+    {
+      "files": "the 11 files above as one group",
+      "result": "260 passed, 2 failed (the two ev-battery-health-diagnostics-toolkit tests, 5.0–5.3 s vs 5 s timeout)"
+    },
+    {
+      "files": "src/app/internships/ev-battery-health-diagnostics-toolkit/page.test.tsx alone",
+      "result": "25 passed"
+    },
+    {
+      "files": "src/app/internships/ev-battery-health-diagnostics-toolkit/release.test.tsx alone",
+      "result": "18 passed"
+    }
+  ],
+  "interpretation": "17 failures exceeded the 5 s default timeout under load and pass in isolation; the satellite-explorer EXPLODE assertion is the known failure on main (baseline). None touch CubeTwin files."
+}

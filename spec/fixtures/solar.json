@@ -1,0 +1,345 @@
+{
+  "id": "solar",
+  "model": "solar.body-mounted.l1",
+  "generator": "scripts/generate_fixtures.py",
+  "independent": true,
+  "derivation": "P = S A eta max(0, n.s); orbit averages by quadrature in the orbit-plane frame",
+  "cases": [
+    {
+      "name": "normal incidence, one face",
+      "inputs": {
+        "thetaDeg": 0
+      },
+      "expected": {
+        "pvW": 6.85944,
+        "busW": 6.173496
+      },
+      "tolerance": {
+        "rel": 1e-12
+      },
+      "justification": "Closed form."
+    },
+    {
+      "name": "cosine law theta=0",
+      "inputs": {
+        "thetaDeg": 0
+      },
+      "expected": {
+        "pvW": 6.85944
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=15",
+      "inputs": {
+        "thetaDeg": 15
+      },
+      "expected": {
+        "pvW": 6.625710249880287
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=30",
+      "inputs": {
+        "thetaDeg": 30
+      },
+      "expected": {
+        "pvW": 5.940449295735131
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=45",
+      "inputs": {
+        "thetaDeg": 45
+      },
+      "expected": {
+        "pvW": 4.850356539142252
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=60",
+      "inputs": {
+        "thetaDeg": 60
+      },
+      "expected": {
+        "pvW": 3.429720000000001
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=75",
+      "inputs": {
+        "thetaDeg": 75
+      },
+      "expected": {
+        "pvW": 1.7753537107380348
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=89.9",
+      "inputs": {
+        "thetaDeg": 89.9
+      },
+      "expected": {
+        "pvW": 0.011971975206177172
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=90",
+      "inputs": {
+        "thetaDeg": 90
+      },
+      "expected": {
+        "pvW": 4.2001956199716606e-16
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=120",
+      "inputs": {
+        "thetaDeg": 120
+      },
+      "expected": {
+        "pvW": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "cosine law theta=180",
+      "inputs": {
+        "thetaDeg": 180
+      },
+      "expected": {
+        "pvW": 0.0
+      },
+      "tolerance": {
+        "abs": 1e-12
+      },
+      "justification": "Absolute tolerance because the value is zero beyond 90 degrees."
+    },
+    {
+      "name": "orbit-average bus power sun-face beta=0",
+      "inputs": {
+        "attitude": "sun-face",
+        "betaDeg": 0,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.62212,
+        "orbitAverageBusW": 3.8406553315200003
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power sun-face beta=30",
+      "inputs": {
+        "attitude": "sun-face",
+        "betaDeg": 30,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.64227,
+        "orbitAverageBusW": 3.96505127592
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power sun-face beta=60",
+      "inputs": {
+        "attitude": "sun-face",
+        "betaDeg": 60,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.76928,
+        "orbitAverageBusW": 4.74914700288
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power sun-edge beta=0",
+      "inputs": {
+        "attitude": "sun-edge",
+        "betaDeg": 0,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.8798105414241614,
+        "orbitAverageBusW": 5.431506858239895
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power sun-edge beta=30",
+      "inputs": {
+        "attitude": "sun-edge",
+        "betaDeg": 30,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.908306944706204,
+        "orbitAverageBusW": 5.607429289915972
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power sun-edge beta=60",
+      "inputs": {
+        "attitude": "sun-edge",
+        "betaDeg": 60,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 1.0879262092646274,
+        "orbitAverageBusW": 6.71630810119034
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power nadir beta=0",
+      "inputs": {
+        "attitude": "nadir",
+        "betaDeg": 0,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.3414497072638981,
+        "orbitAverageBusW": 2.107938401994846
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power nadir beta=30",
+      "inputs": {
+        "attitude": "nadir",
+        "betaDeg": 30,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.6238786112277817,
+        "orbitAverageBusW": 3.8515121109002655
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power nadir beta=60",
+      "inputs": {
+        "attitude": "nadir",
+        "betaDeg": 60,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.8790050860227333,
+        "orbitAverageBusW": 5.426534382541
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power tumbling beta=0",
+      "inputs": {
+        "attitude": "tumbling",
+        "betaDeg": 0,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.62212,
+        "orbitAverageBusW": 3.8406553315200003
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power tumbling beta=30",
+      "inputs": {
+        "attitude": "tumbling",
+        "betaDeg": 30,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.64227,
+        "orbitAverageBusW": 3.96505127592
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    },
+    {
+      "name": "orbit-average bus power tumbling beta=60",
+      "inputs": {
+        "attitude": "tumbling",
+        "betaDeg": 60,
+        "altitudeM": 500000
+      },
+      "expected": {
+        "faceEquivalents": 0.76928,
+        "orbitAverageBusW": 4.74914700288
+      },
+      "tolerance": {
+        "rel": 1e-05
+      },
+      "justification": "2e5-point midpoint quadrature (error ~1e-7 relative except at the eclipse edges, where the discontinuity limits it to ~1/n). The engine integrates with Simpson sub-steps and located eclipse events; 1e-5 covers both methods' discretisation."
+    }
+  ]
+}

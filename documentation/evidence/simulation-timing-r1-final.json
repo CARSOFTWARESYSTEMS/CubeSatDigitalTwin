@@ -1,0 +1,33 @@
+{
+ "runtime": "Node v22.22.2 (Vitest)",
+ "results": [
+  {
+   "case": "nominal, 24 h, dt 10 s",
+   "samples": 8716,
+   "medianMs": 47.10587499999997,
+   "minMs": 45.702833,
+   "maxMs": 65.773458
+  },
+  {
+   "case": "nadir-science, 24 h, dt 10 s",
+   "samples": 8706,
+   "medianMs": 50.130750000000035,
+   "minMs": 48.37629199999992,
+   "maxMs": 67.87
+  },
+  {
+   "case": "nadir-science, 50 orbits, dt 10 s",
+   "samples": 28593,
+   "medianMs": 166.24587500000007,
+   "minMs": 163.61408299999994,
+   "maxMs": 190.8448330000001
+  },
+  {
+   "case": "nominal, 14 days, dt 10 s",
+   "samples": 122042,
+   "medianMs": 714.179459,
+   "minMs": 685.113625,
+   "maxMs": 782.0186670000003
+  }
+ ]
+}

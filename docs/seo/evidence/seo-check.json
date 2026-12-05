@@ -1,0 +1,281 @@
+{
+ "run": "2026-12-05T03:13:03.022Z",
+ "base": "http://localhost:4180",
+ "origin": "https://cubetwin.ev.engineer",
+ "passed": 51,
+ "failed": 0,
+ "results": [
+  {
+   "name": "robots.txt: 200 text/plain",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "robots.txt: references the sitemap",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: no Disallow for search or AI-search crawlers",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for Googlebot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for Bingbot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for OAI-SearchBot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for ChatGPT-User",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for Claude-SearchBot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for Claude-User",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for PerplexityBot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for GPTBot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for ClaudeBot",
+   "pass": true
+  },
+  {
+   "name": "robots.txt: group for Google-Extended",
+   "pass": true
+  },
+  {
+   "name": "sitemap.xml: 200 XML",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "sitemap.xml: well-formed XML (xmllint)",
+   "pass": true
+  },
+  {
+   "name": "sitemap.xml: URLs are absolute on the canonical origin",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "sitemap.xml: no private, asset, download or API paths",
+   "pass": true
+  },
+  {
+   "name": "sitemap.xml: every URL has lastmod",
+   "pass": true
+  },
+  {
+   "name": "llms.txt: 200 text/plain",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "pages: every sitemap URL returns 200 text/html",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pages: canonical equals the sitemap URL",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pages: unique titles",
+   "pass": true
+  },
+  {
+   "name": "pages: unique descriptions",
+   "pass": true
+  },
+  {
+   "name": "pages: no noindex",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pages: max-image-preview:large",
+   "pass": true
+  },
+  {
+   "name": "pages: JSON-LD present and parses",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pages: h1 in the HTML before JavaScript (content or <noscript>)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pages: crawlable text before JavaScript (≥ 150 words)",
+   "pass": true,
+   "detail": {
+    "/": 636,
+    "/platform": 275,
+    "/keynote": 217,
+    "/lesson/orientation-energy-autonomy": 167,
+    "/experiment/eclipse-survival": 248,
+    "/tutorial": 407,
+    "/docs": 760,
+    "/docs/cubesat-architecture": 1970,
+    "/docs/orbit-and-eclipse": 2187,
+    "/docs/solar-array": 1908,
+    "/docs/battery": 2224,
+    "/docs/electrical-power-system": 1937,
+    "/docs/attitude-control": 1666,
+    "/docs/thermal-control": 1790,
+    "/docs/avionics-and-communications": 1422,
+    "/docs/simulation-engine": 1596,
+    "/docs/fault-scenarios": 1367,
+    "/docs/verification-and-validation": 1384,
+    "/docs/references": 751,
+    "/about": 828
+   }
+  },
+  {
+   "name": "pages: at most one analytics loader per page",
+   "pass": true
+  },
+  {
+   "name": "pages: static pages ship no JavaScript bundle",
+   "pass": true
+  },
+  {
+   "name": "404: /does-not-exist",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: /lesson/unknown-slug",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: /experiment/unknown",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: /docs/unknown-page",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: /assets/missing.js",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: /platform/extra",
+   "pass": true,
+   "detail": 404
+  },
+  {
+   "name": "404: branded HTML page with noindex and links home",
+   "pass": true
+  },
+  {
+   "name": "trailing slash: 308 to the canonical path",
+   "pass": true,
+   "detail": [
+    308,
+    "/docs/battery"
+   ]
+  },
+  {
+   "name": "user agent Googlebot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent Mozilla: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent GPTBot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent OAI-SearchBot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent ClaudeBot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent Claude-SearchBot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "user agent PerplexityBot: 200 with the same HTML",
+   "pass": true
+  },
+  {
+   "name": "internal links: 28 distinct links resolve with 200",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "images: 23 image URLs return 200 with an image content type",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "images: Open Graph image cached for a day",
+   "pass": true,
+   "detail": "public, max-age=86400, stale-while-revalidate=604800"
+  },
+  {
+   "name": "browser: no console errors on any page at three sizes",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "browser: no horizontal overflow at 1440, 768 and 390 px",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "no JavaScript: pages show their h1 and text",
+   "pass": true,
+   "detail": {
+    "/": {
+     "h1": "CubeSat Digital Twin & Satellite Engineering Platform",
+     "visibleText": 4751
+    },
+    "/tutorial": {
+     "h1": "From first principles to Digital Twins.",
+     "visibleText": 3056
+    },
+    "/docs/thermal-control": {
+     "h1": "CubeSat thermal control and the one-node thermal balance",
+     "visibleText": 9949
+    },
+    "/about": {
+     "h1": "About CubeTwin",
+     "visibleText": 5851
+    },
+    "/platform": {
+     "h1": "CubeTwin platform: the CT-REF-3U CubeSat in 3D",
+     "visibleText": 1931
+    }
+   }
+  }
+ ]
+}

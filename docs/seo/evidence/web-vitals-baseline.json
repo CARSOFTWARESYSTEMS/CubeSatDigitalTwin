@@ -1,0 +1,334 @@
+{
+ "run": "2026-12-05T02:33:44.865Z",
+ "base": "http://localhost:4181",
+ "runs": 3,
+ "browser": "Playwright Chromium",
+ "note": "Lab measurement; not field (CrUX) data.",
+ "profiles": {
+  "mobile": {
+   "context": {
+    "viewport": {
+     "width": 412,
+     "height": 823
+    },
+    "deviceScaleFactor": 2.625,
+    "isMobile": true,
+    "hasTouch": true,
+    "userAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36"
+   },
+   "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 209715.2,
+    "uploadThroughput": 96000
+   },
+   "cpu": 4
+  },
+  "desktop": {
+   "context": {
+    "viewport": {
+     "width": 1350,
+     "height": 940
+    },
+    "deviceScaleFactor": 1
+   },
+   "network": {
+    "offline": false,
+    "latency": 40,
+    "downloadThroughput": 1310720,
+    "uploadThroughput": 1310720
+   },
+   "cpu": 1
+  }
+ },
+ "results": [
+  {
+   "profile": "mobile",
+   "path": "/",
+   "status": 200,
+   "lcpMs": 1868,
+   "fcpMs": 1052,
+   "cls": 0,
+   "inpMs": 80,
+   "tbtMs": 495,
+   "ttfbMs": 1.5,
+   "lcpElement": "img.lp-poster /landing/hero-poster.webp",
+   "transferKB": {
+    "html": 1.3,
+    "js": 364.3,
+    "css": 20.3,
+    "img": 388,
+    "font": 0,
+    "media": 0,
+    "total": 773.9
+   },
+   "requests": 19,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "mobile",
+   "path": "/platform",
+   "status": 200,
+   "lcpMs": 3140,
+   "fcpMs": 3140,
+   "cls": 0,
+   "inpMs": 160,
+   "tbtMs": 536,
+   "ttfbMs": 1.3999999985098839,
+   "lcpElement": "p.question",
+   "transferKB": {
+    "html": 1.1,
+    "js": 423.4,
+    "css": 20.3,
+    "img": 0,
+    "font": 0,
+    "media": 0,
+    "total": 444.8
+   },
+   "requests": 7,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "mobile",
+   "path": "/keynote",
+   "status": 200,
+   "lcpMs": 3760,
+   "fcpMs": 3216,
+   "cls": 0,
+   "inpMs": 48,
+   "tbtMs": 848,
+   "ttfbMs": 2,
+   "lcpElement": "h1",
+   "transferKB": {
+    "html": 1.1,
+    "js": 490.7,
+    "css": 20.3,
+    "img": 0,
+    "font": 0,
+    "media": 0,
+    "total": 512.1
+   },
+   "requests": 13,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "mobile",
+   "path": "/tutorial",
+   "status": 200,
+   "lcpMs": 3116,
+   "fcpMs": 3116,
+   "cls": 0,
+   "inpMs": 8,
+   "tbtMs": 0,
+   "ttfbMs": 1.7999999970197678,
+   "lcpElement": "p.ctk-lede",
+   "transferKB": {
+    "html": 1.1,
+    "js": 461.8,
+    "css": 20.3,
+    "img": 0,
+    "font": 0,
+    "media": 0,
+    "total": 483.2
+   },
+   "requests": 9,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "mobile",
+   "path": "/lesson/orientation-energy-autonomy",
+   "status": 200,
+   "lcpMs": 3284,
+   "fcpMs": 3284,
+   "cls": 0,
+   "inpMs": 64,
+   "tbtMs": 991,
+   "ttfbMs": 1.7999999970197678,
+   "lcpElement": "p.ctk-lede",
+   "transferKB": {
+    "html": 1.1,
+    "js": 490.7,
+    "css": 20.3,
+    "img": 0,
+    "font": 47.7,
+    "media": 0,
+    "total": 559.8
+   },
+   "requests": 16,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "mobile",
+   "path": "/experiment/eclipse-survival",
+   "status": 200,
+   "lcpMs": 2968,
+   "fcpMs": 2968,
+   "cls": 0,
+   "inpMs": 16,
+   "tbtMs": 490,
+   "ttfbMs": 1.6000000014901161,
+   "lcpElement": "p.ctk-lede",
+   "transferKB": {
+    "html": 1.1,
+    "js": 459.1,
+    "css": 20.3,
+    "img": 0,
+    "font": 0,
+    "media": 0,
+    "total": 480.5
+   },
+   "requests": 12,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/",
+   "status": 200,
+   "lcpMs": 276,
+   "fcpMs": 276,
+   "cls": 6.68724279835391e-8,
+   "inpMs": 80,
+   "tbtMs": 258,
+   "ttfbMs": 2.2999999970197678,
+   "lcpElement": "span",
+   "transferKB": {
+    "html": 1.3,
+    "js": 364.3,
+    "css": 20.3,
+    "img": 2749.7,
+    "font": 0,
+    "media": 0,
+    "total": 3135.6
+   },
+   "requests": 22,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/platform",
+   "status": 200,
+   "lcpMs": 692,
+   "fcpMs": 692,
+   "cls": 0,
+   "inpMs": 96,
+   "tbtMs": 270,
+   "ttfbMs": 1.6000000014901161,
+   "lcpElement": "p.small",
+   "transferKB": {
+    "html": 1.1,
+    "js": 423.4,
+    "css": 20.3,
+    "img": 2642.8,
+    "font": 0,
+    "media": 0,
+    "total": 3087.6
+   },
+   "requests": 10,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/keynote",
+   "status": 200,
+   "lcpMs": 872,
+   "fcpMs": 688,
+   "cls": 0,
+   "inpMs": 56,
+   "tbtMs": 526,
+   "ttfbMs": 2.2000000029802322,
+   "lcpElement": "li.now",
+   "transferKB": {
+    "html": 1.1,
+    "js": 490.7,
+    "css": 20.3,
+    "img": 2642.8,
+    "font": 0,
+    "media": 0,
+    "total": 3154.8
+   },
+   "requests": 16,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/tutorial",
+   "status": 200,
+   "lcpMs": 652,
+   "fcpMs": 652,
+   "cls": 0,
+   "inpMs": 16,
+   "tbtMs": 0,
+   "ttfbMs": 1.6000000014901161,
+   "lcpElement": "h1",
+   "transferKB": {
+    "html": 1.1,
+    "js": 461.8,
+    "css": 20.3,
+    "img": 0,
+    "font": 0,
+    "media": 0,
+    "total": 483.2
+   },
+   "requests": 9,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/lesson/orientation-energy-autonomy",
+   "status": 200,
+   "lcpMs": 696,
+   "fcpMs": 696,
+   "cls": 0.01744478792721011,
+   "inpMs": 48,
+   "tbtMs": 492,
+   "ttfbMs": 1.3999999985098839,
+   "lcpElement": "h1",
+   "transferKB": {
+    "html": 1.1,
+    "js": 490.7,
+    "css": 20.3,
+    "img": 2642.8,
+    "font": 47.7,
+    "media": 0,
+    "total": 3202.6
+   },
+   "requests": 19,
+   "runs": 3,
+   "errors": []
+  },
+  {
+   "profile": "desktop",
+   "path": "/experiment/eclipse-survival",
+   "status": 200,
+   "lcpMs": 612,
+   "fcpMs": 612,
+   "cls": 0.028368794326241134,
+   "inpMs": 16,
+   "tbtMs": 218,
+   "ttfbMs": 1.6000000014901161,
+   "lcpElement": "h1",
+   "transferKB": {
+    "html": 1.1,
+    "js": 459.1,
+    "css": 20.3,
+    "img": 2642.8,
+    "font": 0,
+    "media": 0,
+    "total": 3123.3
+   },
+   "requests": 15,
+   "runs": 3,
+   "errors": []
+  }
+ ]
+}

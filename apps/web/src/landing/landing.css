@@ -291,3 +291,12 @@ html.lp-root { scrollbar-color: rgba(148, 163, 184, 0.35) #03060b; scrollbar-wid
 .lp-org-link:hover .lp-org-name, .lp-org-link:focus-visible .lp-org-name { color: #fff; }
 .lp-org-link:hover .lp-org-name .lp-arrow, .lp-org-link:focus-visible .lp-org-name .lp-arrow { opacity: 1; transform: none; }
 @media (hover: none) { .lp-org-name .lp-arrow { opacity: 0.7; transform: none; } }
+
+/* ---------- Search and documentation additions (5 Dec 2026) */
+/* The headline's descriptive tail: part of the h1, set lighter and smaller than the name. */
+.lp-hero h1 .lp-h1-tail { margin-top: 16px; font-size: clamp(21px, 2.5vw, 38px); font-weight: 500; line-height: 1.15; letter-spacing: -0.022em; color: var(--ink); white-space: normal; }
+@media (max-width: 820px) { .lp-hero h1 .lp-h1-tail { margin-top: 12px; } }
+/* Footer: crawlable links to every section of the site. */
+.lp-footer-nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; }
+.lp-footer-nav a { font-size: 14px; color: var(--ink-2); text-decoration: none; transition: color 0.2s; }
+.lp-footer-nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(103, 232, 249, 0.6); text-underline-offset: 4px; }

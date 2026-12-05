@@ -1,0 +1,111 @@
+[
+ {
+  "path": "/",
+  "rawHtmlWords": 0,
+  "words": 623,
+  "h1": [
+   "CubeSat Digital Twin"
+  ],
+  "h2": 3,
+  "imgs": 4,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 1,
+  "internalLinks": [
+   "/platform",
+   "/keynote"
+  ],
+  "main": true,
+  "lang": "en"
+ },
+ {
+  "path": "/platform",
+  "rawHtmlWords": 0,
+  "words": 260,
+  "h1": [],
+  "h2": 5,
+  "imgs": 0,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 0,
+  "internalLinks": [
+   "/",
+   "/keynote",
+   "/lesson/orientation-energy-autonomy",
+   "/experiment/eclipse-survival",
+   "/tutorial"
+  ],
+  "main": true,
+  "lang": "en"
+ },
+ {
+  "path": "/keynote",
+  "rawHtmlWords": 0,
+  "words": 65,
+  "h1": [
+   "Can we understand a spacecraft without touching it?"
+  ],
+  "h2": 0,
+  "imgs": 0,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 0,
+  "internalLinks": [
+   "/"
+  ],
+  "main": false,
+  "lang": "en"
+ },
+ {
+  "path": "/tutorial",
+  "rawHtmlWords": 0,
+  "words": 393,
+  "h1": [
+   "From first principles to Digital Twins."
+  ],
+  "h2": 12,
+  "imgs": 0,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 0,
+  "internalLinks": [
+   "/lesson/orientation-energy-autonomy"
+  ],
+  "main": false,
+  "lang": "en"
+ },
+ {
+  "path": "/lesson/orientation-energy-autonomy",
+  "rawHtmlWords": 0,
+  "words": 1900,
+  "h1": [
+   "Why does spacecraft orientation determine energy autonomy?"
+  ],
+  "h2": 8,
+  "imgs": 0,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 0,
+  "internalLinks": [
+   "/tutorial",
+   "/experiment/eclipse-survival",
+   "/keynote"
+  ],
+  "main": false,
+  "lang": "en"
+ },
+ {
+  "path": "/experiment/eclipse-survival",
+  "rawHtmlWords": 0,
+  "words": 788,
+  "h1": [
+   "Will the spacecraft survive its next eclipse — and the next fifty?"
+  ],
+  "h2": 0,
+  "imgs": 0,
+  "imgNoAlt": 0,
+  "imgEmptyAlt": 0,
+  "internalLinks": [
+   "/lesson/orientation-energy-autonomy",
+   "/keynote",
+   "/platform"
+  ],
+  "main": true,
+  "lang": "en"
+ }
+]

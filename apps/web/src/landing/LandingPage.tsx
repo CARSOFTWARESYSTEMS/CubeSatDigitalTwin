@@ -1,10 +1,12 @@
 // CubeSat Digital Twin landing page: four sections (project, researcher, research
 // projects, ecosystem). The interactive platform lives at /platform; the Keynote
 // at /keynote. The hero reuses the platform's CT-REF-3U model and engine.
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 // Direct module imports keep the landing entry free of three.js and the Keynote.
 import { useReducedMotion, useWebGL } from "../../../../packages/experience/src/ui/capabilities";
 import { EARTH } from "../earth";
+import { IMAGES } from "../seo/images";
+import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
   BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PROJECTS,
@@ -14,13 +16,21 @@ import "./landing.css";
 
 const HeroStage = lazy(() => import("./HeroStage"));
 
-const NAV: { label: string; href: string }[] = [
-  { label: "Platform", href: PLATFORM_HREF },
-  { label: "Keynote", href: KEYNOTE_HREF },
+const NAV: { label: string; href: string; cta?: string }[] = [
+  { label: "Platform", href: PLATFORM_HREF, cta: "nav_platform" },
+  { label: "Keynote", href: KEYNOTE_HREF, cta: "nav_keynote" },
+  { label: "Docs", href: DOCS_PATH, cta: "nav_docs" },
   { label: "Projects", href: "#projects" },
   { label: "Partners", href: "#partners" },
   { label: "Researcher", href: "#researcher" },
 ];
+
+/**
+ * False while React hydrates the prerendered page, then true. The 3D hero mounts only after
+ * hydration, so the server HTML (poster and text) and the first client render are identical.
+ */
+const noop = () => () => {};
+const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 /** Adds "in" once the element enters the viewport (state is set only in the observer callback). */
 function useInView<T extends Element>(once = true, rootMargin = "0px 0px -12% 0px") {
@@ -102,7 +112,7 @@ function Header() {
       <nav id="lp-nav" className={`lp-nav${open ? " open" : ""}`} aria-label="Main">
         {NAV.map((n) => {
           const current = n.href === `#${active}`;
-          return <a key={n.label} href={n.href} className={current ? "current" : undefined} aria-current={current ? "location" : undefined} onClick={() => setOpen(false)}>{n.label}</a>;
+          return <a key={n.label} href={n.href} className={current ? "current" : undefined} aria-current={current ? "location" : undefined} data-cta={n.cta} onClick={() => setOpen(false)}>{n.label}</a>;
         })}
       </nav>
     </header>
@@ -111,6 +121,7 @@ function Header() {
 
 function Hero() {
   const webgl = useWebGL();
+  const hydrated = useHydrated();
   const reducedMotion = useReducedMotion();
   const [ref, visible] = useInView<HTMLElement>(false, "0px");
   const [ready, setReady] = useState(false);
@@ -123,9 +134,11 @@ function Hero() {
   }, []);
   return (
     <section ref={ref} id="top" className="lp-hero" aria-labelledby="lp-title">
-      <div className="lp-stage" aria-hidden={!webgl}>
-        <img className={`lp-poster${ready ? " hidden" : ""}`} src="/landing/hero-poster.webp" alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
-        {webgl && (
+      <div className="lp-stage">
+        {/* The poster is the static picture of the spacecraft (no JavaScript or WebGL needed); once the live render is ready it fades out and the canvas's label takes over. */}
+        <img className={`lp-poster${ready ? " hidden" : ""}`} src={IMAGES.heroPoster.path} alt={ready ? "" : IMAGES.heroPoster.alt} aria-hidden={ready || undefined}
+          width={IMAGES.heroPoster.width} height={IMAGES.heroPoster.height} decoding="async" fetchPriority="high" />
+        {webgl && hydrated && (
           <Suspense fallback={null}>
             <HeroStage earth={EARTH} reducedMotion={reducedMotion} visible={visible} compact={compact} onReady={() => setReady(true)} />
           </Suspense>
@@ -134,11 +147,11 @@ function Hero() {
       </div>
       <div className="lp-hero-copy">
         <p className="lp-eyebrow">{HERO.eyebrow}</p>
-        <h1 id="lp-title"><span>CubeSat</span> <span>Digital Twin</span></h1>
+        <h1 id="lp-title"><span>CubeSat</span> <span>Digital Twin</span> <span className="lp-h1-tail">&amp; Satellite Engineering Platform</span></h1>
         <p className="lp-subtitle">{HERO.subtitle}</p>
         <div className="lp-ctas">
-          <a className="lp-btn primary" href={PLATFORM_HREF}>Explore Platform <Arrow /></a>
-          <a className="lp-btn ghost" href={KEYNOTE_HREF}>Keynote</a>
+          <a className="lp-btn primary" href={PLATFORM_HREF} data-cta="hero_platform">Explore Platform <Arrow /></a>
+          <a className="lp-btn ghost" href={KEYNOTE_HREF} data-cta="hero_keynote">Keynote</a>
         </div>
       </div>
       <p className="lp-hero-note">CT-REF-3U reference spacecraft, rendered live from the CubeTwin engine · Earth imagery: NASA</p>
@@ -323,6 +336,10 @@ function Footer() {
         </div>
         <p className="lp-footer-mark">EV.ENGINEER™</p>
       </div>
+      <nav className="lp-wrap lp-footer-nav" aria-label="Site">
+        <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/tutorial">Tutorial</a>
+        <a href={DOCS_PATH}>Documentation</a><a href={`${DOCS_PATH}/references`}>References</a><a href="/about">About</a>
+      </nav>
       <div className="lp-wrap lp-footer-fine">
         <p>{DISCLOSURE}</p>
         <p>{MATURITY}</p>
@@ -333,7 +350,7 @@ function Footer() {
 
 export default function LandingPage() {
   useEffect(() => {
-    document.title = "CubeSat Digital Twin — From First Principles to Digital Twins";
+    document.title = routeMeta("/")!.title;
     document.documentElement.classList.add("lp-root");
     return () => document.documentElement.classList.remove("lp-root");
   }, []);

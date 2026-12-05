@@ -16,3 +16,4 @@ __pycache__/
 /assets/downloads/
 .venv-pip/
 .hypothesis/
+/apps/web/dist-ssr/

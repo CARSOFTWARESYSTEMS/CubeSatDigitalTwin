@@ -1,0 +1,91 @@
+// Static summaries of the interactive pages, published inside <noscript> in each page's HTML:
+// what a visitor without JavaScript sees, and what crawlers that do not run JavaScript can read.
+// Every line is drawn from the same sources the apps use (slide titles, lesson stages, component
+// registry, engine metrics); nothing here describes a feature the page does not have.
+import type { ReactElement } from "react";
+import { COMPONENTS, REFERENCE_SCENARIOS } from "@cubetwin/core";
+import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
+import { routeMeta } from "../../seo/routes";
+import { engineFigures, num } from "../engine";
+import { Shell } from "../Layout";
+
+const NEEDS = "This interactive page needs JavaScript; its 3D views also need WebGL.";
+
+function Summary({ path, h1, intro, items, related }: { path: string; h1: string; intro: string; items: string[]; related: [string, string][] }) {
+  const meta = routeMeta(path)!;
+  return (
+    <Shell meta={meta} crumbs={false}>
+      <article className="dx-article">
+        <header className="dx-head">
+          <p className="dx-eyebrow">CubeTwin · {meta.label}</p>
+          <h1>{h1}</h1>
+          <div className="dx-lead"><p>{intro}</p><p className="dx-note">{NEEDS}</p></div>
+        </header>
+        <div className="dx-prose dx-prose-wide">
+          <h2>On this page</h2>
+          <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+          <h2>Read more</h2>
+          <ul>{related.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      </article>
+    </Shell>
+  );
+}
+
+export function PlatformSummary() {
+  const nominal = engineFigures().scenarios.find((s) => s.id === "nominal")!.metrics;
+  return <Summary path="/platform" h1="CubeTwin platform: the CT-REF-3U CubeSat in 3D"
+    intro={`An interactive 3D view of the CT-REF-3U reference 3U CubeSat, driven by the CubeTwin engine. In the nominal scenario the engine computes an orbit-average bus power of ${num(nominal.meanBusW)} W and a mean load of ${num(nominal.meanServedW)} W, with the battery between ${num(nominal.minSoc * 100, 1)} % and ${num(nominal.maxSoc * 100, 1)} % state of charge over 24 hours. Simulated data; not flight software.`}
+    items={[
+      `Scenarios: ${REFERENCE_SCENARIOS.map((s) => s.name).join(", ")}; attitude modes sun-face, sun-edge, nadir, inertial and tumbling`,
+      "Close-up and orbit views; hero, top, side and front cameras; full screen",
+      "Exploded and x-ray views and a 16-step guided assembly",
+      "Power flow, face normals with cos θ, and a one-node thermal view",
+      "Mission time playback and scrubbing over the stored trajectory",
+      "Run summary: orbit-average bus power, load served, balance per orbit, SOC range, safe-mode entries, curtailed and unmet energy, energy closure residual",
+      `Inspector for ${COMPONENTS.length} components: ${COMPONENTS.map((c) => c.name).join(", ")}`,
+    ]}
+    related={[["/docs/cubesat-architecture", "CubeSat architecture"], ["/docs/electrical-power-system", "Electrical power system"], ["/docs/simulation-engine", "Simulation engine"], ["/docs", "All documentation"]]} />;
+}
+
+export function KeynoteSummary() {
+  return <Summary path="/keynote" h1="Can we understand a spacecraft without touching it?"
+    intro="A ten-slide interactive keynote on orbit, sunlight, eclipse and the energy balance of a CubeSat. Every number on the slides is computed live by the CubeTwin engine."
+    items={[
+      ...SLIDES.map((s, i) => `Slide ${i + 1}: ${s.title}`),
+      "Keyboard and touch navigation, deep links to any slide and build, captions, transcript, optional narration, Scientific Details and a presenter view",
+    ]}
+    related={[["/docs/orbit-and-eclipse", "Orbit and eclipse"], ["/docs/solar-array", "Solar array"], ["/docs/verification-and-validation", "Verification and validation"], ["/tutorial", "Tutorial"]]} />;
+}
+
+export function LessonSummary() {
+  return <Summary path="/lesson/orientation-energy-autonomy" h1="Why does spacecraft orientation determine energy autonomy?"
+    intro="A lesson on incidence angle, face geometry and orbit averages: why a CubeSat's attitude decides its energy budget, from the first question to equations, code, an experiment and numerical verification."
+    items={[
+      "Eight stages: Wonder, Observe, Understand, Derive, Implement, Experiment, Validate, Research",
+      "Concept, Engineering and Research levels",
+      "Attitude and β-angle controls with bus power over one orbit, face normals and a one-node thermal view",
+      "TypeScript and Python code from the engine, live numerical checks, and open research questions",
+    ]}
+    related={[["/docs/solar-array", "Solar array model"], ["/docs/attitude-control", "Attitude modes"], ["/experiment/eclipse-survival", "Eclipse-survival experiment"], ["/tutorial", "All lessons"]]} />;
+}
+
+export function ExperimentSummary() {
+  return <Summary path="/experiment/eclipse-survival" h1="Will the spacecraft survive its next eclipse — and the next fifty?"
+    intro="Surviving one eclipse is a question about the battery. Surviving fifty is a question about the energy budget. Run one orbit, then fifty, then two weeks, and compare attitudes and operating plans; every number is computed by the engine for the settings you choose."
+    items={[
+      "Durations from one orbit to 14 days",
+      "Attitude and scenario comparison, battery state of health and operating plan",
+      ...REFERENCE_SCENARIOS.map((s) => `${s.name}: ${s.question}`),
+      "Battery state of charge, safe mode, mode timeline, per-face power and an orbit view",
+      "CSV and JSON export of every engine sample; validated JSON import",
+    ]}
+    related={[["/docs/battery", "Battery model"], ["/docs/fault-scenarios", "Fault scenarios and safe mode"], ["/docs/electrical-power-system", "Electrical power system"], ["/lesson/orientation-energy-autonomy", "Lesson"]]} />;
+}
+
+export const APP_SUMMARIES: Record<string, () => ReactElement> = {
+  "/platform": PlatformSummary,
+  "/keynote": KeynoteSummary,
+  "/lesson/orientation-energy-autonomy": LessonSummary,
+  "/experiment/eclipse-survival": ExperimentSummary,
+};

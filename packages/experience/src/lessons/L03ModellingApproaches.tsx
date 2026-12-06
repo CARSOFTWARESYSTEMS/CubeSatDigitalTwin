@@ -65,7 +65,8 @@ function identify(truthA: SimulationResult, modelA: SimulationResult, sigma: num
   return { meas, c0, c1, socAtSplit: c0 + c1 * dE(modelA, tA) / E_NOM() };
 }
 
-const clampSoh = (x: number) => Math.min(1.2, Math.max(0.3, x));
+// SOH is at most 1 by definition (and the engine rejects more); a noisy fit can exceed 1, so the calibrated run is clamped.
+const clampSoh = (x: number) => Math.min(1, Math.max(0.3, x));
 
 function useRuns(soh: number, soc0: number, change: boolean, sigma: number) {
   const [runs, setRuns] = useState<Runs | null>(null);

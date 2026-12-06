@@ -306,11 +306,13 @@ describe("L08 firmware and sensors — the measurement chain", () => {
 });
 
 describe("host co-brand", () => {
-  test("only cubetwin.gamyaa.in shows the Gamyaa brand", async () => {
+  test("cubetwin.gamyaa.in shows Gamyaa, cubetwin.ev.engineer shows EV.ENGINEER, every other host CubeTwin", async () => {
     const { brandForHost } = await import("../design/brand");
     expect(brandForHost("cubetwin.gamyaa.in")).toBe("gamyaa");
     expect(brandForHost("CubeTwin.Gamyaa.in.")).toBe("gamyaa");
-    for (const h of ["cubetwin.ev.engineer", "gamyaa.in", "www.cubetwin.gamyaa.in", "localhost", "127.0.0.1"]) expect(brandForHost(h), h).toBe("cubetwin");
+    expect(brandForHost("cubetwin.ev.engineer")).toBe("evengineer");
+    expect(brandForHost("CUBETWIN.EV.ENGINEER")).toBe("evengineer");
+    for (const h of ["ev.engineer", "autonomous.ev.engineer", "gamyaa.in", "www.cubetwin.gamyaa.in", "localhost", "127.0.0.1"]) expect(brandForHost(h), h).toBe("cubetwin");
   });
 });
 

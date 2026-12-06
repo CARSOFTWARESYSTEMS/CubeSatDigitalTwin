@@ -5,10 +5,10 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
 export default class LessonErrorBoundary extends Component<{ lessonId: string; children: ReactNode }, { error: Error | null }> {
-  state: { error: Error | null } = { error: null };
+  override state: { error: Error | null } = { error: null };
   static getDerivedStateFromError(error: Error) { return { error }; }
-  componentDidCatch(error: Error, info: ErrorInfo) { console.error(`Lesson ${this.props.lessonId} failed:`, error, info.componentStack); }
-  render() {
+  override componentDidCatch(error: Error, info: ErrorInfo) { console.error(`Lesson ${this.props.lessonId} failed:`, error, info.componentStack); }
+  override render() {
     if (!this.state.error) return this.props.children;
     return (
       <main id="main" className="ct-lesson-missing ct-wrap ct-has-nav" role="alert">

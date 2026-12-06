@@ -1,19 +1,22 @@
-// Host-based co-branding. The site is one build served on several domains; on the Gamyaa domain
-// the navigation shows the Gamyaa logo next to "CubeTwin" (owner's request, 6 Dec 2026).
+// Host-based co-branding. The site is one build served on several domains (owner's requests,
+// 6 Dec 2026): on cubetwin.gamyaa.in the navigation shows the Gamyaa logo next to "CubeTwin"; on
+// cubetwin.ev.engineer it shows the text logo "EV.ENGINEER™ | CubeTwin"; every other host keeps the
+// plain CubeTwin brand.
 // Everything else (content, science, routes) is identical on every host.
 //
 // Prerendered HTML carries the default brand; the client switches after hydration through
 // useSyncExternalStore's server snapshot, so there is no hydration mismatch.
-// Development only: ?brand=gamyaa (or ?brand=cubetwin) previews a brand on localhost for this tab.
+// Development only: ?brand=gamyaa, ?brand=evengineer or ?brand=cubetwin previews a brand on localhost for this tab.
 import { useSyncExternalStore } from "react";
 
-export type Brand = "cubetwin" | "gamyaa";
+export type Brand = "cubetwin" | "gamyaa" | "evengineer";
+const BRANDS: readonly Brand[] = ["cubetwin", "gamyaa", "evengineer"];
 
-/** Hosts that show the Gamyaa co-brand. Exact host names only. */
-export const GAMYAA_HOSTS: readonly string[] = ["cubetwin.gamyaa.in"];
+/** Co-branded hosts. Exact host names only. */
+export const BRAND_HOSTS: Readonly<Record<string, Brand>> = { "cubetwin.gamyaa.in": "gamyaa", "cubetwin.ev.engineer": "evengineer" };
 
 export function brandForHost(hostname: string): Brand {
-  return GAMYAA_HOSTS.includes(hostname.toLowerCase().replace(/\.$/, "")) ? "gamyaa" : "cubetwin";
+  return BRAND_HOSTS[hostname.toLowerCase().replace(/\.$/, "")] ?? "cubetwin";
 }
 
 const DEV_KEY = "cubetwin.dev-brand";
@@ -22,9 +25,9 @@ function detect(): Brand {
   try {
     if (import.meta.env?.DEV) {
       const q = new URLSearchParams(window.location.search).get("brand");
-      if (q === "gamyaa" || q === "cubetwin") window.sessionStorage.setItem(DEV_KEY, q);
-      const dev = window.sessionStorage.getItem(DEV_KEY);
-      if (dev === "gamyaa" || dev === "cubetwin") return dev;
+      if (q && (BRANDS as readonly string[]).includes(q)) window.sessionStorage.setItem(DEV_KEY, q);
+      const dev = window.sessionStorage.getItem(DEV_KEY) as Brand | null;
+      if (dev && BRANDS.includes(dev)) return dev;
     }
     return brandForHost(window.location.hostname);
   } catch {

@@ -1,0 +1,1595 @@
+{
+ "date": "2026-12-06T06:26:21.345Z",
+ "base": "http://127.0.0.1:5191",
+ "total": 87,
+ "failed": 0,
+ "results": [
+  {
+   "vp": "phone-360",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-360",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "landing",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "tutorial",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 247.21875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 230.125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 16,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "lesson",
+   "brand": {
+    "l": 14,
+    "r": 144.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "landing",
+   "brand": {
+    "l": 20.015625,
+    "r": 293.203125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "landing",
+   "brand": {
+    "l": 20.015625,
+    "r": 271.921875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "landing",
+   "brand": {
+    "l": 20.015625,
+    "r": 150.484375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "tutorial",
+   "brand": {
+    "l": 20.015625,
+    "r": 293.203125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "tutorial",
+   "brand": {
+    "l": 20.015625,
+    "r": 271.921875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "tutorial",
+   "brand": {
+    "l": 20.015625,
+    "r": 150.484375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "lesson",
+   "brand": {
+    "l": 20.015625,
+    "r": 293.203125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "lesson",
+   "brand": {
+    "l": 20.015625,
+    "r": 271.921875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-portrait",
+   "page": "lesson",
+   "brand": {
+    "l": 20.015625,
+    "r": 150.484375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "landing",
+   "brand": {
+    "l": 26.390625,
+    "r": 299.578125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "landing",
+   "brand": {
+    "l": 26.390625,
+    "r": 278.296875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "landing",
+   "brand": {
+    "l": 26.390625,
+    "r": 156.859375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "tutorial",
+   "brand": {
+    "l": 26.390625,
+    "r": 299.578125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "tutorial",
+   "brand": {
+    "l": 26.390625,
+    "r": 278.296875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "tutorial",
+   "brand": {
+    "l": 26.390625,
+    "r": 156.859375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "lesson",
+   "brand": {
+    "l": 26.390625,
+    "r": 299.578125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "lesson",
+   "brand": {
+    "l": 26.390625,
+    "r": 278.296875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1100",
+   "page": "lesson",
+   "brand": {
+    "l": 26.390625,
+    "r": 156.859375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "landing",
+   "brand": {
+    "l": 28.640625,
+    "r": 301.828125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "landing",
+   "brand": {
+    "l": 28.640625,
+    "r": 280.546875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "landing",
+   "brand": {
+    "l": 28.640625,
+    "r": 159.109375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "tutorial",
+   "brand": {
+    "l": 28.640625,
+    "r": 301.828125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "tutorial",
+   "brand": {
+    "l": 28.640625,
+    "r": 280.546875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "tutorial",
+   "brand": {
+    "l": 28.640625,
+    "r": 159.109375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "lesson",
+   "brand": {
+    "l": 28.640625,
+    "r": 301.828125,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "lesson",
+   "brand": {
+    "l": 28.640625,
+    "r": 280.546875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "tablet-landscape",
+   "page": "lesson",
+   "brand": {
+    "l": 28.640625,
+    "r": 159.109375,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "landing",
+   "brand": {
+    "l": 30.71875,
+    "r": 303.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "landing",
+   "brand": {
+    "l": 30.71875,
+    "r": 282.625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "landing",
+   "brand": {
+    "l": 30.71875,
+    "r": 161.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "tutorial",
+   "brand": {
+    "l": 30.71875,
+    "r": 303.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "tutorial",
+   "brand": {
+    "l": 30.71875,
+    "r": 282.625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "tutorial",
+   "brand": {
+    "l": 30.71875,
+    "r": 161.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "lesson",
+   "brand": {
+    "l": 30.71875,
+    "r": 303.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "lesson",
+   "brand": {
+    "l": 30.71875,
+    "r": 282.625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1280",
+   "page": "lesson",
+   "brand": {
+    "l": 30.71875,
+    "r": 161.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "laptop-1366",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "landing",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "tutorial",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 305.1875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 2,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 283.90625,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "desktop-1920",
+   "page": "lesson",
+   "brand": {
+    "l": 32,
+    "r": 162.46875,
+    "t": 14,
+    "b": 58
+   },
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "collidesPill": false,
+   "collidesEnd": false,
+   "imgsOk": true,
+   "shownImgs": 0,
+   "maxLineH": 18,
+   "overflow": 0,
+   "errors": []
+  },
+  {
+   "vp": "phone-390",
+   "page": "fullscreen",
+   "brand": "gamyaa",
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "w": 233
+  },
+  {
+   "vp": "phone-390",
+   "page": "fullscreen",
+   "brand": "evengineer",
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "w": 216
+  },
+  {
+   "vp": "phone-390",
+   "page": "fullscreen",
+   "brand": "cubetwin",
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "w": 130
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "fullscreen",
+   "brand": "gamyaa",
+   "pass": true,
+   "cls": "ct-nav-brand gamyaa",
+   "w": 273
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "fullscreen",
+   "brand": "evengineer",
+   "pass": true,
+   "cls": "ct-nav-brand evengineer",
+   "w": 252
+  },
+  {
+   "vp": "desktop-1440",
+   "page": "fullscreen",
+   "brand": "cubetwin",
+   "pass": true,
+   "cls": "ct-nav-brand",
+   "w": 130
+  }
+ ]
+}

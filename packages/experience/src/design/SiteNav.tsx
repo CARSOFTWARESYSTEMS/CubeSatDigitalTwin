@@ -63,13 +63,20 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
     window.addEventListener("pointerdown", onDown);
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", onDown); };
   }, []);
-  const cls = ["ct-nav", variant === "solid" || (variant === "auto" && scrolled) ? "solid" : "", compact ? "compact" : "", position === "static" ? "static" : "", className ?? ""].filter(Boolean).join(" ");
+  const cls = ["ct-nav", brand !== "cubetwin" ? "cobrand" : "", variant === "solid" || (variant === "auto" && scrolled) ? "solid" : "", compact ? "compact" : "", position === "static" ? "static" : "", className ?? ""].filter(Boolean).join(" ");
   return (
     <header className={cls} data-nav="site">
       {brand === "gamyaa" ? (
         <a className="ct-nav-brand gamyaa" href="/" aria-label="Gamyaa CubeTwin home">
           <img className="ct-nav-gm-mark" src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" width={36} height={30} />
           <img className="ct-nav-gm-word" src="/brand/gamyaa/gamyaa-wordmark-light.svg" alt="Gamyaa" width={116} height={12} />
+          <i className="ct-nav-gm-sep" aria-hidden="true" />
+          <span>CubeTwin</span>
+          {context && <small className="ct-nav-context">{context}</small>}
+        </a>
+      ) : brand === "evengineer" ? (
+        <a className="ct-nav-brand evengineer" href="/" aria-label="EV.ENGINEER CubeTwin home">
+          <span className="ct-nav-ev-word">EV.ENGINEER<sup>™</sup></span>
           <i className="ct-nav-gm-sep" aria-hidden="true" />
           <span>CubeTwin</span>
           {context && <small className="ct-nav-context">{context}</small>}

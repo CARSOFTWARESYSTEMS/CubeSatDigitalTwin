@@ -171,7 +171,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
       ) : (
         <div className="l01-visual">
           <FullscreenFrame label="command data path" className="l01-fs">
-            <div className="l09-dp-wrap"><DataPath verdict={last?.v ?? null} hops={lat.hops} nonce={nonce} reduced={reduced} commandLabel={last?.label ?? label} twin={active === "experiment" ? (twinGo === null ? null : twinGo ? "go" : "no-go") : null} /></div>
+            <div className="l09-dp-wrap"><DataPath verdict={last?.v ?? null} hops={lat.hops} nonce={nonce} reduced={reduced} commandLabel={last?.label ?? label} bytes={sent} twin={active === "experiment" ? (twinGo === null ? null : twinGo ? "go" : "no-go") : null} /></div>
           </FullscreenFrame>
         </div>
       )}

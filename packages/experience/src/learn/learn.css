@@ -524,7 +524,7 @@ a.ct-prevnext-l:hover { border-color: var(--ct-hair-3); background: rgba(255, 25
 .l09-chk.fail rect { fill: rgba(255, 84, 104, 0.18); stroke: rgba(255, 84, 104, 0.8); } .l09-chk.fail text { fill: #ffd0d6; }
 .l09-packet { fill: #fff; filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9)); }
 .l09-packet.bad { fill: #ff5468; filter: drop-shadow(0 0 7px rgba(255, 84, 104, 0.9)); }
-.l09-checks-phone { width: 100%; display: grid; gap: 10px; padding: 4px; }
+.l09-checks-phone { width: 100%; height: 100%; display: grid; gap: 12px; padding: 4px; align-content: center; }
 .l09-cp-title { margin: 0; font: 500 14px var(--ct-display); color: var(--ct-ink); }
 .l09-checks-phone ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .l09-checks-phone li { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 12px; border: 1px solid var(--ct-hair-2); font: 500 12px var(--ct-mono); color: var(--ct-ink-3); }
@@ -534,3 +534,13 @@ a.ct-prevnext-l:hover { border-color: var(--ct-hair-3); background: rgba(255, 25
 .l09-cp-verdict { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ct-ink-2); }
 .l09-cp-verdict.pass { color: #bff3df; } .l09-cp-verdict.fail { color: #ffd0d6; }
 @media (max-width: 640px) { .l09-dp-wrap { inset: 0 0 56px; padding: 8px; } }
+.l09-cp-bytes { display: flex; flex-wrap: wrap; gap: 4px; }
+.l09-cp-bytes span { font: 500 12px var(--ct-mono); padding: 4px 5px; border-radius: 6px; border: 1px solid var(--ct-hair-2); color: var(--ct-ink); }
+.l09-cp-bytes .hdr { background: rgba(124, 200, 255, 0.1); border-color: rgba(124, 200, 255, 0.35); }
+.l09-cp-bytes .op { background: rgba(255, 209, 102, 0.12); border-color: rgba(255, 209, 102, 0.45); }
+.l09-cp-bytes .arg { background: rgba(255, 138, 61, 0.12); border-color: rgba(255, 138, 61, 0.45); }
+.l09-cp-bytes .crc { background: rgba(69, 224, 168, 0.1); border-color: rgba(69, 224, 168, 0.45); }
+.l09-cp-rt { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.l09-cp-rt span { font: 600 10.5px var(--ct-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3); }
+.l09-cp-rt b { font: 400 24px var(--ct-display); color: var(--ct-ink); letter-spacing: -0.02em; }
+.l09-cp-rt small { font: 500 11px var(--ct-mono); color: var(--ct-ink-3); }

@@ -2,8 +2,8 @@
  "id": "L09",
  "slug": "flight-ground-software-verification",
  "base": "http://127.0.0.1:5191",
- "preview": true,
- "date": "2026-12-06T06:45:37.899Z",
+ "preview": false,
+ "date": "2026-12-06T06:55:05.477Z",
  "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE/Metal)",
  "captures": [
   {

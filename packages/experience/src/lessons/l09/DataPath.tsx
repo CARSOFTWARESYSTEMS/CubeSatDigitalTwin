@@ -29,7 +29,7 @@ function checkState(v: Verdict | null, c: CheckStage): "pass" | "fail" | "idle" 
   return i < at ? "pass" : i === at ? "fail" : "idle";
 }
 
-export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, twin }: { verdict: Verdict | null; hops: Hop[]; nonce: number; reduced: boolean; commandLabel: string; twin?: "go" | "no-go" | null }) {
+export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, twin, bytes }: { verdict: Verdict | null; hops: Hop[]; nonce: number; reduced: boolean; commandLabel: string; twin?: "go" | "no-go" | null; bytes?: Uint8Array }) {
   const uid = useId().replace(/:/g, "");
   const [ref, w] = useBox();
   const hop = (id: string) => hops.find((h) => h.id === id);
@@ -43,6 +43,12 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
           <p className="l09-cp-title">OBC command handler · {commandLabel}</p>
           <ol>{CHECK_ORDER.map((c) => <li key={c} className={checkState(verdict, c)}><i aria-hidden="true" />{CHECK_LABEL[c]}</li>)}</ol>
           <p className={`l09-cp-verdict ${verdict ? (verdict.accepted ? "pass" : "fail") : ""}`}>{verdict ? verdict.reason : "Send a command from the console."}</p>
+          {bytes && (
+            <div className="l09-cp-bytes" aria-label={`Packet: ${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(" ")}`}>
+              {Array.from(bytes, (b, i) => <span key={i} className={i < 6 ? "hdr" : i === 6 ? "op" : i >= bytes.length - 2 ? "crc" : "arg"}>{b.toString(16).toUpperCase().padStart(2, "0")}</span>)}
+            </div>
+          )}
+          <p className="l09-cp-rt"><span>Round trip</span><b>{fmtS(hops.reduce((a, h) => a + h.expectedS, 0))}</b><small>expected · ≤ {fmtS(hops.reduce((a, h) => a + h.worstS, 0))}</small></p>
         </div>
       </div>
     );

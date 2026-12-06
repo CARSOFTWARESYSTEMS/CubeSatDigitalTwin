@@ -1,0 +1,233 @@
+"""Generate ngspice reference fixtures for the L2 EPS circuit models (decision HD8: ngspice cross-check).
+
+Independence: this program imports neither implementation. It writes SPICE netlists from the
+published parameters (spec/parameters/eps-l2.json) and, for the solar cells, from the independent
+SciPy fit in spec/fixtures/pv.json; ngspice solves the circuits with its own device models and
+integrator. The netlists are written to spec/ngspice/ (MIT, ours) and the results to
+spec/fixtures/ngspice-eps.json together with the ngspice version.
+
+Physical-constant note: ngspice evaluates V_t = kT/q with its own constants. The netlists scale the
+diode emission coefficients by (k/q)_SI2019 / (k/q)_ngspice, measured below, so that n·k·T/q is the
+same as in the models.
+
+Needs ngspice on PATH (documentation/H-TOOL-INSTALLS.md). Standard library only:
+    python3 -I scripts/generate_ngspice_fixtures.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NET = os.path.join(ROOT, "spec", "ngspice")
+OUT = os.path.join(ROOT, "spec", "fixtures", "ngspice-eps.json")
+GENERATOR = "scripts/generate_ngspice_fixtures.py"
+K_Q_SI2019 = 1.380649e-23 / 1.602176634e-19
+KELVIN = 273.15
+
+
+def values():
+    with open(os.path.join(ROOT, "spec", "parameters", "eps-l2.json"), encoding="utf-8") as f:
+        raw = json.load(f)
+    return {g: {k: v["value"] for k, v in raw[g].items()} for g in raw if isinstance(raw[g], dict)}
+
+
+P = values()
+M = P["mppt"]
+C = P["pvCell"]
+B = P["bypassDiode"]
+
+
+def run(name: str, text: str) -> str:
+    os.makedirs(NET, exist_ok=True)
+    path = os.path.join(NET, f"{name}.cir")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    r = subprocess.run(["ngspice", "-b", path], capture_output=True, text=True, timeout=1800, cwd=NET)
+    if r.returncode != 0:
+        raise RuntimeError(f"ngspice failed on {name}:\n{r.stdout}\n{r.stderr}")
+    return r.stdout
+
+
+def ngspice_version() -> str:
+    r = subprocess.run(["ngspice", "-v"], capture_output=True, text=True)
+    m = re.search(r"ngspice-(\S+)", r.stdout + r.stderr)
+    return m.group(1) if m else "unknown"
+
+
+def ngspice_k_over_q() -> float:
+    """Measure ngspice's k/q from an ideal diode: V = N·(k/q)·T·ln(1 + I/IS) at N = 1."""
+    out = run("constants-probe", f"""* Probe of ngspice's thermal voltage (k/q)
+.options temp=27 tnom=27 reltol=1e-12 abstol=1e-18 vntol=1e-15 gmin=1e-30
+I1 0 a DC 1e-3
+D1 a 0 DP
+.model DP D(IS=1e-12 N=1 RS=0)
+.op
+.print op v(a)
+.control
+op
+print v(a)
+.endc
+.end
+""")
+    m = re.search(r"v\(a\)\s*=\s*([-+0-9.eE]+)", out)
+    v = float(m.group(1))
+    return v / ((27 + KELVIN) * math.log1p(1e-3 / 1e-12))
+
+
+def cell_condition(fit, g, t_c, n):
+    """Villalva temperature law normalised at T_ref (spec/models/pv.md), re-implemented here."""
+    dT = t_c - C["referenceTemperature"]
+    vt = lambda tc: K_Q_SI2019 * (tc + KELVIN)  # noqa: E731
+    a, a_ref = n * vt(t_c), n * vt(C["referenceTemperature"])
+    voc_t = C["openCircuitVoltage"] + C["vocTemperatureCoefficient"] * dT
+    isc_t = C["shortCircuitCurrent"] + C["iscTemperatureCoefficient"] * dT
+    F = lambda i, v, a_: i / (math.exp(v / a_) - 1)  # noqa: E731
+    i0 = fit["i0RefA"] * F(isc_t, voc_t, a) / F(C["shortCircuitCurrent"], C["openCircuitVoltage"], a_ref)
+    return dict(iph=(fit["iphRefA"] + C["iscTemperatureCoefficient"] * dT) * g / C["referenceIrradiance"], i0=i0)
+
+
+def string_subckts(fit, cells, kq):
+    """Six cells in series between nodes s0 (−) and s6 (+), each with its bypass diode."""
+    n_scale = K_Q_SI2019 / kq
+    lines = []
+    t_set = sorted({t for _, t in cells})
+    for t in t_set:
+        lines.append(f".model DCELL{int(round(t * 10))} D(IS=1 N={C['idealityFactor'] * n_scale!r} RS=0 EG=0 XTI=0)")
+    # Bypass diode: IS from Vf at If, N = n_d, at the reference temperature.
+    nvt = B["idealityFactor"] * K_Q_SI2019 * (C["referenceTemperature"] + KELVIN)
+    i_s = B["forwardCurrent"] / math.expm1(B["forwardVoltage"] / nvt)
+    lines.append(f".model DBYP D(IS={i_s!r} N={B['idealityFactor'] * n_scale!r} RS=0 EG=0 XTI=0)")
+    for k, (g, t) in enumerate(cells):
+        c = cell_condition(fit, g, t, C["idealityFactor"])
+        a, b, x = f"s{k}", f"s{k + 1}", f"x{k}"
+        lines += [
+            f"IPH{k} {a} {x} DC {c['iph']!r}",
+            # Area factor carries I0 (EG = XTI = 0 keep it unscaled); the instance temperature sets V_t.
+            f"DC{k} {x} {a} DCELL{int(round(t * 10))} area={c['i0']!r} TEMP={t!r}",
+            f"RSH{k} {x} {a} {fit['rshOhm']!r}",
+            f"RS{k} {x} {b} {fit['rsOhm']!r}",
+            f"DB{k} {a} {b} DBYP TEMP={C['referenceTemperature']!r}",
+        ]
+    return "\n".join(lines)
+
+
+def pv_sweep_case(fit, label, cells, kq):
+    vmax = 2.75 * len(cells)
+    net = f"""* CubeTwin 6S string with bypass diodes: DC sweep ({label})
+* Single-diode cells from spec/fixtures/pv.json (SciPy fit); generated by {GENERATOR}
+.options reltol=1e-10 abstol=1e-15 vntol=1e-12 gmin=1e-18 tnom={C['referenceTemperature']}
+{string_subckts(fit, cells, kq)}
+VT s6 s0 DC 0
+RREF s0 0 1e-6
+.control
+dc VT 0 {vmax:.4f} 0.05
+wrdata {label.replace(' ', '-')}.txt i(VT)
+.endc
+.end
+"""
+    name = f"pv-string-{label.replace(' ', '-')}"
+    run(name, net.replace(f"wrdata {label.replace(' ', '-')}.txt", f"wrdata {name}.txt"))
+    pts = []
+    with open(os.path.join(NET, f"{name}.txt"), encoding="utf-8") as f:
+        for line in f:
+            v, i = map(float, line.split()[:2])
+            if i >= 0:
+                pts.append({"vV": v, "iA": i})
+    os.remove(os.path.join(NET, f"{name}.txt"))
+    return {"name": f"ngspice 6S string I–V: {label}", "kind": "pv-sweep", "netlist": f"spec/ngspice/{name}.cir",
+            "inputs": {"cells": [{"gWm2": g, "tC": t} for g, t in cells]}, "expected": {"points": pts[::4]},
+            "tolerance": {"abs": 2e-6},
+            "justification": "ngspice DC operating points (reltol 1e-10) of the equivalent circuit (current source, diode with the "
+                             "fitted I0 as area factor, Rsh, Rs; antiparallel bypass diode) against the explicit Lambert-W model. "
+                             "Residual differences come from ngspice's junction limiting and GMIN, below 2 µA."}
+
+
+def buck_case(label, vin, duty, vbat, kq):
+    T = 1 / M["switchingFrequency"]
+    tstop = 4e-3
+    name = f"buck-{label.replace(' ', '-')}"
+    w = duty * T
+    net = f"""* CubeTwin MPPT buck, conduction losses only ({label}); generated by {GENERATOR}
+* Ideal complementary switches (no dead time, no edge or gate losses): spec/models/buck-mppt.md, ngspice reference case
+.options reltol=1e-7 abstol=1e-12 vntol=1e-9 method=gear maxord=2 numdgt=10
+VIN in 0 DC {vin!r}
+VG1 g1 0 PULSE(0 1 0 1p 1p {w - 1e-12!r} {T!r})
+VG2 g2 0 PULSE(1 0 0 1p 1p {w - 1e-12!r} {T!r})
+S1 in sw g1 0 SWM
+S2 sw 0 g2 0 SWM
+.model SWM SW(VT=0.5 VH=0 RON={M['highSideOnResistance']!r} ROFF=1e9)
+L1 sw l2 {M['inductance']!r}
+RDCR l2 out {M['inductorResistance']!r}
+C1 out c1 {M['outputCapacitance']!r}
+RESR c1 0 {M['outputCapacitorEsr']!r}
+ROUT out b {M['outputPathResistance']!r}
+VBAT b 0 DC {vbat!r}
+BPIN pin 0 V = -v(in)*i(VIN)
+BPOUT pout 0 V = {vbat!r}*i(VBAT)
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=15
+tran 1n {tstop!r} {tstop - 2 * T!r} 1n
+wrdata {name}.txt i(L1) v(out) v(pin) v(pout)
+.endc
+.end
+"""
+    if M["highSideOnResistance"] != M["lowSideOnResistance"]:
+        raise RuntimeError("one switch model assumes equal on-resistances")
+    run(name, net)
+    rows = []
+    with open(os.path.join(NET, f"{name}.txt"), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            rows.append([float(x) for x in line.split()])
+    os.remove(os.path.join(NET, f"{name}.txt"))
+    # Last full period, trapezoidal means over ngspice's own time points (switch edges are breakpoints).
+    t0 = tstop - T
+    seg = [r for r in rows if r[0] >= t0 - 1e-15]
+    def mean(col):
+        acc = 0.0
+        for a, b in zip(seg, seg[1:]):
+            acc += 0.5 * (b[0] - a[0]) * (a[col] + b[col])
+        return acc / (seg[-1][0] - seg[0][0])
+    r = {"ilavg": mean(1), "ilmax": max(x[1] for x in seg), "ilmin": min(x[1] for x in seg), "voavg": mean(2),
+         "vomax": max(x[2] for x in seg), "vomin": min(x[2] for x in seg), "pinavg": mean(3), "poutavg": mean(4)}
+    return {"name": f"ngspice buck, conduction losses only: {label}", "kind": "buck", "netlist": f"spec/ngspice/{name}.cir",
+            "inputs": {"vInV": vin, "duty": duty, "vBatV": vbat},
+            "expected": {"meanILA": r["ilavg"], "rippleA": r["ilmax"] - r["ilmin"], "meanVOutV": r["voavg"], "rippleV": r["vomax"] - r["vomin"],
+                         "pInW": r["pinavg"], "pOutW": r["poutavg"], "efficiency": r["poutavg"] / r["pinavg"]},
+            "tolerance": {"relMean": 0.005, "relRipple": 0.02, "absEfficiency": 0.01},
+            "justification": "Strategy §4.2 bounds: averaged and switching means within 0.5 %, ripple within 2 %, efficiency within "
+                             "1 percentage point of the ngspice reference. ngspice integrates the same circuit with its own "
+                             "(Gear-2, 1 ns step limit) integrator after 4 ms (29 L/R time constants)."}
+
+
+def main():
+    kq = ngspice_k_over_q()
+    with open(os.path.join(ROOT, "spec", "fixtures", "pv.json"), encoding="utf-8") as f:
+        fit = next(c for c in json.load(f)["cases"] if c["kind"] == "fit")["expected"]
+    G = C["referenceIrradiance"]
+    cases = [
+        pv_sweep_case(fit, "uniform", [(G, 28.0)] * 6, kq),
+        pv_sweep_case(fit, "two half shaded", [(G, 28.0)] * 4 + [(0.5 * G, 28.0)] * 2, kq),
+        pv_sweep_case(fit, "staircase hot", [(G * m, 70.0) for m in (1.0, 0.8, 0.6, 0.4, 0.2, 0.0)], kq),
+        buck_case("14.5 V D 0.52 7.4 V", 14.5, 0.52, 7.4, kq),
+        buck_case("16 V D 0.4 6.2 V", 16.0, 0.4, 6.2, kq),
+        buck_case("12 V D 0.7 8.2 V", 12.0, 0.70, 8.2, kq),
+    ]
+    os.remove(os.path.join(NET, "constants-probe.cir")) if os.path.exists(os.path.join(NET, "constants-probe.cir")) else None
+    doc = {"id": "ngspice-eps", "model": "pv.single-diode.l2 + buck-mppt.l2", "generator": GENERATOR, "independent": True,
+           "derivation": "ngspice circuit solutions of the equivalent circuits written from the published parameters",
+           "solver": {"ngspice": ngspice_version(), "kOverQ": kq, "nScale": K_Q_SI2019 / kq}, "cases": cases}
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=2)
+        f.write("\n")
+    print(f"wrote {os.path.relpath(OUT, ROOT)}; ngspice k/q = {kq!r} (SI 2019 {K_Q_SI2019!r})")
+
+
+if __name__ == "__main__":
+    main()

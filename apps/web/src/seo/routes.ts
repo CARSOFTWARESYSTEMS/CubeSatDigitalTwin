@@ -4,6 +4,7 @@
 // Titles stay near 60 characters and descriptions near 155 so results are not truncated.
 import { CONTENT_REVIEWED } from "./site.ts";
 import type { ImageKey } from "./images.ts";
+import { AVAILABLE_LESSONS, chapterOf } from "../../../../packages/experience/src/learn/curriculum.ts";
 
 /**
  * home: landing page · app: interactive tool · learning: Keynote, lesson, experiment · tutorial: curriculum
@@ -72,7 +73,7 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Will the spacecraft survive its next eclipse, and the next fifty? Compare attitudes and plans from one orbit to 14 days: battery SOC, safe mode and energy.",
   },
   {
-    path: "/tutorial", kind: "tutorial", render: "static", label: "Tutorial", image: "cover", updated: D,
+    path: "/tutorial", kind: "tutorial", render: "hydrate", label: "Tutorial", image: "cover", updated: D,
     title: "Spacecraft Engineering Curriculum (12 Chapters) | CubeTwin",
     description: "The CubeTwin curriculum: 12 chapters and 36 lessons from Digital Twin science and orbital mechanics to power, thermal and attitude, with each lesson's status.",
   },
@@ -160,6 +161,23 @@ export const ROUTES: readonly RouteMeta[] = [
   },
 ];
 
+/**
+ * Every available lesson has a page. Lessons with a hand-written entry above keep it; the others get
+ * an entry generated from the curriculum registry (title = the lesson's question, description = its
+ * chapter and opening question), so a lesson that passes the completion gate is published with
+ * its own HTML file, head tags and sitemap entry and nothing else to edit.
+ */
+for (const l of AVAILABLE_LESSONS) {
+  const path = `/lesson/${l.slug}`;
+  if ((ROUTES as RouteMeta[]).some((r) => r.path === path)) continue;
+  const short = l.title.length > 44 ? `${l.title.slice(0, 43).replace(/[\s,;:]+\S*$/, "")}…` : l.title;
+  (ROUTES as RouteMeta[]).push({
+    path, kind: "learning", render: "client", label: `Lesson ${l.n}: ${l.title}`, image: "cover", updated: D,
+    title: `${short} | CubeTwin`,
+    description: `Lesson ${l.n} of the CubeTwin curriculum (${chapterOf(l).title}): ${l.question} Interactive, with the verified CT-REF-3U engine.`.slice(0, 158),
+  });
+}
+
 /** The unknown-path page (served as 404.html with status 404; never indexed). */
 export const NOT_FOUND: RouteMeta = {
   path: "/404", kind: "about", render: "static", label: "Page not found", image: "cover", updated: D,
@@ -169,10 +187,10 @@ export const NOT_FOUND: RouteMeta = {
 
 const normalise = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 
-/** The metadata for a pathname (trailing slashes ignored). Lesson paths share the lesson entry (as in the browser app). */
+/** The metadata for a pathname (trailing slashes ignored). Every available lesson has its own entry. */
 export function routeMeta(pathname: string): RouteMeta | undefined {
   const p = normalise(pathname);
-  return ROUTES.find((r) => r.path === p) ?? (p.startsWith("/lesson/") ? ROUTES.find((r) => r.path.startsWith("/lesson/")) : undefined);
+  return ROUTES.find((r) => r.path === p);
 }
 
 export const DOC_ROUTES = ROUTES.filter((r) => r.kind === "doc");

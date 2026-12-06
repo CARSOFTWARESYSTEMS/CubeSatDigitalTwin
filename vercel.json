@@ -10,7 +10,7 @@
     { "source": "/hardware", "destination": "/hardware/index.html" },
     { "source": "/keynote", "destination": "/keynote/index.html" },
     { "source": "/tutorial", "destination": "/tutorial/index.html" },
-    { "source": "/lesson/orientation-energy-autonomy", "destination": "/lesson/orientation-energy-autonomy/index.html" },
+    { "source": "/lesson/:slug", "destination": "/lesson/:slug/index.html" },
     { "source": "/experiment/eclipse-survival", "destination": "/experiment/eclipse-survival/index.html" },
     { "source": "/docs", "destination": "/docs/index.html" },
     { "source": "/docs/:slug", "destination": "/docs/:slug/index.html" },

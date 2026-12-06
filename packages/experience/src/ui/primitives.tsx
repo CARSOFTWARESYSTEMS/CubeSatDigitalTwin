@@ -1,7 +1,8 @@
 "use client";
 // Small presentational primitives shared by the Keynote and the lessons.
 import katex from "katex";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { useNavSlot } from "../design/SiteNav";
 
 export type Source = "ENGINE" | "SPEC" | "SYNTHETIC" | "MEASURED" | "ILLUSTRATIVE";
 
@@ -44,6 +45,8 @@ export interface Series {
   color: string;
   points: { x: number; y: number }[];
   dashed?: boolean;
+  /** SVG dash pattern (secondary encoding next to colour), e.g. "2 4". */
+  dash?: string;
   /** Draw as discrete markers (e.g. synthetic measurements). */
   markers?: boolean;
   band?: { x: number; lo: number; hi: number }[];
@@ -71,12 +74,19 @@ export function useElementWidth<T extends HTMLElement>(enabled: boolean, fallbac
  * `fluid`: the drawing width follows the container, so text keeps its size and the chart keeps `height` pixels.
  */
 export function LineChart({
-  series, xLabel, yLabel, yMin, yMax, height = 220, cursor, bands, thresholds, xMax, xMin, title, fluid,
+  series, xLabel, yLabel, yMin, yMax, height = 220, cursor, bands, thresholds, xMax, xMin, title, fluid, hover = true, table, yUnit, xUnit, yDigits = 3,
 }: {
   series: Series[]; xLabel: string; yLabel: string; yMin?: number; yMax?: number; height?: number; cursor?: number;
   bands?: { from: number; to: number }[]; thresholds?: { y: number; label: string; color: string }[]; xMax?: number; xMin?: number; title: string; fluid?: boolean;
+  /** Crosshair and tooltip on pointer hover and arrow keys (default on). */
+  hover?: boolean;
+  /** Offer the plotted values as a table (accessibility; at most ~30 rows, evenly sampled). */
+  table?: boolean;
+  /** Units for the tooltip and table (the axis labels name them too). */
+  yUnit?: string; xUnit?: string; yDigits?: number;
 }) {
   const [box, measured] = useElementWidth<HTMLElement>(!!fluid, 640);
+  const [hx, setHx] = useState<number | null>(null);
   const W = measured, H = height, L = 52, R = 14, T = 12, B = 34;
   const xs = series.flatMap((s) => s.points.map((p) => p.x));
   const ys = series.flatMap((s) => s.points.map((p) => p.y)).concat(series.flatMap((s) => (s.band ?? []).flatMap((b) => [b.lo, b.hi])));
@@ -94,9 +104,37 @@ export function LineChart({
   };
   const fmtTick = (v: number, a: number, b: number) => { const r = Math.abs(b - a); return r < 2 ? v.toFixed(2) : r < 20 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(0); };
   const path = (pts: { x: number; y: number }[]) => pts.map((p, i) => `${i ? "L" : "M"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join("");
+  // Nearest point of a series at data x (points are sorted by x).
+  const nearest = (pts: { x: number; y: number }[], x: number) => {
+    if (!pts.length) return null;
+    let lo = 0, hi = pts.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid]!.x < x) lo = mid; else hi = mid; }
+    return Math.abs(pts[lo]!.x - x) <= Math.abs(pts[hi]!.x - x) ? pts[lo]! : pts[hi]!;
+  };
+  const fy = (v: number) => (Number.isFinite(v) ? (Math.abs(v) >= 1000 ? v.toFixed(0) : v.toPrecision(yDigits)) : "—");
+  const onMove = (e: RPointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * W;
+    setHx(Math.min(x1, Math.max(x0, x0 + ((px - L) / (W - L - R || 1)) * (x1 - x0))));
+  };
+  const ref0 = series.find((s) => s.points.length)?.points ?? [];
+  const onKey = (e: RKeyboardEvent) => {
+    if (!ref0.length || (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Escape")) return;
+    e.preventDefault();
+    if (e.key === "Escape") { setHx(null); return; }
+    const cur = hx === null ? -1 : ref0.findIndex((p) => p.x >= hx);
+    const step = Math.max(1, Math.round(ref0.length / 40));
+    const i = Math.min(ref0.length - 1, Math.max(0, (cur < 0 ? 0 : cur) + (e.key === "ArrowRight" ? step : -step)));
+    setHx(ref0[i]!.x);
+  };
+  const hits = hx === null ? [] : series.filter((s) => s.points.length).map((s) => ({ s, p: nearest(s.points, hx)! }));
+  const tipLeft = hx === null ? 0 : (sx(hx) / W) * 100;
+  const rows = table ? (() => { const n = ref0.length, k = Math.max(1, Math.ceil(n / 30)); return ref0.filter((_, i) => i % k === 0 || i === n - 1).map((p) => p.x); })() : [];
   return (
-    <figure className="ctk-chart" ref={box}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} preserveAspectRatio="none">
+    <figure className="ctk-chart" ref={box} style={{ position: "relative" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} preserveAspectRatio="none"
+        tabIndex={hover ? 0 : undefined} onKeyDown={hover ? onKey : undefined} onBlur={hover ? () => setHx(null) : undefined}
+        onPointerMove={hover ? onMove : undefined} onPointerLeave={hover ? () => setHx(null) : undefined}>
         {(bands ?? []).map((b, i) => <rect key={i} x={sx(b.from)} y={T} width={Math.max(0.5, sx(b.to) - sx(b.from))} height={H - T - B} fill="rgba(30,41,59,0.55)" />)}
         {ticks(y0, y1, 4).map((y) => (
           <g key={y}>
@@ -116,12 +154,36 @@ export function LineChart({
         ))}
         {series.map((s) => s.markers
           ? <g key={s.id}>{s.points.map((p, i) => <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2.2} fill={s.color} opacity={0.85} />)}</g>
-          : <path key={s.id} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={1.8} strokeDasharray={s.dashed ? "6 4" : undefined} vectorEffect="non-scaling-stroke" />)}
+          : <path key={s.id} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={s.dash ?? (s.dashed ? "6 4" : undefined)} vectorEffect="non-scaling-stroke" />)}
         {cursor !== undefined && <line x1={sx(cursor)} x2={sx(cursor)} y1={T} y2={H - B} stroke="#f8fafc" strokeWidth={1} opacity={0.6} />}
+        {hx !== null && (
+          <g pointerEvents="none">
+            <line x1={sx(hx)} x2={sx(hx)} y1={T} y2={H - B} stroke="#f8fafc" strokeWidth={1} opacity={0.35} strokeDasharray="3 3" />
+            {hits.map(({ s, p }) => <circle key={s.id} cx={sx(p.x)} cy={sy(p.y)} r={4.5} fill={s.color} stroke="#0b0d10" strokeWidth={2} />)}
+          </g>
+        )}
         <text x={W - R} y={H - 2} textAnchor="end" className="ctk-axis">{xLabel}</text>
         <text x={12} y={(H - B + T) / 2} className="ctk-axis" transform={`rotate(-90 12 ${(H - B + T) / 2})`} textAnchor="middle">{yLabel}</text>
       </svg>
-      <figcaption className="ctk-legend">{series.map((s) => <span key={s.id}><i style={{ background: s.color }} />{s.label}</span>)}</figcaption>
+      {hx !== null && hits.length > 0 && (
+        <div className="ctk-tip" style={{ left: `${tipLeft}%`, transform: `translateX(${tipLeft > 60 ? "calc(-100% - 12px)" : "12px"})` }} aria-hidden="true">
+          <b>{fy(hits[0]!.p.x)}{xUnit ? ` ${xUnit}` : ""}</b>
+          {hits.map(({ s, p }) => <span key={s.id}><i style={{ background: s.color }} />{s.label}<em>{fy(p.y)}{yUnit ? ` ${yUnit}` : ""}</em></span>)}
+        </div>
+      )}
+      <figcaption className="ctk-legend">{series.length > 1 && series.map((s) => <span key={s.id}><svg width="18" height="6" aria-hidden="true"><line x1="1" x2="17" y1="3" y2="3" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={s.dash ?? (s.dashed ? "5 3" : undefined)} /></svg>{s.label}</span>)}</figcaption>
+      {table && (
+        <details className="ctk-chart-table">
+          <summary>Data table</summary>
+          <div className="ct-table-wrap">
+            <table className="ct-table">
+              <caption className="ct-sr">{title}</caption>
+              <thead><tr><th scope="col">{xLabel}</th>{series.map((s) => <th key={s.id} scope="col">{s.label}{yUnit ? ` (${yUnit})` : ""}</th>)}</tr></thead>
+              <tbody>{rows.map((x) => <tr key={x}><td className="num">{fy(x)}</td>{series.map((s) => <td key={s.id} className="num">{fy(nearest(s.points, x)?.y ?? NaN)}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </figure>
   );
 }
@@ -152,6 +214,8 @@ export function FullscreenFrame({ children, className, label }: { children: Reac
     return () => { document.removeEventListener("fullscreenchange", onChange); window.removeEventListener("keydown", onKey); };
   }, []);
   const on = native || pinned;
+  // The page's shared navigation, in compact form, while the frame is full screen (null when the host provides none).
+  const nav = useNavSlot();
   const toggle = () => {
     const el = ref.current;
     if (!el) return;
@@ -162,9 +226,13 @@ export function FullscreenFrame({ children, className, label }: { children: Reac
   };
   return (
     <div ref={ref} className={`ctk-fs${pinned ? " ctk-fs-pinned" : ""}${on ? " ctk-fs-on" : ""}${className ? ` ${className}` : ""}`}>
+      {on && nav?.(true)}
       {children}
-      <button type="button" className="ctk-fs-btn" aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`}>
-        {on ? "Exit full screen" : "Full screen"}
+      <button type="button" className="ctk-fs-btn" aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`} title={on ? "Exit full screen (Esc)" : "Full screen"}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          {on ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+        </svg>
+        <span>{on ? "Exit full screen" : "Full screen"}</span>
       </button>
     </div>
   );

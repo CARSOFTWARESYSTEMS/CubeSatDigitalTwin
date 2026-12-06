@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T03:13:03.022Z",
+ "run": "2026-12-05T17:22:14.963Z",
  "base": "http://localhost:4180",
  "origin": "https://cubetwin.ev.engineer",
  "passed": 51,
@@ -128,7 +128,8 @@
    "detail": {
     "/": 636,
     "/platform": 275,
-    "/keynote": 217,
+    "/hardware": 176,
+    "/keynote": 229,
     "/lesson/orientation-energy-autonomy": 167,
     "/experiment/eclipse-survival": 248,
     "/tutorial": 407,
@@ -269,11 +270,15 @@
     },
     "/about": {
      "h1": "About CubeTwin",
-     "visibleText": 5851
+     "visibleText": 5853
     },
     "/platform": {
      "h1": "CubeTwin platform: the CT-REF-3U CubeSat in 3D",
      "visibleText": 1931
+    },
+    "/hardware": {
+     "h1": "CubeTwin Hardware Explorer: CT-REF-3U part by part",
+     "visibleText": 1391
     }
    }
   }

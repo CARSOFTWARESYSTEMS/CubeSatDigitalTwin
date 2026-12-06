@@ -643,3 +643,24 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 .ctk-deck .ctk-edge { opacity: 0; transition: opacity 0.5s; }
 .ctk-deck .ctk-edge.on { opacity: 1; }
 .ctk-deck.reduced .ctk-edge { transition: none; }
+
+/* Shared site navigation inside the Keynote chrome (standalone app): brand and menu, top left. */
+.ctk-sitenav { position: absolute; left: 0; top: 0; transition: opacity 0.5s; }
+.ctk-sitenav .ct-nav { position: absolute; inset: 0 auto auto 0; width: auto; grid-template-columns: auto auto; gap: 6px; }
+.ctk-sitenav .ct-nav-end { justify-self: start; }
+.ctk-keynote.idle .ctk-sitenav { opacity: 0; }
+.ctk-keynote.idle .ctk-sitenav:focus-within { opacity: 1; }
+
+/* Chart hover layer (crosshair + tooltip) and data table (design system, 6 Dec 2026). */
+.ctk-chart svg:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.ctk-tip { position: absolute; top: 8px; z-index: 2; pointer-events: none; display: grid; gap: 4px; min-width: 150px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(12, 14, 18, 0.94); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8); font: 12.5px/1.35 var(--ct-text, system-ui); color: #f5f6f8; white-space: nowrap; }
+.ctk-tip b { font: 600 12px var(--ct-mono, ui-monospace); color: #b9bfc9; }
+.ctk-tip span { display: flex; align-items: center; gap: 8px; }
+.ctk-tip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ctk-tip em { margin-left: auto; padding-left: 14px; font: 500 12.5px var(--ct-mono, ui-monospace); font-style: normal; color: #f5f6f8; }
+.ctk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ctk-legend svg { flex: none; }
+.ctk-chart-table { margin-top: 10px; }
+.ctk-chart-table summary { cursor: pointer; font: 500 13px var(--ct-text, system-ui); color: var(--ct-ink-2, #b9bfc9); min-height: 32px; display: inline-flex; align-items: center; }
+.ctk-chart .ctk-legend svg { width: 18px; height: 6px; display: inline-block; flex: none; }

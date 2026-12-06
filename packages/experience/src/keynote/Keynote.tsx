@@ -51,7 +51,7 @@ const toHash = (p: Pos) => `#${p.ch + 1}${p.step ? `.${p.step + 1}` : ""}`;
 
 const presenterUrl = () => `${window.location.pathname}?presenter=1${window.location.hash}`;
 
-export default function Keynote({ earth, links, brand, className }: KeynoteProps) {
+export default function Keynote({ earth, links, brand, siteNav, className }: KeynoteProps) {
   // The URL hash is the single source of truth for the position (an external store),
   // so deep links, reloads and the presenter window all agree without effects.
   const hash = useHash();
@@ -222,7 +222,7 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
       </section>
 
       <div className="ctk-chrome">
-        <div className="ctk-brand">{brand ?? <><b>CubeTwin</b> Digital Twin Research Platform</>}</div>
+        {siteNav ? <div className="ctk-sitenav">{siteNav}</div> : <div className="ctk-brand">{brand ?? <><b>CubeTwin</b> Digital Twin Research Platform</>}</div>}
         <div className="ctk-tools" role="toolbar" aria-label="Presentation controls">
           <button onClick={toggleAutoplay} aria-pressed={autoplay}>{autoplay ? (pausedByInteraction ? "Resume" : "Pause") : "Autoplay"}</button>
           <button onClick={() => setCaptions((c) => !c)} aria-pressed={captions}>Captions</button>
@@ -241,7 +241,7 @@ export default function Keynote({ earth, links, brand, className }: KeynoteProps
             )}
           </div>
           <button onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
-          {links.exit && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
+          {links.exit && !siteNav && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
         </div>
         {captions && <div className="ctk-caption">{say}</div>}
         <nav className="ctk-nav" aria-label="Keynote navigation">

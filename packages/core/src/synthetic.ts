@@ -37,6 +37,7 @@ export function gaussian(seed: number): () => number {
   };
 }
 
+// #region excerpt:synthetic
 export function syntheticSoc(result: SimulationResult, m: SensorModel): SyntheticPoint[] {
   const g = gaussian(m.seed);
   const end = result.samples.at(-1)!.t;
@@ -47,3 +48,4 @@ export function syntheticSoc(result: SimulationResult, m: SensorModel): Syntheti
   }
   return out;
 }
+// #endregion excerpt:synthetic

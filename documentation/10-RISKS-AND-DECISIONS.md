@@ -28,6 +28,7 @@ Updated 4 December 2026 for R1 (from the product owner's R1 authorization) and 5
 | D20 | **E6 installs approved, project-local** (5 Dec 2026): PyBaMM into `python/.venv`; ngspice and KiCad through Homebrew. Versions are recorded in `documentation/H-TOOL-INSTALLS.md`. The website never depends on them. | Decided |
 | D21 | **Legacy `/space/cubesat` migrates to 6378.137 km** (5 Dec 2026), so it agrees with CubeTwin (94.6 min at 500 km). | Decided |
 | D22 | NASA's original Blue Marble / Black Marble images may be downloaded to a scratch folder for the texture pixel match; nothing downloaded is committed (5 Dec 2026). | Decided |
+| D23 | **PCB route per board class: procedural** (H1 spike, 5 Dec 2026). The EPS board as a KiCad 10 GLB export: 12.4 MB, 16,897 draw calls, 30 fps alone; procedurally: 29 draw calls inside a 60 fps scene, every part pickable by registry ID. KiCad stays the design source for H2 schematics and layouts; any KiCad GLB would need an optimisation step and baked part IDs first ([H1-PCB-ROUTE-SPIKE](H1-PCB-ROUTE-SPIKE.md)). | Recommended from measurement; the owner may reverse it |
 
 ## 2. Risk register
 

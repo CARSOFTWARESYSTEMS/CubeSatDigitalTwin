@@ -1,20 +1,25 @@
 // Hardware Explorer: the CT-REF-3U registry as an interactive 3D model. Hierarchy on the
 // left, studio stage in the middle, the Component Engineering Inspector on the right.
 // One selection bus keeps the three in step; the URL hash holds the selected ID.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { COMPONENTS, HARDWARE, hardwareById, scenarioParameters } from "@cubetwin/core";
 import { HardwareStage, assemblyOf, flowsAt } from "@cubetwin/three";
 import { useReducedMotion, useWebGL } from "../ui/capabilities";
+import { FullscreenFrame } from "../ui/primitives";
 import { useScenario } from "../useSimulation";
 import HardwareTree from "./HardwareTree";
 import Inspector, { TABS, type Tab } from "./Inspector";
 import { ROOT_ID, hardwareSelection, useHardwareSelection } from "./model";
+import { CINEMATIC_LAYOUT, CINEMATIC_VIEW } from "./cinematic";
 
 export interface HardwareExplorerProps {
   links?: { home: string; platform: string; docs?: string };
+  /** The host's shared site navigation; replaces the built-in links when given (standalone app). */
+  nav?: ReactNode;
 }
 
 const MAX_STEP = Math.max(...COMPONENTS.map((c) => c.assemblyStep));
+
 /** Assemblies inside the panels (reachable only with the stack opened). */
 const STACK = new Set(["eps", "obc", "battery", "bms", "thermal-heater-battery", "radio-uhf", "adcs-reaction-wheels", "adcs-magnetorquers", "payload-hm", "harness"]);
 const PART_COUNT = HARDWARE.records.filter((r) => r.level >= 3 && !r.id.startsWith("phen:")).length;
@@ -23,7 +28,7 @@ function Toggle({ on, set, children, disabled, title }: { on: boolean; set: (v: 
   return <button type="button" className="ctk-hw-pill" aria-pressed={on} disabled={disabled} title={title} onClick={() => set(!on)}>{children}</button>;
 }
 
-export default function HardwareExplorer({ links = { home: "/", platform: "/platform", docs: "/docs" } }: HardwareExplorerProps) {
+export default function HardwareExplorer({ links = { home: "/", platform: "/platform", docs: "/docs" }, nav }: HardwareExplorerProps) {
   const { selected, hovered } = useHardwareSelection();
   const reducedMotion = useReducedMotion();
   const webgl = useWebGL();
@@ -38,6 +43,8 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
   const [flow, setFlow] = useState(true);
   const [ground, setGround] = useState(false);
   const [spin, setSpin] = useState(false);
+  // Cinematic: the stack spread along the long axis like a product render, warm key and cool rim light.
+  const [cinematic, setCinematic] = useState(false);
   const [step, setStep] = useState<number | null>(null);
   const [focusNonce, setFocusNonce] = useState(0);
   const [panel, setPanel] = useState<"tree" | "inspector">("inspector");
@@ -137,20 +144,29 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
 
   return (
     <div className="ctk-hw" data-panel={panel}>
-      <header className="ctk-hw-top">
-        <a className="ctk-hw-brand" href={links.home}><b>CubeTwin</b><span>Hardware Explorer · CT-REF-3U HW-A</span></a>
-        <nav className="ctk-hw-nav" aria-label="CubeTwin">
-          <a href={links.platform}>Platform</a>
-          {links.docs && <a href={links.docs}>Documentation</a>}
-        </nav>
-        <p className="ctk-hw-honest">Educational reference design · {PART_COUNT} modelled parts · not flight hardware · CERN-OHL-P-2.0</p>
-      </header>
+      {nav ? (
+        <header className="ctk-hw-top with-site-nav">
+          {nav}
+          <p className="ctk-hw-honest">Educational reference design · {PART_COUNT} modelled parts · not flight hardware · CERN-OHL-P-2.0</p>
+        </header>
+      ) : (
+        <header className="ctk-hw-top">
+          <a className="ctk-hw-brand" href={links.home}><b>CubeTwin</b><span>Hardware Explorer · CT-REF-3U HW-A</span></a>
+          <nav className="ctk-hw-nav" aria-label="CubeTwin">
+            <a href={links.platform}>Platform</a>
+            {links.docs && <a href={links.docs}>Documentation</a>}
+          </nav>
+          <p className="ctk-hw-honest">Educational reference design · {PART_COUNT} modelled parts · not flight hardware · CERN-OHL-P-2.0</p>
+        </header>
+      )}
 
       <aside className="ctk-hw-tree" aria-label="Hardware hierarchy">
         <HardwareTree selected={selected} hovered={hovered} onSelect={select} onHover={hover} />
       </aside>
 
       <section className="ctk-hw-stage" aria-label="3D hardware model">
+        {/* Full screen keeps the model, its hover read-out and the whole toolbar together. */}
+        <FullscreenFrame label="hardware model" className="ctk-hw-fs">
         {webgl === false ? (
           <div className="ctk-fallback"><p>3D needs WebGL, which this browser has turned off. The hierarchy and the inspector still work.</p></div>
         ) : (
@@ -160,6 +176,10 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
             focus={focusTarget}
             focusNonce={focusNonce}
             explode={explode}
+            explodeLayout={cinematic ? CINEMATIC_LAYOUT : undefined}
+            look={cinematic ? "cinematic" : "studio"}
+            homeDistance={cinematic ? 1.5 : undefined}
+            homeDirection={cinematic ? CINEMATIC_VIEW : undefined}
             localExplode={lift}
             xray={xray}
             cutaway={cutaway}
@@ -197,9 +217,12 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
           <button type="button" className="ctk-hw-pill" aria-pressed={playing} onClick={() => setPlaying((p) => !p)} disabled={!result}>{playing ? "Pause orbit" : "Play orbit"}</button>
           <button type="button" className="ctk-hw-pill" aria-pressed={step !== null} onClick={() => { userExplode(0); setStep((s) => (s === null ? 1 : null)); }}>{step === null ? "Assemble" : "Stop"}</button>
           <Toggle on={spin} set={setSpin}>Turntable</Toggle>
-          <button type="button" className="ctk-hw-pill" onClick={() => { select(null); setIsolate(false); userExplode(0); setLift(0); userCutaway(false); setXray(false); setFocusNonce((n) => n + 1); }}>Reset</button>
+          <Toggle on={cinematic} title="Spread the stack along the long axis, product-render lighting, slow turntable"
+            set={(v) => { setCinematic(v); select(null); setIsolate(false); userCutaway(false); setStep(null); userExplode(v ? 1 : 0); setSpin(false); setFocusNonce((n) => n + 1); }}>Cinematic</Toggle>
+          <button type="button" className="ctk-hw-pill" onClick={() => { select(null); setIsolate(false); userExplode(0); setLift(0); userCutaway(false); setXray(false); setCinematic(false); setSpin(false); setFocusNonce((n) => n + 1); }}>Reset</button>
           <span className="ctk-hw-clock ctk-mono" title="Mission time of the L1 engine run (nominal scenario)">t = {Math.round(t / 60)} min</span>
         </div>
+        </FullscreenFrame>
       </section>
 
       <div className="ctk-hw-switch" role="tablist" aria-label="Panel">

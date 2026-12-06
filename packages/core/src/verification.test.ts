@@ -38,7 +38,7 @@ describe("fixtures are independent", () => {
     for (const f of readdirSync(`${root}spec/fixtures`).filter((x) => x.endsWith(".json") && !x.startsWith("crossruntime"))) {
       const doc = JSON.parse(readFileSync(`${root}spec/fixtures/${f}`, "utf8"));
       expect(doc.independent, f).toBe(true);
-      expect(doc.generator).toBe("scripts/generate_fixtures.py");
+      expect(["scripts/generate_fixtures.py", "scripts/generate_eps_fixtures.py", "scripts/generate_ngspice_fixtures.py", "scripts/generate_battery_fixtures.py"]).toContain(doc.generator);
     }
   });
 });

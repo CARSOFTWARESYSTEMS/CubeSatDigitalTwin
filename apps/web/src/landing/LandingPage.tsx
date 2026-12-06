@@ -13,17 +13,12 @@ import {
   PROJECTS_SOURCE, RESEARCHER,
 } from "./content";
 import "./landing.css";
+import SiteNav from "../../../../packages/experience/src/design/SiteNav";
+import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
 const HeroStage = lazy(() => import("./HeroStage"));
 
-const NAV: { label: string; href: string; cta?: string }[] = [
-  { label: "Platform", href: PLATFORM_HREF, cta: "nav_platform" },
-  { label: "Keynote", href: KEYNOTE_HREF, cta: "nav_keynote" },
-  { label: "Docs", href: DOCS_PATH, cta: "nav_docs" },
-  { label: "Projects", href: "#projects" },
-  { label: "Partners", href: "#partners" },
-  { label: "Researcher", href: "#researcher" },
-];
+
 
 /**
  * False while React hydrates the prerendered page, then true. The 3D hero mounts only after
@@ -90,33 +85,10 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
+// The shared site navigation (one component and link table for every page); the landing page adds
+// its own sections to the menu.
 function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const active = useActiveSection(["projects", "partners", "researcher"]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
-  }, []);
-  return (
-    <header className={`lp-header${scrolled || open ? " solid" : ""}`}>
-      <a href="#top" className="lp-brand" aria-label="CubeTwin, back to top">CubeTwin</a>
-      <button type="button" className="lp-menu-btn" aria-expanded={open} aria-controls="lp-nav" onClick={() => setOpen((x) => !x)}>
-        <span className="lp-sr">{open ? "Close menu" : "Open menu"}</span>
-        <span className={`lp-burger${open ? " open" : ""}`} aria-hidden="true"><i /><i /></span>
-      </button>
-      <nav id="lp-nav" className={`lp-nav${open ? " open" : ""}`} aria-label="Main">
-        {NAV.map((n) => {
-          const current = n.href === `#${active}`;
-          return <a key={n.label} href={n.href} className={current ? "current" : undefined} aria-current={current ? "location" : undefined} data-cta={n.cta} onClick={() => setOpen(false)}>{n.label}</a>;
-        })}
-      </nav>
-    </header>
-  );
+  return <SiteNav path="/" variant="auto" extra={[{ label: "Projects", href: "#projects" }, { label: "Partners", href: "#partners" }, { label: "Researcher", href: "#researcher" }]} cta={<ContinueLearning />} />;
 }
 
 function Hero() {

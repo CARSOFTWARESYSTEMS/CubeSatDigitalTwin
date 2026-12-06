@@ -8,6 +8,7 @@ import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
 import { routeMeta } from "../../seo/routes";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
+import { chapterOf, lessonBySlug } from "../../../../../packages/experience/src/learn/curriculum";
 
 const NEEDS = "This interactive page needs JavaScript; its 3D views also need WebGL.";
 
@@ -102,3 +103,13 @@ export const APP_SUMMARIES: Record<string, () => ReactElement> = {
   "/lesson/orientation-energy-autonomy": LessonSummary,
   "/experiment/eclipse-survival": ExperimentSummary,
 };
+
+/** No-JavaScript summary of any available lesson, from the curriculum registry. */
+export function LessonNoscript({ slug }: { slug: string }) {
+  const l = lessonBySlug(slug)!;
+  const ch = chapterOf(l);
+  return <Summary path={`/lesson/${slug}`} h1={l.question}
+    intro={`Lesson ${l.n} of the CubeTwin curriculum, chapter ${ch.n} (${ch.title}): ${l.title}. An eight-stage interactive lesson (Wonder, Observe, Understand, Derive, Implement, Experiment, Validate, Research) at three depth levels, computed by the verified CT-REF-3U engine. Simulated data; internal maturity M2.`}
+    items={[`Chapter ${ch.n}: ${ch.promise}`, "A knowledge check, the models used with their credibility cards, and references", ...(l.prerequisites.length ? [`Builds on lessons ${l.prerequisites.join(", ")}`] : [])]}
+    related={[["/tutorial", "All lessons"], ["/docs", "Documentation"], ["/platform", "Spacecraft platform"]]} />;
+}

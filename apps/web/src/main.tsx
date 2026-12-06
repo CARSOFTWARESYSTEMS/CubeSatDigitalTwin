@@ -2,6 +2,10 @@ import { lazy } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "katex/dist/katex.min.css";
 import "../../../packages/experience/src/experience.css";
+// The design system loads last so its tokens re-point the older surfaces (ctk-, lp-, dx-).
+import "../../../packages/experience/src/design/system.css";
+// The tutorial is prerendered and hydrated: its styles load with the page, not with its script.
+import "./tutorial/tutorial.css";
 import "./app.css";
 import "./docs/docs.css";
 import LandingPage from "./landing/LandingPage";
@@ -13,7 +17,7 @@ import { routeMeta } from "./seo/routes";
 const App = lazy(() => import("./App"));
 const ExperimentPage = lazy(() => import("./ExperimentPage"));
 const KeynotePage = lazy(() => import("./KeynotePage"));
-const LessonPage = lazy(() => import("./KeynotePage").then((m) => ({ default: m.LessonPage })));
+const LessonPage = lazy(() => import("./LessonPage"));
 const TutorialPage = lazy(() => import("./TutorialPage"));
 const HardwarePage = lazy(() => import("./HardwarePage"));
 

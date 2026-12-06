@@ -16,8 +16,8 @@
  "battery": {
   "ts": {
    "path": "packages/core/src/simulate.ts",
-   "firstLine": 562,
-   "lastLine": 575,
+   "firstLine": 561,
+   "lastLine": 574,
    "code": "export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters) {\n  const b = p.battery;\n  const tol = 1e-9 * Math.max(1, eMax);\n  if (requestW < 0) {\n    const surplus = -requestW;\n    const accepted = energyJ >= eMax - tol ? 0 : Math.min(surplus, b.maxChargePower);\n    return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW: (1 - b.chargeEfficiency) * accepted, dEdtW: b.chargeEfficiency * accepted };\n  }\n  if (requestW > 0) {\n    const delivered = energyJ <= eMin + tol ? 0 : Math.min(requestW, b.maxDischargePower);\n    return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW: delivered * (1 / b.dischargeEfficiency - 1), dEdtW: -delivered / b.dischargeEfficiency };\n  }\n  return { chargeW: 0, dischargeW: 0, curtailedW: 0, unmetW: 0, lossW: 0, dEdtW: 0 };\n}"
   },
   "py": {
@@ -41,6 +41,22 @@
    "code": "def eclipse_fraction(a, beta_deg, radius=R_EARTH):\n    h = a - radius\n    if abs(beta_deg) >= critical_beta_deg(a, radius):\n        return 0.0\n    arg = math.sqrt(h * h + 2 * radius * h) / (a * math.cos(math.radians(beta_deg)))\n    return math.acos(min(1.0, arg)) / math.pi"
   }
  },
+ "kalman": {
+  "ts": {
+   "path": "packages/core/src/estimation.ts",
+   "firstLine": 29,
+   "lastLine": 47,
+   "code": "export function kalmanSoc(result: SimulationResult, measurements: { t: number; value: number }[], o: KalmanOptions): KalmanPoint[] {\n  const capacityJ = result.params.battery.nominalEnergy * 3600 * result.params.initial.soh;\n  let x = o.x0, P = o.p0, tPrev = measurements[0]?.t ?? 0;\n  let ePrev = stateAt(result, tPrev).energyJ;\n  const out: KalmanPoint[] = [];\n  for (const m of measurements) {\n    const e = stateAt(result, m.t).energyJ;\n    x += (e - ePrev) / capacityJ;\n    P += o.q * (m.t - tPrev);\n    const K = P / (P + o.r * o.r);\n    const innovation = m.value - x;\n    x += K * innovation;\n    P = (1 - K) * P;\n    out.push({ t: m.t, estimate: x, sigma: Math.sqrt(P), measurement: m.value, innovation });\n    tPrev = m.t;\n    ePrev = e;\n  }\n  return out;\n}"
+  }
+ },
+ "lstsq": {
+  "ts": {
+   "path": "packages/core/src/fit.ts",
+   "firstLine": 20,
+   "lastLine": 63,
+   "code": "export function leastSquares(A: readonly (readonly number[])[], y: readonly number[]): LeastSquaresResult {\n  const m = A.length;\n  const n = A[0]?.length ?? 0;\n  if (m === 0 || n === 0) throw new Error(\"Least squares needs at least one sample and one feature.\");\n  if (y.length !== m) throw new Error(\"One target value per row is required.\");\n  if (m < n) throw new Error(\"Least squares needs at least as many samples as features.\");\n  const R = A.map((r) => { if (r.length !== n) throw new Error(\"All rows must have the same length.\"); return [...r]; });\n  const b = [...y];\n  for (let k = 0; k < n; k++) {\n    // Householder reflector zeroing R[k+1.., k].\n    let norm = 0;\n    for (let i = k; i < m; i++) norm += R[i]![k]! ** 2;\n    norm = Math.sqrt(norm);\n    if (norm === 0) throw new Error(`Feature ${k} is zero on every sample: the problem is rank deficient.`);\n    const alpha = R[k]![k]! > 0 ? -norm : norm;\n    const v = new Array<number>(m).fill(0);\n    v[k] = R[k]![k]! - alpha;\n    for (let i = k + 1; i < m; i++) v[i] = R[i]![k]!;\n    let vv = 0;\n    for (let i = k; i < m; i++) vv += v[i]! ** 2;\n    if (vv === 0) continue;\n    for (let j = k; j < n; j++) {\n      let s = 0;\n      for (let i = k; i < m; i++) s += v[i]! * R[i]![j]!;\n      const f = (2 * s) / vv;\n      for (let i = k; i < m; i++) R[i]![j] = R[i]![j]! - f * v[i]!;\n    }\n    let s = 0;\n    for (let i = k; i < m; i++) s += v[i]! * b[i]!;\n    const f = (2 * s) / vv;\n    for (let i = k; i < m; i++) b[i] = b[i]! - f * v[i]!;\n  }\n  const coef = new Array<number>(n).fill(0);\n  for (let k = n - 1; k >= 0; k--) {\n    let s = b[k]!;\n    for (let j = k + 1; j < n; j++) s -= R[k]![j]! * coef[j]!;\n    const d = R[k]![k]!;\n    if (Math.abs(d) < 1e-12 * Math.abs(R[0]![0]!)) throw new Error(\"The features are linearly dependent (rank deficient).\");\n    coef[k] = s / d;\n  }\n  const residuals = A.map((row, i) => y[i]! - row.reduce((acc, a, j) => acc + a * coef[j]!, 0));\n  const rms = Math.sqrt(residuals.reduce((acc, r) => acc + r * r, 0) / m);\n  return { coef, rms, residuals };\n}"
+  }
+ },
  "orbit": {
   "ts": {
    "path": "packages/core/src/orbit.ts",
@@ -53,6 +69,14 @@
    "firstLine": 31,
    "lastLine": 44,
    "code": "def circular_orbit(el, t):\n    if not el[\"altitude_m\"] > 0:\n        raise ValueError(\"Altitude must be positive.\")\n    a = semi_major_axis(el[\"altitude_m\"])\n    n = mean_motion(a)\n    u = el[\"argument_of_latitude_deg\"] * DEG + n * t\n    O = el[\"raan_deg\"] * DEG\n    i = el[\"inclination_deg\"] * DEG\n    cO, sO, ci, si = math.cos(O), math.sin(O), math.cos(i), math.sin(i)\n    cu, su = math.cos(u), math.sin(u)\n    v = circular_speed(a)\n    r = (a * (cO * cu - sO * su * ci), a * (sO * cu + cO * su * ci), a * su * si)\n    vv = (v * (-cO * su - sO * cu * ci), v * (-sO * su + cO * cu * ci), v * cu * si)\n    return r, vv"
+  }
+ },
+ "sensor": {
+  "ts": {
+   "path": "packages/core/src/sensors.ts",
+   "firstLine": 36,
+   "lastLine": 46,
+   "code": "export function measureTemperature(tK: number, p: ChainParams): ChainResult {\n  const rOhm = ntcResistance(tK, p);\n  const v = dividerVoltage(rOhm, p);\n  const code = adcCode(v, p);\n  const safe = Math.min(2 ** p.adcBits - 2, Math.max(1, code)); // codes 0 and full scale cannot be inverted\n  const vq = codeVoltage(safe, p);\n  const rq = dividerResistance(vq, p);\n  const tqK = ntcTemperature(rq, p);\n  const tUp = ntcTemperature(dividerResistance(codeVoltage(safe + 1, p), p), p);\n  return { tK, rOhm, v, code, vq, rq, tqK, errorK: tqK - tK, lsbK: Math.abs(tUp - tqK) };\n}"
   }
  },
  "solar": {
@@ -81,6 +105,14 @@
    "firstLine": 15,
    "lastLine": 24,
    "code": "def sun_position(jd: float):\n    D = jd - JD_J2000\n    g = (357.529 + 0.98560028 * D) * DEG\n    q = 280.459 + 0.98564736 * D\n    L_deg = q + 1.915 * math.sin(g) + 0.02 * math.sin(2 * g)\n    L = L_deg * DEG\n    R = 1.00014 - 0.01671 * math.cos(g) - 0.00014 * math.cos(2 * g)\n    e = (23.439 - 0.00000036 * D) * DEG\n    direction = (math.cos(L), math.cos(e) * math.sin(L), math.sin(e) * math.sin(L))\n    return {\"direction\": direction, \"distance_m\": R * AU, \"ecliptic_longitude_deg\": ((L_deg % 360) + 360) % 360}"
+  }
+ },
+ "synthetic": {
+  "ts": {
+   "path": "packages/core/src/synthetic.ts",
+   "firstLine": 41,
+   "lastLine": 50,
+   "code": "export function syntheticSoc(result: SimulationResult, m: SensorModel): SyntheticPoint[] {\n  const g = gaussian(m.seed);\n  const end = result.samples.at(-1)!.t;\n  const out: SyntheticPoint[] = [];\n  for (let t = 0; t <= end + 1e-9; t += m.periodS) {\n    const truth = stateAt(result, t).soc;\n    out.push({ t, truth, value: truth + (m.bias ?? 0) + m.sigma * g(), sigma: m.sigma, origin: \"SYNTHETIC\" });\n  }\n  return out;\n}"
   }
  },
  "thermal": {

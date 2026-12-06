@@ -196,6 +196,8 @@ An inhibit is a physical device between a power source and a hazard; a timer is 
 
 RF transmission is then blocked by INH-1, INH-2 and INH-4 (three independent devices; CDS 2.3.7), and antenna release by INH-1, INH-2 and INH-5 (CDS 2.3.8), with INH-3 in addition on the ground. Battery protection circuitry stays powered inside the pack (CDS 2.3.1.2, 2.3.6). Toggling a deployment switch resets the spacecraft model to its pre-launch state, including transmission and deployment timers (CDS 2.3.2.4); H2 models this as part of the EPS/FSW state machine, and a test checks that the inhibit counts hold.
 
+**H2 review (6 Dec 2026), pending the product owner's confirmation:** CDS 2.3.1.1 counts the solar cells as part of the power system, and the MPPT outputs join the VBAT bus downstream of the battery. With INH-3 in the battery path, an illuminated array would energise the distribution stage (and the EPS MCU) with the RBF inserted, so the RBF would not cut all power (2.3.5). The L2 model therefore places INH-3 in the main power path, in series with INH-1 and INH-2, and supplies the EPS MCU behind the inhibits; the counts above are unchanged (RF: INH-1, INH-2, INH-4; deployables: INH-1, INH-2, INH-5). Evidence: [spec/models/distribution.md](../spec/models/distribution.md), tests in `packages/core/src/eps/distribution.test.ts`.
+
 ## 6. Thermal architecture
 
 | Element | Representative design | Model role |

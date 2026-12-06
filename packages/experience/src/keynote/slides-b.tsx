@@ -74,7 +74,8 @@ export function Ch6Visual({ scene, nominal, ctx }: ChapterVisualProps) {
   };
   const active = selecting ? sel : null;
   const card = active ? MODEL_REGISTRY.find((m) => m.id === active) : null;
-  const ex = active ? excerpts[EXCERPT_FOR[active]!] : null;
+  // Some excerpts are TypeScript-only (e.g. the estimator), so the Python tab is optional.
+  const ex = active ? (excerpts as Record<string, Partial<Record<"ts" | "py", { code: string; path: string; firstLine: number }>>>)[EXCERPT_FOR[active]!] : null;
   const pairs = new Set(MODEL_COUPLINGS.map((e) => `${e.from}>${e.to}`));
   const choose = (id: string) => { setSel(id); ctx.onInteract(); };
   return (

@@ -1,0 +1,363 @@
+/* =====================================================================================
+   CubeTwin Design System — "Orbital Glass"
+   One visual language for every page: landing, platform, hardware, tutorial, lessons,
+   experiment, Keynote and documentation. Every class is prefixed ct- (the older ctk-,
+   lp- and dx- classes are re-pointed to these tokens at the end of this file).
+
+   Colour carries meaning, never decoration (documentation/PREMIUM-DESIGN-SYSTEM.md):
+     --ct-solar      sunlight and solar generation          (always with a "Sun"/"W" label)
+     --ct-power      electrical power on the bus             (with a W label)
+     --ct-charge     battery charging                         (with "charging" text or ▲)
+     --ct-discharge  battery discharging                      (with "discharging" text or ▼)
+     --ct-thermal-*  temperature scale (cold → hot)           (with °C)
+     --ct-nominal / --ct-warning / --ct-fault                 (always with a word: Nominal/Warning/Fault)
+     --ct-data       telemetry, data and model links          (with a provenance tag)
+     --ct-eclipse    Earth's shadow                           (with "eclipse" text)
+   Interactive emphasis is white (selected pills, primary buttons, focus): it never
+   competes with a scientific colour.
+   ===================================================================================== */
+
+:root {
+  /* Surfaces: near-black space, neutral glass */
+  --ct-bg: #050608;
+  --ct-bg-2: #0a0c10;
+  --ct-bg-3: #11141a;
+  --ct-glass: rgba(22, 25, 31, 0.62);
+  --ct-glass-strong: rgba(16, 18, 23, 0.86);
+  --ct-glass-hi: rgba(255, 255, 255, 0.06);
+  --ct-hair: rgba(255, 255, 255, 0.08);
+  --ct-hair-2: rgba(255, 255, 255, 0.14);
+  --ct-hair-3: rgba(255, 255, 255, 0.24);
+
+  /* Ink */
+  --ct-ink: #f5f6f8;
+  --ct-ink-2: #b9bfc9;
+  --ct-ink-3: #8a919c;   /* ≥ 4.5:1 on --ct-bg */
+  --ct-ink-4: #5d636d;   /* decorative only, never for text */
+  --ct-on-light: #07080a;
+
+  /* Meaning */
+  --ct-solar: #ff8a3d;
+  --ct-solar-2: #ffb27a;
+  --ct-solar-glow: rgba(255, 138, 61, 0.35);
+  --ct-power: #ffd166;
+  --ct-charge: #45e0a8;
+  --ct-discharge: #c4a1ff;
+  --ct-thermal-cold: #59b8ff;
+  --ct-thermal-hot: #ff5a3c;
+  --ct-nominal: #45e0a8;
+  --ct-warning: #ffc53d;
+  --ct-fault: #ff5468;
+  --ct-data: #7cc8ff;
+  --ct-eclipse: #3a4352;
+
+  /* Type */
+  --ct-display: "SF Pro Display", "Inter Display", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ct-text: "SF Pro Text", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ct-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ct-fs-hero: clamp(44px, 6.4vw, 104px);
+  --ct-fs-1: clamp(34px, 4.2vw, 64px);
+  --ct-fs-2: clamp(26px, 2.6vw, 40px);
+  --ct-fs-3: clamp(20px, 1.6vw, 24px);
+  --ct-fs-body: 17px;
+  --ct-fs-small: 14px;
+  --ct-fs-micro: 12px;
+
+  /* Shape and space */
+  --ct-r-xl: 32px;
+  --ct-r-lg: 24px;
+  --ct-r-md: 16px;
+  --ct-r-sm: 10px;
+  --ct-pad: clamp(20px, 4.4vw, 72px);
+  --ct-nav-h: 72px;
+  --ct-target: 40px;
+
+  /* Elevation and stacking (one scale for the whole app; 3D stages are isolated) */
+  --ct-z-stage: 0;
+  --ct-z-hud: 10;
+  --ct-z-sticky: 40;
+  --ct-z-nav: 100;
+  --ct-z-sheet: 150;
+  --ct-z-overlay: 200;
+  --ct-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), 0 2px 0 0 rgba(255, 255, 255, 0.04) inset;
+  --ct-blur: blur(22px) saturate(150%);
+
+  /* Motion */
+  --ct-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ct-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ct-t-fast: 160ms;
+  --ct-t: 280ms;
+  --ct-t-slow: 640ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ct-t-fast: 0ms; --ct-t: 0ms; --ct-t-slow: 0ms; }
+}
+
+/* ---------------------------------------------------------------- base */
+.ct-page { min-height: 100vh; background: var(--ct-bg); color: var(--ct-ink); font-family: var(--ct-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.ct-page *, .ct-nav * { box-sizing: border-box; }
+.ct-page :focus-visible, .ct-nav :focus-visible, .ct-focusable:focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.55); border-radius: 12px;
+}
+.ct-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ct-skip { position: fixed; left: -9999px; top: 10px; z-index: calc(var(--ct-z-nav) + 1); background: #fff; color: var(--ct-on-light); padding: 10px 16px; border-radius: 999px; font: 600 14px var(--ct-text); text-decoration: none; }
+.ct-skip:focus { left: 14px; }
+.ct-mono { font-family: var(--ct-mono); font-variant-numeric: tabular-nums; }
+.ct-wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--ct-pad); }
+
+/* Type scale */
+.ct-eyebrow { font: 500 12px/1.3 var(--ct-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ct-ink-3); margin: 0; }
+.ct-eyebrow b { color: var(--ct-ink-2); font-weight: 500; }
+.ct-hero-title { font: 400 var(--ct-fs-hero)/0.98 var(--ct-display); letter-spacing: -0.045em; margin: 0; text-wrap: balance; }
+.ct-h1 { font: 450 var(--ct-fs-1)/1.04 var(--ct-display); letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.ct-h2 { font: 450 var(--ct-fs-2)/1.1 var(--ct-display); letter-spacing: -0.028em; margin: 0; text-wrap: balance; }
+.ct-h3 { font: 500 var(--ct-fs-3)/1.25 var(--ct-display); letter-spacing: -0.015em; margin: 0; }
+.ct-lede { font: 400 clamp(17px, 1.35vw, 21px)/1.55 var(--ct-text); color: var(--ct-ink-2); margin: 0; max-width: 62ch; text-wrap: pretty; }
+.ct-body { font: 400 var(--ct-fs-body)/1.7 var(--ct-text); color: var(--ct-ink-2); max-width: 66ch; text-wrap: pretty; }
+.ct-body p { margin: 0 0 1em; }
+.ct-body strong, .ct-body b { color: var(--ct-ink); font-weight: 600; }
+.ct-small { font-size: var(--ct-fs-small); line-height: 1.55; color: var(--ct-ink-3); }
+.ct-micro { font: 500 var(--ct-fs-micro)/1.4 var(--ct-mono); letter-spacing: 0.06em; color: var(--ct-ink-3); }
+
+/* ---------------------------------------------------------------- glass */
+.ct-glass {
+  position: relative; background: var(--ct-glass); border: 1px solid var(--ct-hair); border-radius: var(--ct-r-lg);
+  backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); box-shadow: var(--ct-shadow);
+}
+.ct-glass::before { /* a thin top light, like the rim of a lens */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 38%);
+}
+.ct-glass > * { position: relative; }
+.ct-glass.strong { background: var(--ct-glass-strong); }
+.ct-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.ct-panel-title { display: flex; align-items: center; gap: 10px; font: 500 15px/1.2 var(--ct-display); color: var(--ct-ink); margin: 0; letter-spacing: -0.01em; }
+.ct-panel-title svg { width: 18px; height: 18px; color: var(--ct-ink-2); flex: none; }
+
+/* ---------------------------------------------------------------- buttons */
+.ct-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px;
+  border-radius: 999px; border: 1px solid var(--ct-hair-2); background: rgba(255, 255, 255, 0.04); color: var(--ct-ink);
+  font: 500 15px/1 var(--ct-text); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background var(--ct-t-fast) var(--ct-ease), border-color var(--ct-t-fast) var(--ct-ease), transform var(--ct-t-fast) var(--ct-ease), color var(--ct-t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.ct-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--ct-hair-3); }
+.ct-btn:active { transform: scale(0.98); }
+.ct-btn.primary { background: #fff; color: var(--ct-on-light); border-color: #fff; }
+.ct-btn.primary:hover { background: #e9ebef; }
+.ct-btn.small { min-height: var(--ct-target); padding: 0 16px; font-size: 14px; }
+.ct-btn[disabled], .ct-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.ct-btn svg { width: 18px; height: 18px; flex: none; }
+.ct-icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; padding: 0;
+  border: 1px solid var(--ct-hair-2); background: rgba(12, 14, 18, 0.6); color: var(--ct-ink); cursor: pointer;
+  backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur);
+  transition: background var(--ct-t-fast), border-color var(--ct-t-fast), color var(--ct-t-fast);
+}
+.ct-icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.ct-icon-btn[aria-pressed="true"] { background: #fff; color: var(--ct-on-light); border-color: #fff; }
+.ct-icon-btn svg { width: 20px; height: 20px; }
+.ct-link { color: var(--ct-ink); text-decoration: underline; text-decoration-color: var(--ct-hair-3); text-underline-offset: 4px; }
+.ct-link:hover { text-decoration-color: currentColor; }
+
+/* Segmented control: one white pill on glass */
+.ct-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--ct-hair); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ct-seg::-webkit-scrollbar { display: none; }
+.ct-seg button {
+  flex: none; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: none; color: var(--ct-ink-2);
+  font: 500 14px/1 var(--ct-text); cursor: pointer; white-space: nowrap; transition: background var(--ct-t-fast), color var(--ct-t-fast);
+}
+.ct-seg button:hover { color: var(--ct-ink); }
+.ct-seg button[aria-checked="true"], .ct-seg button[aria-pressed="true"] { background: #fff; color: var(--ct-on-light); }
+
+/* Vertical capsule rail of tool buttons (left edge of immersive stages) */
+.ct-rail { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 999px; background: rgba(16, 18, 23, 0.6); border: 1px solid var(--ct-hair); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); }
+.ct-rail .ct-icon-btn { border-color: transparent; background: transparent; }
+.ct-rail .ct-icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.ct-rail .ct-icon-btn[aria-pressed="true"] { background: #fff; color: var(--ct-on-light); }
+
+/* Chips and provenance tags */
+.ct-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ct-hair-2); font: 500 11.5px/1 var(--ct-mono); letter-spacing: 0.06em; color: var(--ct-ink-2); text-transform: uppercase; white-space: nowrap; }
+.ct-chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ct-chip.nominal { color: var(--ct-nominal); border-color: rgba(69, 224, 168, 0.35); }
+.ct-chip.warning { color: var(--ct-warning); border-color: rgba(255, 197, 61, 0.35); }
+.ct-chip.fault { color: var(--ct-fault); border-color: rgba(255, 84, 104, 0.4); }
+.ct-chip.solar { color: var(--ct-solar); border-color: rgba(255, 138, 61, 0.4); }
+.ct-chip.eclipse { color: #9aa6b8; border-color: rgba(154, 166, 184, 0.35); }
+.ct-chip.data { color: var(--ct-data); border-color: rgba(124, 200, 255, 0.35); }
+
+/* A value: big number, unit, label, provenance */
+.ct-stat { display: grid; gap: 4px; min-width: 0; }
+.ct-stat-label { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.2 var(--ct-text); color: var(--ct-ink-3); }
+.ct-stat-label i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ct-stat-value { font: 400 clamp(26px, 2.4vw, 36px)/1 var(--ct-display); letter-spacing: -0.03em; color: var(--ct-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ct-stat-value small { font: 400 13px var(--ct-text); color: var(--ct-ink-3); margin-left: 4px; letter-spacing: 0; }
+.ct-stat.sm .ct-stat-value { font-size: 22px; }
+
+/* Arc gauge (SOC, utilisation): SVG drawn by <Gauge> */
+.ct-gauge { display: block; width: 100%; height: auto; overflow: visible; }
+.ct-gauge-track { stroke: rgba(255, 255, 255, 0.08); }
+
+/* Callout: a white card that points at a part of the spacecraft */
+.ct-callout {
+  position: absolute; left: 0; top: 0; z-index: var(--ct-z-hud); display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px;
+  background: #fff; color: var(--ct-on-light); border-radius: 18px; box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.6); pointer-events: auto;
+  max-width: min(340px, 80vw); will-change: transform; transition: opacity var(--ct-t) var(--ct-ease);
+}
+.ct-callout b { display: block; font: 600 15px/1.2 var(--ct-display); letter-spacing: -0.01em; }
+.ct-callout span { display: block; font: 400 13px/1.35 var(--ct-text); color: #3b4049; }
+.ct-callout .ct-callout-icon { width: 40px; height: 40px; border-radius: 12px; background: #0b0d11; display: grid; place-items: center; color: var(--ct-solar); flex: none; }
+.ct-callout .ct-callout-icon svg { width: 22px; height: 22px; }
+.ct-callout button { margin-left: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: #eef0f3; color: #0b0d11; cursor: pointer; font-size: 16px; line-height: 1; flex: none; }
+.ct-leader { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: var(--ct-z-hud); }
+
+/* Range input */
+.ct-range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0; }
+.ct-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--ct-fill, 0%), rgba(255, 255, 255, 0.14) var(--ct-fill, 0%)); }
+.ct-range::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); }
+.ct-range::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+.ct-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.5); }
+.ct-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 0; }
+.ct-range:focus-visible { outline: none; }
+.ct-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #000, 0 0 0 6px #fff; }
+.ct-field { display: grid; gap: 8px; }
+.ct-field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 500 13.5px/1.2 var(--ct-text); color: var(--ct-ink-2); }
+.ct-field-head output { font: 500 13.5px var(--ct-mono); color: var(--ct-ink); font-variant-numeric: tabular-nums; }
+.ct-select { appearance: none; -webkit-appearance: none; min-height: var(--ct-target); width: 100%; padding: 0 40px 0 16px; border-radius: 14px; border: 1px solid var(--ct-hair-2); color: var(--ct-ink); font: 500 14px var(--ct-text); cursor: pointer;
+  background: rgba(255, 255, 255, 0.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23b9bfc9' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.ct-select option { background: #111419; color: var(--ct-ink); }
+.ct-check { display: flex; align-items: center; gap: 12px; min-height: var(--ct-target); font: 500 14px/1.3 var(--ct-text); color: var(--ct-ink-2); cursor: pointer; }
+.ct-check input { appearance: none; -webkit-appearance: none; width: 38px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); position: relative; cursor: pointer; flex: none; transition: background var(--ct-t-fast); margin: 0; }
+.ct-check input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform var(--ct-t-fast) var(--ct-ease); }
+.ct-check input:checked { background: #fff; }
+.ct-check input:checked::after { background: #0b0d11; transform: translateX(16px); }
+.ct-check input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- navigation (shared by every page) */
+.ct-nav {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--ct-z-nav); height: var(--ct-nav-h);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 clamp(14px, 2.4vw, 32px);
+  font-family: var(--ct-text); color: var(--ct-ink); pointer-events: none; /* the bar itself never blocks the page; its controls do */
+}
+.ct-nav > * { pointer-events: auto; }
+.ct-nav.solid { background: linear-gradient(180deg, rgba(5, 6, 8, 0.94), rgba(5, 6, 8, 0.78)); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); border-bottom: 1px solid var(--ct-hair); pointer-events: auto; }
+.ct-nav.static { position: sticky; top: 0; }
+.ct-nav-brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 4px; border-radius: 999px; color: var(--ct-ink); text-decoration: none; font: 600 18px/1 var(--ct-display); letter-spacing: -0.025em; }
+.ct-nav-brand svg { width: 30px; height: 30px; flex: none; }
+.ct-nav-brand small { font: 500 11px/1 var(--ct-mono); letter-spacing: 0.1em; color: var(--ct-ink-3); text-transform: uppercase; margin-left: 2px; }
+.ct-nav-pill { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(14, 16, 20, 0.72); border: 1px solid var(--ct-hair-2); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7); }
+.ct-nav-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 44px; padding: 0 16px; border-radius: 999px;
+  color: var(--ct-ink-2); text-decoration: none; font: 500 14.5px/1 var(--ct-text); letter-spacing: -0.005em; white-space: nowrap;
+  transition: color var(--ct-t-fast), background var(--ct-t-fast);
+}
+.ct-nav-link:hover { color: var(--ct-ink); background: rgba(255, 255, 255, 0.07); }
+.ct-nav-link[aria-current="page"] { background: #fff; color: var(--ct-on-light); }
+.ct-nav-end { justify-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ct-nav-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(14, 16, 20, 0.72); border: 1px solid var(--ct-hair-2); color: var(--ct-ink); text-decoration: none; font: 500 14px/1 var(--ct-text); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); white-space: nowrap; }
+.ct-nav-cta:hover { background: rgba(255, 255, 255, 0.1); }
+.ct-nav-cta i { width: 8px; height: 8px; border-radius: 50%; background: var(--ct-nominal); box-shadow: 0 0 10px var(--ct-nominal); }
+.ct-nav-menu { display: none; position: relative; }
+.ct-nav-menu > summary { list-style: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: rgba(14, 16, 20, 0.72); border: 1px solid var(--ct-hair-2); cursor: pointer; backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); }
+.ct-nav-menu > summary::-webkit-details-marker { display: none; }
+.ct-nav-menu > summary svg { width: 20px; height: 20px; }
+.ct-nav-sheet { position: absolute; right: 0; top: calc(100% + 10px); width: min(320px, calc(100vw - 28px)); padding: 8px; display: grid; gap: 2px; border-radius: 24px; background: rgba(14, 16, 20, 0.96); border: 1px solid var(--ct-hair-2); box-shadow: var(--ct-shadow); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); }
+.ct-nav-sheet a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 16px; color: var(--ct-ink); text-decoration: none; font: 500 16px var(--ct-text); }
+.ct-nav-sheet a:hover { background: rgba(255, 255, 255, 0.07); }
+.ct-nav-sheet a[aria-current="page"] { background: #fff; color: var(--ct-on-light); }
+.ct-nav-sheet hr { border: 0; height: 1px; background: var(--ct-hair); margin: 6px 8px; }
+.ct-nav-sheet small { padding: 6px 16px 4px; font: 500 11px var(--ct-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3); }
+/* Compact: inside a full-screen stage and on narrow windows the pill folds into the menu */
+.ct-nav.compact { grid-template-columns: auto auto; justify-content: space-between; }
+.ct-nav.compact .ct-nav-pill, .ct-nav.compact .ct-nav-cta { display: none; }
+.ct-nav.compact .ct-nav-menu { display: block; }
+@media (max-width: 1180px) { .ct-nav-cta span { display: none; } .ct-nav-cta { padding: 0 14px; } }
+@media (max-width: 1040px) {
+  .ct-nav { grid-template-columns: auto auto; justify-content: space-between; }
+  .ct-nav-pill, .ct-nav-cta { display: none; }
+  .ct-nav-menu { display: block; }
+}
+.ct-has-nav { padding-top: var(--ct-nav-h); }
+
+/* ---------------------------------------------------------------- 3D stage containment
+   Every WebGL stage lives in its own stacking context so nothing inside it (labels,
+   HUDs, full-screen buttons) can ever rise above the shared navigation. */
+.ct-stage { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(120% 90% at 65% 35%, #0b0f16 0%, var(--ct-bg) 60%); }
+.ct-stage canvas { display: block; }
+.ct-stage-fill { position: absolute; inset: 0; }
+
+/* Full screen frames show a compact navigation (see FullscreenFrame) */
+.ctk-fs-on .ct-nav { position: absolute; }
+
+/* ---------------------------------------------------------------- timeline dock */
+.ct-dock { display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 8px; border-radius: 999px; }
+.ct-dock .ct-time { font: 500 13px var(--ct-mono); color: var(--ct-ink); min-width: 92px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ct-scrub { position: relative; flex: 1; min-width: 120px; height: 28px; }
+.ct-scrub .ct-range { position: absolute; inset: 0; }
+.ct-scrub-bands { position: absolute; left: 10px; right: 10px; top: 50%; height: 10px; transform: translateY(-50%); pointer-events: none; }
+.ct-scrub-bands span { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(154, 166, 184, 0.5) 0 2px, transparent 2px 5px); border-radius: 2px; }
+
+/* ---------------------------------------------------------------- tables, code, equations in the new system */
+.ct-table { width: 100%; border-collapse: collapse; font: 400 14px/1.45 var(--ct-text); color: var(--ct-ink-2); }
+.ct-table th { text-align: left; font: 500 12px var(--ct-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ct-ink-3); padding: 10px 12px; border-bottom: 1px solid var(--ct-hair-2); }
+.ct-table td { padding: 11px 12px; border-bottom: 1px solid var(--ct-hair); vertical-align: top; }
+.ct-table td.num { font-family: var(--ct-mono); font-variant-numeric: tabular-nums; color: var(--ct-ink); text-align: right; white-space: nowrap; }
+.ct-table-wrap { overflow-x: auto; border-radius: var(--ct-r-md); }
+
+/* ---------------------------------------------------------------- utilities */
+.ct-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ct-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ct-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .ct-grid-2, .ct-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+.ct-divider { height: 1px; background: var(--ct-hair); border: 0; margin: 0; }
+.ct-fade-in { animation: ct-fade var(--ct-t-slow) var(--ct-ease-out) both; }
+@keyframes ct-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- legacy surfaces re-pointed to the system
+   (Keynote, flagship experiment, inspector, docs and landing keep their structure; they now share
+   the same neutrals, type and focus treatment.) */
+.ctk-keynote, .ctk-flagship, .ctk-lesson, .ctk-presenter, .ct-page {
+  --ctk-sans-f: var(--ct-text); --ctk-mono-f: var(--ct-mono);
+  --ctk-bg: var(--ct-bg); --ctk-surface: #0e1116; --ctk-surface-2: #151920; --ctk-line: var(--ct-hair-2);
+  --ctk-text: var(--ct-ink); --ctk-muted: var(--ct-ink-2); --ctk-faint: var(--ct-ink-3);
+  --ctk-cyan: var(--ct-data); --ctk-cyan-2: #a9dcff; --ctk-gold: var(--ct-solar); --ctk-red: var(--ct-fault); --ctk-green: var(--ct-nominal);
+  --ctk-sans: var(--ct-text); --ctk-mono: var(--ct-mono);
+}
+.lp { --bg: var(--ct-bg); --accent: #ffffff; --accent-2: #e9ebef; --hair: var(--ct-hair); --display: var(--ct-display); --text: var(--ct-text); --mono: var(--ct-mono); }
+
+/* Timeline dock responsiveness (shared by the platform, lessons and experiments) */
+.ct-dock .ct-icon-btn { flex: none; }
+.ct-speed { flex: none; }
+.ct-speed .ct-select { min-height: 36px; min-width: 78px; padding: 0 30px 0 12px; border-radius: 999px; font-size: 13px; background-position: right 12px center; width: auto; }
+@media (max-width: 1400px) { .ct-dock { gap: 8px; } .ct-dock .ct-icon-btn { width: 40px; height: 40px; } .ct-dock .ct-time { min-width: 0; } }
+@media (max-width: 640px) {
+  .ct-dock { gap: 6px; padding: 6px; }
+  .ct-dock .ct-time, .ct-dock .ct-speed { display: none; }
+  .ct-dock .ct-icon-btn { width: 38px; height: 38px; }
+  .ct-scrub { min-width: 60px; }
+}
+
+/* Full screen control (owner's request, 6 Dec 2026): one round icon button in the bottom-right corner
+   of every 3D stage. Expand icon = enter, collapse icon = exit (also Esc). The accessible name says which
+   ("Full screen: …" / "Exit full screen: …") and a tooltip shows it on hover. In full screen the stage keeps
+   its own instruments (timeline, HUD, callouts, toolbar) and a compact site navigation at the top. */
+.ctk-fs-btn { position: absolute !important; top: auto !important; left: auto !important; right: var(--ct-fs-right, 16px) !important; bottom: var(--ct-fs-bottom, 16px) !important;
+  display: inline-grid !important; place-items: center; width: 48px; height: 48px; padding: 0 !important; border-radius: 999px !important;
+  background: rgba(12, 14, 18, 0.74) !important; color: var(--ct-ink) !important; border: 1px solid var(--ct-hair-2) !important; font: 0/0 a !important;
+  backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  cursor: pointer; z-index: 8 !important; transition: background var(--ct-t-fast), border-color var(--ct-t-fast), transform var(--ct-t-fast) var(--ct-ease); }
+.ctk-fs-btn svg { width: 22px; height: 22px; flex: none; }
+.ctk-fs-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ctk-fs-btn:hover { background: rgba(255, 255, 255, 0.14) !important; border-color: var(--ct-hair-3) !important; transform: scale(1.05); }
+.ctk-fs-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ctk-fs-on > .ctk-fs-btn { background: #fff !important; color: var(--ct-on-light) !important; border-color: #fff !important; }
+.ctk-fs:fullscreen, .ctk-fs-pinned { background: var(--ct-bg) !important; }
+.ctk-fs-on .ct-nav { position: absolute; z-index: 7; }
+.ctk-fs > [role="img"] { height: 100%; }
+.ctk-fs-on > .ct-nav { height: var(--ct-nav-h) !important; inset: 0 0 auto 0; }
+/* Navigation icons are always explicitly sized (host or legacy svg rules must never resize them). */
+.ct-nav .ct-nav-sheet a svg { width: 18px !important; height: 18px !important; flex: none; color: var(--ct-ink-3); }
+.ct-nav .ct-nav-cta svg { width: 18px !important; height: 18px !important; flex: none; }
+.ct-nav .ct-nav-menu > summary svg { width: 20px !important; height: 20px !important; }
+.ct-nav .ct-nav-brand svg { width: 30px !important; height: 30px !important; }

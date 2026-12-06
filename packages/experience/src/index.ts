@@ -13,3 +13,18 @@ export { default as CurriculumMap } from "./lesson/CurriculumMap";
 export { CURRICULUM } from "./curriculum";
 export { default as HardwareExplorer, type HardwareExplorerProps } from "./hardware/HardwareExplorer";
 export { hardwareSelection, useHardwareSelection } from "./hardware/model";
+// Design system (shared site navigation, icons) and the learning engine registry.
+export { default as SiteNav, NavProvider, useNavSlot, type SiteNavProps } from "./design/SiteNav";
+export { SITE_LINKS, navKeyFor, REFERENCE_LESSON_HREF, type NavLink, type NavKey } from "./design/nav";
+export { Icon } from "./design/icons";
+export { CHAPTERS, LESSONS, AVAILABLE_LESSONS, ACCEPTED_LESSONS, lessonBySlug, lessonByNumber, lessonHref, chapterOf, neighbours, nextAvailable, type LessonInfo, type ChapterInfo, type LessonStatus } from "./learn/curriculum";
+export { useProgress, progress, isComplete, STAGE_IDS, type StageId, type Progress, type LessonProgress } from "./learn/progress";
+export { default as ContinueLearning } from "./learn/ContinueLearning";
+export { LESSON_LOADERS, type LessonModuleProps, type LessonLinks } from "./learn/loaders";
+export { default as LessonShell, Stage, AtLevel, OnlyAt, useLesson, STAGE_NAME, LEVELS, type Level, type Question, type LessonShellProps } from "./learn/LessonShell";
+export { REFERENCES, referenceByKey, type Reference } from "./learn/references";
+export { Gauge, OrbitTracker } from "./design/widgets";
+export { CalloutLayer, CalloutProjector } from "./design/Callout3D";
+export { Timeline, usePlayback, eclipseBands, useInView, SPEEDS, createClock, useClockTime, usePlaybackClock, ClockTimeline, type Clock } from "./learn/lab";
+export { Readout, Derivation, VarTable, CodeTabs, Note, Launch, Slider, Ideas } from "./learn/kit";
+export { useMedia } from "./ui/capabilities";

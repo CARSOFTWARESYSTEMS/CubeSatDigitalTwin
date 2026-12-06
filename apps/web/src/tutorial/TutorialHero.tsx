@@ -1,0 +1,65 @@
+// The tutorial's opening scene: the live CT-REF-3U (engine trajectory, nominal scenario) with
+// component highlights that say which chapter explains each part. Loaded after hydration only.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { applyOverrides, orbitalPeriod, scenarioParameters, semiMajorAxis, type SimulationResult } from "@cubetwin/core";
+import { SpacecraftStage } from "@cubetwin/three";
+import { CalloutLayer, CalloutProjector, FullscreenFrame, Icon, runSimulation, useInView } from "@cubetwin/experience";
+import type { Object3D } from "three";
+import { EARTH } from "../earth";
+
+export const HIGHLIGHTS: { id: string; label: string; chapter: number; why: string }[] = [
+  { id: "solar-px", label: "Solar panels", chapter: 5, why: "Chapter 05 · Solar Energy: why orientation decides power" },
+  { id: "battery", label: "Battery pack", chapter: 6, why: "Chapter 06 · Battery: capacity, energy and state of charge" },
+  { id: "eps", label: "Power system", chapter: 7, why: "Chapter 07 · EPS: generation to distribution" },
+  { id: "obc", label: "Flight computer", chapter: 9, why: "Chapter 09 · Avionics: scheduling and state machines" },
+  { id: "adcs-reaction-wheels", label: "Reaction wheels", chapter: 9, why: "Chapter 09 · Attitude: sensors and actuators" },
+  { id: "radio-uhf", label: "UHF radio", chapter: 9, why: "Chapter 09 · Communications: links and visibility" },
+  { id: "structure", label: "Structure", chapter: 3, why: "Chapter 03 · Physical CubeSat: structure and BOM" },
+];
+
+export default function TutorialHero({ reducedMotion, onChapter }: { reducedMotion: boolean; onChapter: (n: number) => void }) {
+  const [run, setRun] = useState<SimulationResult | null>(null);
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(!reducedMotion);
+  const [anchors, setAnchors] = useState<Map<string, Object3D> | null>(null);
+  const [t, setT] = useState(1500);
+  const box = useRef<HTMLDivElement>(null);
+  const visible = useInView(box, "0px");
+  const card = useRef<HTMLDivElement>(null);
+  const leader = useRef<SVGLineElement>(null);
+  const params = useMemo(() => { const p = scenarioParameters("nominal"); return applyOverrides(p, { simulation: { duration: orbitalPeriod(semiMajorAxis(p.orbit.altitude)) } }); }, []);
+  useEffect(() => { let alive = true; runSimulation(params).then((r) => { if (alive) setRun(r); }); return () => { alive = false; }; }, [params]);
+  // Highlights advance slowly on their own until the learner picks one.
+  useEffect(() => { if (!auto || !visible) return; const id = window.setInterval(() => setI((x) => (x + 1) % HIGHLIGHTS.length), 4200); return () => window.clearInterval(id); }, [auto, visible]);
+  // The spacecraft moves along the engine's sunlit arc (replayed slowly; display only).
+  useEffect(() => {
+    if (reducedMotion || !visible || !run) return;
+    let raf = 0, last = performance.now();
+    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setT((x) => (x + dt * 6 > 2600 ? 1500 : x + dt * 6)); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reducedMotion, visible, run]);
+  const h = HIGHLIGHTS[i]!;
+  return (
+    <div ref={box} className="tu-hero-3d">
+      <FullscreenFrame label="spacecraft" className="tu-fs">
+      {run && (
+        <SpacecraftStage result={run} t={t} earth={EARTH} quality="high" frameloop={visible ? "always" : "never"} reducedMotion={reducedMotion}
+          selected={h.id} onSelect={(id) => { if (!id) return; const k = HIGHLIGHTS.findIndex((x) => x.id === id); if (k >= 0) { setI(k); setAuto(false); } }} onAnchors={setAnchors}
+          heroDistance={0.9} subjectOffset={0.04} label={`CT-REF-3U reference CubeSat, ${h.label} highlighted.`}>
+          <CalloutProjector anchor={anchors?.get(h.id) ?? null} card={card} leader={leader} />
+        </SpacecraftStage>
+      )}
+      {run && <CalloutLayer card={card} leader={leader} icon={h.id.startsWith("solar") ? <Icon.Sun /> : h.id === "battery" ? <Icon.Battery /> : h.id === "radio-uhf" ? <Icon.Signal /> : <Icon.Cube />}
+        title={h.label} detail={h.why} onClose={() => setAuto(false)}>
+        <button type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open chapter {String(h.chapter).padStart(2, "0")}</button>
+      </CalloutLayer>}
+      <div className="tu-chips" role="radiogroup" aria-label="Highlight a component">
+        {HIGHLIGHTS.map((x, k) => (
+          <button key={x.id} type="button" role="radio" aria-checked={k === i} onClick={() => { setI(k); setAuto(false); }}>{x.label}</button>
+        ))}
+      </div>
+      </FullscreenFrame>
+    </div>
+  );
+}

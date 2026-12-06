@@ -1,0 +1,627 @@
+{
+  "id": "ct-ref-3u.eps-l2",
+  "name": "CubeTwin reference 3U: EPS level-2 parameters",
+  "version": "1.0.0",
+  "notice": "Educational reference values. Published data sheet points are cited facts; every other value is an assumption or derived as stated. Not flight data.",
+  "pvCell": {
+    "openCircuitVoltage": {
+      "value": 2.7,
+      "unit": "V",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL, AM0 1367 W/m², 28 °C."
+    },
+    "shortCircuitCurrent": {
+      "value": 0.52,
+      "unit": "A",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL, AM0 1367 W/m², 28 °C."
+    },
+    "maxPowerVoltage": {
+      "value": 2.411,
+      "unit": "V",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL, AM0 1367 W/m², 28 °C."
+    },
+    "maxPowerCurrent": {
+      "value": 0.504,
+      "unit": "A",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL, AM0 1367 W/m², 28 °C."
+    },
+    "referenceTemperature": {
+      "value": 28,
+      "unit": "degC",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "Test condition of the published electrical points."
+    },
+    "referenceIrradiance": {
+      "value": 1367,
+      "unit": "W/m2",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "AM0 test condition of the published electrical points."
+    },
+    "iscTemperatureCoefficient": {
+      "value": 0.00036,
+      "unit": "A/K",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL ΔIsc/ΔT, +0.36 mA/°C."
+    },
+    "vocTemperatureCoefficient": {
+      "value": -0.0062,
+      "unit": "V/K",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL ΔVoc/ΔT, −6.2 mV/°C."
+    },
+    "vmpTemperatureCoefficient": {
+      "value": -0.0067,
+      "unit": "V/K",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL ΔVmp/ΔT, −6.7 mV/°C. Used only to choose the ideality factor and as a reported comparison, not as a fit target."
+    },
+    "impTemperatureCoefficient": {
+      "value": 0.00024,
+      "unit": "A/K",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "BOL ΔImp/ΔT, +0.24 mA/°C. Used only to choose the ideality factor and as a reported comparison, not as a fit target."
+    },
+    "cellArea": {
+      "value": 0.003018,
+      "unit": "m2",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "Bare cell area 30.18 cm²."
+    },
+    "idealityFactor": {
+      "value": 2.9,
+      "unit": "-",
+      "source": "derived",
+      "note": "Effective ideality of the single-diode equivalent of the three series junctions. The four published points and dP/dV = 0 leave a one-parameter family in n; a solution with finite positive Rs and Rsh exists for n from about 1.2 to 2.93. n = 2.9 (0.1 grid) is the feasible value closest to the published ΔVmp/ΔT and ΔImp/ΔT (−6.64 mV/K and +0.255 mA/K against −6.7 and +0.24). spec/models/pv.md §Fit."
+    }
+  },
+  "bypassDiode": {
+    "forwardVoltage": {
+      "value": 0.8,
+      "unit": "V",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "Published upper bound of the assembly's silicon bypass diode forward voltage, used as the model's Vf at the stated current."
+    },
+    "forwardCurrent": {
+      "value": 0.62,
+      "unit": "A",
+      "source": "cited",
+      "ref": "AZUR-3G30-4x8",
+      "note": "Current at which the forward-voltage bound is stated."
+    },
+    "idealityFactor": {
+      "value": 1.5,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Silicon power diode; sets the slope of the clamp. Shockley equation without series resistance, evaluated at the reference temperature (no temperature dependence)."
+    }
+  },
+  "mppt": {
+    "switchingFrequency": {
+      "value": 500000,
+      "unit": "Hz",
+      "source": "assumption",
+      "note": "H0-REFERENCE-HARDWARE-ARCHITECTURE §5.2 (representative)."
+    },
+    "inductance": {
+      "value": 0.000022,
+      "unit": "H",
+      "source": "derived",
+      "note": "L = V_in·D(1 − D)/(ΔI_L·f_sw) ≈ 20 µH for V_in 14.5 V, ΔI_L 0.36 A at D = 0.5 → 22 µH standard value (architecture §5.2; registry L101)."
+    },
+    "inductorResistance": {
+      "value": 0.1,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "DC resistance of a 6 × 6 mm-class shielded 22 µH inductor; core loss not modelled."
+    },
+    "inductorSaturationCurrent": {
+      "value": 2,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Limit flag only (no nonlinear core model)."
+    },
+    "outputCapacitance": {
+      "value": 0.00002,
+      "unit": "F",
+      "source": "derived",
+      "note": "2 × 10 µF X7R (registry C103, C104). Nominal value: DC-bias derating is not applied (no cited curve)."
+    },
+    "outputCapacitorEsr": {
+      "value": 0.005,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Two ceramic capacitors in parallel."
+    },
+    "inputCapacitance": {
+      "value": 0.00002,
+      "unit": "F",
+      "source": "derived",
+      "note": "2 × 10 µF X7R (registry C101, C102); nominal value."
+    },
+    "highSideOnResistance": {
+      "value": 0.02,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "30 V N-channel MOSFET in a 3.3 × 3.3 mm package (registry Q101); representative class value."
+    },
+    "lowSideOnResistance": {
+      "value": 0.02,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Synchronous rectifier MOSFET (registry Q102); representative class value."
+    },
+    "riseTime": {
+      "value": 1e-8,
+      "unit": "s",
+      "source": "assumption",
+      "note": "High-side switching transition used in the overlap loss ½·V·I·(t_r + t_f)·f_sw."
+    },
+    "fallTime": {
+      "value": 1e-8,
+      "unit": "s",
+      "source": "assumption",
+      "note": "As for the rise time."
+    },
+    "gateCharge": {
+      "value": 8e-9,
+      "unit": "C",
+      "source": "assumption",
+      "note": "Total gate charge per MOSFET; gate-drive power Q_g·V_g·f_sw per switch, drawn from the auxiliary rail."
+    },
+    "gateDriveVoltage": {
+      "value": 5,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Gate driver supply (registry U101)."
+    },
+    "deadTime": {
+      "value": 2e-8,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Per transition; the low-side body diode conducts during it."
+    },
+    "bodyDiodeForwardVoltage": {
+      "value": 0.7,
+      "unit": "V",
+      "source": "assumption",
+      "note": "MOSFET body diode, constant forward drop during dead time."
+    },
+    "outputPathResistance": {
+      "value": 0.04,
+      "unit": "ohm",
+      "source": "derived",
+      "note": "Current-sense shunt 20 mΩ (registry R101) plus an ORing MOSFET of 20 mΩ (registry Q103) between the converter output and VBAT."
+    },
+    "perturbStep": {
+      "value": 0.1,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Perturb-and-observe step at the string input."
+    },
+    "perturbPeriod": {
+      "value": 0.01,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Perturb-and-observe update period; much longer than the input settling time of the voltage loop."
+    }
+  },
+  "battery": {
+    "nominalVoltage": {
+      "value": 7.2,
+      "unit": "V",
+      "source": "derived",
+      "note": "2S Li-ion (HD3), as in reference-3u.json battery.nominalVoltage."
+    },
+    "minimumVoltage": {
+      "value": 6,
+      "unit": "V",
+      "source": "derived",
+      "note": "2S × 3.0 V (architecture §5.2 sizing case)."
+    },
+    "maximumVoltage": {
+      "value": 8.4,
+      "unit": "V",
+      "source": "derived",
+      "note": "2S × 4.2 V."
+    }
+  },
+  "batteryCell": {
+    "capacity": {
+      "value": 2.8,
+      "unit": "Ah",
+      "source": "derived",
+      "note": "HD3: generic 18650 Li-ion cell, 2.8 Ah rated (2S1P pack, 20.2 Wh)."
+    },
+    "nominalVoltage": {
+      "value": 3.6,
+      "unit": "V",
+      "source": "derived",
+      "note": "Generic Li-ion nominal; 2 × 3.6 V = 7.2 V pack."
+    },
+    "seriesResistance": {
+      "value": 0.04,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "R0 of the Thevenin model; representative for a 2.8 Ah 18650 at room temperature (range considered 0.02–0.08 Ω). No temperature or SOC dependence in H2."
+    },
+    "rcResistance": {
+      "value": 0.02,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "R1 of the single RC element (polarisation)."
+    },
+    "rcCapacitance": {
+      "value": 1500,
+      "unit": "F",
+      "source": "assumption",
+      "note": "C1 of the single RC element; τ = R1·C1 = 30 s."
+    },
+    "ocvTable": {
+      "value": 0,
+      "unit": "-",
+      "source": "derived",
+      "note": "OCV(SOC) from spec/parameters/ocv-lgm50-chen2020.json (HD11): PyBaMM Chen2020 electrode potentials, representative shape, piecewise linear. Value unused (pointer)."
+    }
+  },
+  "pack": {
+    "cellsInSeries": {
+      "value": 2,
+      "unit": "-",
+      "source": "derived",
+      "note": "HD3: 2S1P, two cells in series."
+    },
+    "capacitySpread": {
+      "value": 0.02,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Cell-to-cell capacity spread: each cell's capacity is Q·(1 + s·u), u uniform in [−1, 1] from the seeded generator."
+    },
+    "resistanceSpread": {
+      "value": 0.05,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Cell-to-cell R0 spread, same form."
+    },
+    "socSpread": {
+      "value": 0.01,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Initial SOC spread, same form (absolute)."
+    },
+    "seed": {
+      "value": 20261206,
+      "unit": "-",
+      "source": "assumption",
+      "note": "Seed of the xoshiro128** generator for the spreads (deterministic)."
+    },
+    "balancingResistance": {
+      "value": 47,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Passive bleed resistor per cell (about 85 mA at 4 V)."
+    },
+    "balancingThreshold": {
+      "value": 0.01,
+      "unit": "V",
+      "source": "assumption",
+      "note": "A cell bleeds while its rest voltage (OCV − v1) exceeds the lowest cell's by more than this."
+    },
+    "balancingMinimumVoltage": {
+      "value": 3.9,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Balancing only above this rest voltage and never during discharge."
+    }
+  },
+  "bms": {
+    "overVoltage": {
+      "value": 4.25,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Per-cell over-voltage trip (charge FET off)."
+    },
+    "overVoltageRelease": {
+      "value": 4.15,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Per-cell release of the over-voltage fault."
+    },
+    "underVoltage": {
+      "value": 2.8,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Per-cell under-voltage trip (discharge FET off)."
+    },
+    "underVoltageRelease": {
+      "value": 3,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Per-cell release of the under-voltage fault."
+    },
+    "overCurrentDischarge": {
+      "value": 4,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Discharge over-current trip; latched until reset."
+    },
+    "overCurrentCharge": {
+      "value": 2,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Charge over-current trip; latched until reset."
+    },
+    "overTemperature": {
+      "value": 60,
+      "unit": "degC",
+      "source": "assumption",
+      "note": "Over-temperature trip (both FETs off)."
+    },
+    "overTemperatureRelease": {
+      "value": 50,
+      "unit": "degC",
+      "source": "assumption",
+      "note": "Release of the over-temperature fault."
+    },
+    "underTemperatureCharge": {
+      "value": 0,
+      "unit": "degC",
+      "source": "assumption",
+      "note": "Charging blocked below this cell temperature."
+    },
+    "underTemperatureChargeRelease": {
+      "value": 3,
+      "unit": "degC",
+      "source": "assumption",
+      "note": "Charging allowed again above this temperature."
+    },
+    "chargeVoltage": {
+      "value": 4.2,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Per-cell constant-voltage limit of the CC/CV profile."
+    },
+    "chargeCurrent": {
+      "value": 1.4,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Constant-current phase, 0.5 C."
+    },
+    "terminationCurrent": {
+      "value": 0.14,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Charge ends when the CV current falls below C/20."
+    }
+  },
+  "regulators": {
+    "switchingFrequency": {
+      "value": 1000000,
+      "unit": "Hz",
+      "source": "assumption",
+      "note": "5 V and 3.3 V rails: integrated synchronous buck class, forced PWM at 1 MHz."
+    },
+    "inductance": {
+      "value": 0.0000047,
+      "unit": "H",
+      "source": "assumption",
+      "note": "About 0.43 A ripple at 8.4 V in for either rail (≈ 30 % of the rating)."
+    },
+    "inductorResistance": {
+      "value": 0.05,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Shielded 4.7 µH power inductor, DC resistance."
+    },
+    "outputCapacitance": {
+      "value": 0.000044,
+      "unit": "F",
+      "source": "assumption",
+      "note": "2 × 22 µF ceramic at the output (nominal, no DC-bias derating)."
+    },
+    "outputEsr": {
+      "value": 0.003,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Combined ESR of the output capacitors."
+    },
+    "inputCapacitance": {
+      "value": 0.00002,
+      "unit": "F",
+      "source": "assumption",
+      "note": "Input ceramics (the VBAT source is treated as ideal in the averaged model)."
+    },
+    "highSideResistance": {
+      "value": 0.1,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Integrated high-side switch on-resistance."
+    },
+    "lowSideResistance": {
+      "value": 0.06,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Integrated low-side switch on-resistance."
+    },
+    "riseTime": {
+      "value": 8e-9,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Switch-node rise time (overlap loss model)."
+    },
+    "fallTime": {
+      "value": 8e-9,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Switch-node fall time."
+    },
+    "gateCharge": {
+      "value": 3e-9,
+      "unit": "C",
+      "source": "assumption",
+      "note": "Gate charge per integrated switch."
+    },
+    "gateDriveVoltage": {
+      "value": 5,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Internal gate-drive supply."
+    },
+    "deadTime": {
+      "value": 1e-8,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Dead time per transition."
+    },
+    "bodyDiodeDrop": {
+      "value": 0.7,
+      "unit": "V",
+      "source": "assumption",
+      "note": "Low-side body diode forward drop during dead time."
+    },
+    "quiescentCurrent": {
+      "value": 0.0005,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Controller quiescent current drawn from VBAT while enabled."
+    },
+    "rail5VOutput": {
+      "value": 5,
+      "unit": "V",
+      "source": "derived",
+      "note": "HD4: regulated 5 V rail (architecture §5.1)."
+    },
+    "rail3V3Output": {
+      "value": 3.3,
+      "unit": "V",
+      "source": "derived",
+      "note": "HD4: regulated 3.3 V rail (architecture §5.1)."
+    },
+    "ratedCurrent": {
+      "value": 1.5,
+      "unit": "A",
+      "source": "assumption",
+      "note": "Output current rating of each regulator."
+    }
+  },
+  "loadSwitches": {
+    "onResistance": {
+      "value": 0.08,
+      "unit": "ohm",
+      "source": "assumption",
+      "note": "Load-switch on-resistance (integrated current-limited switch class)."
+    },
+    "faultDelay": {
+      "value": 0.008,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Time in current limit before the switch turns off (over-current blanking); the fault flag asserts at the turn-off."
+    },
+    "retryPeriod": {
+      "value": 0.25,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Off time of an auto-retry channel before it switches on again."
+    },
+    "softStartTime": {
+      "value": 0.001,
+      "unit": "s",
+      "source": "assumption",
+      "note": "Output voltage ramp time at turn-on (linear ramp: inrush = C·V/t_ss + load current)."
+    },
+    "loadCapacitance": {
+      "value": 0.000047,
+      "unit": "F",
+      "source": "assumption",
+      "note": "Bulk capacitance at each electronic load's input (inrush model)."
+    },
+    "heaterLoadCapacitance": {
+      "value": 0.000001,
+      "unit": "F",
+      "source": "assumption",
+      "note": "Decoupling at the heater channel (a resistive film heater has no bulk capacitance)."
+    },
+    "lsw1Limit": {
+      "value": 0.5,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW1 (OBC, 3.3 V; nominal 0.12 A): current limit."
+    },
+    "lsw2Limit": {
+      "value": 0.5,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW2 (ADCS, 5 V; nominal 0.16 A pointing): current limit."
+    },
+    "lsw3Limit": {
+      "value": 0.8,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW3 (payload, 5 V; nominal 0.30 A): current limit."
+    },
+    "lsw4Limit": {
+      "value": 1.2,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW4 (UHF transceiver, VBAT; 0.56 A transmitting at 7.2 V): current limit; also inhibit INH-4."
+    },
+    "lsw5Limit": {
+      "value": 0.4,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW5 (battery heater, VBAT; 0.14 A at 7.2 V): current limit."
+    },
+    "lsw6Limit": {
+      "value": 0.3,
+      "unit": "A",
+      "source": "assumption",
+      "note": "LSW6 (sensors and thermistor bias, 3.3 V): current limit."
+    }
+  },
+  "safety": {
+    "deployableHoldoff": {
+      "value": 1800,
+      "unit": "s",
+      "source": "cited",
+      "ref": "CDS14.1",
+      "note": "§2.4.4: deployables wait at least 30 minutes after the deployment switches are activated during dispenser ejection."
+    },
+    "transmitHoldoff": {
+      "value": 2700,
+      "unit": "s",
+      "source": "cited",
+      "ref": "CDS14.1",
+      "note": "§2.4.5: no signal generated or transmitted earlier than 45 minutes after on-orbit deployment."
+    },
+    "requiredInhibits": {
+      "value": 3,
+      "unit": "-",
+      "source": "cited",
+      "ref": "CDS14.1",
+      "note": "§2.3.7 (RF transmission) and §2.3.8 (deployables): at least three independent inhibits; a timer is not an inhibit (§2.3.7.2)."
+    }
+  },
+  "string": {
+    "cellsInSeries": {
+      "value": 6,
+      "unit": "-",
+      "source": "derived",
+      "ref": "AZUR-3G30-4x8",
+      "note": "HD2: six 4 × 8 cm cells per long face in one series string (6S1P), 6 × 30.18 cm² = 0.018108 m²."
+    }
+  }
+}

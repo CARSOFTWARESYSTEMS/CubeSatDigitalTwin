@@ -1,0 +1,8046 @@
+{
+ "base": "http://127.0.0.1:5191",
+ "date": "2026-12-06T01:39:26.890Z",
+ "total": 1473,
+ "failed": 0,
+ "results": [
+  {
+   "name": "1280x800 /: current page marked",
+   "pass": true,
+   "current": null
+  },
+  {
+   "name": "1280x800 / → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 / → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 / → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 / → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 / → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 / → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 / → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /platform: current page marked",
+   "pass": true,
+   "current": "/platform"
+  },
+  {
+   "name": "1280x800 /platform → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /platform → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /platform → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /platform → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /platform → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /platform → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /hardware: current page marked",
+   "pass": true,
+   "current": "/hardware"
+  },
+  {
+   "name": "1280x800 /hardware → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /hardware → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /hardware → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /tutorial: current page marked",
+   "pass": true,
+   "current": "/tutorial"
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /tutorial → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy: current page marked",
+   "pass": true,
+   "current": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival: current page marked",
+   "pass": true,
+   "current": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /keynote: current page marked",
+   "pass": true,
+   "current": "/keynote"
+  },
+  {
+   "name": "1280x800 /keynote → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /keynote → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /keynote → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -99.8125,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /docs: current page marked",
+   "pass": true,
+   "current": "/docs"
+  },
+  {
+   "name": "1280x800 /docs → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 323.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /docs → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 416.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 517.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1280x800 /docs → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 603.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1280x800 /docs → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 686.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /docs → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 799.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /docs → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 889.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 / → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 / → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /hardware → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /tutorial → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /lesson/orientation-energy-autonomy → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /docs → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /: current page marked",
+   "pass": true,
+   "current": null
+  },
+  {
+   "name": "1366x768 / → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 / → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 / → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 / → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 / → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 / → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 / → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 / → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /platform: current page marked",
+   "pass": true,
+   "current": "/platform"
+  },
+  {
+   "name": "1366x768 /platform → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /platform → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /platform → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /platform → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /platform → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /platform → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /platform → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /hardware: current page marked",
+   "pass": true,
+   "current": "/hardware"
+  },
+  {
+   "name": "1366x768 /hardware → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /hardware → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /hardware → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /hardware → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /tutorial: current page marked",
+   "pass": true,
+   "current": "/tutorial"
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /tutorial → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy: current page marked",
+   "pass": true,
+   "current": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival: current page marked",
+   "pass": true,
+   "current": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /keynote: current page marked",
+   "pass": true,
+   "current": "/keynote"
+  },
+  {
+   "name": "1366x768 /keynote → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /keynote → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /keynote → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1366x768 /keynote → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 /docs: current page marked",
+   "pass": true,
+   "current": "/docs"
+  },
+  {
+   "name": "1366x768 /docs → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 366.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1366x768 /docs → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 459.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 560.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1366x768 /docs → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 646.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1366x768 /docs → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 729.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1366x768 /docs → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 842.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1366x768 /docs → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 932.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1366x768 /docs → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1366x768 / → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 / → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 / → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /platform → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /platform → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /hardware → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /hardware → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /tutorial → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /lesson/orientation-energy-autonomy → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /experiment/eclipse-survival → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /keynote → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /keynote → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1366x768 /docs → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1366x768 /docs → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /: current page marked",
+   "pass": true,
+   "current": null
+  },
+  {
+   "name": "1440x900 / → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 / → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 / → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 / → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 / → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 / → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 / → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 / → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /platform: current page marked",
+   "pass": true,
+   "current": "/platform"
+  },
+  {
+   "name": "1440x900 /platform → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /platform → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /platform → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /platform → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /platform → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /platform → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /platform → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /hardware: current page marked",
+   "pass": true,
+   "current": "/hardware"
+  },
+  {
+   "name": "1440x900 /hardware → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /hardware → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /hardware → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /hardware → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /tutorial: current page marked",
+   "pass": true,
+   "current": "/tutorial"
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /tutorial → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy: current page marked",
+   "pass": true,
+   "current": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival: current page marked",
+   "pass": true,
+   "current": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /keynote: current page marked",
+   "pass": true,
+   "current": "/keynote"
+  },
+  {
+   "name": "1440x900 /keynote → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /keynote → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /keynote → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1440x900 /keynote → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 /docs: current page marked",
+   "pass": true,
+   "current": "/docs"
+  },
+  {
+   "name": "1440x900 /docs → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 403.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1440x900 /docs → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 496.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 597.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1440x900 /docs → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 683.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1440x900 /docs → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 766.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1440x900 /docs → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 879.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1440x900 /docs → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 969.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1440x900 /docs → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1440x900 / → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 / → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 / → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /platform → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /platform → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /hardware → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /hardware → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /tutorial → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /lesson/orientation-energy-autonomy → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /experiment/eclipse-survival → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /keynote → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /keynote → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1440x900 /docs → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1440x900 /docs → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /: current page marked",
+   "pass": true,
+   "current": null
+  },
+  {
+   "name": "1920x1080 / → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 / → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 / → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 / → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 / → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 / → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 / → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 / → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /platform: current page marked",
+   "pass": true,
+   "current": "/platform"
+  },
+  {
+   "name": "1920x1080 /platform → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /platform → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /platform → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /hardware: current page marked",
+   "pass": true,
+   "current": "/hardware"
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /hardware → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /tutorial: current page marked",
+   "pass": true,
+   "current": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /tutorial → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy: current page marked",
+   "pass": true,
+   "current": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 16,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 16,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 16,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 16,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 16,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 16,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 16,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival: current page marked",
+   "pass": true,
+   "current": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /keynote: current page marked",
+   "pass": true,
+   "current": "/keynote"
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /keynote → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": -98.53125,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 /docs: current page marked",
+   "pass": true,
+   "current": "/docs"
+  },
+  {
+   "name": "1920x1080 /docs → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 643.171875,
+    "y": 15.5,
+    "width": 91.234375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 736.40625,
+    "y": 15.5,
+    "width": 98.953125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 837.359375,
+    "y": 15.5,
+    "width": 84.328125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: mouse click navigates",
+   "pass": true,
+   "at": "/tutorial"
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 923.6875,
+    "y": 15.5,
+    "width": 80.921875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: mouse click navigates",
+   "pass": true,
+   "at": "/lesson/orientation-energy-autonomy"
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1006.609375,
+    "y": 15.5,
+    "width": 110.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1119.234375,
+    "y": 15.5,
+    "width": 88.4375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1920x1080 /docs → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1209.671875,
+    "y": 15.5,
+    "width": 67.15625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1920x1080 /docs → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1920x1080 / → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 / → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 / → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /platform → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /platform → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /hardware → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /tutorial → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /lesson/orientation-energy-autonomy → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /experiment/eclipse-survival → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /keynote → Docs: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Platform: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Platform: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Platform: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Hardware: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Tutorial: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Lesson: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Experiment: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1920x1080 /docs → Keynote: Enter navigates",
+   "pass": true
+  },
+  {
+   "name": "⌘/Ctrl-click opens a new tab",
+   "pass": true
+  },
+  {
+   "name": "⌘/Ctrl-click keeps the current tab",
+   "pass": true
+  },
+  {
+   "name": "Back returns to the previous page",
+   "pass": true
+  },
+  {
+   "name": "Forward returns again",
+   "pass": true
+  },
+  {
+   "name": "direct URL /platform renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /hardware renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /tutorial renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /lesson/orientation-energy-autonomy renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /experiment/eclipse-survival renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /keynote renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "direct URL /docs renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
+   "name": "full screen shows a compact navigation",
+   "pass": true
+  },
+  {
+   "name": "navigation from full screen works",
+   "pass": true
+  },
+  {
+   "name": "phone / → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone / → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone / → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone / → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 76.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 126.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 176.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 226.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 276.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 326.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /hardware → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 376.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /hardware → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /tutorial → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /tutorial → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 79,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /lesson/orientation-energy-autonomy → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 76.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 126.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 176.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 226.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 276.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 326.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 376.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /experiment/eclipse-survival → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 77,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 127,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 177,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 227,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 277,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /keynote → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": -116.53125,
+    "y": 377,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /keynote → Docs: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Platform: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Platform: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 76.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Platform: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Hardware: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Hardware: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 126.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Hardware: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Tutorial: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Tutorial: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 176.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Tutorial: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Lesson: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Lesson: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 226.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Lesson: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Experiment: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Experiment: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 276.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Experiment: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Keynote: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Keynote: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 326.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Keynote: tap navigates",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Docs: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /docs → Docs: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 376.5,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /docs → Docs: tap navigates",
+   "pass": true
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Build-time renderer (Vite SSR build → dist-ssr, driven by prerender.mjs). It turns the
 // information pages into HTML so their content is readable without JavaScript:
-//   hydrate: landing page (React hydrates it in the browser)
-//   static:  tutorial, documentation, about, 404 (no JavaScript at all)
+//   hydrate: landing page and tutorial (React hydrates them in the browser)
+//   static:  documentation, about, 404 (no JavaScript at all)
 //   client:  3D platform, Keynote, lesson, experiment (browser-rendered; a <noscript> summary)
 import { renderToString } from "react-dom/server";
 import { DocsPage } from "./docs/DocsPage";
@@ -11,6 +11,8 @@ import { APP_SUMMARIES } from "./docs/pages/AppSummaries";
 import LandingPage from "./landing/LandingPage";
 import { Root } from "./root";
 import TutorialPage from "./TutorialPage";
+import { lessonBySlug } from "../../../packages/experience/src/learn/curriculum";
+import { LessonNoscript } from "./docs/pages/AppSummaries";
 
 export { headTags, SEO_END, SEO_START } from "./seo/head";
 export { llmsTxt, robotsTxt, sitemapXml } from "./seo/files";
@@ -22,14 +24,17 @@ export { FAQ };
 /** HTML for the #root element of a hydrate or static page. */
 export function renderPage(path: string): string {
   if (path === "/") return renderToString(<Root><LandingPage /></Root>);
-  if (path === "/tutorial") return renderToString(<TutorialPage />);
+  if (path === "/tutorial") return renderToString(<Root><TutorialPage /></Root>);
   return renderToString(<DocsPage path={path} />);
 }
 
 /** HTML for the <noscript> summary of a client-rendered page, or null. */
 export function renderNoscript(path: string): string | null {
   const Summary = APP_SUMMARIES[path];
-  return Summary ? renderToString(<Summary />) : null;
+  if (Summary) return renderToString(<Summary />);
+  // Every other available lesson: its place in the curriculum and its question, readable without JavaScript.
+  const l = path.startsWith("/lesson/") ? lessonBySlug(path.slice(8)) : null;
+  return l ? renderToString(<LessonNoscript slug={l.slug} />) : null;
 }
 
 /** Summary and key facts for llms.txt, with the figures computed by the engine. */

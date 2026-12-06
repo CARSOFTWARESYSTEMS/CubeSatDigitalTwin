@@ -64,7 +64,7 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 
 
 .stage-frame { position: absolute; inset: 0; }
-.stage-frame > :first-child:not(.ctk-fs-btn) { height: 100%; }
+.stage-frame > :first-child:not(.ctk-fs-btn):not(.ct-nav) { height: 100%; }
 .stage-frame .ctk-fs-btn { top: auto; bottom: 14px; right: 14px; }
 .seg { display: flex; gap: 6px; }
 .seg button { flex: 1; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 10px; cursor: pointer; font: 12.5px system-ui, sans-serif; }

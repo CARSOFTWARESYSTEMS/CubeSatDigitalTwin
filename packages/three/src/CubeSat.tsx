@@ -69,6 +69,11 @@ export interface CubeSatProps {
   /** Ground configuration: RBF pin and streamer fitted, antenna elements stowed. */
   groundConfig?: boolean;
   quality?: "high" | "low";
+  /**
+   * Explode offsets (mm at explode = 1) per scene group, replacing the default ones for the listed
+   * groups (e.g. a long-axis "product render" layout). Presentation only; omitted groups keep theirs.
+   */
+  explodeLayout?: Partial<Record<string, [number, number, number]>>;
   /** Economy shading drops the cells' thin-film iridescence (set by the stages' adaptive quality). */
   shading?: Shading;
 }
@@ -190,7 +195,7 @@ export default function CubeSat({
   dimensions, explode = 0, xray = false, selected = null, hovered = null, onSelect, onHover,
   assemblyStep = null, showHarness = true, flows = null, reducedMotion = false, onAnchors, uniformColor = null,
   selectedPart = null, hoveredPart = null, onSelectPart, onHoverPart, localExplode = 0, cutaway = false, revealInternals = false,
-  isolate = null, groundConfig = false, quality = "high", shading = "full",
+  isolate = null, groundConfig = false, quality = "high", shading = "full", explodeLayout,
 }: CubeSatProps) {
   void dimensions;
   const mats = useMemo(() => createHardwareMaterials(), []);
@@ -301,7 +306,7 @@ export default function CubeSat({
     const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 6);
     for (const [key, g] of groups.current) {
       const sg = SCENE.find((s) => s.key === key);
-      const off = sg?.explodeMm ?? [0, 0, 0];
+      const off = explodeLayout?.[key] ?? sg?.explodeMm ?? [0, 0, 0];
       const step = STEP[key] ?? 1;
       const visibleTarget = assemblyStep === null || step <= assemblyStep ? 1 : 0;
       const pending = assemblyStep !== null && step > assemblyStep ? 1.6 : 0;

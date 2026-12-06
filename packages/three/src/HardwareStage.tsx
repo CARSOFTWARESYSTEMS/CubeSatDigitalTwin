@@ -21,6 +21,12 @@ export interface HardwareStageProps extends CubeSatProps {
   /** CSS px of the stage covered by overlays (HUD at the top, toolbar at the bottom): the
    *  model is framed in the visible band between them. */
   insets?: { top: number; bottom: number };
+  /** studio (default): even product lighting · cinematic: a warm Sun-like key, a cool rim and a deeper
+   *  shadow side, for the long-axis exploded presentation. Rendering only. */
+  look?: "studio" | "cinematic";
+  /** Home framing (no focus): camera distance (m) and viewing direction (scene frame). Defaults unchanged. */
+  homeDistance?: number;
+  homeDirection?: [number, number, number];
 }
 
 interface ControlsLike { target: Vector3; update: () => void; enabled: boolean }
@@ -73,12 +79,12 @@ function ViewInset({ top, bottom }: { top: number; bottom: number }) {
   return null;
 }
 
-function FocusRig({ model, focus, nonce, reducedMotion }: { model: RefObject<Group | null>; focus: string | null; nonce: number; reducedMotion: boolean }) {
+function FocusRig({ model, focus, nonce, reducedMotion, homeDistance = HOME_DISTANCE, homeDirection }: { model: RefObject<Group | null>; focus: string | null; nonce: number; reducedMotion: boolean; homeDistance?: number; homeDirection?: Vector3 | null }) {
   const { camera, controls } = useThree() as unknown as { camera: PerspectiveCamera; controls: ControlsLike | null };
   const anim = useRef({ t: 0, active: false });
   const box = useMemo(() => new Box3(), []);
   const goal = useMemo(() => ({ target: new Vector3(), distance: HOME_DISTANCE }), []);
-  useEffect(() => { anim.current = { t: 0, active: true }; }, [focus, nonce]);
+  useEffect(() => { anim.current = { t: 0, active: true }; }, [focus, nonce, homeDistance, homeDirection]);
   useFrame((_, dt) => {
     const a = anim.current;
     if (!a.active || !controls || !model.current) return;
@@ -93,13 +99,13 @@ function FocusRig({ model, focus, nonce, reducedMotion }: { model: RefObject<Gro
       goal.distance = Math.min(1.4, Math.max(0.035, (r / Math.sin(fov / 2)) * 1.15));
     } else {
       goal.target.copy(HOME_TARGET);
-      goal.distance = HOME_DISTANCE;
+      goal.distance = homeDistance;
     }
     const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 5);
     const dir = camera.position.clone().sub(controls.target);
     if (dir.lengthSq() < 1e-12) dir.copy(HOME_DIR);
     dir.normalize();
-    const pref = focus ? preferredDirection(focus, dir) : null;
+    const pref = focus ? preferredDirection(focus, dir) : homeDirection ?? null;
     if (pref) dir.lerp(pref, k).normalize();
     controls.target.lerp(goal.target, k);
     const d = camera.position.distanceTo(controls.target);
@@ -111,7 +117,17 @@ function FocusRig({ model, focus, nonce, reducedMotion }: { model: RefObject<Gro
   return null;
 }
 
-function Lights() {
+function Lights({ look = "studio" }: { look?: "studio" | "cinematic" }) {
+  if (look === "cinematic") {
+    return (
+      <>
+        <ambientLight intensity={0.03} />
+        <directionalLight position={[-3.2, 2.6, 1.8]} intensity={3.4} color="#ffe2b8" />
+        <directionalLight position={[2.8, 0.8, -2.4]} intensity={1.4} color="#8fb6ff" />
+        <directionalLight position={[0.6, -2.2, 2.4]} intensity={0.22} color="#ffffff" />
+      </>
+    );
+  }
   return (
     <>
       <ambientLight intensity={0.06} />
@@ -122,11 +138,12 @@ function Lights() {
   );
 }
 
-export default function HardwareStage({ focus = null, focusNonce = 0, label, className, autoRotate = false, insets, ...model }: HardwareStageProps) {
+export default function HardwareStage({ focus = null, focusNonce = 0, label, className, autoRotate = false, insets, look = "studio", homeDistance, homeDirection, ...model }: HardwareStageProps) {
   const maxDpr = Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, model.quality === "low" ? 1.25 : 1.75);
   const q = useAdaptiveQuality(maxDpr);
   const group = useRef<Group>(null);
   const reduced = !!model.reducedMotion;
+  const homeDir = useMemo(() => (homeDirection ? new Vector3(...homeDirection).normalize() : null), [homeDirection?.[0], homeDirection?.[1], homeDirection?.[2]]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className={className} role="img" aria-label={label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas
@@ -137,14 +154,14 @@ export default function HardwareStage({ focus = null, focusNonce = 0, label, cla
         onPointerMissed={() => { model.onSelect?.(null); model.onSelectPart?.(null); }}
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
-        <Environment intensity={0.55} background={null} />
-        <Lights />
+        <Environment intensity={look === "cinematic" ? 0.38 : 0.55} background={null} />
+        <Lights look={look} />
         {/* Body +Z (antenna end) up: rotate the body frame so +Z_body = +Y_scene. */}
         <group ref={group} rotation={[-Math.PI / 2, 0, 0]}>
           <CubeSat {...model} shading={model.shading ?? q.shading} />
         </group>
-        <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={0.03} maxDistance={2.2} screenSpacePanning autoRotate={autoRotate && !reduced} autoRotateSpeed={0.4} />
-        <FocusRig model={group} focus={focus} nonce={focusNonce} reducedMotion={reduced} />
+        <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={0.03} maxDistance={look === "cinematic" ? 3.2 : 2.2} screenSpacePanning autoRotate={autoRotate && !reduced} autoRotateSpeed={0.4} />
+        <FocusRig model={group} focus={focus} nonce={focusNonce} reducedMotion={reduced} homeDistance={homeDistance} homeDirection={homeDir} />
         {insets && <ViewInset top={insets.top} bottom={insets.bottom} />}
       </Canvas>
     </div>

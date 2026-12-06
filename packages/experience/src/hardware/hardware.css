@@ -188,3 +188,14 @@
   .ctk-hw-row.sel, .ctk-hw-pill[aria-pressed="true"], .ctk-hw-actions button[aria-pressed="true"] { animation: none; }
   .ctk-hw-chev { transition: none; }
 }
+
+/* ---------- shared site navigation (standalone app): the nav row, then the honest strip */
+.ctk-hw-top.with-site-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; background: var(--ct-bg, #050608); }
+.ctk-hw-top.with-site-nav .ct-nav { position: relative; inset: auto; }
+.ctk-hw-top.with-site-nav .ctk-hw-honest { margin: 0; padding: 0 20px 8px; text-align: center; font-size: 10.5px; }
+.ctk-hw { --ctk-bg: var(--ct-bg, #04080e); --ctk-surface: #0e1116; --ctk-surface-2: #151920; --ctk-line: var(--ct-hair-2, rgba(148, 163, 184, 0.15)); --ctk-cyan: var(--ct-data, #22d3ee); --ctk-cyan-2: #a9dcff; }
+/* Full screen (design system): the frame fills the stage area; the button sits top right. */
+.ctk-hw-fs { position: absolute; inset: 0; }
+.ctk-hw-fs { --ct-fs-right: 14px; --ct-fs-bottom: 20px; }
+.ctk-hw-fs .ctk-hw-toolbar { right: 72px; }
+.ctk-hw-fs.ctk-fs-on .ctk-hw-hud { top: 84px; }

@@ -4,29 +4,16 @@
 import type { ReactNode } from "react";
 import { BRAND, DISCLOSURE, MATURITY } from "../landing/content";
 import { breadcrumbs, DOCS_PATH, type RouteMeta } from "../seo/routes";
+import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import { CONTENT_REVIEWED, PERSON } from "../seo/site";
-
-const NAV = [
-  { label: "Platform", href: "/platform", cta: "nav_platform" },
-  { label: "Keynote", href: "/keynote", cta: "nav_keynote" },
-  { label: "Tutorial", href: "/tutorial", cta: "nav_tutorial" },
-  { label: "Docs", href: DOCS_PATH, cta: "nav_docs" },
-  { label: "About", href: "/about", cta: "nav_about" },
-];
 
 export const humanDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+// The shared site navigation (the same component and link table as every other page). Documentation
+// pages ship without JavaScript; the navigation is plain links and a <details> menu, so it still works.
 function SiteHeader({ path }: { path: string }) {
-  const active = (href: string) => (href === DOCS_PATH ? path === DOCS_PATH || path.startsWith(`${DOCS_PATH}/`) : path === href);
-  return (
-    <header className="dx-header">
-      <a href="/" className="dx-brand" aria-label="CubeTwin home">CubeTwin</a>
-      <nav className="dx-nav" aria-label="Main">
-        {NAV.map((n) => <a key={n.href} href={n.href} data-cta={n.cta} aria-current={active(n.href) ? "page" : undefined}>{n.label}</a>)}
-      </nav>
-    </header>
-  );
+  return <SiteNav path={path} variant="solid" position="static" cta={<a className="ct-nav-cta" href="/tutorial" data-cta="nav_start"><span>Start learning</span></a>} />;
 }
 
 export function Breadcrumbs({ meta }: { meta: RouteMeta }) {

@@ -37,6 +37,11 @@ export interface KeynoteProps {
   links: KeynoteLinks;
   /** Brand line shown in the corner (host branding is supplied by the host page). */
   brand?: ReactNode;
+  /**
+   * The host's shared site navigation (standalone app). Rendered in the presentation chrome in
+   * place of the brand line, in compact form (brand + menu), and in the full-screen presentation too.
+   */
+  siteNav?: ReactNode;
   className?: string;
 }
 

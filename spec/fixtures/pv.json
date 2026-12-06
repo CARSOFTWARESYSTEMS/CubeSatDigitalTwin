@@ -1,0 +1,919 @@
+{
+  "id": "pv",
+  "model": "pv.single-diode.l2",
+  "generator": "scripts/generate_eps_fixtures.py",
+  "independent": true,
+  "derivation": "Single-diode cell I = Iph \u2212 I0[exp((V+IRs)/a) \u2212 1] \u2212 (V+IRs)/Rsh with the five-parameter fit, Villalva temperature law normalised at Tref, antiparallel Shockley bypass diodes, series string (spec/models/pv.md)",
+  "solver": {
+    "python": "3.12.12",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "parameters": "spec/parameters/eps-l2.json",
+  "bypass": {
+    "vf": 0.8,
+    "i_f": 0.62,
+    "n": 1.5,
+    "tc": 28
+  },
+  "cases": [
+    {
+      "name": "single-diode fit at n = 2.9",
+      "kind": "fit",
+      "inputs": {
+        "n": 2.9
+      },
+      "expected": {
+        "rsOhm": 0.05272371742130821,
+        "rshOhm": 25224.993531170538,
+        "iphRefA": 0.520001086871758,
+        "i0RefA": 1.3644290441250846e-16
+      },
+      "tolerance": {
+        "rel": 1e-07
+      },
+      "justification": "Both routes solve the same two residual equations to below 1e-13 A / 1e-13 S. Rsh is weakly determined (it enters through V/Rsh \u2248 1e-4 A), so 1e-7 relative leaves margin for the different solvers' stopping points."
+    },
+    {
+      "name": "cell current at -0.5 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": -0.5
+      },
+      "expected": {
+        "iA": 0.5200198215692037
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 0.0 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 0.0
+      },
+      "expected": {
+        "iA": 0.52
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 1.2 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 1.2
+      },
+      "expected": {
+        "iA": 0.5199524265818719
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.3 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.3
+      },
+      "expected": {
+        "iA": 0.516238612101226
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.6 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.6
+      },
+      "expected": {
+        "iA": 0.3446313107785428
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.75 V (reference)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.75
+      },
+      "expected": {
+        "iA": -0.299302233568996
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at -0.5 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": -0.5
+      },
+      "expected": {
+        "iA": 0.26937980200662254
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 0.0 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 0.0
+      },
+      "expected": {
+        "iA": 0.2693599804361618
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 1.2 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 1.2
+      },
+      "expected": {
+        "iA": 0.26931139437077445
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.3 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.3
+      },
+      "expected": {
+        "iA": 0.04026148894378523
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.6 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.6
+      },
+      "expected": {
+        "iA": -1.8922454928007162
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.75 V (half sun, 80 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.26936054343587895,
+          "i0": 1.0741925460803438e-12,
+          "a": 0.08825312600427052,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.75
+      },
+      "expected": {
+        "iA": -3.714022107361591
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at -0.5 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": -0.5
+      },
+      "expected": {
+        "iA": 1.9821569203527244e-05
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 0.0 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 0.0
+      },
+      "expected": {
+        "iA": 4.930380657631324e-31
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 1.2 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 1.2
+      },
+      "expected": {
+        "iA": -4.757291373523587e-05
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.3 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.3
+      },
+      "expected": {
+        "iA": -0.0026428162984609917
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.6 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.6
+      },
+      "expected": {
+        "iA": -0.12613060557671976
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell current at 2.75 V (dark, 28 \u00b0C)",
+      "kind": "current",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "vV": 2.75
+      },
+      "expected": {
+        "iA": -0.643691757656071
+      },
+      "tolerance": {
+        "abs": 1e-13
+      },
+      "justification": "Same explicit Lambert-W expression; scipy.special.wrightomega against the engines' own iteration. Near Voc two terms of ~0.4 A cancel, so the bound is absolute."
+    },
+    {
+      "name": "cell with bypass at 0.3 A, 1367.0 W/m\u00b2",
+      "kind": "bypass",
+      "inputs": {
+        "state": {
+          "iph": 0.520001086871758,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "iA": 0.3
+      },
+      "expected": {
+        "vV": 2.619425658095257
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "brentq to 1e-15 V against the engines' safeguarded Newton (1e-13 V step tolerance)."
+    },
+    {
+      "name": "cell with bypass at 0.5 A, 273.4 W/m\u00b2",
+      "kind": "bypass",
+      "inputs": {
+        "state": {
+          "iph": 0.10400021737435161,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "iA": 0.5
+      },
+      "expected": {
+        "vV": -0.7825459287784609
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "brentq to 1e-15 V against the engines' safeguarded Newton (1e-13 V step tolerance)."
+    },
+    {
+      "name": "cell with bypass at 0.5 A, 0.0 W/m\u00b2",
+      "kind": "bypass",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "iA": 0.5
+      },
+      "expected": {
+        "vV": -0.7916239916053905
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "brentq to 1e-15 V against the engines' safeguarded Newton (1e-13 V step tolerance)."
+    },
+    {
+      "name": "cell with bypass at 0.0 A, 0.0 W/m\u00b2",
+      "kind": "bypass",
+      "inputs": {
+        "state": {
+          "iph": 0.0,
+          "i0": 1.3644290441250846e-16,
+          "a": 0.07525818744495559,
+          "rs": 0.05272371742130821,
+          "rsh": 25224.993531170538
+        },
+        "iA": 0.0
+      },
+      "expected": {
+        "vV": 1.2848434327386118e-16
+      },
+      "tolerance": {
+        "abs": 1e-10
+      },
+      "justification": "brentq to 1e-15 V against the engines' safeguarded Newton (1e-13 V step tolerance)."
+    },
+    {
+      "name": "cell MPP at 1367.0 W/m\u00b2, 28 \u00b0C",
+      "kind": "cell-mpp",
+      "inputs": {
+        "gWm2": 1367,
+        "tC": 28
+      },
+      "expected": {
+        "vmpV": 2.41100000092355,
+        "impA": 0.5039999998069393,
+        "pmpW": 1.215144,
+        "vocV": 2.7000000000000006,
+        "iscA": 0.52
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-10
+      },
+      "justification": "The power maximum is flat, so its location is known to ~sqrt(machine epsilon) by either search; the power itself to ~1e-12. Voc and Isc are root and point evaluations (bounded by rel 1e-6 with the rest)."
+    },
+    {
+      "name": "cell MPP at 1367.0 W/m\u00b2, -20.0 \u00b0C",
+      "kind": "cell-mpp",
+      "inputs": {
+        "gWm2": 1367,
+        "tC": -20.0
+      },
+      "expected": {
+        "vmpV": 2.732602367058705,
+        "impA": 0.49113512359110595,
+        "pmpW": 1.342077001270726,
+        "vocV": 2.99759807187513,
+        "iscA": 0.5027200361175093
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-10
+      },
+      "justification": "The power maximum is flat, so its location is known to ~sqrt(machine epsilon) by either search; the power itself to ~1e-12. Voc and Isc are root and point evaluations (bounded by rel 1e-6 with the rest)."
+    },
+    {
+      "name": "cell MPP at 1367.0 W/m\u00b2, 80.0 \u00b0C",
+      "kind": "cell-mpp",
+      "inputs": {
+        "gWm2": 1367,
+        "tC": 80.0
+      },
+      "expected": {
+        "vmpV": 2.0693827622434466,
+        "impA": 0.516328053960304,
+        "pmpW": 1.0684803745281573,
+        "vocV": 2.377602719115424,
+        "iscA": 0.5387199608722907
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-10
+      },
+      "justification": "The power maximum is flat, so its location is known to ~sqrt(machine epsilon) by either search; the power itself to ~1e-12. Voc and Isc are root and point evaluations (bounded by rel 1e-6 with the rest)."
+    },
+    {
+      "name": "cell MPP at 683.5 W/m\u00b2, 28.0 \u00b0C",
+      "kind": "cell-mpp",
+      "inputs": {
+        "gWm2": 683.5,
+        "tC": 28.0
+      },
+      "expected": {
+        "vmpV": 2.372865088263472,
+        "impA": 0.2518754483065687,
+        "pmpW": 0.5976664578773678,
+        "vocV": 2.6478201026785135,
+        "iscA": 0.26
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-10
+      },
+      "justification": "The power maximum is flat, so its location is known to ~sqrt(machine epsilon) by either search; the power itself to ~1e-12. Voc and Isc are root and point evaluations (bounded by rel 1e-6 with the rest)."
+    },
+    {
+      "name": "cell MPP at 136.7 W/m\u00b2, 60.0 \u00b0C",
+      "kind": "cell-mpp",
+      "inputs": {
+        "gWm2": 136.70000000000002,
+        "tC": 60.0
+      },
+      "expected": {
+        "vmpV": 2.0375297920391877,
+        "impA": 0.050988351807172476,
+        "pmpW": 0.10389028585408908,
+        "vocV": 2.309771696034164,
+        "iscA": 0.05315199759216446
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-10
+      },
+      "justification": "The power maximum is flat, so its location is known to ~sqrt(machine epsilon) by either search; the power itself to ~1e-12. Voc and Isc are root and point evaluations (bounded by rel 1e-6 with the rest)."
+    },
+    {
+      "name": "6S string: uniform, reference",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 16.199999999127687,
+        "iscA": 0.5200000000000001,
+        "maxima": [
+          {
+            "vV": 14.46600000024968,
+            "iA": 0.503999999255094,
+            "pW": 7.290863989350028
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    },
+    {
+      "name": "6S string: two cells at half irradiance",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5,
+            "tC": 28.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 16.095640204271493,
+        "iscA": 0.5199848126821873,
+        "maxima": [
+          {
+            "vV": 8.17291600683826,
+            "iA": 0.5008353287850488,
+            "pW": 4.093285075417428
+          },
+          {
+            "vV": 15.11695782790703,
+            "iA": 0.25728513571526557,
+            "pW": 3.8893685463550063
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    },
+    {
+      "name": "6S string: one cell at 20 %",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 273.40000000000003,
+            "tC": 28.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 16.07881809579527,
+        "iscA": 0.519993779558302,
+        "maxima": [
+          {
+            "vV": 11.297970136440517,
+            "iA": 0.5028844418968621,
+            "pW": 5.681573406631304
+          },
+          {
+            "vV": 15.561215977503089,
+            "iA": 0.10341266283289038,
+            "pW": 1.6092267811513137
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    },
+    {
+      "name": "6S string: staircase 100 % to 0 %",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 1367.0,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1093.6000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 820.1999999999999,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 546.8000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 273.40000000000003,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 0.0,
+            "tC": 28.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 13.254586555613239,
+        "iscA": 0.41598062231105803,
+        "maxima": [
+          {
+            "vV": 8.620969426015638,
+            "iA": 0.20602007102213749,
+            "pW": 1.7760927334274175
+          },
+          {
+            "vV": 5.258554237420781,
+            "iA": 0.30696458988338,
+            "pW": 1.61418994486938
+          },
+          {
+            "vV": 11.996019713477638,
+            "iA": 0.10325611978550353,
+            "pW": 1.2386624484841087
+          },
+          {
+            "vV": 1.9866662428205037,
+            "iA": 0.39391811475240524,
+            "pW": 0.782583821014097
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    },
+    {
+      "name": "6S string: uniform at 60\u00b0 incidence",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 683.5000000000001,
+            "tC": 28.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 15.886920614559102,
+        "iscA": 0.26000000000000006,
+        "maxima": [
+          {
+            "vV": 14.237190516849124,
+            "iA": 0.25187544779560295,
+            "pW": 3.5859987367826847
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    },
+    {
+      "name": "6S string: mixed temperatures",
+      "kind": "string",
+      "inputs": {
+        "cells": [
+          {
+            "gWm2": 1367,
+            "tC": -20.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": -20.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 28.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 80.0
+          },
+          {
+            "gWm2": 1367,
+            "tC": 80.0
+          }
+        ]
+      },
+      "expected": {
+        "vocV": 16.15040158110849,
+        "iscA": 0.5386596149834676,
+        "maxima": [
+          {
+            "vV": 14.5394967295381,
+            "iA": 0.49582560904103956,
+            "pW": 7.2090548210734315
+          }
+        ]
+      },
+      "tolerance": {
+        "rel": 1e-06,
+        "relPower": 1e-09,
+        "abs": 1e-09
+      },
+      "justification": "Maxima located on a 4001-point current grid and refined by bounded minimisation in current; the engines refine by golden section from their own adaptive curve. Locations of flat maxima agree to ~1e-8 relative, powers to ~1e-12; Voc and Isc are roots (abs 1e-9 for a dark string's zeros)."
+    }
+  ]
+}

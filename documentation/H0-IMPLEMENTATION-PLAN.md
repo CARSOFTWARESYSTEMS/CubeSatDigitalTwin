@@ -33,12 +33,12 @@ Results are recorded in the audit's reference table ([H0-HARDWARE-FIDELITY-AUDIT
 
 | # | Status | Result | Still open |
 | --- | --- | --- | --- |
-| E1 | Waiting for the owner | Decisions now HD1–HD11 (HD11 added for the OCV curve) | All eleven decisions |
+| E1 | **Done** | HD1–HD11 approved as recommended on 5 Dec 2026 (D19) | — |
 | E2 | **Done** | PC/104 v2.6 read: outline 90.17 × 95.89 mm, 1.57 mm board, four Ø3.18 mm holes on Ø6.35 mm pads at (5.08, 5.08), (5.08, 85.09), (90.81, 8.89), (90.81, 82.55) mm, 15.24 mm standoffs, top components ≤ 11.05 mm. LibreCube: two 52-pin headers, 16 mm pitch, components ≤ 8.5 mm top / ≤ 4.5 mm bottom. CubeSat Kit: 15 mm inter-module height | Physical 2 × 26 header arrangement (LibreCube drawing not read) |
 | E3 | **Partly done** | Power chapter read in full (HTML): 8.2 V bus with 5.0 V and 3.3 V outputs; Li-ion 150–270 Wh/kg at 3.6 V; 18650 table values | Chapters 5–9 (GNC, structures, thermal, avionics, communications) |
 | E4 | **Mostly done** | KiCad libraries CC BY-SA 4.0 with a waiver for designs; CadQuery Apache-2.0; FreeCAD LGPL-2.1; glTF-Transform MIT; meshoptimizer MIT; ngspice Modified BSD with listed per-file exceptions | Whether EEcircuit-engine's npm `dist` contains the ngspice WebAssembly binary and ngspice's COPYING; tail of ngspice COPYING against a release tarball |
 | E5 | **Mostly done** | PyCubed v05 BOM read (parts listed in the audit); UPSat per-repository licences: hardware CERN OHL v1.2, software GPLv3 | UPSat OBC hardware, ADCS software and structural repositories; EDA formats |
-| E6 | Waiting for the owner | — | Approval for KiCad 9+, ngspice and PyBaMM installs (D11) |
+| E6 | **Done** | Approved project-local (D20): PyBaMM 26.11 in `python/.venv-solvers`, ngspice 47 (Homebrew), KiCad 10.0.8 in `.tools/` ([H-TOOL-INSTALLS](H-TOOL-INSTALLS.md)) | A system-wide KiCad install needs an administrator password (owner's step, optional) |
 | E7 | **Researched → HD11** | Chen et al. 2020 (LG M50, GITT OCV; article CC BY-NC-ND 4.0); PyBaMM ships its fitted electrode OCP functions under BSD-3-Clause. NASA PCoE battery sets: no licence stated, no low-rate OCV. Battery Archive and data.matr.io: licence pages not machine-readable | Owner choice (HD11); full-text check of the Chen et al. fitted equations |
 | E8 | **Mostly done** | Confirmed: Erickson & Maksimović 2020, Markley & Crassidis 2014, Gilmore 2002 (corrected to the Crossref record), Balanis 2016, Villalva et al. 2009 | Plett 2015–2016 (no record found yet) |
 
@@ -63,6 +63,8 @@ Depends on E1, E2, E4, E5 (and E6 for the KiCad spike).
 | Mass properties | Bottom-up mass, centre of mass and inertia tensor; tests against CDS Table 1 (3U ≤ 6.00 kg) and Table 2 (CoM ±2 cm X/Y, ±7 cm Z); the L1 4 kg assumption stays until HD7 says otherwise |
 | Textures | `pcbTexture()` random traces and `solarCellTexture()` speckle retired; boards show their own copper and silkscreen; cells show a labelled representative grid |
 | Spike | EPS board through both PCB routes (KiCad GLB export vs procedural generation from `.kicad_pcb`), measured on size, draw calls, frame rate, naming fidelity and colour fidelity; decision recorded per board class |
+
+**Status (5 December 2026): delivered.** Review gate: [H1-REVIEW-GATE](H1-REVIEW-GATE.md) (screenshots at three sizes, performance table, test report, fidelity table, deviations). Spike: [H1-PCB-ROUTE-SPIKE](H1-PCB-ROUTE-SPIKE.md): procedural for every board class (29 against 16,897 draw calls for the EPS board).
 
 ### H2 — Electrical Power System flagship (XL): the first mandatory prototype (brief §29)
 

@@ -39,6 +39,8 @@ for (const size of SIZES) {
     await page.goto(`${base}/platform`); // the lab view (the landing page is at /)
     await page.waitForSelector(".viewport canvas", { timeout: 60000 });
     await page.waitForTimeout(2500); // textures and environment map
+    // The model controls (explode, x-ray, face normals, thermal) live in the dock's Model panel (design system, Dec 2026).
+    await page.evaluate(() => document.querySelector(".pf-model")?.setAttribute("open", ""));
     await st.apply(page);
     await page.waitForTimeout(st.id === "orbit" ? 3000 : 1800); // damped explode / camera settle
     const file = `${out}/${size.n}-${st.id}.jpg`;

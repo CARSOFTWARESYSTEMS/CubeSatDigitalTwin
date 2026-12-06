@@ -25,6 +25,7 @@ export interface KalmanOptions {
  * Predict: x_k = x_{k-1} + (E(t_k) - E(t_{k-1})) / E_eff, P_k = P_{k-1} + q * dt.
  * Update:  K = P / (P + r^2),  x = x + K (z - x),  P = (1 - K) P.
  */
+// #region excerpt:kalman
 export function kalmanSoc(result: SimulationResult, measurements: { t: number; value: number }[], o: KalmanOptions): KalmanPoint[] {
   const capacityJ = result.params.battery.nominalEnergy * 3600 * result.params.initial.soh;
   let x = o.x0, P = o.p0, tPrev = measurements[0]?.t ?? 0;
@@ -44,3 +45,4 @@ export function kalmanSoc(result: SimulationResult, measurements: { t: number; v
   }
   return out;
 }
+// #endregion excerpt:kalman

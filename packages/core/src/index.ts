@@ -19,3 +19,4 @@ export * from "./components";
 export * from "./synthetic";
 export * from "./estimation";
 export * from "./hardware";
+export * from "./eps";

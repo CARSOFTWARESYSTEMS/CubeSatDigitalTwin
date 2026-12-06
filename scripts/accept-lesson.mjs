@@ -145,7 +145,8 @@ for (const [vp, w, h] of quick ? VIEWPORTS.filter((v) => FULL.has(v[0])) : VIEWP
     const opts = await s.locator("option").evaluateAll((os) => os.map((o) => o.value));
     for (const v of opts.slice(0, 6)) await s.selectOption(v).catch(() => {});
   }
-  const buttons = page.locator(".ct-lesson-hero-panel button, .ct-journey-text button, .ct-journey-visual button:not([aria-label^='Full screen']):not([aria-label^='Exit full screen'])");
+  const NOFS = ":not([aria-label^='Full screen']):not([aria-label^='Exit full screen'])";
+  const buttons = page.locator(`.ct-lesson-hero-panel button${NOFS}, .ct-journey-text button${NOFS}, .ct-journey-visual button${NOFS}`);
   const nB = await buttons.count();
   let clicked = 0;
   for (let i = 0; i < nB; i++) {
@@ -159,20 +160,26 @@ for (const [vp, w, h] of quick ? VIEWPORTS.filter((v) => FULL.has(v[0])) : VIEWP
   check(`controls exercised (${nR} sliders, ${nS} selects, ${clicked}/${nB} buttons) without errors`, errors.length === errs0, { errors: errors.slice(errs0, errs0 + 5) });
   check("controls: lesson still renders", await page.locator("#ct-lesson-title").isVisible());
 
-  // Full screen on the journey visual.
+  // Full screen: every full-screen frame on the page (hero, journey visual, frames inside stages) enters and leaves.
   await toStage(page, "experiment", 1500);
-  const fsBtn = page.locator(".ct-journey-visual button[aria-label^='Full screen']").first();
-  if (await fsBtn.count()) {
-    await fsBtn.click();
-    await page.waitForTimeout(900);
-    const on = await page.evaluate(() => !!document.fullscreenElement);
-    check("full screen: entered", on);
-    if (on) await shot(page, "desktop-1440-fullscreen", { viewport: "desktop-1440", w: 1440, h: 900, stage: "journey visual", level: "engineering", note: "full screen" });
+  const fsAll = page.locator("button[aria-label^='Full screen']");
+  const nFs = await fsAll.count();
+  let fsOk = 0;
+  for (let i = 0; i < nFs; i++) {
+    const btn = fsAll.nth(i);
+    if (!(await btn.isVisible().catch(() => false))) { await btn.scrollIntoViewIfNeeded().catch(() => {}); }
+    const clicked = await btn.click({ timeout: 4000 }).then(() => true, () => false);
+    if (!clicked) continue;
+    await page.waitForTimeout(700);
+    const on = await page.evaluate(() => !!document.fullscreenElement || !!document.querySelector(".ctk-fs-on"));
+    if (on && i === 0) await shot(page, "desktop-1440-fullscreen", { viewport: "desktop-1440", w: 1440, h: 900, stage: "full screen", level: "engineering" });
     const exitBtn = page.locator("button[aria-label^='Exit full screen']").first();
-    if (await exitBtn.count()) await exitBtn.click(); else await page.keyboard.press("Escape");
-    await page.waitForTimeout(600);
-    check("full screen: left", await page.evaluate(() => !document.fullscreenElement));
-  } else check("full screen: journey visual offers it", false);
+    if (await exitBtn.count()) await exitBtn.click().catch(() => {}); else await page.keyboard.press("Escape");
+    await page.waitForTimeout(500);
+    const off = await page.evaluate(() => !document.fullscreenElement && !document.querySelector(".ctk-fs-on"));
+    if (on && off) fsOk++;
+  }
+  check(`full screen: ${fsOk}/${nFs} frames enter and leave`, nFs >= 1 && fsOk === nFs, { nFs, fsOk });
 
   // Knowledge check: try options until each question shows the right answer, then complete.
   await toStage(page, "check", 800);

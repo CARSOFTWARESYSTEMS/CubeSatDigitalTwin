@@ -163,9 +163,9 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
       visual={(active) => active === "wonder" ? (
         <div className="l01-visual">
           <FullscreenFrame label="flight computer and radio" className="l01-fs">
-            {webgl ? <HardwareStage label="The radio (radio-uhf:U1) receives the uplink; the OBC (obc:U1) executes it." className="ct-stage-fill" focus="radio-uhf:U1" selectedPart="radio-uhf:U1" explode={0.45} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} />
+            {webgl ? <HardwareStage label="The UHF transceiver board (radio-uhf) receives the uplink; the OBC (obc:U1) executes it." className="ct-stage-fill" look="cinematic" focus="radio-uhf" selectedPart="radio-uhf" explode={0.5} reducedMotion={reduced} insets={{ top: 60, bottom: 40 }} />
               : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the data path in the next stages carries the same information.</p></div>}
-            <div className="l05-hud"><b>UHF radio → flight computer</b><span>radio-uhf:U1 · UART (IF-DATA-003) · obc:U1</span></div>
+            <div className="l05-hud"><b>UHF transceiver → flight computer</b><span>radio-uhf · UART (IF-DATA-003) · obc:U1</span></div>
           </FullscreenFrame>
         </div>
       ) : (

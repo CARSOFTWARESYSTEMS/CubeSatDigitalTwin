@@ -3,7 +3,7 @@
  "slug": "flight-ground-software-verification",
  "base": "http://127.0.0.1:5191",
  "preview": true,
- "date": "2026-12-06T05:52:22.747Z",
+ "date": "2026-12-06T06:45:37.899Z",
  "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE/Metal)",
  "captures": [
   {
@@ -283,9 +283,8 @@
    "viewport": "desktop-1440",
    "w": 1440,
    "h": 900,
-   "stage": "journey visual",
-   "level": "engineering",
-   "note": "full screen"
+   "stage": "full screen",
+   "level": "engineering"
   },
   {
    "file": "L09-desktop-1440-complete.jpg",
@@ -682,12 +681,12 @@
    "pass": true
   },
   {
-   "name": "full screen: entered",
-   "pass": true
-  },
-  {
-   "name": "full screen: left",
-   "pass": true
+   "name": "full screen: 2/2 frames enter and leave",
+   "pass": true,
+   "detail": {
+    "nFs": 2,
+    "fsOk": 2
+   }
   },
   {
    "name": "knowledge check: 4/4 questions answerable",
@@ -754,7 +753,7 @@
   }
  ],
  "summary": {
-  "checks": 57,
+  "checks": 56,
   "failed": 0,
   "captures": 36
  }

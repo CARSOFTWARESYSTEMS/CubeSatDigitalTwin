@@ -6,7 +6,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CHECK_ORDER, type CheckStage, type Hop, type Verdict } from "../../../../core/src/flightsw";
 
-const CHECK_LABEL: Record<CheckStage, string> = { length: "length", header: "header", crc: "CRC", apid: "APID", sequence: "sequence", opcode: "opcode", range: "range", authorisation: "flight rules", executed: "execute" };
+const CHECK_LABEL: Record<CheckStage, string> = { length: "length", header: "header", crc: "CRC", apid: "APID", sequence: "sequence", opcode: "opcode", range: "range", authorisation: "rules", executed: "execute" };
 const fmtS = (s: number) => (s >= 1 ? `${s.toFixed(2)} s` : s >= 1e-3 ? `${(s * 1e3).toFixed(1)} ms` : `${(s * 1e6).toFixed(0)} µs`);
 
 function useBox() {
@@ -49,18 +49,19 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
   }
 
   const W = w > 900 ? 960 : 560;
+  const up = hop("uplink"), pu = hop("prop-up"), disp = hop("dispatch"), i2c = hop("i2c"), sw = hop("switch"), hk = hop("hk"), dn = hop("downlink");
   const colW = W === 960 ? 330 : 236, gx = 16, sx = W - colW - 16, nh = 70;
   const ground = [
     { k: "Operator console", s: "chooses the command", y: 40 },
-    { k: "Mission control", s: "command dictionary · builds the packet", y: 140 },
+    { k: "Mission control", s: "command database · builds the packet", y: 140 },
     { k: "Twin check", s: twin === "no-go" ? "NO-GO: flight rule violated" : twin === "go" ? "GO: simulated 24 h within rules" : "simulates the effect before uplink", y: 240, tone: twin === "no-go" ? "fail" : twin === "go" ? "pass" : "" },
     { k: "Ground station", s: "UHF uplink and downlink", y: 340 },
   ];
   const space = [
     { k: "UHF radio", s: "radio-uhf:U1 · demodulates the frame", y: 40 },
-    { k: "OBC command handler", s: "obc:U1 · eight checks, then execute", y: 140, h: 172 },
-    { k: "EPS microcontroller", s: "eps:U801 · I²C (IF-DATA-001)", y: 342 },
-    { k: "Load switch LSW3", s: "eps:U603 · soft start", y: 442 },
+    { k: "OBC command handler", s: `obc:U1 · dispatcher wait ≤ ${disp ? fmtS(disp.worstS) : "—"}`, y: 140, h: 172 },
+    { k: "EPS microcontroller", s: `eps:U801 · I²C ${i2c ? fmtS(i2c.expectedS) : ""}`, y: 342 },
+    { k: "Load switch LSW3", s: `eps:U603 · soft start ${sw ? fmtS(sw.expectedS) : ""}`, y: 442 },
     { k: "Payload", s: "LSW3 load", y: 542 },
   ];
   const H = 630;
@@ -69,7 +70,6 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
   const sC = (i: number) => ({ x: sx + colW / 2, y: space[i]!.y + (space[i]!.h ?? nh) / 2 });
   const path = verdict ? [gC(0), gC(1), gC(2), gC(3), { x: gx + colW + 20, y: gC(3).y }, { x: sx - 20, y: sC(0).y }, sC(0), ...space.slice(1, reach + 1).map((_, i) => sC(i + 1))] : [];
   const d = path.map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-  const up = hop("uplink"), pu = hop("prop-up"), disp = hop("dispatch"), i2c = hop("i2c"), sw = hop("switch"), hk = hop("hk"), dn = hop("downlink");
 
   return (
     <div ref={ref} className="l09-dp-box">
@@ -81,8 +81,13 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
         {/* RF link */}
         <path d={`M ${gx + colW} ${gC(3).y} C ${W / 2} ${gC(3).y}, ${W / 2} ${sC(0).y}, ${sx} ${sC(0).y}`} className="l09-rf" />
         <path d={`M ${sx} ${sC(0).y + 18} C ${W / 2 + 20} ${sC(0).y + 18}, ${W / 2 + 20} ${gC(3).y + 18}, ${gx + colW} ${gC(3).y + 18}`} className="l09-rf tm" />
-        <text x={W / 2} y={(gC(3).y + sC(0).y) / 2 - 22} textAnchor="middle" className="l09-hop">uplink {up ? fmtS(up.expectedS) : ""} + {pu ? fmtS(pu.expectedS) : ""}</text>
-        <text x={W / 2} y={(gC(3).y + sC(0).y) / 2 + 46} textAnchor="middle" className="l09-hop tm">telemetry {dn ? fmtS(dn.expectedS) : ""} after ≤ {hk ? fmtS(hk.worstS) : ""}</text>
+        <g transform={`translate(${gx} 460)`} className="l09-linkinfo">
+          <text x="0" y="0" className="l09-col">RF LINK · {fmtS((up?.expectedS ?? 0) + (pu?.expectedS ?? 0))} UP</text>
+          <text x="0" y="22" className="l09-hop">uplink frame {up ? fmtS(up.expectedS) : ""} + light {pu ? fmtS(pu.expectedS) : ""}</text>
+          <text x="0" y="42" className="l09-hop tm">telemetry: wait ≤ {hk ? fmtS(hk.worstS) : ""}, frame {dn ? fmtS(dn.expectedS) : ""}</text>
+          <text x="0" y="70" className="l09-col">ROUND TRIP</text>
+          <text x="0" y="96" className="l09-total">{fmtS(hops.reduce((a, h) => a + h.expectedS, 0))} <tspan className="l09-hop">expected · ≤ {fmtS(hops.reduce((a, h) => a + h.worstS, 0))}</tspan></text>
+        </g>
         {ground.map((n, i) => (
           <g key={n.k} transform={`translate(${gx} ${n.y})`} className={`l09-node ${n.tone ?? ""} ${verdict ? "lit" : ""}`}>
             <rect width={colW} height={nh} rx="14" />
@@ -101,12 +106,11 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
               <text x="16" y="28" className="k">{n.k}</text>
               <text x="16" y="50" className="s">{n.s}</text>
               {i === 1 && CHECK_ORDER.map((c, k) => {
-                const cw = (colW - 32 - 3 * 6) / 4, full = k === 8, bw = full ? colW - 32 : cw;
-                const x = full ? 16 : 16 + (k % 4) * (cw + 6), y = 66 + (full ? 2 : Math.floor(k / 4)) * 34;
+                const cw = (colW - 32 - 2 * 6) / 3;
                 return (
-                  <g key={c} transform={`translate(${x} ${y})`} className={`l09-chk ${checkState(verdict, c)}`}>
-                    <rect width={bw} height="26" rx="13" />
-                    <text x={bw / 2} y="17" textAnchor="middle">{CHECK_LABEL[c]}</text>
+                  <g key={c} transform={`translate(${16 + (k % 3) * (cw + 6)} ${64 + Math.floor(k / 3) * 34})`} className={`l09-chk ${checkState(verdict, c)}`}>
+                    <rect width={cw} height="26" rx="13" />
+                    <text x={cw / 2} y="17" textAnchor="middle">{CHECK_LABEL[c]}</text>
                   </g>
                 );
               })}
@@ -114,9 +118,6 @@ export default function DataPath({ verdict, hops, nonce, reduced, commandLabel, 
             </g>
           );
         })}
-        {disp && <text x={sx - 8} y={space[1]!.y + 40} textAnchor="end" className="l09-hop">waits ≤ {fmtS(disp.worstS)}</text>}
-        {i2c && <text x={sx - 8} y={space[2]!.y + 40} textAnchor="end" className="l09-hop">I²C {fmtS(i2c.expectedS)}</text>}
-        {sw && <text x={sx - 8} y={space[3]!.y + 40} textAnchor="end" className="l09-hop">{fmtS(sw.expectedS)}</text>}
         {verdict && !reduced && (
           <circle key={nonce} r="6" className={`l09-packet ${accepted ? "" : "bad"}`}>
             <animateMotion dur={`${1.2 + 0.25 * path.length}s`} repeatCount="1" fill="freeze" path={d} />

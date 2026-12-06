@@ -3,7 +3,7 @@
  "slug": "physics-data-hybrid-twins",
  "base": "http://127.0.0.1:5191",
  "preview": false,
- "date": "2026-12-06T05:42:00.628Z",
+ "date": "2026-12-06T06:26:40.966Z",
  "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE/Metal)",
  "captures": [
   {
@@ -672,11 +672,9 @@
   },
   {
    "name": "controls exercised (3 sliders, 0 selects, 13/14 buttons) without errors",
-   "pass": false,
+   "pass": true,
    "detail": {
-    "errors": [
-     "pageerror: Error: Invalid parameter: initial.soh must be 0–1"
-    ]
+    "errors": []
    }
   },
   {
@@ -765,7 +763,7 @@
  ],
  "summary": {
   "checks": 58,
-  "failed": 1,
+  "failed": 0,
   "captures": 36
  }
 }

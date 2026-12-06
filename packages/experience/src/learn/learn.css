@@ -516,6 +516,8 @@ a.ct-prevnext-l:hover { border-color: var(--ct-hair-3); background: rgba(255, 25
 .l09-rf.tm { stroke: #45e0a8; opacity: 0.55; }
 .l09-hop { font: 500 11px var(--ct-mono); fill: #8a919c; }
 .l09-hop.tm { fill: #6fbf9f; }
+.l09-total { font: 400 26px var(--ct-display); fill: #f5f6f8; letter-spacing: -0.02em; }
+.l09-total tspan { font: 500 11px var(--ct-mono); }
 .l09-chk rect { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.14); }
 .l09-chk text { font: 500 10.5px var(--ct-mono); fill: #8a919c; }
 .l09-chk.pass rect { fill: rgba(69, 224, 168, 0.14); stroke: rgba(69, 224, 168, 0.6); } .l09-chk.pass text { fill: #bff3df; }

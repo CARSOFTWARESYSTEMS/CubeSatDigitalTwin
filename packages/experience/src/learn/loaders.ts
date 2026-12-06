@@ -16,5 +16,7 @@ export const LESSON_LOADERS: Record<string, () => Promise<{ default: ComponentTy
   "cubesat-anatomy-interfaces": () => import("../lessons/L05AnatomyInterfaces"),
   "requirements-budgets-lifecycle": () => import("../lessons/L06RequirementsBudgets"),
   "structure-hardware-bom": () => import("../lessons/L07StructureBom"),
+  "firmware-sensors-interfaces": () => import("../lessons/L08FirmwareSensors"),
+  "flight-ground-software-verification": () => import("../lessons/L09FlightGroundSoftware"),
   "orientation-energy-autonomy": () => import("../lessons/L14OrientationEnergy"),
 };

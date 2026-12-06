@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const files = [
   "packages/core/src/solar.ts", "packages/core/src/eclipse.ts", "packages/core/src/orbit.ts", "packages/core/src/simulate.ts",
   "packages/core/src/thermal.ts", "packages/core/src/spacecraft.ts", "packages/core/src/sun.ts",
-  "packages/core/src/estimation.ts", "packages/core/src/synthetic.ts", "packages/core/src/fit.ts", "packages/core/src/sensors.ts",
+  "packages/core/src/estimation.ts", "packages/core/src/synthetic.ts", "packages/core/src/fit.ts", "packages/core/src/sensors.ts", "packages/core/src/flightsw.ts",
   "python/cubesat_twin/solar.py", "python/cubesat_twin/eclipse.py", "python/cubesat_twin/orbit.py", "python/cubesat_twin/simulate.py",
   "python/cubesat_twin/thermal.py", "python/cubesat_twin/spacecraft.py", "python/cubesat_twin/sun.py",
 ];

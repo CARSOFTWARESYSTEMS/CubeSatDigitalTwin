@@ -20,6 +20,7 @@ import LessonShell, { AtLevel, OnlyAt, Stage, type Question } from "../learn/Les
 import { CodeTabs, Derivation, Ideas, Launch, Note, Readout, Slider, VarTable } from "../learn/kit";
 import { useInView } from "../learn/lab";
 import type { LessonModuleProps } from "../learn/loaders";
+import SignalChain from "./l08/SignalChain";
 
 const BASE: ChainParams = { r25Ohm: 10000, betaK: 3435, rFixedOhm: 10000, vRefV: 3.3, adcBits: 12 };
 const CHAIN = [
@@ -64,7 +65,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
     { id: "lsb", prompt: "Going from a 12-bit to an 8-bit ADC, what happens to the temperature resolution near 25 °C?", options: ["Nothing", "It becomes about 16 times coarser (2⁴ fewer codes)", "It improves", "It doubles"], answer: 1,
       explain: <>Each bit halves the voltage step; four fewer bits make each step 16 times larger, and the temperature step follows (lesson experiment).</> },
     { id: "alias", prompt: `The engine's spacecraft temperature cycles once per orbit (about ${day ? day.metrics.periodS / 60 : 94.6} min). Telemetry samples it every 60 min. What do you see?`, options: ["The true orbital cycle", "A false, slower oscillation (aliasing), because 60 min is longer than half the cycle", "A constant", "Noise only"], answer: 1,
-      explain: <>The sampling theorem needs f_s &gt; 2f. Sampling every 60 min is slower than every {day ? (day.metrics.periodS / 120).toFixed(1) : "47"} min, so the cycle aliases to a period of about 164 min. Try it in the experiment.</> },
+      explain: <>The sampling theorem needs f_s &gt; 2f. Sampling every 60 min is slower than every {day ? (day.metrics.periodS / 120).toFixed(1) : "47"} min, so the cycle aliases to a period of about {day ? (1 / aliasFrequency(1 / day.metrics.periodS, 1 / 3600) / 60).toFixed(0) : "164"} min. Try it in the experiment.</> },
     { id: "i2c", prompt: "Why do housekeeping sensors usually share one I²C bus rather than each having its own wires?", options: ["I²C is faster than everything", "Two wires and addressing serve many devices; the readings are slow, so bus time is cheap", "Because the CDS requires it", "I²C needs no ground"], answer: 1,
       explain: <>A 5-byte register read takes {(i2cTransactionTime(5, 100000) * 1000).toFixed(2)} ms at 100 kHz; polling dozens of sensors a second uses a few percent of the bus. High-rate data (payload, wheels) uses SPI instead.</> },
   ], [day]);
@@ -105,7 +106,13 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
           <p className="l01-def">Error {(m.errorK * 1000).toFixed(0)} mK; one code is {(m.lsbK * 1000).toFixed(0)} mK here. Component values are stated assumptions.</p>
         </div>
       }
-      visual={() => (
+      visual={(active) => active !== "wonder" && active !== "observe" && active !== "research" ? (
+        <div className="l01-visual">
+          <FullscreenFrame label="signal chain" className="l01-fs">
+            <div className="l08-chainviz-wrap"><SignalChain p={p} tC={tC} i2cS={i2c} fsclKHz={fscl} reduced={reduced} panel={active === "understand" ? "chain" : active === "derive" || active === "experiment" ? "curves" : "wire"} /></div>
+          </FullscreenFrame>
+        </div>
+      ) : (
         <div className="l01-visual">
           <FullscreenFrame label="measurement chain" className="l01-fs">
             {webgl ? (

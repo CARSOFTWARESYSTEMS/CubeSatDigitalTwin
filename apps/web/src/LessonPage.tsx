@@ -2,7 +2,7 @@
 // only lessons that are implemented and accepted ("available") open. A planned lesson's URL is
 // stable but shows where it sits in the curriculum instead of an empty page.
 import { lazy, Suspense, useMemo } from "react";
-import { chapterOf, LESSON_LOADERS, lessonBySlug } from "@cubetwin/experience";
+import { chapterOf, LESSON_LOADERS, LessonErrorBoundary, lessonBySlug } from "@cubetwin/experience";
 import "../../../packages/experience/src/learn/learn.css";
 import { EARTH } from "./earth";
 import { PACKAGE_HREF } from "./KeynotePage";
@@ -22,9 +22,11 @@ export default function LessonPage() {
   return (
     <PageShell path={path} variant="auto">
       {Lesson && info ? (
-        <Suspense fallback={<div className="ct-lesson-loading" role="status">Loading lesson {info.n}…</div>}>
-          <Lesson info={info} earth={EARTH} links={LINKS} />
-        </Suspense>
+        <LessonErrorBoundary lessonId={info.id}>
+          <Suspense fallback={<div className="ct-lesson-loading" role="status">Loading lesson {info.n}…</div>}>
+            <Lesson info={info} earth={EARTH} links={LINKS} />
+          </Suspense>
+        </LessonErrorBoundary>
       ) : (
         <main id="main" className="ct-lesson-missing ct-wrap ct-has-nav">
           {info ? (

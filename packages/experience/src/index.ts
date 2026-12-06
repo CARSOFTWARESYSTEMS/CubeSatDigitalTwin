@@ -20,6 +20,7 @@ export { Icon } from "./design/icons";
 export { CHAPTERS, LESSONS, AVAILABLE_LESSONS, ACCEPTED_LESSONS, lessonBySlug, lessonByNumber, lessonHref, chapterOf, neighbours, nextAvailable, type LessonInfo, type ChapterInfo, type LessonStatus } from "./learn/curriculum";
 export { useProgress, progress, isComplete, STAGE_IDS, type StageId, type Progress, type LessonProgress } from "./learn/progress";
 export { default as ContinueLearning } from "./learn/ContinueLearning";
+export { default as LessonErrorBoundary } from "./learn/LessonErrorBoundary";
 export { LESSON_LOADERS, type LessonModuleProps, type LessonLinks } from "./learn/loaders";
 export { default as LessonShell, Stage, AtLevel, OnlyAt, useLesson, STAGE_NAME, LEVELS, type Level, type Question, type LessonShellProps } from "./learn/LessonShell";
 export { REFERENCES, referenceByKey, type Reference } from "./learn/references";

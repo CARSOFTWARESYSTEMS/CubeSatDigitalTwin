@@ -153,7 +153,7 @@ const RAW: { n: number; title: string; short: string; promise: string; lessons: 
  * implemented, its calculations are verified, its layouts and links are checked and its screenshots
  * are inspected (documentation/PREMIUM-TRACEABILITY.md). Nothing else is ever linked.
  */
-export const ACCEPTED_LESSONS: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 7, 14]);
+export const ACCEPTED_LESSONS: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 7, 8, 14]);
 
 export const CHAPTERS: readonly ChapterInfo[] = RAW.map((c) => ({
   n: c.n, title: c.title, short: c.short, promise: c.promise,

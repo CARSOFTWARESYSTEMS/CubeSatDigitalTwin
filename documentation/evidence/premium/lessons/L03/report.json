@@ -1,0 +1,771 @@
+{
+ "id": "L03",
+ "slug": "physics-data-hybrid-twins",
+ "base": "http://127.0.0.1:5191",
+ "preview": false,
+ "date": "2026-12-06T05:42:00.628Z",
+ "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE/Metal)",
+ "captures": [
+  {
+   "file": "L03-laptop-1280-hero.jpg",
+   "viewport": "laptop-1280",
+   "w": 1280,
+   "h": 800,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-laptop-1280-experiment.jpg",
+   "viewport": "laptop-1280",
+   "w": 1280,
+   "h": 800,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-laptop-1366-hero.jpg",
+   "viewport": "laptop-1366",
+   "w": 1366,
+   "h": 768,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-laptop-1366-experiment.jpg",
+   "viewport": "laptop-1366",
+   "w": 1366,
+   "h": 768,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-hero.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-wonder.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "wonder",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-observe.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "observe",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-understand.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "understand",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-derive.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "derive",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-implement.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "implement",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-experiment.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-validate.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "validate",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-research.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "research",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-check.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "check",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1920-hero.jpg",
+   "viewport": "desktop-1920",
+   "w": 1920,
+   "h": 1080,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1920-experiment.jpg",
+   "viewport": "desktop-1920",
+   "w": 1920,
+   "h": 1080,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-tablet-portrait-hero.jpg",
+   "viewport": "tablet-portrait",
+   "w": 834,
+   "h": 1194,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-tablet-portrait-experiment.jpg",
+   "viewport": "tablet-portrait",
+   "w": 834,
+   "h": 1194,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-tablet-landscape-hero.jpg",
+   "viewport": "tablet-landscape",
+   "w": 1194,
+   "h": 834,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-tablet-landscape-experiment.jpg",
+   "viewport": "tablet-landscape",
+   "w": 1194,
+   "h": 834,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-hero.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-wonder.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "wonder",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-observe.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "observe",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-understand.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "understand",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-derive.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "derive",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-implement.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "implement",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-experiment.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-validate.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "validate",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-research.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "research",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-390-check.jpg",
+   "viewport": "phone-390",
+   "w": 390,
+   "h": 844,
+   "stage": "check",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-360-hero.jpg",
+   "viewport": "phone-360",
+   "w": 360,
+   "h": 780,
+   "stage": "hero",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-phone-360-experiment.jpg",
+   "viewport": "phone-360",
+   "w": 360,
+   "h": 780,
+   "stage": "experiment",
+   "level": "engineering"
+  },
+  {
+   "file": "L03-desktop-1440-derive-concept.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "derive",
+   "level": "concept"
+  },
+  {
+   "file": "L03-desktop-1440-derive-research.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "derive",
+   "level": "research"
+  },
+  {
+   "file": "L03-desktop-1440-fullscreen.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "journey visual",
+   "level": "engineering",
+   "note": "full screen"
+  },
+  {
+   "file": "L03-desktop-1440-complete.jpg",
+   "viewport": "desktop-1440",
+   "w": 1440,
+   "h": 900,
+   "stage": "check",
+   "level": "engineering",
+   "note": "completed"
+  }
+ ],
+ "checks": [
+  {
+   "name": "laptop-1280: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "laptop-1280: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "laptop-1280: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "laptop-1280: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "laptop-1280: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "laptop-1366: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "laptop-1366: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "laptop-1366: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "laptop-1366: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "laptop-1366: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "desktop-1440: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "desktop-1440: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "desktop-1440: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "desktop-1440: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "desktop-1440: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "desktop-1920: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "desktop-1920: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "desktop-1920: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "desktop-1920: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "desktop-1920: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "tablet-portrait: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "tablet-portrait: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "tablet-portrait: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "tablet-portrait: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "tablet-portrait: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "tablet-landscape: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "tablet-landscape: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "tablet-landscape: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "tablet-landscape: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "tablet-landscape: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "phone-390: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "phone-390: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "phone-390: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "phone-390: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "phone-390: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "phone-360: route responds",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "phone-360: lesson renders",
+   "pass": true
+  },
+  {
+   "name": "phone-360: eight stages and the check present",
+   "pass": true,
+   "detail": {
+    "stages": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research",
+     "check"
+    ]
+   }
+  },
+  {
+   "name": "phone-360: no horizontal overflow",
+   "pass": true,
+   "detail": {
+    "overflowPx": 0
+   }
+  },
+  {
+   "name": "phone-360: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "level concept: applied",
+   "pass": true,
+   "detail": {
+    "lv": "concept"
+   }
+  },
+  {
+   "name": "level concept: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "level research: applied",
+   "pass": true,
+   "detail": {
+    "lv": "research"
+   }
+  },
+  {
+   "name": "level research: no console errors",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "name": "switching level keeps the lesson state",
+   "pass": true,
+   "detail": {
+    "before": "1",
+    "after": "1"
+   }
+  },
+  {
+   "name": "controls exercised (3 sliders, 0 selects, 13/14 buttons) without errors",
+   "pass": false,
+   "detail": {
+    "errors": [
+     "pageerror: Error: Invalid parameter: initial.soh must be 0–1"
+    ]
+   }
+  },
+  {
+   "name": "controls: lesson still renders",
+   "pass": true
+  },
+  {
+   "name": "full screen: entered",
+   "pass": true
+  },
+  {
+   "name": "full screen: left",
+   "pass": true
+  },
+  {
+   "name": "knowledge check: 4/4 questions answerable",
+   "pass": true,
+   "detail": {
+    "nQ": 4,
+    "solved": 4
+   }
+  },
+  {
+   "name": "completion: enabled only after all answers are correct",
+   "pass": true
+  },
+  {
+   "name": "completion: persists across a reload",
+   "pass": true
+  },
+  {
+   "name": "progress: stages reached recorded",
+   "pass": true,
+   "detail": {
+    "seen": [
+     "wonder",
+     "observe",
+     "understand",
+     "derive",
+     "implement",
+     "experiment",
+     "validate",
+     "research"
+    ]
+   }
+  },
+  {
+   "name": "link /lesson/model-simulator-emulator-twin resolves",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "link /tutorial resolves",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "link /lesson/what-is-a-satellite resolves",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "previous/next navigation present",
+   "pass": true,
+   "detail": {
+    "links": [
+     "/lesson/model-simulator-emulator-twin",
+     "/tutorial",
+     "/lesson/what-is-a-satellite"
+    ]
+   }
+  },
+  {
+   "name": "deep link #experiment opens the stage",
+   "pass": true,
+   "detail": {
+    "top": 139.921875
+   }
+  }
+ ],
+ "summary": {
+  "checks": 58,
+  "failed": 1,
+  "captures": 36
+ }
+}

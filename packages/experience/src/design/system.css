@@ -246,6 +246,13 @@
 .ct-nav-brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 4px; border-radius: 999px; color: var(--ct-ink); text-decoration: none; font: 600 18px/1 var(--ct-display); letter-spacing: -0.025em; }
 .ct-nav-brand svg { width: 30px; height: 30px; flex: none; }
 .ct-nav-brand small { font: 500 11px/1 var(--ct-mono); letter-spacing: 0.1em; color: var(--ct-ink-3); text-transform: uppercase; margin-left: 2px; }
+/* Gamyaa co-brand (cubetwin.gamyaa.in only, design/brand.ts): mark, wordmark, a hairline, CubeTwin. */
+.ct-nav-brand.gamyaa { gap: 10px; }
+.ct-nav-gm-mark { width: 36px; height: 30px; flex: none; display: block; }
+.ct-nav-gm-word { width: 116px; height: 12px; flex: none; display: block; }
+.ct-nav-gm-sep { width: 1px; height: 22px; background: var(--ct-hair-3); flex: none; }
+@media (max-width: 760px) { .ct-nav-gm-word, .ct-nav-gm-sep { display: none; } }
+.ct-nav.compact .ct-nav-gm-word, .ct-nav.compact .ct-nav-gm-sep { display: none; }
 .ct-nav-pill { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(14, 16, 20, 0.72); border: 1px solid var(--ct-hair-2); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7); }
 .ct-nav-link {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 44px; padding: 0 16px; border-radius: 999px;

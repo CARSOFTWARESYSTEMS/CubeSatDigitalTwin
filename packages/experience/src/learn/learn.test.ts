@@ -268,3 +268,72 @@ describe("L07 structure and BOM", () => {
     expect(filtered.every((r) => r.assembly === "eps")).toBe(true);
   });
 });
+
+describe("L08 firmware and sensors — the measurement chain", () => {
+  test("the knowledge check's claims hold for the stated chain, and the I²C frame carries the ADC code", async () => {
+    const { measureTemperature, ntcResistance, aliasFrequency, i2cTransactionTime } = await import("../../../core/src/sensors");
+    const { i2cFrames } = await import("../lessons/l08/SignalChain");
+    const { simulate, scenarioParameters } = await import("@cubetwin/core");
+    const P = { r25Ohm: 10000, betaK: 3435, rFixedOhm: 10000, vRefV: 3.3, adcBits: 12 };
+    // NTC: 0 °C → 40 °C, resistance falls
+    expect(ntcResistance(313.15, P)).toBeLessThan(ntcResistance(273.15, P));
+    // 12 → 8 bits: about 16 × coarser near 25 °C (4095 / 255 ≈ 16.06, slope varies inside one code)
+    const ratio = measureTemperature(298.15, { ...P, adcBits: 8 }).lsbK / measureTemperature(298.15, P).lsbK;
+    expect(ratio).toBeGreaterThan(14); expect(ratio).toBeLessThan(18);
+    // error within one code everywhere in −40…85 °C (the Validate stage's first check)
+    for (let t = -40; t <= 85; t++) { const m = measureTemperature(t + 273.15, P); expect(Math.abs(m.errorK)).toBeLessThanOrEqual(m.lsbK + 1e-12); }
+    // aliasing with the engine's own orbital period, sampled hourly; fast sampling meets Nyquist
+    const day = simulate(scenarioParameters("nominal"));
+    const f = 1 / day.metrics.periodS;
+    expect(1 / 3600).toBeLessThan(2 * f);
+    expect(1 / aliasFrequency(f, 1 / 3600)).toBeGreaterThan(day.metrics.periodS);
+    expect(1 / 600).toBeGreaterThan(2 * f);
+    // I²C: five 9-bit bytes; the data bytes decode to the ADC code; the timing formula uses the same count
+    const code = measureTemperature(291.15, P).code;
+    const frames = i2cFrames(code);
+    expect(frames.length).toBe(5);
+    expect(frames.every((fr) => fr.bits.length === 9)).toBe(true);
+    const data = frames.slice(3).flatMap((fr) => fr.bits.slice(0, 8)).reduce((acc, b) => (acc << 1) | b.v, 0);
+    expect(data).toBe(code);
+    expect(i2cTransactionTime(frames.length, 1e5)).toBeCloseTo((5 * 9 + 3) / 1e5, 15);
+    expect(frames[2]!.bits[7]!.v).toBe(1); // read bit after the repeated start
+    expect(frames[0]!.bits[7]!.v).toBe(0); // write bit first
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    const mod = await LESSON_LOADERS["firmware-sensors-interfaces"]!();
+    expect(mod.default).toBeTypeOf("function");
+  });
+});
+
+describe("host co-brand", () => {
+  test("only cubetwin.gamyaa.in shows the Gamyaa brand", async () => {
+    const { brandForHost } = await import("../design/brand");
+    expect(brandForHost("cubetwin.gamyaa.in")).toBe("gamyaa");
+    expect(brandForHost("CubeTwin.Gamyaa.in.")).toBe("gamyaa");
+    for (const h of ["cubetwin.ev.engineer", "gamyaa.in", "www.cubetwin.gamyaa.in", "localhost", "127.0.0.1"]) expect(brandForHost(h), h).toBe("cubetwin");
+  });
+});
+
+describe("L09 flight and ground software — command path and twin check", () => {
+  test("the campaign passes; the sequence-skipping mutant is caught by exactly the replay and gap tests", async () => {
+    const { runCommandTests, handleTelecommand, decodeHeader } = await import("../../../core/src/flightsw");
+    expect(runCommandTests().every((r) => r.pass)).toBe(true);
+    const mutant = (b: ArrayLike<number>, s: Parameters<typeof handleTelecommand>[1]) => handleTelecommand(b, { ...s, expectedSequence: decodeHeader(b).sequenceCount });
+    const failed = runCommandTests(mutant).filter((r) => !r.pass).map((r) => r.id);
+    expect(failed).toEqual(["TC-04", "TC-05"]);
+  });
+  test("the twin check separates safe and unsafe payload duties with the engine", async () => {
+    const { simulate, scenarioParameters, applyOverrides } = await import("@cubetwin/core");
+    const base = scenarioParameters("nominal");
+    const run = (duty: number, attitude: string) => simulate(applyOverrides(base, { operations: { payloadDuty: duty, attitude } }));
+    const go = (r: ReturnType<typeof simulate>) => r.metrics.minSoc >= base.operations.reserveSoc && r.metrics.safeEntries === 0;
+    expect(go(run(0, "sun-face"))).toBe(true);
+    expect(go(run(0.8, "nadir"))).toBe(false);
+    // more payload never raises the minimum SOC (same attitude)
+    expect(run(0.6, "nadir").metrics.minSoc).toBeLessThanOrEqual(run(0.2, "nadir").metrics.minSoc + 1e-12);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    const mod = await LESSON_LOADERS["flight-ground-software-verification"]!();
+    expect(mod.default).toBeTypeOf("function");
+  });
+});

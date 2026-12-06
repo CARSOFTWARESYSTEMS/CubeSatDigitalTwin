@@ -27,6 +27,14 @@
    "code": "def battery_rates(energy_j, request_w, e_min, e_max, p):\n    b = p[\"battery\"]\n    tol = 1e-9 * max(1.0, e_max)\n    if request_w < 0:\n        surplus = -request_w\n        accepted = 0.0 if energy_j >= e_max - tol else min(surplus, b[\"maxChargePower\"])\n        return {\"charge\": accepted, \"discharge\": 0.0, \"curtailed\": surplus - accepted, \"unmet\": 0.0,\n                \"loss\": (1 - b[\"chargeEfficiency\"]) * accepted, \"dEdt\": b[\"chargeEfficiency\"] * accepted}\n    if request_w > 0:\n        delivered = 0.0 if energy_j <= e_min + tol else min(request_w, b[\"maxDischargePower\"])\n        return {\"charge\": 0.0, \"discharge\": delivered, \"curtailed\": 0.0, \"unmet\": request_w - delivered,\n                \"loss\": delivered * (1 / b[\"dischargeEfficiency\"] - 1), \"dEdt\": -delivered / b[\"dischargeEfficiency\"]}\n    return {\"charge\": 0.0, \"discharge\": 0.0, \"curtailed\": 0.0, \"unmet\": 0.0, \"loss\": 0.0, \"dEdt\": 0.0}"
   }
  },
+ "crc": {
+  "ts": {
+   "path": "packages/core/src/flightsw.ts",
+   "firstLine": 18,
+   "lastLine": 25,
+   "code": "export function crc16(bytes: ArrayLike<number>): number {\n  let crc = 0xffff;\n  for (let i = 0; i < bytes.length; i++) {\n    crc ^= (bytes[i]! & 0xff) << 8;\n    for (let b = 0; b < 8; b++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;\n  }\n  return crc;\n}"
+  }
+ },
  "eclipse": {
   "ts": {
    "path": "packages/core/src/eclipse.ts",
@@ -39,6 +47,14 @@
    "firstLine": 20,
    "lastLine": 25,
    "code": "def eclipse_fraction(a, beta_deg, radius=R_EARTH):\n    h = a - radius\n    if abs(beta_deg) >= critical_beta_deg(a, radius):\n        return 0.0\n    arg = math.sqrt(h * h + 2 * radius * h) / (a * math.cos(math.radians(beta_deg)))\n    return math.acos(min(1.0, arg)) / math.pi"
+  }
+ },
+ "handler": {
+  "ts": {
+   "path": "packages/core/src/flightsw.ts",
+   "firstLine": 93,
+   "lastLine": 132,
+   "code": "export function handleTelecommand(bytes: ArrayLike<number>, st: OnboardState): Verdict {\n  const reject = (stage: CheckStage, reason: string, command?: string): Verdict => ({ accepted: false, stage, reason, command, next: st });\n  if (bytes.length < 9) return reject(\"length\", `${bytes.length} octets; the shortest command is 9.`);\n  const h = decodeHeader(bytes);\n  if (h.version !== 0 || h.type !== 1 || h.sequenceFlags !== 3) return reject(\"header\", \"Not an unsegmented version-0 telecommand.\");\n  if (h.dataLength + 7 !== bytes.length) return reject(\"length\", `Header says ${h.dataLength + 7} octets, ${bytes.length} received.`);\n  const crc = (bytes[bytes.length - 2]! << 8) | bytes[bytes.length - 1]!;\n  const body = Array.from({ length: bytes.length - 2 }, (_, i) => bytes[i]!);\n  if (crc16(body) !== crc) return reject(\"crc\", `CRC 0x${crc.toString(16).padStart(4, \"0\")} does not match 0x${crc16(body).toString(16).padStart(4, \"0\")}: corrupted in transit.`);\n  if (!COMMANDS.some((c) => c.apid === h.apid)) return reject(\"apid\", `No onboard application has APID 0x${h.apid.toString(16)}.`);\n  if (h.sequenceCount !== st.expectedSequence) {\n    const behind = (st.expectedSequence - h.sequenceCount + SEQ_MODULO) % SEQ_MODULO;\n    return reject(\"sequence\", behind > 0 && behind < SEQ_MODULO / 2 ? `Sequence ${h.sequenceCount} already executed (replay).` : `Sequence ${h.sequenceCount}, expected ${st.expectedSequence}: a command was lost.`);\n  }\n  const opcode = bytes[6]!;\n  const def = COMMANDS.find((c) => c.apid === h.apid && c.opcode === opcode);\n  if (!def) return reject(\"opcode\", `APID 0x${h.apid.toString(16)} has no opcode 0x${opcode.toString(16)}.`);\n  const args = body.slice(7);\n  if (args.length !== def.args.length) return reject(\"range\", `${def.name} takes ${def.args.length} arguments, got ${args.length}.`, def.name);\n  const bad = def.args.findIndex((a, i) => args[i]! < a.min || args[i]! > a.max);\n  if (bad >= 0) return reject(\"range\", `${def.args[bad]!.name} = ${args[bad]} is outside ${def.args[bad]!.min}…${def.args[bad]!.max}.`, def.name);\n  let next: OnboardState = { ...st, expectedSequence: (st.expectedSequence + 1) % SEQ_MODULO };\n  switch (def.name) {\n    case \"OBC_SET_MODE\":\n      next = { ...next, mode: MODES[args[0]!]! };\n      break;\n    case \"EPS_SET_SWITCH\": {\n      const ch = args[0]! - 1, on = args[1] === 1;\n      if (ch === 0 && !on) return reject(\"authorisation\", \"Flight rule: the OBC's own supply (LSW1) cannot be switched off by command.\", def.name);\n      if (ch === 2 && on && st.mode === \"safe\") return reject(\"authorisation\", \"Flight rule: the payload stays off in safe mode.\", def.name);\n      next = { ...next, switches: st.switches.map((s, i) => (i === ch ? on : s)) };\n      break;\n    }\n    case \"EPS_SET_PAYLOAD_DUTY\":\n      if (st.mode === \"safe\") return reject(\"authorisation\", \"Flight rule: payload planning is frozen in safe mode.\", def.name);\n      next = { ...next, payloadDutyPct: args[0]! };\n      break;\n  }\n  return { accepted: true, stage: \"executed\", reason: `${def.name} executed.`, command: def.name, next };\n}"
   }
  },
  "kalman": {

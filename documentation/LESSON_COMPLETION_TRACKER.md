@@ -9,9 +9,11 @@ The persistent record of the 36-lesson implementation (owner's mandate of 6 Dec 
 
 ## Checkpoint
 
-- **Current lesson:** L08 *Embedded firmware, sensors, drivers and interfaces* (in progress).
-- **Next after it:** L09, then chapter 4.
-- **How to resume:** read this file and `documentation/PREMIUM-IMPLEMENTATION-REPORT.md`; start the dev server (`npx vite --config apps/web/vite.config.ts apps/web --port 5191`); open the lesson with `?preview=1`; finish the gate; add its number to `ACCEPTED_LESSONS`; run `npx vitest run`, `node scripts/capture-premium.mjs http://127.0.0.1:5191 <out> lesson <slug> preview=1` and inspect the captures; update this file.
+- **Last accepted:** L08 *Embedded firmware, sensors, drivers and interfaces* (6 Dec 2026).
+- **Current lesson:** L09 *Flight software, ground software and integrated verification*.
+- **Exact next action:** write `packages/core/src/flightsw.ts` (command/telemetry packet model, scheduler, mode logic) with tests, then `packages/experience/src/lessons/L09FlightGroundSoftware.tsx`, register it in `learn/loaders.ts`, run the gate.
+- **Then:** L10 → L36 in order (no lesson skipped); after L36 the final regression (all 36 through `scripts/accept-lesson.mjs`, `scripts/e2e-nav.mjs` full, production build, performance) and the documentation set listed in `documentation/PREMIUM-IMPLEMENTATION-REPORT.md` §17.
+- **How to resume:** read this file and `documentation/PREMIUM-IMPLEMENTATION-REPORT.md`; start the dev server (`npx vite --config apps/web/vite.config.ts apps/web --port 5191 --host 127.0.0.1`); open an unaccepted lesson with `?preview=1`; run `node scripts/accept-lesson.mjs http://127.0.0.1:5191 <slug> --preview` (eight viewports, levels, every control, full screen, knowledge check, completion persistence, deep link, previous/next; captures and `report.json` in `documentation/evidence/premium/lessons/<ID>/`); inspect the three contact sheets (`<ID>-sheet-viewports.jpg`, `-desktop.jpg`, `-phone.jpg`) and any capture they flag; fix; add the lesson number to `ACCEPTED_LESSONS`; run `npx tsc --noEmit -p tsconfig.json` and `npx vitest run`; re-run the acceptance script without `--preview`; update the tables below.
 
 ## Shared infrastructure (done)
 
@@ -24,6 +26,25 @@ The persistent record of the 36-lesson implementation (owner's mandate of 6 Dec 
 | Data-driven building blocks (least squares by QR, feature maps) | `packages/core/src/fit.ts` | `fit.test.ts` (5/5) |
 | Full screen on every 3D stage (icon, bottom right) | `ui/primitives.tsx` `FullscreenFrame` | `e2e-nav.mjs` full-screen step |
 | Tutorial journey, progress, continue, reset | `apps/web/src/TutorialPage.tsx` | screenshots, SSR prerender |
+| Lesson acceptance run (8 viewports, levels, controls, full screen, check, completion, deep link, prev/next, contact sheets) | `scripts/accept-lesson.mjs` | per-lesson `report.json` |
+| Host co-brand: Gamyaa logo + CubeTwin on `cubetwin.gamyaa.in` only | `packages/experience/src/design/brand.ts`, `SiteNav.tsx`, `assets/brand/gamyaa/` | `learn.test.ts` host co-brand; `scripts/capture-brand.mjs` → `documentation/evidence/premium/brand/` |
+
+## Acceptance status (one row per lesson; detail in the next table)
+
+Browser acceptance = `scripts/accept-lesson.mjs` on the published route (eight viewports; `report.json`). Screenshots = `documentation/evidence/premium/lessons/<ID>/`. "Regression pending" = accepted earlier, current-evidence run not yet recorded.
+
+| ID | Status | Science | UI | Route | Unit tests | Browser acceptance | Visual review | Remaining issues |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| L01 | Accepted | verified | complete | `/lesson/what-is-a-digital-twin` | `learn.test.ts` L01 | regression pending | regression pending | — |
+| L02 | Accepted | verified | complete | `/lesson/model-simulator-emulator-twin` | `learn.test.ts` L02, `fit.test.ts` | regression pending | regression pending | — |
+| L03 | Accepted | verified | complete | `/lesson/physics-data-hybrid-twins` | `learn.test.ts` L03 | regression pending | regression pending | — |
+| L04 | Accepted | verified | complete | `/lesson/what-is-a-satellite` | `learn.test.ts` L04, `coverage.test.ts` | regression pending | regression pending | — |
+| L05 | Accepted | verified | complete | `/lesson/cubesat-anatomy-interfaces` | `learn.test.ts` L05 | regression pending | regression pending | — |
+| L06 | Accepted | verified | complete | `/lesson/requirements-budgets-lifecycle` | `learn.test.ts` L06, `budgets.test.ts` | regression pending | regression pending | — |
+| L07 | Accepted | verified | complete | `/lesson/structure-hardware-bom` | `learn.test.ts` L07, `budgets.test.ts` | regression pending | regression pending | — |
+| L08 | Accepted 6 Dec 2026 | verified | complete | `/lesson/firmware-sensors-interfaces` | `sensors.test.ts` (5), `learn.test.ts` L08 (2) | 57/57, 36 captures | inspected: journey signal-chain text too small at 1440 and on phones → layouts tall/wide/phone panel; I²C labels collided, caption clipped → fixed; re-run clean | no I²C address in the registry (figure states "example address") |
+| L14 | Accepted (reference) | verified | complete | `/lesson/orientation-energy-autonomy` | `learn.test.ts` L14 | regression pending | regression pending | — |
+| L09–L13, L15–L36 | Not started | — | — | registry slug only | — | — | — | — |
 
 ## Lessons
 
@@ -36,7 +57,7 @@ The persistent record of the 36-lesson implementation (owner's mandate of 6 Dec 
 | L05 | 02 | Interactive CubeSat anatomy and subsystem interfaces | **Accepted** | Hero: the cinematic exploded CT-REF-3U (frame and panels aside, every board along the long axis) with registry counts; journey: 3D hardware with harness, click any part, subsystem focus; observe: interactive N² chart of all 36 registry interfaces with kind, nominal value, protocol and route; experiment: fail subsystems or cut interfaces and see lost / degraded mission functions | hardware registry (`HARDWARE`), new `lessons/interfaces.ts` dependency analysis (stated rules: supplies, OR-redundant EPS sources, commands, information; non-propagated links listed) | every interface mapped (36/36); redundancy (battery link alone keeps the bus); all sources lost ⇒ bus and every powered subsystem lost; OBC loss ⇒ radio and payload lost, ADCS degraded; test caught and fixed an internal-link bug | 1440 / 1280 / 390: no overflow, no errors | `learn.test.ts` L05 (2) |
 | L06 | 02 | Mission requirements, system budgets and the engineering life cycle | **Accepted** | Hero: CT-REF-3U flying the plan with power flow and a payload-duty / attitude control answering "can it afford its payload?" (engine, 24 h); journey: live requirement flow-down tree (mission → energy, mass, data budgets → subsystems) with pass/fail; observe: six mission inputs, five shall-statements verified live with method and result; understand: life-cycle phases and reviews (NASA SE Handbook, simplified); experiment: 18 one-day runs, energy balance vs payload duty for two attitudes | EPS, battery, solar, runtime (24 h runs); hardware registry roll-ups; new `packages/core/src/budgets.ts` | ledger closes (< 1e-6 Wh); mass rows = registry roll-up (< 0.5 g); nadir + 30 % payload energy-negative, Sun-pointing positive; data budget hand-checked | 1440 / 1280 / 390: no overflow, no errors | `learn.test.ts` L06, `budgets.test.ts` (4) |
 | L07 | 03 Building a Physical CubeSat | Structure, electrical hardware, components and bill of materials | **Accepted** | Hero: the CubeSat assembling itself (16 steps, cinematic lighting) with the step's assemblies; journey: 3D assembly stage driven by a step scrubber, click any part for its BOM line; observe: the guided sequence with purpose, mounting and envelope; implement: BOM generated from 361 registry parts, filter by assembly, CSV export; experiment: add a payload mass and position, centre of mass against the CDS box in a to-scale side view | hardware registry, `massProperties()`, new `addPointMass` (budgets.ts) | HW-A within CDS mass and CoM limits; inertia symmetric and satisfies triangle inequalities; BOM export holds every part; filtered BOM consistent | 1440 / 1280 / 390: no overflow, no errors | `learn.test.ts` L07, `budgets.test.ts` |
-| L08 | 03 | Embedded firmware, sensors, drivers and interfaces | In progress | | | | | |
+| L08 | 03 | Embedded firmware, sensors, drivers and interfaces | **Accepted** | Hero: the EPS board in 3D (ADC U701) with a live temperature → resistance → voltage → code → telemetry panel; journey: 3D chain parts (battery:RT1, eps:U701, eps:U801, obc:U1) in Wonder/Observe/Research, the animated signal chain elsewhere (live chain values, divider curve with its steepest point, ADC staircase around the operating point, the I²C register read on SCL/SDA with the ADC code's bits); observe: temperature, ADC bits, divider resistor, I²C clock; experiment: error and one-code step over −40…85 °C, sampling the engine's 24 h temperature with aliasing | new `packages/core/src/sensors.ts` (beta NTC, divider, ideal ADC, inverse, I²C timing, aliasing); engine one-node thermal run | round trips exact (1e-9 K); quantisation ≤ ½ LSB in voltage and ≤ 1 code in temperature over −40…85 °C; 12→8 bit ≈ 16× coarser; hourly sampling of the engine's orbit aliases, 10 min does not; I²C frame bits decode to the code; (9n+3)/f timing | 1280/1366/1440/1920, tablet portrait/landscape, 390/360: no overflow, no errors | `sensors.test.ts`, `learn.test.ts` L08 |
 | L09 | 03 | Flight software, ground software and integrated verification | Not started | | | | | |
 | L10 | 04 Orbital Mechanics | Gravity, Keplerian motion and orbital elements | Not started | | | | | |
 | L11 | 04 | Coordinate systems, reference frames and numerical propagation | Not started | | | | | |
@@ -68,16 +89,21 @@ The persistent record of the 36-lesson implementation (owner's mandate of 6 Dec 
 
 ## Totals
 
-Chapters complete 2 / 12 · lessons accepted 8 / 36 · routes verified 8 / 36 · UI reviewed 8 / 36 · science verified 8 / 36 · interactive verified 8 / 36 · responsive verified 8 / 36 · pending 28.
+Chapters complete 2 / 12 · lessons accepted 9 / 36 · routes verified 9 / 36 · UI reviewed 9 / 36 (L08 with current evidence; L01–L07 and L14 regression runs pending) · science verified 9 / 36 · interactive verified 9 / 36 · responsive verified 9 / 36 · pending 27.
 
-## Engine capabilities still missing (per brief §12, to be specified, implemented and tested before the lesson that needs them)
+## Engine capabilities per lesson (reconciled 6 Dec 2026 against the code and its tests)
 
-| Lesson | Missing capability | Plan |
-| --- | --- | --- |
-| L11 | ECEF and orbital (LVLH) frame transformations with GMST | new `packages/core/src/frames.ts`, tested against closed forms and the circular-orbit identities |
-| L12 | J2 nodal regression of the orbit plane (β drift) | closed-form secular rate in a new module; stated as an analysis tool, not inside the L1 run |
-| L13, L15 | Single-diode I–V curve, MPP, temperature effect | H2 EPS L2 work in `packages/core/src/eps/pv.ts` (peer workstream); reuse once its tests are green |
-| L17 | Thevenin equivalent circuit and OCV–SOC | new module, verified against the analytic RC step response |
-| L22, L23 | Multi-node conduction/radiation network | new module, verified against analytic two-node and steady-state cases |
-| L25 | Rigid-body attitude dynamics and quaternion kinematics | new module, verified against torque-free invariants (energy, angular momentum) |
-| L27 | Ground-station visibility and link budget | new module, verified against geometric closed forms |
+| Lesson | Capability | State | Evidence / plan |
+| --- | --- | --- | --- |
+| L08 | NTC thermistor, divider, ADC, I²C timing, aliasing | **Implemented** | `packages/core/src/sensors.ts`, `sensors.test.ts` (5) |
+| L11 | ECI ↔ ECEF (GMST rotation), LVLH, body frames, round trips | Missing | new `packages/core/src/frames.ts`, tested against closed forms and circular-orbit identities |
+| L12 | J2 secular rates (RAAN, argument of perigee, mean anomaly), β drift; J2 numerical propagation for comparison | Missing | new module; secular closed form vs numerical J2 integration, sun-synchronous condition as the analytic check |
+| L13 | Single-diode cell fitted to a datasheet, irradiance and temperature, MPP, strings with bypass diodes, partial shading | **Implemented (H2 workstream)** | `packages/core/src/eps/pv.ts`, `pv.test.ts` (Voc/Isc exact, Vmp/Imp < 0.5 %, temperature slopes < 5 %, 29.5 % efficiency at reference) — reuse, do not duplicate |
+| L15 | Synchronous buck with conduction/switching losses, averaged model, perturb-and-observe MPPT, tracking efficiency, partial shading | **Implemented (H2 workstream)** | `packages/core/src/eps/buck.ts`, `buck.test.ts` (ripple vs analytic, energy closure 1e-6, averaged vs switching 0.5 %, P&O ≥ 99 %) — reuse |
+| L16 | Capacity, energy, SOC bookkeeping; OCV table | **Implemented** | `battery.ts` (L1 energy), `eps/battery-ecm.ts` OCV table (LG M50, Chen 2020) and ledger |
+| L17 | Thevenin 1-RC cell, pulse response, energy closure | **Implemented (H2 workstream)** | `eps/battery-ecm.ts`, `battery-ecm.test.ts` (analytic RC pulse, semigroup 1e-12, energy closure 1e-12) |
+| L17 | SOC estimation on the equivalent circuit (EKF) | Missing | new `packages/core/src/ecm-estimation.ts` (EKF on SOC and v1), tested for consistency (NEES) and convergence from a wrong initial SOC |
+| L18 | Temperature dependence of R0 and capacity; ageing (capacity fade, resistance growth); SOH; uncertainty propagation | Missing | new module with stated empirical forms (Arrhenius resistance, square-root-of-time calendar fade, throughput-linear cycle fade), clearly labelled representative; Monte Carlo propagation with the seeded PRNG |
+| L22–L24 | Multi-node conduction/radiation network with solar, albedo-free Earth IR, internal dissipation, eclipse | Missing | new `packages/core/src/thermal-network.ts`, verified against two-node analytic steady state, exponential transient, energy closure and step-size convergence |
+| L25 | Rigid-body attitude dynamics, quaternion kinematics, wheel and magnetorquer actuators, gravity-gradient torque | Missing | new `packages/core/src/attitude-dynamics.ts`, verified against torque-free invariants (energy, angular momentum), norm preservation, intermediate-axis instability |
+| L27 | Ground-station geometry (azimuth, elevation, range), contact windows, link budget | Missing | new `packages/core/src/link.ts`, verified against geometric closed forms and the Friis equation |

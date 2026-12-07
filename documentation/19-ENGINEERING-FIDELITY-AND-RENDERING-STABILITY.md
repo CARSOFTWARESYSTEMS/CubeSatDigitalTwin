@@ -212,7 +212,7 @@ gradient was introduced. The problems were in organisation and motion, not palet
 | Engine code (`packages/core`) | unchanged |
 | Engine values in four browsers | experiment mean bus power 3.840646466580723 W in Chromium, Chrome, Firefox and WebKit |
 | `scripts/e2e.mjs` | 11 checks pass (Keynote, reduced motion). It then times out at the no-WebGL lesson check, in the baseline build too: the script waits for `.ctk-lesson-stage`, which the redesigned lesson page no longer has (its fallback is `.l14-fallback`). This is script drift, not an app fault; the lesson page is outside this scope. |
-| `scripts/e2e-nav.mjs` | see §11 |
+| `scripts/e2e-nav.mjs` | 1666 of 1666 pass (full run, §11) |
 
 ## 10. Performance (production builds, `serve-dist`, Chromium with ANGLE/Metal)
 
@@ -262,8 +262,22 @@ viewport has horizontal overflow.
 **Not validated:** native Safari (needs Remote Automation enabled), Edge, Windows, iPad and Android hardware. Playwright
 WebKit is a different build from Safari.
 
-Navigation regression (`scripts/e2e-nav.mjs`): result recorded in `evidence/premium/e2e-nav.json` (see the summary at the
-end of this section once the run is complete).
+Navigation regression ([`scripts/e2e-nav.mjs`](../scripts/e2e-nav.mjs), full run, not `--quick`) on the final build:
+1666 of 1666 checks pass. The run covers:
+
+- four desktop sizes and a phone;
+- mouse, keyboard and touch;
+- new tab, back/forward, direct URLs, and leaving full screen.
+
+The result is in `evidence/premium/e2e-nav.json`, which replaces the earlier 268-check quick run.
+
+Two earlier full runs stopped on the test script, not on the app:
+
+- **Race in the script, now fixed.** The nav uses plain links, so clicking the link to the page already open reloads that
+  page. The script's URL check passed at once, before the reload had finished, so the next `goto` sometimes collided
+  with the reload ("interrupted by another navigation"). The script now waits for that reload's `load` event.
+- **One phone menu tap stalled for 30 s.** It did not recur: 27 taps timed separately across the nine pages took
+  53–876 ms each, and the third run passed.
 
 ## 12. Limitations and reported ambiguities
 
@@ -311,6 +325,7 @@ end of this section once the run is complete).
   - `packages/experience/src/lessons/L01WhatIsADigitalTwin.tsx`, `L02ToolsCompared.tsx`, `L03ModellingApproaches.tsx`,
     `L04WhatIsASatellite.tsx`, `L06RequirementsBudgets.tsx`
 - `scripts/e2e-nav.mjs`: a click on the current page's own link now waits for that page's reload (§11).
+- `documentation/evidence/premium/e2e-nav.json`: the full navigation run (§11).
 - Separate requests during this work:
   - `apps/web/src/tutorial/TutorialHero.tsx`: the hero callout's close button now closes the card; also the time-step clamp.
   - `apps/web/src/landing/LandingPage.tsx`, `content.ts`, `landing.css`: the three modelling approaches as a highlighted list.

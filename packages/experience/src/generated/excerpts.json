@@ -1,4 +1,12 @@
 {
+ "ageing": {
+  "ts": {
+   "path": "packages/core/src/battery-ageing.ts",
+   "firstLine": 32,
+   "lastLine": 51,
+   "code": "export const arrhenius = (tC: number, ea: number, tRefC = T_REF_C) => Math.exp((-ea / GAS_R) * (1 / (tC + 273.15) - 1 / (tRefC + 273.15)));\n\nexport interface AgeingConditions { tC: number; meanSoc: number; efcPerDay: number }\nexport interface AgeingResult { calendar: number; cycle: number; soh: number }\n\nexport function sohAfter(days: number, c: AgeingConditions, k: AgeingCoefficients = REFERENCE_AGEING): AgeingResult {\n  const calendar = k.aCal * arrhenius(c.tC, k.eaCal) * (0.6 + 0.8 * c.meanSoc) * Math.sqrt(Math.max(0, days));\n  const cycle = k.bCyc * arrhenius(c.tC, k.eaCyc) * c.efcPerDay * Math.max(0, days);\n  return { calendar, cycle, soh: Math.max(0, 1 - calendar - cycle) };\n}\n\n/** The ohmic resistance at a temperature and state of health against a new cell at 25 °C (Arrhenius, rising as it gets colder). */\nexport const resistanceFactor = (tC: number, soh = 1, k: AgeingCoefficients = REFERENCE_AGEING) => arrhenius(tC, -k.eaR) * (1 + k.gR * (1 - soh));\n\n/** The cell at a state of health and temperature: capacity, resistances. */\nexport function agedCell(base: CellEcmParams, soh: number, tC: number, k: AgeingCoefficients = REFERENCE_AGEING): CellEcmParams {\n  const cold = Math.max(0, 1 - k.coldQ * Math.max(0, T_REF_C - tC));\n  const rFactor = resistanceFactor(tC, soh, k); // −Eₐ: resistance rises as it gets colder\n  return { ...base, capacityAh: base.capacityAh * soh * cold, r0Ohm: base.r0Ohm * rFactor, r1Ohm: base.r1Ohm * rFactor };\n}"
+  }
+ },
  "attitude": {
   "ts": {
    "path": "packages/core/src/spacecraft.ts",
@@ -13,12 +21,28 @@
    "code": "def face_illumination(mode, faces, body_to_eci, sun_dir):\n    if mode == \"tumbling\":\n        return [0.25 for _ in faces]\n    return [max(0.0, dot(_rotate(body_to_eci, f[\"normal\"]), sun_dir)) for f in faces]"
   }
  },
+ "attitude-euler": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 335,
+   "lastLine": 348,
+   "code": "  /** The state's rates: Euler's equations with wheels, I ω̇ = τ_ext + τ_w − ω × (I ω + h), ḣ = −τ_w;\n   *  a wheel at its momentum limit cannot take more, so its torque stops. */\n  const deriv = (tt: number, qq: Quat, ww: V, hh: V): [Quat, V, V] => {\n    const tau: V = [0, 0, 0];\n    const { r } = circularOrbit(ctx.elements, tt);\n    if (spec.torques.gravityGradient) { const g = gravityGradientTorque(qRotateInv(qq, r), I); tau[0] += g[0]; tau[1] += g[1]; tau[2] += g[2]; }\n    const m: V = spec.torques.residualDipole ? [dipole[0] + hw.residualDipoleAm2[0], dipole[1] + hw.residualDipoleAm2[1], dipole[2] + hw.residualDipoleAm2[2]] : dipole;\n    if (m[0] || m[1] || m[2]) { const b = qRotateInv(qq, geomagneticFieldEci(r, jd0 + tt / 86400)); const c = cross3(m, b); tau[0] += c[0]; tau[1] += c[1]; tau[2] += c[2]; }\n    const tw: V = [...wheelTorque];\n    for (let i = 0; i < 3; i++) if ((hh[i]! >= hw.wheelHMaxNms && tw[i]! < 0) || (hh[i]! <= -hw.wheelHMaxNms && tw[i]! > 0)) tw[i] = 0;\n    const Hb = mv(I, ww), gyro = cross3(ww, [Hb[0] + hh[0]!, Hb[1] + hh[1]!, Hb[2] + hh[2]!]);\n    const wdot = mv(inv, [tau[0] + tw[0] - gyro[0], tau[1] + tw[1] - gyro[1], tau[2] + tw[2] - gyro[2]]);\n    return [qDot(qq, ww), wdot, [-tw[0], -tw[1], -tw[2]]];\n  };"
+  }
+ },
+ "attitude-rk4": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 416,
+   "lastLine": 426,
+   "code": "    const [q1, w1, h1] = deriv(t, q, w, h);\n    const s2 = (a: readonly number[], b: readonly number[], c: number) => a.map((x, i) => x + c * b[i]!);\n    const [q2, w2, h2] = deriv(t + dt / 2, s2(q, q1, dt / 2) as unknown as Quat, s2(w, w1, dt / 2) as V, s2(h, h1, dt / 2) as V);\n    const [q3, w3, h3] = deriv(t + dt / 2, s2(q, q2, dt / 2) as unknown as Quat, s2(w, w2, dt / 2) as V, s2(h, h2, dt / 2) as V);\n    const [q4, w4, h4] = deriv(t + dt, s2(q, q3, dt) as unknown as Quat, s2(w, w3, dt) as V, s2(h, h3, dt) as V);\n    const comb = (x: readonly number[], a: readonly number[], b: readonly number[], c: readonly number[], d: readonly number[]) => x.map((v, i) => v + (dt / 6) * (a[i]! + 2 * b[i]! + 2 * c[i]! + d[i]!));\n    const qn = comb(q, q1, q2, q3, q4) as unknown as Quat;\n    normDrift = Math.max(normDrift, Math.abs(qNorm(qn) - 1));\n    q = qNormalize(qn);\n    w = comb(w, w1, w2, w3, w4) as V;\n    h = comb(h, h1, h2, h3, h4) as V;"
+  }
+ },
  "battery": {
   "ts": {
    "path": "packages/core/src/simulate.ts",
-   "firstLine": 561,
-   "lastLine": 574,
-   "code": "export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters) {\n  const b = p.battery;\n  const tol = 1e-9 * Math.max(1, eMax);\n  if (requestW < 0) {\n    const surplus = -requestW;\n    const accepted = energyJ >= eMax - tol ? 0 : Math.min(surplus, b.maxChargePower);\n    return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW: (1 - b.chargeEfficiency) * accepted, dEdtW: b.chargeEfficiency * accepted };\n  }\n  if (requestW > 0) {\n    const delivered = energyJ <= eMin + tol ? 0 : Math.min(requestW, b.maxDischargePower);\n    return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW: delivered * (1 / b.dischargeEfficiency - 1), dEdtW: -delivered / b.dischargeEfficiency };\n  }\n  return { chargeW: 0, dischargeW: 0, curtailedW: 0, unmetW: 0, lossW: 0, dEdtW: 0 };\n}"
+   "firstLine": 585,
+   "lastLine": 607,
+   "code": "export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters, extraOhm?: number) {\n  const b = p.battery;\n  const tol = 1e-9 * Math.max(1, eMax);\n  if (requestW < 0) {\n    const surplus = -requestW;\n    const accepted = energyJ >= eMax - tol ? 0 : Math.min(surplus, b.maxChargePower);\n    if (extraOhm !== undefined) {\n      // lesson 24: the ohmic part of the loss follows the pack's resistance; the loss never goes below zero\n      const base = (1 - b.chargeEfficiency) * accepted, lossW = Math.max(0, base + (accepted / b.nominalVoltage) ** 2 * extraOhm);\n      return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW, dEdtW: accepted - lossW };\n    }\n    return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW: (1 - b.chargeEfficiency) * accepted, dEdtW: b.chargeEfficiency * accepted };\n  }\n  if (requestW > 0) {\n    const delivered = energyJ <= eMin + tol ? 0 : Math.min(requestW, b.maxDischargePower);\n    if (extraOhm !== undefined) {\n      const base = delivered * (1 / b.dischargeEfficiency - 1), lossW = Math.max(0, base + (delivered / b.nominalVoltage) ** 2 * extraOhm);\n      return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW, dEdtW: -(delivered + lossW) };\n    }\n    return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW: delivered * (1 / b.dischargeEfficiency - 1), dEdtW: -delivered / b.dischargeEfficiency };\n  }\n  return { chargeW: 0, dischargeW: 0, curtailedW: 0, unmetW: 0, lossW: 0, dEdtW: 0 };\n}"
   },
   "py": {
    "path": "python/cubesat_twin/simulate.py",
@@ -27,12 +51,156 @@
    "code": "def battery_rates(energy_j, request_w, e_min, e_max, p):\n    b = p[\"battery\"]\n    tol = 1e-9 * max(1.0, e_max)\n    if request_w < 0:\n        surplus = -request_w\n        accepted = 0.0 if energy_j >= e_max - tol else min(surplus, b[\"maxChargePower\"])\n        return {\"charge\": accepted, \"discharge\": 0.0, \"curtailed\": surplus - accepted, \"unmet\": 0.0,\n                \"loss\": (1 - b[\"chargeEfficiency\"]) * accepted, \"dEdt\": b[\"chargeEfficiency\"] * accepted}\n    if request_w > 0:\n        delivered = 0.0 if energy_j <= e_min + tol else min(request_w, b[\"maxDischargePower\"])\n        return {\"charge\": 0.0, \"discharge\": delivered, \"curtailed\": 0.0, \"unmet\": request_w - delivered,\n                \"loss\": delivered * (1 / b[\"dischargeEfficiency\"] - 1), \"dEdt\": -delivered / b[\"dischargeEfficiency\"]}\n    return {\"charge\": 0.0, \"discharge\": 0.0, \"curtailed\": 0.0, \"unmet\": 0.0, \"loss\": 0.0, \"dEdt\": 0.0}"
   }
  },
+ "bdot": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 376,
+   "lastLine": 382,
+   "code": "        // B-dot: oppose the change of the field's direction seen in the body, m = −(k/|B|) d(b̂)/dt.\n        const bHat = unit3(bMeas);\n        if (prevB) {\n          const g = kB / len3(bMeas);\n          dipole = clampUniform([-g * (bHat[0] - prevB[0]) / Tc, -g * (bHat[1] - prevB[1]) / Tc, -g * (bHat[2] - prevB[2]) / Tc], hw.mMaxAm2);\n        }\n        prevB = bHat;"
+  }
+ },
+ "bms": {
+  "ts": {
+   "path": "packages/core/src/eps/battery-ecm.ts",
+   "firstLine": 215,
+   "lastLine": 234,
+   "code": "export function bmsEvaluate(b: BmsThresholds, st: BmsState, cellV: readonly number[], iA: number, tC: number): BmsState {\n  const f = { ...st.faults };\n  const vMax = Math.max(...cellV);\n  const vMin = Math.min(...cellV);\n  if (vMax >= b.ovV) f.overVoltage = true;\n  else if (f.overVoltage && vMax <= b.ovReleaseV) f.overVoltage = false;\n  if (vMin <= b.uvV) f.underVoltage = true;\n  else if (f.underVoltage && vMin >= b.uvReleaseV && iA < 0) f.underVoltage = false;\n  if (iA > b.ocDischargeA) f.overCurrentDischarge = true;\n  if (-iA > b.ocChargeA) f.overCurrentCharge = true;\n  if (tC >= b.otC) f.overTemperature = true;\n  else if (f.overTemperature && tC <= b.otReleaseC) f.overTemperature = false;\n  if (tC <= b.utChargeC) f.underTemperatureCharge = true;\n  else if (f.underTemperatureCharge && tC >= b.utChargeReleaseC) f.underTemperatureCharge = false;\n  const chargeFet = !(f.overVoltage || f.overCurrentCharge || f.overTemperature || f.underTemperatureCharge);\n  const dischargeFet = !(f.underVoltage || f.overCurrentDischarge || f.overTemperature);\n  const anyFault = Object.values(f).some(Boolean);\n  const mode: BmsMode = anyFault ? \"fault\" : st.chargePhase === \"cc\" ? \"charging-cc\" : st.chargePhase === \"cv\" ? \"charging-cv\" : iA > 0 ? \"discharging\" : \"idle\";\n  return { ...st, faults: f, chargeFet, dischargeFet, mode };\n}"
+  }
+ },
+ "body-network": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 115,
+   "lastLine": 142,
+   "code": "/**\n * The network: six faces, frame, inside, and deep space at 0 K (the engine's one node also radiates\n * to 0 K). Links: each face radiates to space (ε A); each face is bolted to the frame (G_joint); the\n * frame carries the stack (G_stack); the stack and the inner side of the shell exchange radiation as\n * a two-surface enclosure, R = A_in / (1/ε + (A_in/A_shell)(1/ε − 1)), shared over the faces by area.\n */\nexport function bodyNetwork(params: MissionParameters, spec: BodySpec): BodyModel {\n  const [x, y, z] = params.structure.dimensions;\n  const areaM2: Record<FaceId, number> = { \"+X\": y * z, \"-X\": y * z, \"+Y\": x * z, \"-Y\": x * z, \"+Z\": x * y, \"-Z\": x * y };\n  const optics = Object.fromEntries(FACE_IDS.map((f) => [f, spec.optics?.[f] ?? { alpha: params.thermal.absorptivity, epsilon: params.thermal.emissivity }])) as Record<FaceId, FaceOptics>;\n  const { share } = capacityShares();\n  const capacity = Object.fromEntries(BODY_NODES.map((n) => [n, params.thermal.heatCapacity * share[n]])) as Record<BodyNodeId, number>;\n  const shell = FACE_IDS.reduce((s, f) => s + areaM2[f], 0);\n  const e = spec.interiorEpsilon;\n  const interiorExchangeM2 = e > 0 ? INSIDE_AREA_M2 / (1 / e + (INSIDE_AREA_M2 / shell) * (1 / e - 1)) : 0;\n  const nodes: ThermalNode[] = [\n    ...BODY_NODES.map((n) => ({ id: n, label: n, capacityJPerK: capacity[n] })),\n    { id: \"space\", label: \"deep space\", capacityJPerK: 0, fixedK: 0 },\n  ];\n  const links: ThermalLink[] = [];\n  for (const f of FACE_IDS) {\n    links.push({ kind: \"radiation\", a: f, b: \"space\", exchangeM2: optics[f].epsilon * areaM2[f], label: `${f} to space` });\n    links.push({ kind: \"conduction\", a: f, b: \"frame\", conductanceWPerK: spec.jointWPerK, label: `${f} joint` });\n    if (interiorExchangeM2 > 0) links.push({ kind: \"radiation\", a: \"inside\", b: f, exchangeM2: (interiorExchangeM2 * areaM2[f]) / shell, label: `inside to ${f}` });\n  }\n  links.push({ kind: \"conduction\", a: \"frame\", b: \"inside\", conductanceWPerK: spec.stackWPerK, label: \"stack mounting\" });\n  return { net: { nodes, links }, ids: [...BODY_NODES, \"space\"], areaM2, optics, capacity, interiorExchangeM2 };\n}"
+  }
+ },
+ "body-run": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 268,
+   "lastLine": 292,
+   "code": "/**\n * Runs the body network over the engine run, every node starting at the engine's initial\n * temperature. The electrical heat is the engine's sub-step means (it switches when the battery\n * fills and curtailment starts, when a pass begins) and sunlight switches at the eclipse edges the\n * engine located: the network therefore steps on the engine's own sub-step boundaries (and at most\n * dtS), so no jump is smeared across a step. TR-BDF2: the thin panels are stiff next to the body.\n */\nexport function runBody(params: MissionParameters, spec: BodySpec, run: SimulationResult, opts: { dtS?: number; recordEveryS?: number; durationS?: number; breaks?: \"jumps\" | \"every-substep\" } = {}): BodyRun {\n  const model = bodyNetwork(params, spec);\n  const env = bodyEnvironment(params, spec, run, model);\n  const durationS = opts.durationS ?? run.params.simulation.duration;\n  const out = runNetwork(model.net, {\n    T0K: params.thermal.initialTemperature + 273.15, durationS, dtS: opts.dtS ?? 10, heat: env.heat,\n    recordEveryS: opts.recordEveryS ?? 60, method: \"trbdf2\", breaksS: opts.breaks === \"every-substep\" ? run.samples.map((x) => x.t) : inputJumps(run),\n  });\n  const T = Object.fromEntries(BODY_NODES.map((n) => [n, [] as number[]])) as Record<BodyNodeId, number[]>;\n  const Ctot = BODY_NODES.reduce((s, n) => s + model.capacity[n], 0);\n  const meanK: number[] = [];\n  for (const smp of out.samples) {\n    let m = 0;\n    BODY_NODES.forEach((n, j) => { T[n].push(smp.T[j]!); m += model.capacity[n] * smp.T[j]!; });\n    meanK.push(m / Ctot);\n  }\n  return { t: out.samples.map((x) => x.t), T, meanK, ledger: out.ledger, dtS: out.dtS, model };\n}"
+  }
+ },
+ "buck-at-input": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 479,
+   "lastLine": 499,
+   "code": "export function averagedAtInputVoltage(p: BuckParams, iSourceA: number, vInV: number, load: BuckLoad): AveragedPoint {\n  const r = p.rOutOhm + load.rOhm;\n  // For a candidate i_L: output fixed by the load, duty from the inductor balance, then the input current.\n  const at = (iL: number) => {\n    const vC = load.vV + iL * r;\n    const s: BuckState = { vInV: vInV, iLA: iL, vCV: vC };\n    const duty = dutyForState(p, load, s);\n    return { duty, s, iIn: averaged(p, load, duty, s).iHs };\n  };\n  // i_in(i_L) is increasing; bisect for i_in = i_source.\n  let lo = 0;\n  let hi = Math.max(iSourceA * vInV, 1e-6) / Math.max(load.vV, 0.1) * 2 + 0.1;\n  if (iSourceA <= at(0).iIn) return pointFrom(p, load, at(0).duty, at(0).s);\n  for (let k = 0; k < 200 && hi - lo > 1e-14; k++) {\n    const mid = 0.5 * (lo + hi);\n    if (at(mid).iIn < iSourceA) lo = mid;\n    else hi = mid;\n  }\n  const best = at(0.5 * (lo + hi));\n  return pointFrom(p, load, best.duty, best.s);\n}"
+  }
+ },
+ "buck-at-output": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 508,
+   "lastLine": 513,
+   "code": "export function averagedAtOutputVoltage(p: BuckParams, vInV: number, vOutV: number, iOutA: number): AveragedPoint {\n  if (!(iOutA > 0)) throw new RangeError(\"averagedAtOutputVoltage: the output current must be positive\");\n  const load = resistorLoad(vOutV / iOutA);\n  const s: BuckState = { vInV, iLA: iOutA, vCV: vOutV + iOutA * p.rOutOhm };\n  return pointFrom(p, load, dutyForState(p, load, s), s);\n}"
+  }
+ },
+ "buck-averaged": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 421,
+   "lastLine": 456,
+   "code": "export function averagedSteadyState(p: BuckParams, src: BuckSource, load: BuckLoad, duty: number): AveragedPoint {\n  const ideal = idealSource(src);\n  // Unknowns: i_L (and v_in unless the source is ideal). At steady state i_C = 0, so\n  // i_load = i_L and v_C = v_o = V_L + i_L (R_out + R_L).\n  const vcFor = (iL: number) => load.vV + iL * (p.rOutOhm + load.rOhm);\n  const residual = (vIn: number, iL: number): [number, number] => {\n    const a = averaged(p, load, duty, { vInV: vIn, iLA: iL, vCV: vcFor(iL) });\n    const iSrc = ideal ? a.iHs : src.kind === \"voltage\" ? (src.vV - vIn) / src.rOhm : stringCurrent(src.string, Math.max(vIn, 0));\n    return [a.vSw - iL * p.rDcrOhm - a.vo, iSrc - a.iHs];\n  };\n  let vIn = src.kind === \"voltage\" ? src.vV : 0.8 * stringVoc(src.string);\n  let iL = 0.5;\n  for (let it = 0; it < 100; it++) {\n    const [f1, f2] = residual(vIn, iL);\n    if (Math.abs(f1) < 1e-13 && (ideal || Math.abs(f2) < 1e-14)) break;\n    const h2 = 1e-7 * Math.max(0.1, Math.abs(iL));\n    const [a1, a2] = residual(vIn, iL + h2);\n    if (ideal) {\n      iL -= f1 / ((a1 - f1) / h2);\n      continue;\n    }\n    const h1 = 1e-7 * Math.max(1, Math.abs(vIn));\n    const [b1, b2] = residual(vIn + h1, iL);\n    const [dv, di] = solveLinear([[(b1 - f1) / h1, (a1 - f1) / h2], [(b2 - f2) / h1, (a2 - f2) / h2]], [f1, f2]);\n    let lam = 1;\n    const n0 = Math.max(Math.abs(f1), Math.abs(f2));\n    while (lam > 1e-4) {\n      const [g1, g2] = residual(vIn - lam * dv!, iL - lam * di!);\n      if (Math.max(Math.abs(g1), Math.abs(g2)) < n0 && vIn - lam * dv! > 0) break;\n      lam /= 2;\n    }\n    vIn -= lam * dv!;\n    iL -= lam * di!;\n  }\n  return pointFrom(p, load, duty, { vInV: vIn, iLA: iL, vCV: vcFor(iL) });\n}"
+  }
+ },
+ "buck-period": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 194,
+   "lastLine": 270,
+   "code": "export function buckPeriod(p: BuckParams, src: BuckSource, load: BuckLoad, duty: number, x0: BuckState, opts: { substeps?: number; record?: boolean } = {}): PeriodResult {\n  const T = 1 / p.fswHz;\n  const td = p.deadTimeS;\n  if (!(duty > 0 && duty < 1 - (2 * td) / T)) throw new Error(\"Duty cycle outside (0, 1 − 2·t_d·f_sw).\");\n  const n = opts.substeps ?? 32;\n  const plan: [Mode, number, number][] = [[0, duty * T, n], [1, td, 4], [2, (1 - duty) * T - 2 * td, n], [1, td, 4]];\n  const x = new Float64Array(NX);\n  x[0] = idealSource(src) ? (src as { vV: number }).vV : x0.vInV;\n  x[1] = x0.iLA;\n  x[2] = x0.vCV;\n  const start = { vInV: x[0], iLA: x[1], vCV: x[2] };\n  const k1 = new Float64Array(NX), k2 = new Float64Array(NX), k3 = new Float64Array(NX), k4 = new Float64Array(NX), y = new Float64Array(NX);\n  const guess = { i: src.kind === \"pv\" ? stringCurrent(src.string, Math.max(x[0], 0)) : 0 };\n  let edge = 0;\n  let iMin = Infinity, iMax = -Infinity, vMin = Infinity, vMax = -Infinity;\n  let sumI = 0, sumVo = 0, sumVin = 0;\n  const wf: Waveform | undefined = opts.record ? { tS: [], iLA: [], vOutV: [], vSwV: [], vInV: [], mode: [] } : undefined;\n  let t = 0;\n  const sample = (mode: Mode) => {\n    const [vo] = outputNode(p, load, x[2]!, x[1]!);\n    iMin = Math.min(iMin, x[1]!);\n    iMax = Math.max(iMax, x[1]!);\n    vMin = Math.min(vMin, vo);\n    vMax = Math.max(vMax, vo);\n    if (wf) {\n      const iL = x[1]!;\n      wf.tS.push(t);\n      wf.iLA.push(iL);\n      wf.vOutV.push(vo);\n      wf.vSwV.push(mode === 0 ? x[0]! - iL * p.rHsOhm : mode === 2 ? -iL * p.rLsOhm : iL >= 0 ? -p.vBodyV : x[0]! + p.vBodyV);\n      wf.vInV.push(x[0]!);\n      wf.mode.push(mode);\n    }\n  };\n  for (const [mode, span, steps] of plan) {\n    if (span <= 0) continue;\n    // High-side edges: turn-on at the start of its interval, turn-off at its end.\n    if (mode === 0) edge += edgeLoss(p, src, x, p.trS);\n    const h = span / steps;\n    sample(mode);\n    for (let k = 0; k < steps; k++) {\n      // Trapezoidal means of i_L, v_o, v_in over the step (for the period averages).\n      const [vo0] = outputNode(p, load, x[2]!, x[1]!);\n      const i0 = x[1]!, vin0 = x[0]!;\n      rates(p, src, load, mode, x, k1, guess);\n      for (let j = 0; j < NX; j++) y[j] = x[j]! + 0.5 * h * k1[j]!;\n      rates(p, src, load, mode, y, k2, guess);\n      for (let j = 0; j < NX; j++) y[j] = x[j]! + 0.5 * h * k2[j]!;\n      rates(p, src, load, mode, y, k3, guess);\n      for (let j = 0; j < NX; j++) y[j] = x[j]! + h * k3[j]!;\n      rates(p, src, load, mode, y, k4, guess);\n      for (let j = 0; j < NX; j++) x[j] = x[j]! + (h / 6) * (k1[j]! + 2 * k2[j]! + 2 * k3[j]! + k4[j]!);\n      t += h;\n      const [vo1] = outputNode(p, load, x[2]!, x[1]!);\n      sumI += 0.5 * h * (i0 + x[1]!);\n      sumVo += 0.5 * h * (vo0 + vo1);\n      sumVin += 0.5 * h * (vin0 + x[0]!);\n      sample(mode);\n    }\n    if (mode === 0) edge += edgeLoss(p, src, x, p.tfS);\n  }\n  const end = { vInV: x[0]!, iLA: x[1]!, vCV: x[2]! };\n  const gate = 2 * p.qgC * p.vgV;\n  const losses: LossBreakdown = {\n    highSideConductionJ: x[5]!, lowSideConductionJ: x[6]!, bodyDiodeJ: x[7]!, inductorJ: x[8]!, capacitorEsrJ: x[9]!, outputPathJ: x[10]!,\n    switchingEdgeJ: edge, gateDriveJ: gate,\n  };\n  // With an ideal source the edge energy comes from the source; otherwise from C_in (already in v_in).\n  const sourceJ = x[3]! + (idealSource(src) ? edge : 0);\n  const storedJ = stored(p, end) - stored(p, start);\n  return {\n    start, end, sourceJ, loadJ: x[4]!, losses, storedJ,\n    residualJ: sourceJ - x[4]! - (totalLoss(losses) - gate) - storedJ,\n    iLMinA: iMin, iLMaxA: iMax, vOutMinV: vMin, vOutMaxV: vMax,\n    meanILA: sumI / T, meanVOutV: sumVo / T, meanVInV: sumVin / T, waveform: wf,\n  };\n}"
+  }
+ },
+ "buck-shooting": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 285,
+   "lastLine": 321,
+   "code": "export function buckSteadyStatePeriod(p: BuckParams, src: BuckSource, load: BuckLoad, duty: number, guess?: BuckState, opts: { substeps?: number } = {}): PeriodResult {\n  const ideal = idealSource(src);\n  let x0 = guess ?? averagedSteadyState(p, src, load, duty).state;\n  const vec = (s: BuckState) => (ideal ? [s.iLA, s.vCV] : [s.vInV, s.iLA, s.vCV]);\n  const st = (v: number[]): BuckState => (ideal ? { vInV: (src as { vV: number }).vV, iLA: v[0]!, vCV: v[1]! } : { vInV: v[0]!, iLA: v[1]!, vCV: v[2]! });\n  const phi = (s: BuckState) => buckPeriod(p, src, load, duty, s, opts);\n  let r = phi(x0);\n  for (let it = 0; it < 30; it++) {\n    const a = vec(x0);\n    const g = vec(r.end).map((v, k) => a[k]! - v);\n    const scale = [Math.max(Math.abs(x0.vInV), 1), Math.max(Math.abs(x0.iLA), 0.1), Math.max(Math.abs(x0.vCV), 1)];\n    const sc = ideal ? scale.slice(1) : scale;\n    if (Math.max(...g.map((v, k) => Math.abs(v) / sc[k]!)) < 1e-12) break;\n    const m = a.length;\n    const J: number[][] = Array.from({ length: m }, () => new Array(m).fill(0));\n    for (let j = 0; j < m; j++) {\n      const h = 1e-7 * sc[j]!;\n      const ap = [...a];\n      ap[j]! += h;\n      const gp = vec(phi(st(ap)).end).map((v, k) => ap[k]! - v);\n      for (let k = 0; k < m; k++) J[k]![j] = (gp[k]! - g[k]!) / h;\n    }\n    const dx = solveLinear(J, g);\n    const next = st(a.map((v, k) => v - dx[k]!));\n    const rn = phi(next);\n    const gn = vec(rn.end).map((v, k) => vec(next)[k]! - v);\n    const norm = (v: number[]) => Math.max(...v.map((y, k) => Math.abs(y) / sc[k]!));\n    if (norm(gn) < norm(g)) {\n      x0 = next;\n      r = rn;\n    } else {\n      x0 = r.end; // plain iteration step\n      r = phi(x0);\n    }\n  }\n  return r;\n}"
+  }
+ },
+ "capacity-shares": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 55,
+   "lastLine": 77,
+   "code": "/**\n * Shares of the heat capacity per node, from the hardware registry's part masses: the four long-face\n * panels (solar-px … my), the two end plates, the frame (rails, side frames, ribs) and everything\n * else (boards and their laminates, battery, wheels, magnetorquers, radio, payload, stack rods).\n * Mass shares stand in for heat-capacity shares (one specific heat for all materials, stated).\n */\nexport function capacityShares(): { share: Record<BodyNodeId, number>; massG: Record<BodyNodeId, number>; totalG: number } {\n  const massG = Object.fromEntries(BODY_NODES.map((n) => [n, 0])) as Record<BodyNodeId, number>;\n  const PANEL: Record<string, FaceId> = { \"solar-px\": \"+X\", \"solar-mx\": \"-X\", \"solar-py\": \"+Y\", \"solar-my\": \"-Y\" };\n  const totalG = massProperties().massKg * 1000; // L3 parts and the board laminates\n  for (const r of HARDWARE.records) {\n    if (r.level !== 3 || !r.mass || !r.geometry.positionMm) continue;\n    const root = r.id.split(/[/:#]/)[0]!;\n    const face = PANEL[root];\n    if (face) massG[face] += r.mass.valueG;\n    else if (r.id === \"structure/end-plate-pz\") massG[\"+Z\"] += r.mass.valueG;\n    else if (r.id === \"structure/end-plate-mz\") massG[\"-Z\"] += r.mass.valueG;\n    else if (/^structure\\/(rail|side-frame|rib)-/.test(r.id)) massG.frame += r.mass.valueG;\n  }\n  massG.inside = totalG - BODY_NODES.filter((n) => n !== \"inside\").reduce((s, n) => s + massG[n], 0);\n  const share = Object.fromEntries(BODY_NODES.map((n) => [n, massG[n] / totalG])) as Record<BodyNodeId, number>;\n  return { share, massG, totalG };\n}"
+  }
+ },
+ "cc-discharge": {
+  "ts": {
+   "path": "packages/core/src/battery-lab.ts",
+   "firstLine": 20,
+   "lastLine": 34,
+   "code": "export function constantCurrentDischarge(p: CellEcmParams, iA: number, cutoffV: number, start: CellEcmState = { soc: 1, v1V: 0 }, dt = 5): DischargeRun {\n  if (!(iA > 0)) throw new Error(\"Discharge current must be positive.\");\n  let s = start, t = 0, ah = 0, terminal = 0, heat = 0, chem = 0, rc = 0;\n  const points: DischargePoint[] = [{ tS: 0, soc: s.soc, v: cellTerminalVoltage(p, s, iA), ah: 0, wh: 0 }];\n  let reached = false;\n  for (let k = 0; k < 1e6; k++) {\n    const step = cellStep(p, s, iA, dt);\n    if (step.state.soc <= 0 || cellTerminalVoltage(p, step.state, iA) <= cutoffV) { reached = cellTerminalVoltage(p, step.state, iA) <= cutoffV; break; }\n    s = step.state; t += dt;\n    ah += step.chargeC / 3600; terminal += step.terminalJ; heat += step.heatR0J + step.heatR1J; chem += step.chemicalJ; rc += step.rcStoredJ;\n    if (k % 6 === 0) points.push({ tS: t, soc: s.soc, v: cellTerminalVoltage(p, s, iA), ah, wh: terminal / 3600 });\n  }\n  points.push({ tS: t, soc: s.soc, v: cellTerminalVoltage(p, s, iA), ah, wh: terminal / 3600 });\n  return { points, deliveredAh: ah, deliveredWh: terminal / 3600, heatWh: heat / 3600, chemicalWh: chem / 3600, residualWh: (chem - terminal - heat - rc) / 3600, endSoc: s.soc, reachedCutoff: reached };\n}"
+  }
+ },
+ "conical": {
+  "ts": {
+   "path": "packages/core/src/shadow.ts",
+   "firstLine": 15,
+   "lastLine": 28,
+   "code": "export function sunlitFraction(r: Vec3, rSun: Vec3, rEarth = R_EARTH, rSunRadius = R_SUN): number {\n  const toSun = sub(rSun, r);\n  const dS = norm(toSun), dE = norm(r);\n  const a = Math.asin(Math.min(1, rSunRadius / dS)); // apparent radius of the Sun\n  const b = Math.asin(Math.min(1, rEarth / dE)); // apparent radius of Earth\n  const c = Math.acos(Math.max(-1, Math.min(1, -dot(r, toSun) / (dE * dS)))); // separation of the centres\n  if (c >= a + b) return 1; // discs do not overlap\n  if (c <= b - a) return 0; // Sun entirely behind Earth: umbra\n  if (c <= a - b) return 1 - (b * b) / (a * a); // Earth inside the Sun's disc (annular; not reachable near Earth)\n  const x = (c * c + a * a - b * b) / (2 * c);\n  const y = Math.sqrt(Math.max(0, a * a - x * x));\n  const A = a * a * Math.acos(Math.max(-1, Math.min(1, x / a))) + b * b * Math.acos(Math.max(-1, Math.min(1, (c - x) / b))) - c * y;\n  return 1 - A / (Math.PI * a * a);\n}"
+  }
+ },
+ "coupled-network": {
+  "ts": {
+   "path": "packages/core/src/thermal-coupled.ts",
+   "firstLine": 77,
+   "lastLine": 89,
+   "code": "/** Lesson 23's body network with the battery pack split from the inside: its share of the 3600 J/K by mass, one mounting link. */\nexport function coupledNetwork(params: MissionParameters, spec: CouplingSpec): CoupledModel {\n  const body = bodyNetwork(params, spec.body);\n  const batteryMassG = batteryPackMassG();\n  const cBat = (params.thermal.heatCapacity * batteryMassG) / (massProperties().massKg * 1000);\n  const capacity = { ...body.capacity, inside: body.capacity.inside - cBat, battery: cBat } as Record<CoupledNodeId, number>;\n  const nodes: ThermalNode[] = [\n    ...COUPLED_NODES.map((n) => ({ id: n, label: n, capacityJPerK: capacity[n] })),\n    { id: \"space\", label: \"deep space\", capacityJPerK: 0, fixedK: 0 },\n  ];\n  const links: ThermalLink[] = [...body.net.links, { kind: \"conduction\", a: \"battery\", b: \"inside\", conductanceWPerK: spec.batteryMountWPerK, label: \"battery mounting\" }];\n  return { net: { nodes, links }, ids: [...COUPLED_NODES, \"space\"], body, capacity, batteryMassG };\n}"
+  }
+ },
+ "coupled-run": {
+  "ts": {
+   "path": "packages/core/src/thermal-coupled.ts",
+   "firstLine": 110,
+   "lastLine": 176,
+   "code": "/**\n * Runs the engine and the network together. The engine asks, at the start of each sub-step, for the\n * thermostat's temperature, the cells' factors and the pack's extra resistance, all from the network's\n * current state; after the sub-step it hands over its sample, and the network takes TR-BDF2 steps\n * (at most dtS) to the sub-step's end with that sub-step's heat: faces as in lesson 23 (their cells'\n * output already scaled), the battery its own loss and the heater's served power, the inside the rest.\n */\nexport function runCoupled(params: MissionParameters, spec: CouplingSpec, opts: { dtS?: number; recordEveryS?: number } = {}): CoupledRun {\n  const model = coupledNetwork(params, spec);\n  const ctx = geometryContext(params);\n  const ids = model.ids, iBat = ids.indexOf(\"battery\"), iIn = ids.indexOf(\"inside\");\n  const faceIdx = FACE_IDS.map((f) => ids.indexOf(f));\n  const T = Float64Array.from(model.net.nodes, (n) => n.fixedK ?? params.thermal.initialTemperature + 273.15);\n  const T0 = T.slice();\n  const stepper = networkStepper(model.net);\n  const dtS = opts.dtS ?? 20, rec = opts.recordEveryS ?? 60;\n  const pvNow = (): number[] => faceIdx.map((j) => (spec.pvTemperature ? pvTemperatureFactor(T[j]! - 273.15) : 1));\n  const ohmNow = () => (spec.batteryResistance ? packExtraOhm(T[iBat]! - 273.15) : 0);\n  const heaterOf = (smp: SimulationResult[\"samples\"][number]) => (smp.heaterOn ? params.thermal.heaterPower * (smp.servedW / Math.max(smp.loadW, 1e-300)) : 0);\n  const heatOf = (smp: SimulationResult[\"samples\"][number], t: number, kPv: readonly number[] | undefined): CoupledHeatAt => {\n    const h = sampleHeat(ctx, model.body, spec.body, smp, t, kPv);\n    const heaterW = heaterOf(smp), batteryW = smp.batteryHeatW + heaterW;\n    return { faces: h.faces, insideW: h.insideW - batteryW, batteryW, heaterW };\n  };\n  const out: Omit<CoupledRun, \"run\" | \"model\" | \"heatOfSample\" | \"ledger\"> = { t: [0], T: Object.fromEntries(COUPLED_NODES.map((n, j) => [n, [T[j]!]])) as Record<CoupledNodeId, number[]>, pvFactor: Object.fromEntries(FACE_IDS.map((f, k) => [f, [pvNow()[k]!]])) as Record<FaceId, number[]>, extraOhm: [ohmNow()] };\n  let inJ = 0, toBoundaryJ = 0, batteryInJ = 0;\n  const factors: (readonly number[] | undefined)[] = [];\n  const coupling: Coupling = {\n    thermostatC: spec.heaterOnBattery ? () => T[iBat]! - 273.15 : undefined,\n    pvFactor: spec.pvTemperature ? () => pvNow() : undefined,\n    batteryExtraOhm: spec.batteryResistance ? () => ohmNow() : undefined,\n    advance: (smp) => {\n      const kPv = spec.pvTemperature ? pvNow() : undefined; // the state has not moved since the engine read it\n      factors.push(kPv);\n      if (!(smp.dt > 0)) return;\n      batteryInJ += (smp.batteryHeatW + heaterOf(smp)) * smp.dt;\n      const q = new Float64Array(ids.length);\n      const heat = (t: number) => {\n        const h = heatOf(smp, t, kPv);\n        FACE_IDS.forEach((f, k) => { const x = h.faces[f]; q[faceIdx[k]!] = x.solarW + x.albedoW + x.infraredW - x.electricalW; });\n        q[iIn] = h.insideW; q[iBat] = h.batteryW;\n        return q;\n      };\n      const n = Math.max(1, Math.ceil(smp.dt / dtS - 1e-9)), h = smp.dt / n;\n      for (let s = 0; s < n; s++) {\n        const r = stepper.step(T, smp.t + s * h, h, heat);\n        inJ += r.inJ; toBoundaryJ += r.toBoundaryJ;\n      }\n      const tEnd = smp.t + smp.dt, k = Math.round(tEnd / rec);\n      if (Math.abs(tEnd - k * rec) < 1e-6 && k > 0) {\n        out.t.push(k * rec);\n        COUPLED_NODES.forEach((nd, j) => out.T[nd].push(T[j]!));\n        const pv = pvNow();\n        FACE_IDS.forEach((f, j) => out.pvFactor[f].push(pv[j]!));\n        out.extraOhm.push(ohmNow());\n      }\n    },\n  };\n  const run = simulate(params, coupling);\n  let storedJ = 0;\n  COUPLED_NODES.forEach((n, j) => { storedJ += model.capacity[n] * (T[j]! - T0[j]!); });\n  return {\n    ...out, run, model,\n    ledger: { inJ, toBoundaryJ, storedJ, closureJ: storedJ - (inJ - toBoundaryJ), batteryInJ },\n    heatOfSample: (i, t) => { const smp = run.samples[i]!; return heatOf(smp, t ?? smp.t, factors[i]); },\n  };\n}"
+  }
+ },
+ "coupling": {
+  "ts": {
+   "path": "packages/core/src/simulate.ts",
+   "firstLine": 212,
+   "lastLine": 229,
+   "code": "/**\n * Opt-in coupling to another model (lesson 24); without it simulate is unchanged. A co-model, such as a\n * thermal network, receives every sub-step's sample through `advance` and steps itself to the\n * sub-step's end; at the start of the next sub-step the engine reads the co-model's state back: the\n * temperature its heater thermostat sees, a factor per face on the cells' output, and how far the\n * battery's series resistance has moved from the reference (the extra ohmic loss is I²ΔR with\n * I = P / the nominal voltage). Each is held for the sub-step (sampled, like the engine's thermostat).\n */\nexport interface Coupling {\n  /** Temperature the heater thermostat reads at the start of the sub-step at t, °C (default: the one node's). */\n  thermostatC?: (t: number) => number;\n  /** Factor per face (spacecraft face order) on the cells' output for the sub-step at t (default 1). */\n  pvFactor?: (t: number) => readonly number[];\n  /** Change of the pack's series resistance from the reference for the sub-step at t, Ω (default 0). */\n  batteryExtraOhm?: (t: number) => number;\n  /** Called with every sub-step's sample once the engine has computed it. */\n  advance?: (sample: Sample) => void;\n}"
+  }
+ },
  "crc": {
   "ts": {
    "path": "packages/core/src/flightsw.ts",
    "firstLine": 18,
    "lastLine": 25,
    "code": "export function crc16(bytes: ArrayLike<number>): number {\n  let crc = 0xffff;\n  for (let i = 0; i < bytes.length; i++) {\n    crc ^= (bytes[i]! & 0xff) << 8;\n    for (let b = 0; b < 8; b++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;\n  }\n  return crc;\n}"
+  }
+ },
+ "desaturate": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 401,
+   "lastLine": 406,
+   "code": "        // Momentum dumping: a dipole m = (k/|B|²)(h × B) gives the torque −k h⊥, pushing the stored\n        // momentum out through Earth's field (only the part across the field can go).\n        if (P.desaturate) {\n          const kd = (P.desatGainPerS ?? 2e-3) / dot3(bMeas, bMeas), c = cross3(h, bMeas);\n          dipole = clampUniform([kd * c[0], kd * c[1], kd * c[2]], hw.mMaxAm2);\n        } else dipole = [0, 0, 0];"
+  }
+ },
+ "dipole": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 137,
+   "lastLine": 144,
+   "code": "/** Earth's field as the tilted dipole of IGRF's first-degree terms, Earth-fixed frame, tesla.\n *  B = (a/r)³ [3 (m·r̂) r̂ − m], m = (g₁¹, h₁¹, g₁⁰): it points north at the equator and down in the north. */\nexport function dipoleFieldEcef(r: readonly number[]): V {\n  const { g10, g11, h11, radiusM } = IGRF13_DIPOLE;\n  const d = len3(r), k = (radiusM / d) ** 3 * 1e-9, u: V = [r[0]! / d, r[1]! / d, r[2]! / d];\n  const m: V = [g11, h11, g10], mu = dot3(m, u);\n  return [k * (3 * mu * u[0] - m[0]), k * (3 * mu * u[1] - m[1]), k * (3 * mu * u[2] - m[2])];\n}"
+  }
+ },
+ "distribution": {
+  "ts": {
+   "path": "packages/core/src/power-chain.ts",
+   "firstLine": 34,
+   "lastLine": 50,
+   "code": "export function distribution(b: LoadBreakdown, vBat: number): DistributionFlow {\n  const want: Record<LswId, number> = { LSW1: b.obcW, LSW2: b.adcsW, LSW3: b.payloadW, LSW4: b.radioW, LSW5: b.heaterW, LSW6: 0 };\n  const railV = (r: \"5V\" | \"3V3\" | \"VBAT\") => (r === \"VBAT\" ? vBat : REFERENCE_REGULATORS[r].vOutV);\n  const channels: ChannelFlow[] = (Object.keys(want) as LswId[]).map((id) => {\n    const sw = LOAD_SWITCHES[id], v = railV(sw.rail), i = want[id] / v;\n    return { id, load: sw.load, rail: sw.rail, loadW: want[id], currentA: i, switchLossW: i * i * sw.rOnOhm };\n  });\n  const rails: RailFlow[] = ([\"5V\", \"3V3\"] as RailId[]).map((id) => {\n    const out = channels.filter((c) => c.rail === id).reduce((a, c) => a + c.loadW + c.switchLossW, 0);\n    const pt = regulatorPoint(REFERENCE_REGULATORS[id], vBat, out / REFERENCE_REGULATORS[id].vOutV);\n    return { id, outW: out, inW: pt.pInW, lossW: pt.pInW - out, efficiency: out > 0 ? out / pt.pInW : 0 };\n  });\n  const vbatW = channels.filter((c) => c.rail === \"VBAT\").reduce((a, c) => a + c.loadW + c.switchLossW, 0);\n  const loadsW = channels.reduce((a, c) => a + c.loadW, 0) + b.epsW;\n  const busInW = rails.reduce((a, r) => a + r.inW, 0) + vbatW + b.epsW;\n  return { channels, rails, epsW: b.epsW, loadsW, busInW, lossW: busInW - loadsW, efficiency: loadsW / busInW };\n}"
   }
  },
  "eclipse": {
@@ -49,12 +217,124 @@
    "code": "def eclipse_fraction(a, beta_deg, radius=R_EARTH):\n    h = a - radius\n    if abs(beta_deg) >= critical_beta_deg(a, radius):\n        return 0.0\n    arg = math.sqrt(h * h + 2 * radius * h) / (a * math.cos(math.radians(beta_deg)))\n    return math.acos(min(1.0, arg)) / math.pi"
   }
  },
+ "eclipse-ledger": {
+  "ts": {
+   "path": "packages/core/src/survival.ts",
+   "firstLine": 125,
+   "lastLine": 152,
+   "code": "/** One line per eclipse, read from the run's samples (each sample is one engine sub-step). */\nexport function eclipseLedger(run: SimulationResult): EclipseRecord[] {\n  const capJ = batteryCapacity(run.params).effectiveJ;\n  const end = run.samples.at(-1)!.t + run.samples.at(-1)!.dt;\n  const out: EclipseRecord[] = [];\n  let cur: EclipseRecord | null = null;\n  for (const s of run.samples) {\n    if (s.dt <= 0) continue;\n    if (s.shadow) {\n      if (!cur) cur = { k: out.length + 1, startS: s.t, endS: s.t, socIn: s.energyJ / capJ, socOut: 0, dod: 0, servedWh: 0, busWh: 0, dischargeWh: 0, storedWh: 0, batteryHeatWh: 0, unmetWh: 0, safe: false, complete: s.t > 0 };\n      cur.endS = s.t + s.dt;\n      cur.servedWh += (s.servedW * s.dt) / WH;\n      cur.busWh += (s.busW * s.dt) / WH;\n      cur.dischargeWh += (s.dischargeW * s.dt) / WH;\n      cur.storedWh += (s.storedW * s.dt) / WH;\n      cur.batteryHeatWh += (s.batteryHeatW * s.dt) / WH;\n      cur.unmetWh += (s.unmetW * s.dt) / WH;\n      cur.safe ||= s.mode === \"safe\";\n      cur.socOut = (s.energyJ + s.storedW * s.dt) / capJ;\n    } else if (cur) {\n      cur.dod = cur.socIn - cur.socOut;\n      out.push(cur);\n      cur = null;\n    }\n  }\n  if (cur) { cur.dod = cur.socIn - cur.socOut; cur.complete = cur.endS < end - 1e-6 && cur.complete; out.push(cur); }\n  return out;\n}"
+  }
+ },
+ "ecm-pack": {
+  "ts": {
+   "path": "packages/core/src/eps/battery-ecm.ts",
+   "firstLine": 145,
+   "lastLine": 155,
+   "code": "export function referencePack(seed: number = K.seed.value, base: CellEcmParams = REFERENCE_CELL_ECM): ReferencePack {\n  const rnd = xoshiro128ss(seed);\n  const u = () => 2 * rnd() - 1;\n  const cells: CellEcmParams[] = [];\n  const socOffsets: number[] = [];\n  for (let k = 0; k < K.cellsInSeries.value; k++) {\n    cells.push({ ...base, capacityAh: base.capacityAh * (1 + K.capacitySpread.value * u()), r0Ohm: base.r0Ohm * (1 + K.resistanceSpread.value * u()) });\n    socOffsets.push(K.socSpread.value * u());\n  }\n  return { params: { cells, balanceOhm: K.balancingResistance.value, balanceThresholdV: K.balancingThreshold.value, balanceMinV: K.balancingMinimumVoltage.value }, socOffsets };\n}"
+  }
+ },
+ "ecm-step": {
+  "ts": {
+   "path": "packages/core/src/eps/battery-ecm.ts",
+   "firstLine": 100,
+   "lastLine": 124,
+   "code": "export function cellStep(p: CellEcmParams, s: CellEcmState, iA: number, dt: number): CellStep {\n  const qC = 3600 * p.capacityAh;\n  const tau = p.r1Ohm * p.c1F;\n  const soc1 = s.soc - (iA * dt) / qC;\n  const e = Math.exp(-dt / tau);\n  const em1 = -Math.expm1(-dt / tau); // 1 − e, accurate for small dt\n  const A = iA * p.r1Ohm;\n  const Bv = s.v1V - A;\n  const v1 = A + Bv * e;\n  const intV1 = A * dt + Bv * tau * em1;\n  const intV1sq = A * A * dt + 2 * A * Bv * tau * em1 + 0.5 * Bv * Bv * tau * em1 * (1 + e);\n  const chemicalJ = qC * (ocvIntegral(p.ocv, s.soc) - ocvIntegral(p.ocv, soc1));\n  const intOcv = iA !== 0 ? chemicalJ / iA : ocvAt(p.ocv, s.soc) * dt;\n  const vIntegralVs = intOcv - iA * p.r0Ohm * dt - intV1;\n  return {\n    state: { soc: soc1, v1V: v1 },\n    vIntegralVs,\n    terminalJ: iA * vIntegralVs,\n    chemicalJ,\n    heatR0J: iA * iA * p.r0Ohm * dt,\n    heatR1J: intV1sq / p.r1Ohm,\n    rcStoredJ: 0.5 * p.c1F * (v1 * v1 - s.v1V * s.v1V),\n    chargeC: iA * dt,\n  };\n}"
+  }
+ },
+ "ekf": {
+  "ts": {
+   "path": "packages/core/src/ecm-estimation.ts",
+   "firstLine": 45,
+   "lastLine": 84,
+   "code": "export function runEstimators(p: CellEcmParams, profile: readonly ProfileSegment[], o: EstimationOptions): EstimationSample[] {\n  const n = gaussian(xoshiro128ss(o.seed));\n  const tau = p.r1Ohm * p.c1F, a = Math.exp(-o.dt / tau), qC = 3600 * p.capacityAh;\n  let truth = o.trueStart, coulomb = o.assumedSoc, t = 0;\n  // EKF state and covariance\n  let x = [o.assumedSoc, 0], P = [[o.ekfInitialSigma ** 2, 0], [0, 1e-4]];\n  const Qp = [[(o.sensors.currentSigmaA * o.dt / qC) ** 2 + 1e-12, 0], [0, ((1 - a) * p.r1Ohm * o.sensors.currentSigmaA) ** 2 + 1e-10]];\n  const R = o.sensors.voltageSigmaV ** 2;\n  const out: EstimationSample[] = [];\n  for (const seg of profile) {\n    for (let s = 0; s < seg.durationS - 1e-9; s += o.dt) {\n      // truth moves with the true current\n      truth = cellStep(p, truth, seg.currentA, o.dt).state;\n      t += o.dt;\n      const measI = seg.currentA + o.sensors.currentBiasA + o.sensors.currentSigmaA * n();\n      const measV = cellTerminalVoltage(p, truth, seg.currentA) + o.sensors.voltageSigmaV * n();\n      // coulomb counting\n      coulomb -= (measI * o.dt) / qC;\n      // voltage lookup (no IR correction)\n      const lookup = socFromOcv(p, measV);\n      // EKF predict\n      x = [x[0]! - (measI * o.dt) / qC, a * x[1]! + (1 - a) * p.r1Ohm * measI];\n      P = [[P[0]![0]! + Qp[0]![0]!, a * P[0]![1]!], [a * P[1]![0]!, a * a * P[1]![1]! + Qp[1]![1]!]];\n      // EKF update\n      const H = [ocvSlope(p.ocv, Math.min(1, Math.max(0, x[0]!))), -1];\n      const yRes = measV - (ocvAt(p.ocv, Math.min(1, Math.max(0, x[0]!))) - p.r0Ohm * measI - x[1]!);\n      const PHt = [P[0]![0]! * H[0]! + P[0]![1]! * H[1]!, P[1]![0]! * H[0]! + P[1]![1]! * H[1]!];\n      const S = H[0]! * PHt[0]! + H[1]! * PHt[1]! + R;\n      const K = [PHt[0]! / S, PHt[1]! / S];\n      x = [x[0]! + K[0]! * yRes, x[1]! + K[1]! * yRes];\n      P = [[P[0]![0]! - K[0]! * PHt[0]!, P[0]![1]! - K[0]! * PHt[1]!], [P[1]![0]! - K[1]! * PHt[0]!, P[1]![1]! - K[1]! * PHt[1]!]];\n      // normalised estimation error squared on [SOC, v1] (consistency)\n      const e0 = truth.soc - x[0]!, e1 = truth.v1V - x[1]!;\n      const det = P[0]![0]! * P[1]![1]! - P[0]![1]! * P[1]![0]!;\n      const nees = (P[1]![1]! * e0 * e0 - (P[0]![1]! + P[1]![0]!) * e0 * e1 + P[0]![0]! * e1 * e1) / det;\n      out.push({ tS: t, trueSoc: truth.soc, trueV: cellTerminalVoltage(p, truth, seg.currentA), trueI: seg.currentA, measV, measI, coulombSoc: coulomb, lookupSoc: lookup, ekfSoc: x[0]!, ekfSigma: Math.sqrt(Math.max(0, P[0]![0]!)), nees, label: seg.label });\n    }\n  }\n  return out;\n}"
+  }
+ },
+ "elements": {
+  "ts": {
+   "path": "packages/core/src/kepler.ts",
+   "firstLine": 66,
+   "lastLine": 75,
+   "code": "export function elementsToState(el: Elements, mu = MU_EARTH): OrbitState {\n  if (!(el.a > 0) || !(el.e >= 0 && el.e < 1)) throw new Error(\"Need a > 0 and 0 ≤ e < 1.\");\n  const p = el.a * (1 - el.e * el.e);\n  const r = p / (1 + el.e * Math.cos(el.nu));\n  const rPqw: Vec3 = [r * Math.cos(el.nu), r * Math.sin(el.nu), 0];\n  const k = Math.sqrt(mu / p);\n  const vPqw: Vec3 = [-k * Math.sin(el.nu), k * (el.e + Math.cos(el.nu)), 0];\n  const Q = perifocalToEci(el.raan, el.i, el.argp);\n  return { r: apply(Q, rPqw), v: apply(Q, vPqw) };\n}"
+  }
+ },
+ "era": {
+  "ts": {
+   "path": "packages/core/src/frames.ts",
+   "firstLine": 26,
+   "lastLine": 39,
+   "code": "export function earthRotationAngle(jd: number): number {\n  const du = jd - JD_J2000;\n  const turns = 0.779057273264 + 0.00273781191135448 * du + (du % 1); // split keeps precision for large du\n  return (((turns % 1) + 1) % 1) * TWO_PI;\n}\n\n/** ECI → ECEF: rotate by θ about Z; velocity also loses the frame's own rotation, ω⊕ × r. */\nexport function eciToEcef(r: Vec3, v: Vec3 | null, theta: number): { r: Vec3; v: Vec3 | null } {\n  const c = Math.cos(theta), s = Math.sin(theta);\n  const rr: Vec3 = [c * r[0] + s * r[1], -s * r[0] + c * r[1], r[2]];\n  if (!v) return { r: rr, v: null };\n  const vr: Vec3 = [c * v[0] + s * v[1], -s * v[0] + c * v[1], v[2]];\n  return { r: rr, v: sub(vr, cross([0, 0, OMEGA_EARTH], rr)) };\n}"
+  }
+ },
+ "face-environment": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 159,
+   "lastLine": 235,
+   "code": "/**\n * Heat into every node at time t inside the engine sub-step `smp` (see bodyEnvironment). pvFactor: the\n * factor per face the engine applied to the cells' output in that sub-step (lesson 24), default none.\n */\nexport function sampleHeat(ctx: ReturnType<typeof geometryContext>, model: BodyModel, spec: BodySpec, smp: SimulationResult[\"samples\"][number], t: number, pvFactor?: readonly number[]): BodyHeatAt {\n  const S0 = ctx.params.environment;\n  const g = geometryAt(ctx, t, smp.attitude);\n  // the engine's own shadow state for this sub-step (it located the edges; recomputing the\n  // cylinder test here could put an edge a millisecond away from the engine's and smear it)\n  const shadow = smp.shadow;\n  const pw = powerAt(ctx, g, shadow, pvFactor);\n  const lit = shadow ? 0 : 1;\n  const rMag = norm(g.r), rHat = scale(g.r, 1 / rMag);\n  const Fs = sphereViewFactorToEarth(rMag, R_EARTH);\n  const sunNadir = Math.max(0, dot(rHat, g.sunDir));\n  const curtail = smp.busW > 1e-12 ? Math.min(1, Math.max(0, smp.curtailedW / smp.busW)) : 0;\n  const faces = {} as Record<FaceId, FaceFlux>;\n  let totalW = 0;\n  ctx.faces.forEach((f, k) => {\n    const id = f.id;\n    const A = model.areaM2[id], o = model.optics[id];\n    const m = g.attitude;\n    const n: Vec3 = [\n      m[0][0] * f.normalBody[0] + m[0][1] * f.normalBody[1] + m[0][2] * f.normalBody[2],\n      m[1][0] * f.normalBody[0] + m[1][1] * f.normalBody[1] + m[1][2] * f.normalBody[2],\n      m[2][0] * f.normalBody[0] + m[2][1] * f.normalBody[1] + m[2][2] * f.normalBody[2],\n    ];\n    const lam = Math.acos(Math.max(-1, Math.min(1, -dot(n, rHat))));\n    // tumbling: the engine's statistical attitude; the orientation average of F is the sphere factor\n    const F = spec.earth === \"sphere\" || g.statistical ? Fs : plateViewFactorToSphere(rMag, lam, R_EARTH);\n    const solarW = o.alpha * g.irradiance * A * (g.faceCos[k] ?? 0) * lit;\n    const albedoW = o.alpha * S0.albedo * g.irradiance * A * F * sunNadir * lit;\n    const infraredW = o.epsilon * S0.earthInfrared * A * F;\n    const electricalW = (pw.pvPerFaceW[k] ?? 0) * (1 - curtail);\n    faces[id] = { solarW, albedoW, infraredW, electricalW, viewFactor: F, nadirDeg: (lam * 180) / Math.PI };\n    totalW += solarW + albedoW + infraredW - electricalW;\n  });\n  const insideW = (smp.pvW - smp.busW) * (1 - curtail) + smp.batteryHeatW + smp.servedW - smp.rfW;\n  totalW += insideW;\n  return { faces, insideW, shadow, u: g.u, totalW };\n}\n\n/**\n * Heat into every node at time t from the engine's run. Per face k (normal n_k from the run's\n * attitude, angle λ_k from nadir):\n *   solar    α_k S A_k max(0, n_k·s)                       (sunlit only)\n *   albedo   α_k a S A_k F_k max(0, r̂·s)                  (sunlit only; the engine's approximation)\n *   infrared ε_k q_IR A_k F_k\n *   minus the electrical power its cells deliver (the run's per-face PV, less what the bus curtailed).\n * Inside: what the electronics dissipate, (PV − bus)(1 − c) + battery loss + (served − RF), from the\n * run's sub-step means. Summed over all nodes this is the engine's own heat ledger term by term\n * (with F_k = the sphere factor it is exactly the one-node input).\n */\nexport function bodyEnvironment(params: MissionParameters, spec: BodySpec, run: SimulationResult, model: BodyModel = bodyNetwork(params, spec)) {\n  const ctx = geometryContext(params);\n  let hint = 0;\n  const at = (t: number): BodyHeatAt => {\n    const i = sampleIndex(run.samples, t, hint);\n    hint = i;\n    return sampleHeat(ctx, model, spec, run.samples[i]!, t);\n  };\n  const ids = model.ids;\n  let lastT = Number.NaN, last = new Float64Array(ids.length);\n  /** Heat per network node (space last, unused), W. */\n  const heat = (t: number): Float64Array => {\n    if (t === lastT) return last;\n    const h = at(t);\n    const q = new Float64Array(ids.length);\n    ids.forEach((id, j) => {\n      if (id === \"inside\") q[j] = h.insideW;\n      else if (id !== \"frame\" && id !== \"space\") { const f = h.faces[id]; q[j] = f.solarW + f.albedoW + f.infraredW - f.electricalW; }\n    });\n    lastT = t; last = q;\n    return q;\n  };\n  return { at, heat };\n}"
+  }
+ },
+ "faults": {
+  "ts": {
+   "path": "packages/core/src/survival.ts",
+   "firstLine": 36,
+   "lastLine": 74,
+   "code": "export const FAULTS: readonly FaultDef[] = [\n  { id: \"none\", label: \"No fault\", part: \"\", layer: \"none\", modelled: \"The plan as flown.\", barrier: \"—\", overrides: () => ({}) },\n  {\n    id: \"array-string\", label: \"One array string open\", part: \"solar-px\", layer: \"generation\",\n    modelled: \"One of four cell strings open: 25 % less cell area on every long face (the L1 array model has no per-string geometry, so the loss is spread evenly).\",\n    barrier: \"None on board: the energy is simply not generated. Margin is the only defence.\",\n    overrides: (p) => ({ solar: { cellAreaPerLongFace: p.solar.cellAreaPerLongFace * 0.75 } }),\n  },\n  {\n    id: \"battery-capacity\", label: \"Battery at half capacity\", part: \"battery\", layer: \"storage\",\n    modelled: \"Usable capacity falls to 50 % (state of health 0.5: severe fade or a lost cell group, lesson 18). Same thresholds in % of a smaller pack.\",\n    barrier: \"None: every eclipse now takes twice the share of the battery.\",\n    overrides: () => ({ initial: { soh: 0.5 } }),\n  },\n  {\n    id: \"heater-stuck\", label: \"Heater thermostat stuck closed\", part: \"battery:HTR1\", layer: \"load\",\n    modelled: \"The battery heater runs continuously (thermostat failed closed). The L1 safe mode does not open the heater switch LSW5; flight FDIR would (lesson 32).\",\n    barrier: \"LSW5 could be opened by the OBC: not modelled in the L1 safe mode.\",\n    overrides: () => ({ thermal: { heaterEnabled: true, heaterOnBelow: 150, heaterOffAbove: 151 } }),\n  },\n  {\n    id: \"payload-stuck\", label: \"Payload will not switch off\", part: \"payload-hm\", layer: \"load\",\n    modelled: \"Payload software hang keeps it on every orbit (duty 100 %). LSW3 still obeys the OBC, so safe mode switches it off.\",\n    barrier: \"Safe mode opens LSW3: the fault is contained once the battery falls to the safe threshold.\",\n    overrides: () => ({ operations: { payloadDuty: 1 } }),\n  },\n  {\n    id: \"transmitter-stuck\", label: \"Transmitter stuck on\", part: \"radio-uhf\", layer: \"load\",\n    modelled: \"The UHF transmitter keys continuously and LSW4 has failed closed, so neither passes nor safe mode can stop it: its power joins the always-on load (and planned passes add nothing).\",\n    barrier: \"None left: LSW4 was the barrier and it has failed. Only isolating the radio (lesson 32) would help.\",\n    overrides: (p) => ({ loads: { radioReceive: p.loads.radioReceive + p.loads.radioTransmit }, operations: { passesPerDay: 0 } }),\n  },\n  {\n    id: \"adcs-nadir\", label: \"ADCS stuck in nadir\", part: \"adcs\", layer: \"attitude\",\n    modelled: \"Attitude control holds nadir and cannot return to Sun-pointing, in any mode (safe mode included). A tumble would not do: with cells on the four long faces its orientation average equals one face in full Sun (Cauchy).\",\n    barrier: \"Safe mode still sheds loads, but its Sun-pointing recovery is lost.\",\n    overrides: () => ({ operations: { attitude: \"nadir\", safeAttitude: \"nadir\" } }),\n  },\n];"
+  }
+ },
+ "finishes": {
+  "ts": {
+   "path": "packages/core/src/thermal-optics.ts",
+   "firstLine": 76,
+   "lastLine": 93,
+   "code": "/**\n * Representative beginning-of-life values for classes of spacecraft finishes, of the kind tabulated in\n * D. G. Gilmore (ed.), Spacecraft Thermal Control Handbook, Vol. I (2002), Appendix A, and\n * W. Henninger, NASA RP-1121 (1984). They are typical values for teaching and trade studies, not data\n * for a specific product: real values depend on the process, thickness and contamination, and α rises\n * in orbit (UV, atomic oxygen). The ranges show how much they can differ.\n */\nexport const FINISHES: readonly Finish[] = [\n  { id: \"solar-cell\", label: \"Solar cells (GaAs, coverglass)\", family: \"cell\", alpha: 0.9, epsilon: 0.85, alphaRange: [0.88, 0.92], epsilonRange: [0.8, 0.88], use: \"the body-mounted panels; the engine's whole-surface values\" },\n  { id: \"black-paint\", label: \"Black paint\", family: \"paint\", alpha: 0.95, epsilon: 0.88, alphaRange: [0.92, 0.97], epsilonRange: [0.85, 0.9], use: \"optics baffles, internal surfaces\" },\n  { id: \"white-paint\", label: \"White paint\", family: \"paint\", alpha: 0.18, epsilon: 0.9, alphaRange: [0.14, 0.26], epsilonRange: [0.86, 0.93], use: \"radiators\" },\n  { id: \"black-anodise\", label: \"Black anodise\", family: \"anodise\", alpha: 0.76, epsilon: 0.88, alphaRange: [0.65, 0.9], epsilonRange: [0.8, 0.9], use: \"brackets, star-tracker baffles\" },\n  { id: \"clear-anodise\", label: \"Clear anodise\", family: \"anodise\", alpha: 0.35, epsilon: 0.8, alphaRange: [0.25, 0.45], epsilonRange: [0.6, 0.85], use: \"structure and rails (hard anodise is darker: higher α)\" },\n  { id: \"polished-al\", label: \"Polished aluminium\", family: \"metal\", alpha: 0.15, epsilon: 0.05, alphaRange: [0.09, 0.2], epsilonRange: [0.03, 0.1], use: \"bare metal parts\" },\n  { id: \"gold\", label: \"Gold (plated or deposited)\", family: \"metal\", alpha: 0.25, epsilon: 0.03, alphaRange: [0.19, 0.3], epsilonRange: [0.02, 0.05], use: \"connectors, isolating instruments from radiation\" },\n  { id: \"osr\", label: \"Mirror radiator (OSR)\", family: \"mirror\", alpha: 0.07, epsilon: 0.8, alphaRange: [0.05, 0.1], epsilonRange: [0.75, 0.82], use: \"radiators of larger spacecraft (silvered quartz tiles)\" },\n  { id: \"kapton\", label: \"Aluminised Kapton (film out)\", family: \"film\", alpha: 0.4, epsilon: 0.65, alphaRange: [0.34, 0.48], epsilonRange: [0.5, 0.8], use: \"outer layer of MLI blankets\" },\n];"
+  }
+ },
+ "geodetic": {
+  "ts": {
+   "path": "packages/core/src/frames.ts",
+   "firstLine": 61,
+   "lastLine": 79,
+   "code": "export function ecefToGeodetic(r: Vec3): Geodetic {\n  const p = Math.hypot(r[0], r[1]);\n  const lon = Math.atan2(r[1], r[0]);\n  if (p < 1e-9) { // on the axis\n    const b = R_EARTH * (1 - WGS84_F);\n    return { latDeg: r[2] >= 0 ? 90 : -90, lonDeg: 0, altM: Math.abs(r[2]) - b };\n  }\n  let lat = Math.atan2(r[2], p * (1 - WGS84_E2)), h = 0;\n  for (let k = 0; k < 10; k++) {\n    const N = R_EARTH / Math.sqrt(1 - WGS84_E2 * Math.sin(lat) ** 2);\n    h = p / Math.cos(lat) - N;\n    const next = Math.atan2(r[2], p * (1 - (WGS84_E2 * N) / (N + h)));\n    if (Math.abs(next - lat) < 1e-14) { lat = next; break; }\n    lat = next;\n  }\n  const N = R_EARTH / Math.sqrt(1 - WGS84_E2 * Math.sin(lat) ** 2);\n  h = Math.abs(lat) < Math.PI / 4 ? p / Math.cos(lat) - N : r[2] / Math.sin(lat) - N * (1 - WGS84_E2);\n  return { latDeg: (lat * 180) / Math.PI, lonDeg: (lon * 180) / Math.PI, altM: h };\n}"
+  }
+ },
+ "gravity-gradient": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 155,
+   "lastLine": 160,
+   "code": "/** Gravity-gradient torque on a body at r (body frame, m from Earth's centre): 3μ/r⁵ (r × I r). */\nexport function gravityGradientTorque(rBody: readonly number[], I: readonly (readonly number[])[]): V {\n  const d = len3(rBody), k = (3 * MU_EARTH) / d ** 5;\n  const c = cross3(rBody, mv(I, rBody));\n  return [k * c[0], k * c[1], k * c[2]];\n}"
+  }
+ },
  "handler": {
   "ts": {
    "path": "packages/core/src/flightsw.ts",
    "firstLine": 93,
    "lastLine": 132,
    "code": "export function handleTelecommand(bytes: ArrayLike<number>, st: OnboardState): Verdict {\n  const reject = (stage: CheckStage, reason: string, command?: string): Verdict => ({ accepted: false, stage, reason, command, next: st });\n  if (bytes.length < 9) return reject(\"length\", `${bytes.length} octets; the shortest command is 9.`);\n  const h = decodeHeader(bytes);\n  if (h.version !== 0 || h.type !== 1 || h.sequenceFlags !== 3) return reject(\"header\", \"Not an unsegmented version-0 telecommand.\");\n  if (h.dataLength + 7 !== bytes.length) return reject(\"length\", `Header says ${h.dataLength + 7} octets, ${bytes.length} received.`);\n  const crc = (bytes[bytes.length - 2]! << 8) | bytes[bytes.length - 1]!;\n  const body = Array.from({ length: bytes.length - 2 }, (_, i) => bytes[i]!);\n  if (crc16(body) !== crc) return reject(\"crc\", `CRC 0x${crc.toString(16).padStart(4, \"0\")} does not match 0x${crc16(body).toString(16).padStart(4, \"0\")}: corrupted in transit.`);\n  if (!COMMANDS.some((c) => c.apid === h.apid)) return reject(\"apid\", `No onboard application has APID 0x${h.apid.toString(16)}.`);\n  if (h.sequenceCount !== st.expectedSequence) {\n    const behind = (st.expectedSequence - h.sequenceCount + SEQ_MODULO) % SEQ_MODULO;\n    return reject(\"sequence\", behind > 0 && behind < SEQ_MODULO / 2 ? `Sequence ${h.sequenceCount} already executed (replay).` : `Sequence ${h.sequenceCount}, expected ${st.expectedSequence}: a command was lost.`);\n  }\n  const opcode = bytes[6]!;\n  const def = COMMANDS.find((c) => c.apid === h.apid && c.opcode === opcode);\n  if (!def) return reject(\"opcode\", `APID 0x${h.apid.toString(16)} has no opcode 0x${opcode.toString(16)}.`);\n  const args = body.slice(7);\n  if (args.length !== def.args.length) return reject(\"range\", `${def.name} takes ${def.args.length} arguments, got ${args.length}.`, def.name);\n  const bad = def.args.findIndex((a, i) => args[i]! < a.min || args[i]! > a.max);\n  if (bad >= 0) return reject(\"range\", `${def.args[bad]!.name} = ${args[bad]} is outside ${def.args[bad]!.min}…${def.args[bad]!.max}.`, def.name);\n  let next: OnboardState = { ...st, expectedSequence: (st.expectedSequence + 1) % SEQ_MODULO };\n  switch (def.name) {\n    case \"OBC_SET_MODE\":\n      next = { ...next, mode: MODES[args[0]!]! };\n      break;\n    case \"EPS_SET_SWITCH\": {\n      const ch = args[0]! - 1, on = args[1] === 1;\n      if (ch === 0 && !on) return reject(\"authorisation\", \"Flight rule: the OBC's own supply (LSW1) cannot be switched off by command.\", def.name);\n      if (ch === 2 && on && st.mode === \"safe\") return reject(\"authorisation\", \"Flight rule: the payload stays off in safe mode.\", def.name);\n      next = { ...next, switches: st.switches.map((s, i) => (i === ch ? on : s)) };\n      break;\n    }\n    case \"EPS_SET_PAYLOAD_DUTY\":\n      if (st.mode === \"safe\") return reject(\"authorisation\", \"Flight rule: payload planning is frozen in safe mode.\", def.name);\n      next = { ...next, payloadDutyPct: args[0]! };\n      break;\n  }\n  return { accepted: true, stage: \"executed\", reason: `${def.name} executed.`, command: def.name, next };\n}"
+  }
+ },
+ "integrators": {
+  "ts": {
+   "path": "packages/core/src/integrators.ts",
+   "firstLine": 20,
+   "lastLine": 31,
+   "code": "export function step(method: Integrator, s: OrbitState, h: number, mu = MU_EARTH): OrbitState {\n  switch (method) {\n    case \"euler\": return { r: add(s.r, scale(s.v, h)), v: add(s.v, scale(accel(s.r, mu), h)) };\n    case \"symplectic-euler\": { const v = add(s.v, scale(accel(s.r, mu), h)); return { r: add(s.r, scale(v, h)), v }; }\n    case \"verlet\": {\n      const a0 = accel(s.r, mu);\n      const r = add(add(s.r, scale(s.v, h)), scale(a0, (h * h) / 2));\n      return { r, v: add(s.v, scale(add(a0, accel(r, mu)), h / 2)) };\n    }\n    case \"rk4\": return rk4TwoBody(s, h);\n  }\n}"
+  }
+ },
+ "j2": {
+  "ts": {
+   "path": "packages/core/src/perturbations.ts",
+   "firstLine": 22,
+   "lastLine": 39,
+   "code": "export function j2SecularRates(a: number, e: number, i: number, mu = MU_EARTH, R = R_EARTH): SecularRates {\n  const n = Math.sqrt(mu / (a * a * a));\n  const p = a * (1 - e * e);\n  const k = J2 * (R / p) ** 2;\n  const s2 = Math.sin(i) ** 2;\n  return {\n    raanDot: -1.5 * n * k * Math.cos(i),\n    argpDot: 0.75 * n * k * (4 - 5 * s2),\n    meanAnomalyDot: n * (1 + 0.75 * k * Math.sqrt(1 - e * e) * (2 - 3 * s2)),\n  };\n}\n\n/** Inclination at which the node turns with the mean Sun (sun-synchronous), rad; NaN if impossible. */\nexport function sunSynchronousInclination(a: number, e = 0, mu = MU_EARTH, R = R_EARTH): number {\n  const n = Math.sqrt(mu / (a * a * a)), p = a * (1 - e * e);\n  const c = -SUN_RATE / (1.5 * n * J2 * (R / p) ** 2);\n  return Math.abs(c) <= 1 ? Math.acos(c) : NaN;\n}"
+  }
+ },
+ "junctions": {
+  "ts": {
+   "path": "packages/core/src/solar-spectrum.ts",
+   "firstLine": 69,
+   "lastLine": 79,
+   "code": "export function junctionStack(gapsEv: readonly number[]): StackResult {\n  const g = [...gapsEv].sort((a, b) => b - a);\n  const junctions = g.map((eg, k) => {\n    const from = k === 0 ? L_MIN : wavelengthFromEv(g[k - 1]!), to = wavelengthFromEv(eg);\n    const photons = bandPhotons(from, to);\n    return { egEv: eg, fromNm: from * 1e9, toNm: to * 1e9, photons, currentAm2: Q_E * photons };\n  });\n  const currents = junctions.map((j) => j.currentAm2);\n  const stack = Math.min(...currents);\n  return { junctions, stackCurrentAm2: stack, limitedBy: currents.indexOf(stack), idealEfficiency: (g.reduce((s, e) => s + e, 0) * stack) / TSI };\n}"
   }
  },
  "kalman": {
@@ -65,12 +345,68 @@
    "code": "export function kalmanSoc(result: SimulationResult, measurements: { t: number; value: number }[], o: KalmanOptions): KalmanPoint[] {\n  const capacityJ = result.params.battery.nominalEnergy * 3600 * result.params.initial.soh;\n  let x = o.x0, P = o.p0, tPrev = measurements[0]?.t ?? 0;\n  let ePrev = stateAt(result, tPrev).energyJ;\n  const out: KalmanPoint[] = [];\n  for (const m of measurements) {\n    const e = stateAt(result, m.t).energyJ;\n    x += (e - ePrev) / capacityJ;\n    P += o.q * (m.t - tPrev);\n    const K = P / (P + o.r * o.r);\n    const innovation = m.value - x;\n    x += K * innovation;\n    P = (1 - K) * P;\n    out.push({ t: m.t, estimate: x, sigma: Math.sqrt(P), measurement: m.value, innovation });\n    tPrev = m.t;\n    ePrev = e;\n  }\n  return out;\n}"
   }
  },
+ "kepler": {
+  "ts": {
+   "path": "packages/core/src/kepler.ts",
+   "firstLine": 36,
+   "lastLine": 47,
+   "code": "export function solveKepler(M: number, e: number, tol = 1e-15, maxIter = 50): { E: number; iterations: number } {\n  if (!(e >= 0 && e < 1)) throw new Error(\"Elliptic orbits only: 0 ≤ e < 1.\");\n  const m = wrap2pi(M);\n  let E = e > 0.8 ? Math.PI : m + e * Math.sin(m);\n  for (let k = 1; k <= maxIter; k++) {\n    const f = E - e * Math.sin(E) - m;\n    const dE = -f / (1 - e * Math.cos(E));\n    E += dE;\n    if (Math.abs(dE) < tol) return { E, iterations: k };\n  }\n  return { E, iterations: maxIter };\n}"
+  }
+ },
+ "load-switch-step": {
+  "ts": {
+   "path": "packages/core/src/eps/load-switch.ts",
+   "firstLine": 96,
+   "lastLine": 165,
+   "code": "export function loadSwitchStep(p: LoadSwitchParams, st: LoadSwitchState, command: boolean, railV: number, loadOhm: number, dt: number): LoadSwitchStep {\n  const out: LoadSwitchStep = { state: { ...st }, op: { limited: false, iA: 0, vOutV: 0 }, chargeC: 0, railJ: 0, switchJ: 0, loadJ: 0, events: [] };\n  const s = out.state;\n  const flow = (op: SwitchOperatingPoint, h: number) => {\n    out.chargeC += op.iA * h;\n    out.railJ += railV * op.iA * h;\n    out.switchJ += (railV - op.vOutV) * op.iA * h;\n    out.loadJ += op.vOutV * op.iA * h;\n  };\n  if (!command) {\n    // Disabling clears the latch and the flag (the enable toggle resets a latched channel).\n    if (s.mode !== \"off\") out.events.push({ tS: 0, kind: \"off\" });\n    out.state = { mode: \"off\", timerS: 0, fault: false, trips: s.trips };\n    return out;\n  }\n  let t = 0;\n  if (s.mode === \"off\") {\n    s.mode = \"on\";\n    s.timerS = 0;\n    out.events.push({ tS: 0, kind: \"on\" });\n  }\n  const op = switchOperatingPoint(p, railV, loadOhm);\n  while (dt - t > 1e-15) {\n    const rem = dt - t;\n    if (s.mode === \"tripped\") break;\n    if (s.mode === \"retry-wait\") {\n      const left = p.retryS - s.timerS;\n      if (left > rem) {\n        s.timerS += rem;\n        break;\n      }\n      t += left;\n      s.mode = \"on\";\n      s.timerS = 0;\n      out.events.push({ tS: t, kind: \"retry\" });\n      continue;\n    }\n    if (!op.limited) {\n      if (s.mode === \"limiting\") out.events.push({ tS: t, kind: \"limit-cleared\" });\n      s.mode = \"on\";\n      s.timerS = 0;\n      if (s.fault) {\n        s.fault = false;\n        out.events.push({ tS: t, kind: \"fault-cleared\" });\n      }\n      flow(op, rem);\n      break;\n    }\n    if (s.mode === \"on\") {\n      s.mode = \"limiting\";\n      s.timerS = 0;\n      out.events.push({ tS: t, kind: \"current-limit\" });\n    }\n    const left = p.faultDelayS - s.timerS;\n    if (left > rem) {\n      flow(op, rem);\n      s.timerS += rem;\n      break;\n    }\n    flow(op, left);\n    t += left;\n    s.trips += 1;\n    s.fault = true;\n    s.timerS = 0;\n    s.mode = p.retry ? \"retry-wait\" : \"tripped\";\n    out.events.push({ tS: t, kind: p.retry ? \"trip-retry\" : \"trip-latched\" });\n  }\n  out.op = s.mode === \"on\" || s.mode === \"limiting\" ? op : { limited: false, iA: 0, vOutV: 0 };\n  return out;\n}"
+  }
+ },
+ "loads": {
+  "ts": {
+   "path": "packages/core/src/power-chain.ts",
+   "firstLine": 16,
+   "lastLine": 23,
+   "code": "export function loadBreakdown(p: MissionParameters, s: Pick<Sample, \"mode\" | \"payloadActive\" | \"heaterOn\">): LoadBreakdown {\n  const L = p.loads, safe = s.mode === \"safe\";\n  const tx = s.mode === \"downlink\" ? L.radioTransmit : safe ? L.safeBeaconDuty * L.radioTransmit : 0;\n  return {\n    obcW: L.obc, epsW: L.epsOverhead, adcsW: safe ? L.adcsSafe : L.adcsPointing, radioW: L.radioReceive + tx,\n    payloadW: s.payloadActive ? L.payload : 0, heaterW: s.heaterOn ? p.thermal.heaterPower : 0,\n  };\n}"
+  }
+ },
  "lstsq": {
   "ts": {
    "path": "packages/core/src/fit.ts",
    "firstLine": 20,
    "lastLine": 63,
    "code": "export function leastSquares(A: readonly (readonly number[])[], y: readonly number[]): LeastSquaresResult {\n  const m = A.length;\n  const n = A[0]?.length ?? 0;\n  if (m === 0 || n === 0) throw new Error(\"Least squares needs at least one sample and one feature.\");\n  if (y.length !== m) throw new Error(\"One target value per row is required.\");\n  if (m < n) throw new Error(\"Least squares needs at least as many samples as features.\");\n  const R = A.map((r) => { if (r.length !== n) throw new Error(\"All rows must have the same length.\"); return [...r]; });\n  const b = [...y];\n  for (let k = 0; k < n; k++) {\n    // Householder reflector zeroing R[k+1.., k].\n    let norm = 0;\n    for (let i = k; i < m; i++) norm += R[i]![k]! ** 2;\n    norm = Math.sqrt(norm);\n    if (norm === 0) throw new Error(`Feature ${k} is zero on every sample: the problem is rank deficient.`);\n    const alpha = R[k]![k]! > 0 ? -norm : norm;\n    const v = new Array<number>(m).fill(0);\n    v[k] = R[k]![k]! - alpha;\n    for (let i = k + 1; i < m; i++) v[i] = R[i]![k]!;\n    let vv = 0;\n    for (let i = k; i < m; i++) vv += v[i]! ** 2;\n    if (vv === 0) continue;\n    for (let j = k; j < n; j++) {\n      let s = 0;\n      for (let i = k; i < m; i++) s += v[i]! * R[i]![j]!;\n      const f = (2 * s) / vv;\n      for (let i = k; i < m; i++) R[i]![j] = R[i]![j]! - f * v[i]!;\n    }\n    let s = 0;\n    for (let i = k; i < m; i++) s += v[i]! * b[i]!;\n    const f = (2 * s) / vv;\n    for (let i = k; i < m; i++) b[i] = b[i]! - f * v[i]!;\n  }\n  const coef = new Array<number>(n).fill(0);\n  for (let k = n - 1; k >= 0; k--) {\n    let s = b[k]!;\n    for (let j = k + 1; j < n; j++) s -= R[k]![j]! * coef[j]!;\n    const d = R[k]![k]!;\n    if (Math.abs(d) < 1e-12 * Math.abs(R[0]![0]!)) throw new Error(\"The features are linearly dependent (rank deficient).\");\n    coef[k] = s / d;\n  }\n  const residuals = A.map((row, i) => y[i]! - row.reduce((acc, a, j) => acc + a * coef[j]!, 0));\n  const rms = Math.sqrt(residuals.reduce((acc, r) => acc + r * r, 0) / m);\n  return { coef, rms, residuals };\n}"
+  }
+ },
+ "materials": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 331,
+   "lastLine": 336,
+   "code": "/** Representative room-temperature properties (handbook values; through-thickness for laminates). */\nexport const MATERIALS: readonly Material[] = [\n  { id: \"al6061\", label: \"Aluminium 6061-T6\", conductivity: 167, density: 2700, specificHeat: 896, note: \"the structure and panel substrates\" },\n  { id: \"cfrp\", label: \"CFRP (through thickness)\", conductivity: 0.7, density: 1600, specificHeat: 900, note: \"carbon-fibre laminate; in-plane it conducts far better\" },\n  { id: \"fr4\", label: \"FR-4 (through thickness)\", conductivity: 0.3, density: 1850, specificHeat: 1100, note: \"glass-epoxy circuit board without copper\" },\n];"
+  }
+ },
+ "network-rates": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 60,
+   "lastLine": 78,
+   "code": "/** Heat flowing along each link from a to b, W. */\nexport function linkFlows(c: Compiled, T: ArrayLike<number>, out: Float64Array = new Float64Array(c.la.length)): Float64Array {\n  for (let k = 0; k < c.la.length; k++) {\n    const ta = T[c.la[k]!]!, tb = T[c.lb[k]!]!;\n    out[k] = c.rad[k] ? c.lk[k]! * (ta ** 4 - tb ** 4) : c.lk[k]! * (ta - tb);\n  }\n  return out;\n}\n\n/** Net heat into every node, W: applied heat minus what its links carry away. */\nexport function netHeat(c: Compiled, T: ArrayLike<number>, q: ArrayLike<number>, out: Float64Array = new Float64Array(c.n)): Float64Array {\n  for (let i = 0; i < c.n; i++) out[i] = c.fixed[i] ? 0 : (q[i] ?? 0);\n  for (let k = 0; k < c.la.length; k++) {\n    const a = c.la[k]!, b = c.lb[k]!, ta = T[a]!, tb = T[b]!;\n    const f = c.rad[k] ? c.lk[k]! * (ta ** 4 - tb ** 4) : c.lk[k]! * (ta - tb);\n    out[a]! -= f; out[b]! += f;\n  }\n  return out;\n}"
+  }
+ },
+ "network-run": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 113,
+   "lastLine": 218,
+   "code": "export function runNetwork(net: ThermalNetwork, opts: { T0K: number | readonly number[]; durationS: number; dtS: number; heat: NodeHeat; recordEveryS?: number; method?: \"rk4\" | \"trbdf2\"; breaksS?: readonly number[] }): NetworkRun {\n  const c = compile(net);\n  const T = Float64Array.from(net.nodes, (x, i) => x.fixedK ?? (typeof opts.T0K === \"number\" ? opts.T0K : opts.T0K[i]!));\n  const T0 = T.slice();\n  const D = opts.durationS;\n  // the step grid: [start, end, record?] for every step\n  const grid: [number, number, boolean][] = [];\n  if (!opts.breaksS) {\n    const steps = Math.max(1, Math.round(D / opts.dtS)), h = D / steps;\n    const every = Math.max(1, Math.round((opts.recordEveryS ?? h) / h));\n    for (let s = 0; s < steps; s++) grid.push([s * h, s === steps - 1 ? D : (s + 1) * h, (s + 1) % every === 0 || s === steps - 1]);\n  } else {\n    const rec = opts.recordEveryS ?? D;\n    const cuts = new Map<number, boolean>();\n    for (let k = 1; k * rec < D * (1 - 1e-12); k++) cuts.set(k * rec, true);\n    for (const b of opts.breaksS) if (b > 0 && b < D && !cuts.has(b)) cuts.set(b, false);\n    cuts.set(D, true);\n    let a = 0;\n    for (const b of [...cuts.keys()].sort((x, y) => x - y)) {\n      if (b - a <= 1e-12 * Math.max(1, D)) { if (cuts.get(b) && grid.length) grid[grid.length - 1]![2] = true; continue; }\n      const n = Math.max(1, Math.ceil((b - a) / opts.dtS - 1e-9)), h = (b - a) / n;\n      for (let s = 0; s < n; s++) grid.push([a + s * h, s === n - 1 ? b : a + (s + 1) * h, s === n - 1 && cuts.get(b)!]);\n      a = b;\n    }\n  }\n  const k1 = new Float64Array(c.n), k2 = new Float64Array(c.n), k3 = new Float64Array(c.n), k4 = new Float64Array(c.n), y = new Float64Array(c.n), z = new Float64Array(c.n);\n  const samples: NetworkSample[] = [{ t: 0, T: T.slice() }];\n  let inJ = 0, toBoundaryJ = 0;\n  // the current step's window: heat is read strictly inside it when there are breaks\n  let lo = 0, hi = D;\n  const inside = opts.breaksS ? (tS: number) => Math.min(hi, Math.max(lo, tS)) : (tS: number) => tS;\n  const heatAt: NodeHeat = (tS) => opts.heat(inside(tS));\n  // dT/dt of every free node into k (0 for fixed ones); returns [heat into free nodes, heat into boundaries], W\n  const stage = (tS: number, Ts: Float64Array, k: Float64Array): [number, number] => {\n    const q = heatAt(tS);\n    netHeat(c, Ts, q, k);\n    let qin = 0, qb = 0;\n    for (let i = 0; i < c.n; i++) {\n      if (c.fixed[i]) { qb += k[i]!; k[i] = 0; } else { qin += q[i] ?? 0; k[i] = k[i]! / c.C[i]!; }\n    }\n    return [qin, qb];\n  };\n  const solve = opts.method === \"trbdf2\" ? implicitStage(c, heatAt) : null;\n  for (const [t, tEnd, record] of grid) {\n    const h = tEnd - t;\n    const eps = Math.min(1e-6, h / 4);\n    lo = t + eps; hi = tEnd - eps;\n    if (!solve) {\n      const [i1, b1] = stage(t, T, k1);\n      for (let i = 0; i < c.n; i++) y[i] = T[i]! + (h / 2) * k1[i]!;\n      const [i2, b2] = stage(t + h / 2, y, k2);\n      for (let i = 0; i < c.n; i++) y[i] = T[i]! + (h / 2) * k2[i]!;\n      const [i3, b3] = stage(t + h / 2, y, k3);\n      for (let i = 0; i < c.n; i++) y[i] = T[i]! + h * k3[i]!;\n      const [i4, b4] = stage(t + h, y, k4);\n      for (let i = 0; i < c.n; i++) T[i] = T[i]! + (h / 6) * (k1[i]! + 2 * k2[i]! + 2 * k3[i]! + k4[i]!);\n      inJ += (h / 6) * (i1 + 2 * i2 + 2 * i3 + i4);\n      toBoundaryJ += (h / 6) * (b1 + 2 * b2 + 2 * b3 + b4);\n    } else {\n      const [i1, b1] = stage(t, T, k1);\n      for (let i = 0; i < c.n; i++) z[i] = T[i]! + h * TRB.a21 * k1[i]!;\n      solve(t + TRB.c2 * h, z, h * TRB.a22, y);\n      const [i2, b2] = stage(t + TRB.c2 * h, y, k2);\n      for (let i = 0; i < c.n; i++) z[i] = T[i]! + h * (TRB.a31 * k1[i]! + TRB.a32 * k2[i]!);\n      solve(t + h, z, h * TRB.a33, y);\n      const [i3, b3] = stage(t + h, y, k3);\n      for (let i = 0; i < c.n; i++) T[i] = T[i]! + h * (TRB.a31 * k1[i]! + TRB.a32 * k2[i]! + TRB.a33 * k3[i]!);\n      inJ += h * (TRB.a31 * i1 + TRB.a32 * i2 + TRB.a33 * i3);\n      toBoundaryJ += h * (TRB.a31 * b1 + TRB.a32 * b2 + TRB.a33 * b3);\n    }\n    if (record) samples.push({ t: tEnd, T: T.slice() });\n  }\n  let storedJ = 0;\n  for (let i = 0; i < c.n; i++) if (!c.fixed[i]) storedJ += c.C[i]! * (T[i]! - T0[i]!);\n  return { samples, ledger: { inJ, toBoundaryJ, storedJ, closureJ: storedJ - (inJ - toBoundaryJ) }, steps: grid.length, dtS: grid.length ? Math.max(...grid.map(([a, b]) => b - a)) : 0 };\n}\n\n/** Solves Y = Z + ha · f(t, Y) for the free nodes by Newton (fixed nodes keep their temperature). */\nfunction implicitStage(c: Compiled, heat: NodeHeat) {\n  const free = [...Array(c.n).keys()].filter((i) => !c.fixed[i]);\n  const pos = new Map(free.map((i, j) => [i, j] as const));\n  const m = free.length;\n  const r = new Float64Array(c.n);\n  const M = Array.from({ length: m }, () => new Float64Array(m + 1));\n  return (tS: number, Z: Float64Array, ha: number, Y: Float64Array) => {\n    const q = heat(tS);\n    Y.set(Z); // fixed nodes: Z already holds their temperature\n    for (let it = 0; it < 40; it++) {\n      netHeat(c, Y, q, r);\n      // residual R = Y − Z − ha·r/C ; Jacobian I + ha·C⁻¹·L, L = −∂(net heat)/∂T\n      for (const row of M) row.fill(0);\n      free.forEach((i, j) => { M[j]![j] = 1; M[j]![m] = -(Y[i]! - Z[i]! - (ha * r[i]!) / c.C[i]!); });\n      for (let k = 0; k < c.la.length; k++) {\n        const a = c.la[k]!, b = c.lb[k]!;\n        const ga = c.rad[k] ? 4 * c.lk[k]! * Y[a]! ** 3 : c.lk[k]!, gb = c.rad[k] ? 4 * c.lk[k]! * Y[b]! ** 3 : c.lk[k]!;\n        const ja = pos.get(a), jb = pos.get(b);\n        if (ja !== undefined) { M[ja]![ja]! += (ha * ga) / c.C[a]!; if (jb !== undefined) M[ja]![jb]! -= (ha * gb) / c.C[a]!; }\n        if (jb !== undefined) { M[jb]![jb]! += (ha * gb) / c.C[b]!; if (ja !== undefined) M[jb]![ja]! -= (ha * ga) / c.C[b]!; }\n      }\n      const d = solveDense(M, m);\n      let big = 0;\n      free.forEach((i, j) => { Y[i] = Y[i]! + d[j]!; big = Math.max(big, Math.abs(d[j]!) / Math.max(1, Math.abs(Y[i]!))); });\n      if (big < 1e-13) break;\n    }\n  };\n}"
+  }
+ },
+ "network-step": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 222,
+   "lastLine": 261,
+   "code": "/**\n * One TR-BDF2 step at a time, for co-simulation (lesson 24): another model decides the inputs of each\n * step (the engine's electrical sub-step) and reads the temperatures back before the next. The stages,\n * the Newton solve and the ledger weights are runNetwork's own; heat is read just inside the step.\n */\nexport function networkStepper(net: ThermalNetwork) {\n  const c = compile(net);\n  let heatOf: NodeHeat = () => new Float64Array(c.n);\n  let lo = 0, hi = 0;\n  const heatAt: NodeHeat = (tS) => heatOf(Math.min(hi, Math.max(lo, tS)));\n  const solve = implicitStage(c, heatAt);\n  const k1 = new Float64Array(c.n), k2 = new Float64Array(c.n), k3 = new Float64Array(c.n), y = new Float64Array(c.n), z = new Float64Array(c.n);\n  const stage = (tS: number, Ts: Float64Array, k: Float64Array): [number, number] => {\n    const q = heatAt(tS);\n    netHeat(c, Ts, q, k);\n    let qin = 0, qb = 0;\n    for (let i = 0; i < c.n; i++) {\n      if (c.fixed[i]) { qb += k[i]!; k[i] = 0; } else { qin += q[i] ?? 0; k[i] = k[i]! / c.C[i]!; }\n    }\n    return [qin, qb];\n  };\n  return {\n    compiled: c,\n    /** Advances T (in place) from t to t + h with heat(t); returns the heat in and to the boundaries, J. */\n    step(T: Float64Array, t: number, h: number, heat: NodeHeat): { inJ: number; toBoundaryJ: number } {\n      heatOf = heat;\n      const eps = Math.min(1e-6, h / 4);\n      lo = t + eps; hi = t + h - eps;\n      const [i1, b1] = stage(t, T, k1);\n      for (let i = 0; i < c.n; i++) z[i] = T[i]! + h * TRB.a21 * k1[i]!;\n      solve(t + TRB.c2 * h, z, h * TRB.a22, y);\n      const [i2, b2] = stage(t + TRB.c2 * h, y, k2);\n      for (let i = 0; i < c.n; i++) z[i] = T[i]! + h * (TRB.a31 * k1[i]! + TRB.a32 * k2[i]!);\n      solve(t + h, z, h * TRB.a33, y);\n      const [i3, b3] = stage(t + h, y, k3);\n      for (let i = 0; i < c.n; i++) T[i] = T[i]! + h * (TRB.a31 * k1[i]! + TRB.a32 * k2[i]! + TRB.a33 * k3[i]!);\n      return { inJ: h * (TRB.a31 * i1 + TRB.a32 * i2 + TRB.a33 * i3), toBoundaryJ: h * (TRB.a31 * b1 + TRB.a32 * b2 + TRB.a33 * b3) };\n    },\n  };\n}"
   }
  },
  "orbit": {
@@ -85,6 +421,150 @@
    "firstLine": 31,
    "lastLine": 44,
    "code": "def circular_orbit(el, t):\n    if not el[\"altitude_m\"] > 0:\n        raise ValueError(\"Altitude must be positive.\")\n    a = semi_major_axis(el[\"altitude_m\"])\n    n = mean_motion(a)\n    u = el[\"argument_of_latitude_deg\"] * DEG + n * t\n    O = el[\"raan_deg\"] * DEG\n    i = el[\"inclination_deg\"] * DEG\n    cO, sO, ci, si = math.cos(O), math.sin(O), math.cos(i), math.sin(i)\n    cu, su = math.cos(u), math.sin(u)\n    v = circular_speed(a)\n    r = (a * (cO * cu - sO * su * ci), a * (sO * cu + cO * su * ci), a * su * si)\n    vv = (v * (-cO * su - sO * cu * ci), v * (-sO * su + cO * cu * ci), v * cu * si)\n    return r, vv"
+  }
+ },
+ "pack-run": {
+  "ts": {
+   "path": "packages/core/src/eps/battery-ecm.ts",
+   "firstLine": 307,
+   "lastLine": 414,
+   "code": "export function runPack(pp: PackParams, initial: readonly CellEcmState[], o: PackRunOptions): PackRun {\n  const b = o.thresholds ?? REFERENCE_BMS;\n  const dt = o.dtS ?? 10;\n  const tol = o.eventTolS ?? 1e-6;\n  const cvStep = o.cvStepS ?? 1;\n  const temp = o.temperatureC ?? (() => 25);\n  let st = initial.map((s) => ({ ...s }));\n  let bms = o.bms ?? initialBms();\n  const ledger: PackLedger = { chemicalJ: 0, terminalJ: 0, heatR0J: 0, heatR1J: 0, rcStoredJ: 0, balanceJ: 0, chargeC: st.map(() => 0) };\n  const samples: PackSample[] = [];\n  const events: PackEvent[] = [];\n  let t = 0;\n  let chargeDone = false;\n  const push = (iA: number, cellI: readonly number[], bal: boolean[]) => {\n    const v = cellVoltages(pp, st, cellI);\n    samples.push({ tS: t, iA, packV: v.reduce((a, x) => a + x, 0), cellV: v, soc: st.map((s) => s.soc), v1V: st.map((s) => s.v1V), balancing: bal, mode: bms.mode, chargeFet: bms.chargeFet, dischargeFet: bms.dischargeFet });\n  };\n  while (t < o.durationS - 1e-12) {\n    const req = o.request(t);\n    const tc = temp(t);\n    // A charge starts when CC/CV is requested and stays done after termination until the request\n    // changes (the charger does not restart on the relaxation of a full pack).\n    if (req.kind !== \"cccv\") chargeDone = false;\n    if (req.kind === \"cccv\" && bms.chargePhase === null && !chargeDone) {\n      bms = { ...bms, chargePhase: \"cc\" };\n      events.push({ tS: t, kind: \"charge-start\" });\n    }\n    if (req.kind !== \"cccv\" && bms.chargePhase !== null) bms = { ...bms, chargePhase: null };\n    // Balancing compares the cells without their ohmic drop (OCV − v1, the voltage at rest), so the\n    // decision depends on the state only; never while discharging; cells above the lowest by more\n    // than the threshold. The bleed resistor's current is set at the start of the step and held.\n    const u = st.map((s, k) => ocvAt(pp.cells[k]!.ocv, s.soc) - s.v1V);\n    const uMin = Math.min(...u);\n    const balancing = (discharging: boolean) => u.map((x) => !discharging && x > pp.balanceMinV && x - uMin > pp.balanceThresholdV);\n    const currents = (iPack: number, on: readonly boolean[]) =>\n      on.map((x, k) => iPack + (x ? (u[k]! - iPack * pp.cells[k]!.r0Ohm) / (pp.balanceOhm + pp.cells[k]!.r0Ohm) : 0));\n    // Pack current from the request or the charger phase.\n    let iA: number;\n    let bal = balancing(bms.chargePhase === null && req.kind === \"current\" && req.iA > 0);\n    if (bms.chargePhase === \"cv\") {\n      // The pack current that holds the highest cell at the CV voltage under its own current\n      // (pack current plus its bleed, V_cv/R_bal at that voltage); recomputed every CV sub-step.\n      iA = Math.min(0, Math.max(...st.map((s, k) => (u[k]! - b.chargeVoltageV) / pp.cells[k]!.r0Ohm - (bal[k] ? b.chargeVoltageV / pp.balanceOhm : 0))));\n      if (-iA < b.terminationCurrentA) {\n        bms = { ...bms, chargePhase: null };\n        chargeDone = true;\n        events.push({ tS: t, kind: \"charge-terminated\" });\n        iA = 0;\n      }\n    } else if (bms.chargePhase === \"cc\") iA = -b.chargeCurrentA;\n    else iA = req.kind === \"current\" ? req.iA : 0;\n    let cellI = currents(iA, bal);\n    // The BMS sees the cell voltages under the cell currents; its FETs then gate the pack current.\n    const before = bms;\n    bms = bmsEvaluate(b, bms, cellVoltages(pp, st, cellI), iA, tc);\n    for (const [key, on] of Object.entries(bms.faults)) if (on && !before.faults[key as keyof BmsFaults]) events.push({ tS: t, kind: key });\n    if ((iA < 0 && !bms.chargeFet) || (iA > 0 && !bms.dischargeFet)) {\n      iA = 0;\n      bal = balancing(false);\n      cellI = currents(0, bal);\n    }\n    if (samples.length === 0) push(iA, cellI, bal);\n    let h = Math.min(bms.chargePhase === \"cv\" ? cvStep : dt, o.durationS - t);\n    const crosses = (hh: number): string | null => {\n      const next = st.map((s, k) => cellStep(pp.cells[k]!, s, cellI[k]!, hh).state);\n      const v = cellVoltages(pp, next, cellI);\n      if (iA < 0 && bms.chargePhase === \"cc\" && Math.max(...v) >= b.chargeVoltageV) return \"cv-reached\";\n      if (iA < 0 && Math.max(...v) >= b.ovV) return \"overVoltage\";\n      if (iA > 0 && Math.min(...v) <= b.uvV) return \"underVoltage\";\n      return null;\n    };\n    const kind = crosses(h);\n    if (kind) {\n      let lo = 0;\n      let hi = h;\n      while (hi - lo > tol) {\n        const mid = 0.5 * (lo + hi);\n        if (crosses(mid)) hi = mid;\n        else lo = mid;\n      }\n      h = hi;\n    }\n    const next: CellEcmState[] = [];\n    st.forEach((s, k) => {\n      const r = cellStep(pp.cells[k]!, s, cellI[k]!, h);\n      next.push(r.state);\n      ledger.chemicalJ += r.chemicalJ;\n      ledger.heatR0J += r.heatR0J;\n      ledger.heatR1J += r.heatR1J;\n      ledger.rcStoredJ += r.rcStoredJ;\n      ledger.terminalJ += iA * r.vIntegralVs;\n      ledger.balanceJ += (cellI[k]! - iA) * r.vIntegralVs;\n      ledger.chargeC[k]! += r.chargeC;\n    });\n    st = next;\n    t += h;\n    if (kind === \"cv-reached\") {\n      bms = { ...bms, chargePhase: \"cv\" };\n      events.push({ tS: t, kind });\n    } else if (kind) {\n      const prev = bms;\n      bms = bmsEvaluate(b, bms, cellVoltages(pp, st, cellI), iA, tc);\n      for (const [key, on] of Object.entries(bms.faults)) if (on && !prev.faults[key as keyof BmsFaults]) events.push({ tS: t, kind: key });\n    }\n    push(iA, cellI, bal);\n  }\n  return { samples, events, ledger, state: st, bms };\n}"
+  }
+ },
+ "pando": {
+  "ts": {
+   "path": "packages/core/src/eps/buck.ts",
+   "firstLine": 541,
+   "lastLine": 573,
+   "code": "export function perturbAndObserve(stringAt: (tS: number) => PvString, mppAt: (tS: number) => number, o: PerturbObserveOptions): TrackingTrace {\n  const step = o.stepV ?? M.perturbStep.value;\n  const period = o.periodS ?? M.perturbPeriod.value;\n  const n = Math.round(o.durationS / period);\n  const trace: TrackingTrace = { tS: [], vRefV: [], pPvW: [], pMppW: [], trackingEfficiency: 0 };\n  let v = o.vStartV;\n  let dir = -1;\n  let pPrev = -Infinity;\n  let guess: number | undefined;\n  let sumP = 0;\n  let sumMpp = 0;\n  for (let k = 0; k <= n; k++) {\n    const t = k * period;\n    const s = stringAt(t);\n    const i = stringCurrent(s, v, guess);\n    guess = i;\n    const pw = v * i;\n    const mpp = mppAt(t);\n    trace.tS.push(t);\n    trace.vRefV.push(v);\n    trace.pPvW.push(pw);\n    trace.pMppW.push(mpp);\n    if (k > 0) {\n      sumP += pw;\n      sumMpp += mpp;\n    }\n    if (pw < pPrev) dir = -dir;\n    pPrev = pw;\n    v = Math.max(0, v + dir * step);\n  }\n  trace.trackingEfficiency = sumMpp > 0 ? sumP / sumMpp : 0;\n  return trace;\n}"
+  }
+ },
+ "planck": {
+  "ts": {
+   "path": "packages/core/src/solar-spectrum.ts",
+   "firstLine": 29,
+   "lastLine": 34,
+   "code": "export function spectralIrradiance(lambdaM: number, tK = T_SUN): number {\n  const x = (PLANCK * LIGHT) / (lambdaM * BOLTZMANN_K * tK);\n  if (x > 700) return 0;\n  const B = (2 * PLANCK * LIGHT ** 2) / (lambdaM ** 5 * Math.expm1(x)); // W/m²/sr/m\n  return Math.PI * B * (R_SUN_NOMINAL / AU) ** 2 * SCALE;\n}"
+  }
+ },
+ "planck-exitance": {
+  "ts": {
+   "path": "packages/core/src/thermal-optics.ts",
+   "firstLine": 22,
+   "lastLine": 51,
+   "code": "/** Blackbody spectral hemispherical emissive power (Planck), W/m² per m of wavelength. */\nexport function planckExitance(lambdaM: number, tK: number): number {\n  const x = C2 / (lambdaM * tK);\n  if (x > 700) return 0;\n  return (2 * Math.PI * PLANCK * LIGHT ** 2) / (lambdaM ** 5 * Math.expm1(x));\n}\n\n/**\n * Fraction of a blackbody's emission at wavelengths below λ: F(0→λT) = (15/π⁴) ∫ₓ^∞ t³/(eᵗ−1) dt,\n * x = c₂/(λT). Two exact series: exponential for x ≥ 1, Bernoulli (power) series for x < 1.\n */\nexport function blackbodyFraction(lambdaM: number, tK: number): number {\n  if (!(lambdaM > 0) || !(tK > 0)) return 0;\n  const x = C2 / (lambdaM * tK);\n  const k = 15 / Math.PI ** 4;\n  if (x >= 1) {\n    let s = 0;\n    for (let n = 1; n <= 200; n++) {\n      const term = (Math.exp(-n * x) / n) * (x ** 3 + (3 * x ** 2) / n + (6 * x) / n ** 2 + 6 / n ** 3);\n      s += term;\n      if (term < 1e-17 * s) break;\n    }\n    return Math.min(1, k * s);\n  }\n  // ∫₀ˣ t³/(eᵗ−1) dt = Σ Bₙ xⁿ⁺³ / (n! (n+3)), Bernoulli numbers B₀…B₁₄\n  const x2 = x * x;\n  const below = x ** 3 * (1 / 3 - x / 8 + x2 / 60 - x2 ** 2 / 5040 + x2 ** 3 / 272160 - x2 ** 4 / 13305600\n    + x2 ** 5 / 622702080 - (691 * x2 ** 6) / 1.961511552e13 + (7 * x2 ** 7) / 8.892185702e12);\n  return Math.max(0, 1 - k * below);\n}"
+  }
+ },
+ "plate": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 359,
+   "lastLine": 381,
+   "code": "/**\n * A plate as two nodes, its front and back surfaces, each with half the plate's heat capacity,\n * joined by the conductance of the full thickness G = kA/L, each radiating to deep space (0 K).\n */\nexport function plateNetwork(p: PlateSpec): { net: ThermalNetwork; heat: (sunCos?: number) => Float64Array; G: number; C: number } {\n  const C = p.material.density * p.material.specificHeat * p.areaM2 * p.thicknessM;\n  const G = (p.material.conductivity * p.areaM2) / p.thicknessM;\n  const net: ThermalNetwork = {\n    nodes: [\n      { id: \"front\", label: \"Front surface\", capacityJPerK: C / 2 },\n      { id: \"back\", label: \"Back surface\", capacityJPerK: C / 2 },\n      { id: \"space\", label: \"Deep space\", capacityJPerK: 0, fixedK: 0 },\n    ],\n    links: [\n      { kind: \"conduction\", a: \"front\", b: \"back\", conductanceWPerK: G, label: \"through the plate\" },\n      { kind: \"radiation\", a: \"front\", b: \"space\", exchangeM2: p.front.epsilon * p.areaM2, label: \"front to space\" },\n      { kind: \"radiation\", a: \"back\", b: \"space\", exchangeM2: p.back.epsilon * p.areaM2, label: \"back to space\" },\n    ],\n  };\n  const qi = (p.internalW ?? 0) / 2;\n  const heat = (sunCos = p.sunCos) => Float64Array.of(p.front.alpha * p.solarWm2 * p.areaM2 * Math.max(0, sunCos) + qi, qi, 0);\n  return { net, heat, G, C };\n}"
+  }
+ },
+ "plate-view-factor": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 25,
+   "lastLine": 48,
+   "code": "/**\n * View factor from one side of a small flat plate to a sphere (Earth): the plate at distance r from\n * the centre of a sphere of radius R, its normal at angle λ from the direction to the centre (nadir).\n * With H = r/R:\n *   λ ≤ acos(1/H)          the whole visible cap is in front of the plate:  F = cos λ / H²\n *   λ ≥ π − acos(1/H)      the sphere is entirely behind the plate:        F = 0\n *   otherwise              the plate's plane cuts the cap:\n *     F = ½ − asin(√(H²−1) / (H sin λ))/π + [cos λ · acos(−√(H²−1) cot λ) − √(H²−1) √(1 − H² cos² λ)] / (π H²)\n * The three pieces join continuously; averaged over all orientations they give the sphere's own\n * factor (1 − √(1 − 1/H²))/2, which is what a one-node model applies to every square metre.\n */\nexport function plateViewFactorToSphere(rM: number, lambdaRad: number, radius = R_EARTH): number {\n  const H = rM / radius;\n  if (!(H > 1)) throw new Error(\"The plate must be outside the sphere.\");\n  const lam = Math.min(Math.PI, Math.max(0, lambdaRad));\n  const lim = Math.acos(1 / H);\n  const c = Math.cos(lam);\n  if (lam <= lim) return c / (H * H);\n  if (lam >= Math.PI - lim) return 0;\n  const s = Math.sin(lam), h1 = Math.sqrt(H * H - 1);\n  const x = Math.sqrt(Math.max(0, 1 - H * H * c * c));\n  const clamp = (v: number) => Math.min(1, Math.max(-1, v));\n  return 0.5 - Math.asin(clamp(h1 / (H * s))) / Math.PI + (c * Math.acos(clamp((-h1 * c) / s)) - h1 * x) / (Math.PI * H * H);\n}"
+  }
+ },
+ "pointing": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 386,
+   "lastLine": 398,
+   "code": "        // Quaternion feedback on the wheels: a rate command toward the target (limited so the wheels\n        // can hold it), a rate loop, the gyroscopic term cancelled, the torque limited.\n        const P = spec.pointing, know = P.useKnowledge && spec.estimate && haveFix;\n        const qNow = know ? qEst : q, wNow: V = know ? wMeas : w;\n        const tg = targetAt(spec.target, ctx, t);\n        const qe = qMul(qConj(tg.q), qNow), sgn = qe[3] < 0 ? -1 : 1;\n        const wT = qRotateInv(qNow, tg.wEci), we: V = [wNow[0] - wT[0], wNow[1] - wT[1], wNow[2] - wT[2]];\n        const lam = P.naturalFreqRadS / (2 * P.damping);\n        const wLim = [0, 1, 2].map((i) => (0.8 * hw.wheelHMaxNms) / I[i]![i]!);\n        const wCmd = clampUniform([-2 * lam * sgn * qe[0], -2 * lam * sgn * qe[1], -2 * lam * sgn * qe[2]], wLim);\n        const Hb = mv(I, wNow), gy = cross3(wNow, [Hb[0] + h[0], Hb[1] + h[1], Hb[2] + h[2]]);\n        const u: V = [0, 1, 2].map((i) => -2 * P.damping * P.naturalFreqRadS * I[i]![i]! * (we[i]! - wCmd[i]!) + gy[i]!) as V;\n        wheelTorque = clampUniform(u, [hw.wheelTauMaxNm, hw.wheelTauMaxNm, hw.wheelTauMaxNm]);"
+  }
+ },
+ "pv-cell-with-bypass": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 295,
+   "lastLine": 316,
+   "code": "export function cellWithBypass(c: CellState, b: BypassDiode | null, i: number, voc = cellVoltage(c, 0), isc = cellCurrent(c, 0)): CellPoint {\n  if (!b) {\n    const v = cellVoltage(c, i);\n    return { vV: v, cellA: i, bypassA: 0, dVdI: 1 / cellSlope(c, v, i) };\n  }\n  const nvt = b.n * thermalVoltage(b.tC + KELVIN);\n  const is = b.ifA / Math.expm1(b.vfV / nvt);\n  // Bracket: at hi the cell delivers ≤ 0 and the bypass leaks backwards; at lo the bypass alone\n  // carries i + 1 A while the reverse-biased cell still conducts forwards.\n  const hi = Math.max(voc, 0) + 1e-6;\n  const lo = -nvt * Math.log1p((Math.max(i, 0) + 1) / is);\n  // Start: the cell alone when it is forward biased (the bypass leaks only ~Is), otherwise the\n  // bypass diode carrying the excess over the cell's short-circuit current.\n  const alone = i <= isc ? cellVoltage(c, i) : -1;\n  const guess = alone >= 0 ? alone : -nvt * Math.log1p(Math.max(i - isc, 0) / is);\n  const v = decreasingRoot((x) => {\n    const ic = cellCurrent(c, x);\n    return [ic + is * Math.expm1(-x / nvt) - i, cellSlope(c, x, ic) - (is / nvt) * Math.exp(-x / nvt)];\n  }, lo, hi, 1e-13, guess);\n  const cellA = cellCurrent(c, v);\n  return { vV: v, cellA, bypassA: bypassCurrent(b, v), dVdI: 1 / (cellSlope(c, v, cellA) + bypassSlope(b, v)) };\n}"
+  }
+ },
+ "pv-condition": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 191,
+   "lastLine": 211,
+   "code": "export function cellAt(p: CellParams, gWm2: number, tC: number): CellState {\n  if (!(gWm2 >= 0)) throw new Error(\"Irradiance must be non-negative.\");\n  const ds = p.datasheet;\n  const tRef = ds.tRefC + KELVIN;\n  const t = tC + KELVIN;\n  if (!(t > 0)) throw new Error(\"Temperature must be above absolute zero.\");\n  const dT = t - tRef;\n  const a = p.n * thermalVoltage(t);\n  const aRef = p.n * thermalVoltage(tRef);\n  const vocT = ds.vocV + ds.kVVperK * dT;\n  const iscT = ds.iscA + ds.kIAperK * dT;\n  // I0(T)/I0(Tref) from Villalva's form, written without forming exp(Voc/a) alone.\n  const ratio = (iscT / ds.iscA) * Math.exp(ds.vocV / aRef - vocT / a) * (-Math.expm1(-ds.vocV / aRef)) / (-Math.expm1(-vocT / a));\n  return {\n    iphA: (p.iphRefA + ds.kIAperK * dT) * (gWm2 / ds.gRefWm2),\n    i0A: p.i0RefA * ratio,\n    aV: a,\n    rsOhm: p.rsOhm,\n    rshOhm: p.rshOhm,\n  };\n}"
+  }
+ },
+ "pv-current": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 219,
+   "lastLine": 225,
+   "code": "export function cellCurrent(c: CellState, v: number): number {\n  const { iphA: iph, i0A: i0, aV: a, rsOhm: rs, rshOhm: rsh } = c;\n  if (rs === 0) return iph - i0 * Math.expm1(v / a) - v / rsh;\n  const s = rs + rsh;\n  const x = Math.log((rs * rsh * i0) / (a * s)) + (rsh * (rs * (iph + i0) + v)) / (a * s);\n  return (rsh * (iph + i0) - v) / s - (a / rs) * wrightOmega(x);\n}"
+  }
+ },
+ "pv-curve": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 460,
+   "lastLine": 487,
+   "code": "export function stringCurve(s: PvString, points = 161): StringCurve {\n  const voc = stringVoc(s);\n  const isc = stringCurrent(s, 0);\n  if (!(voc > 0) || !(isc > 0)) return { vV: [0], iA: [Math.max(isc, 0)], pW: [0] };\n  const n = Math.max(points, 8);\n  const start = Math.max(4, Math.ceil(n / 4));\n  const samples: { i: number; v: number }[] = [];\n  for (let k = 0; k <= start; k++) {\n    const i = k === start ? isc : (isc * k) / start;\n    samples.push({ i, v: k === 0 ? voc : k === start ? 0 : stringVoltage(s, i)[0] });\n  }\n  const len = (a: { i: number; v: number }, b: { i: number; v: number }) => Math.hypot((a.v - b.v) / voc, (a.i - b.i) / isc);\n  while (samples.length < n) {\n    let best = 0;\n    let bestLen = -1;\n    for (let k = 0; k < samples.length - 1; k++) {\n      const l = len(samples[k]!, samples[k + 1]!);\n      if (l > bestLen) {\n        bestLen = l;\n        best = k;\n      }\n    }\n    const i = 0.5 * (samples[best]!.i + samples[best + 1]!.i);\n    samples.splice(best + 1, 0, { i, v: stringVoltage(s, i)[0] });\n  }\n  samples.reverse(); // ascending voltage\n  return { vV: samples.map((p) => p.v), iA: samples.map((p) => p.i), pW: samples.map((p) => p.v * p.i) };\n}"
+  }
+ },
+ "pv-fit": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 135,
+   "lastLine": 177,
+   "code": "export function fitSingleDiode(ds: CellDatasheet, n: number): CellParams {\n  const a = n * thermalVoltage(ds.tRefC + KELVIN);\n  const norm = (f: [number, number]) => Math.max(Math.abs(f[0]), Math.abs(f[1]));\n  const starts: [number, number][] = [[0.05, 7], [0.1, 7], [0.02, 9], [0.2, 5], [0.05, 11], [0.01, 13]];\n  for (const [rs0, lg0] of starts) {\n    let x: [number, number] = [rs0, lg0];\n    let f = fitResidual(ds, a, x[0], x[1]);\n    for (let it = 0; it < 200 && norm(f) > 1e-14; it++) {\n      // Central-difference Jacobian.\n      const J: number[][] = [[0, 0], [0, 0]];\n      for (let j = 0; j < 2; j++) {\n        const h = 1e-7 * (1 + Math.abs(x[j]!));\n        const xp: [number, number] = j === 0 ? [x[0] + h, x[1]] : [x[0], x[1] + h];\n        const xm: [number, number] = j === 0 ? [x[0] - h, x[1]] : [x[0], x[1] - h];\n        const fp = fitResidual(ds, a, xp[0], xp[1]);\n        const fm = fitResidual(ds, a, xm[0], xm[1]);\n        J[0]![j] = (fp[0] - fm[0]) / (2 * h);\n        J[1]![j] = (fp[1] - fm[1]) / (2 * h);\n      }\n      const det = J[0]![0]! * J[1]![1]! - J[0]![1]! * J[1]![0]!;\n      if (!Number.isFinite(det) || det === 0) break;\n      const dx0 = (J[1]![1]! * f[0] - J[0]![1]! * f[1]) / det;\n      const dx1 = (-J[1]![0]! * f[0] + J[0]![0]! * f[1]) / det;\n      let lambda = 1;\n      let next: [number, number] = [x[0] - dx0, x[1] - dx1];\n      let fn = fitResidual(ds, a, next[0], next[1]);\n      while ((!(norm(fn) < norm(f)) || next[0] < 0) && lambda > 1e-6) {\n        lambda /= 2;\n        next = [x[0] - lambda * dx0, x[1] - lambda * dx1];\n        fn = fitResidual(ds, a, next[0], next[1]);\n      }\n      if (!(norm(fn) < norm(f)) && norm(f) > 1e-12) break;\n      x = next;\n      f = fn;\n    }\n    if (norm(f) <= 1e-12 && x[0] > 0 && x[1] < 60) {\n      const rsh = Math.exp(x[1]);\n      const { iph, i0 } = iphI0(ds, a, x[0], rsh);\n      return { datasheet: ds, n, rsOhm: x[0], rshOhm: rsh, iphRefA: iph, i0RefA: i0 };\n    }\n  }\n  throw new Error(`No single-diode fit with positive Rs and finite Rsh for n = ${n}.`);\n}"
+  }
+ },
+ "pv-maxima": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 495,
+   "lastLine": 506,
+   "code": "export function stringMaxima(s: PvString, curve: StringCurve = stringCurve(s)): OperatingPoint[] {\n  const { iA, pW } = curve;\n  const found: OperatingPoint[] = [];\n  for (let k = 1; k < iA.length - 1; k++) {\n    if (pW[k]! >= pW[k - 1]! && pW[k]! > pW[k + 1]!) {\n      const i = goldenMax((x) => x * stringVoltage(s, x)[0], iA[k + 1]!, iA[k - 1]!, 1e-13);\n      const v = stringVoltage(s, i)[0];\n      if (!found.some((m) => Math.abs(m.iA - i) < 1e-7)) found.push({ vV: v, iA: i, pW: v * i });\n    }\n  }\n  return found.sort((a, b) => b.pW - a.pW);\n}"
+  }
+ },
+ "pv-omega": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 89,
+   "lastLine": 103,
+   "code": "export function wrightOmega(x: number): number {\n  if (Number.isNaN(x)) return NaN;\n  if (x === Infinity) return Infinity;\n  if (x < -700) return Math.exp(x); // w = e^x (1 − e^x + …); the correction is below 1e-300\n  let w = x > 1 ? x - Math.log(x) : x < -2 ? Math.exp(x) : Math.log1p(Math.exp(x));\n  for (let k = 0; k < 16; k++) {\n    // Fritsch–Shafer–Crowley step (fourth order) on w + ln w = x.\n    const z = x - w - Math.log(w);\n    const q = 2 * (1 + w) * (1 + w + (2 / 3) * z);\n    const e = (z / (1 + w)) * ((q - z) / (q - 2 * z));\n    w *= 1 + e;\n    if (Math.abs(e) < 1e-9) break;\n  }\n  return w;\n}"
+  }
+ },
+ "pv-string": {
+  "ts": {
+   "path": "packages/core/src/eps/pv.ts",
+   "firstLine": 402,
+   "lastLine": 413,
+   "code": "export function stringAtCurrent(s: PvString, i: number): StringPoint {\n  if (!(i >= 0)) throw new Error(\"String current must be non-negative.\");\n  let v = 0;\n  let d = 0;\n  const cells = s.cells.map((c, k) => {\n    const pt = cellWithBypass(c, s.bypass, i, s.cellVoc[k], s.cellIsc[k]);\n    v += pt.vV;\n    d += pt.dVdI;\n    return { ...pt, pW: pt.vV * i, bypassLossW: Math.max(0, -pt.vV * pt.bypassA) };\n  });\n  return { vV: v, iA: i, pW: v * i, dVdI: d, cells };\n}"
+  }
+ },
+ "pv-temperature": {
+  "ts": {
+   "path": "packages/core/src/thermal-coupled.ts",
+   "firstLine": 30,
+   "lastLine": 44,
+   "code": "/**\n * The cells' maximum power at temperature T over their power at the datasheet's reference temperature,\n * from the single-diode cell fitted to the datasheet (lesson 13) at the reference irradiance. The\n * engine's fixed cell efficiency is read as the reference-temperature value; the coupled run scales\n * each face's output by this factor. Tabulated every kelvin from −150 to +200 °C and interpolated.\n */\nconst PV_TABLE = (() => {\n  const cell = referenceCell();\n  const pRef = cellMpp(cellAt(cell, AZUR_3G30_BOL.gRefWm2, AZUR_3G30_BOL.tRefC)).pW;\n  return Float64Array.from({ length: 351 }, (_, k) => cellMpp(cellAt(cell, AZUR_3G30_BOL.gRefWm2, -150 + k)).pW / pRef);\n})();\nexport function pvTemperatureFactor(tC: number): number {\n  const x = Math.min(349.999999, Math.max(0, tC + 150)), k = Math.floor(x), f = x - k;\n  return PV_TABLE[k]! + (PV_TABLE[k + 1]! - PV_TABLE[k]!) * f;\n}"
+  }
+ },
+ "quaternion": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 39,
+   "lastLine": 58,
+   "code": "/** Hamilton product a ⊗ b, scalar last. Composes rotations: (a ⊗ b) rotates by b, then by a. */\nexport function qMul(a: Quat, b: Quat): Quat {\n  const [ax, ay, az, aw] = a, [bx, by, bz, bw] = b;\n  return [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];\n}\nexport const qConj = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];\nexport const qNorm = (q: Quat) => Math.hypot(q[0], q[1], q[2], q[3]);\nexport const qNormalize = (q: Quat): Quat => { const n = qNorm(q); return [q[0] / n, q[1] / n, q[2] / n, q[3] / n]; };\n/** Body → ECI: R(q) v. */\nexport function qRotate(q: Quat, v: readonly number[]): V {\n  const [x, y, z, w] = q, t = cross3([x, y, z], v), t2: V = [2 * t[0], 2 * t[1], 2 * t[2]], u = cross3([x, y, z], t2);\n  return [v[0]! + w * t2[0] + u[0], v[1]! + w * t2[1] + u[1], v[2]! + w * t2[2] + u[2]];\n}\n/** ECI → body: R(q)ᵀ v. */\nexport const qRotateInv = (q: Quat, v: readonly number[]): V => qRotate(qConj(q), v);\n/** Kinematics: q̇ = ½ q ⊗ [ω, 0], with ω the body rate in the body frame (rad/s). */\nexport function qDot(q: Quat, w: readonly number[]): Quat {\n  const d = qMul(q, [w[0]!, w[1]!, w[2]!, 0]);\n  return [0.5 * d[0], 0.5 * d[1], 0.5 * d[2], 0.5 * d[3]];\n}"
+  }
+ },
+ "radiative-balance": {
+  "ts": {
+   "path": "packages/core/src/thermal-optics.ts",
+   "firstLine": 168,
+   "lastLine": 192,
+   "code": "/**\n * Radiative equilibrium of an isothermal body (or plate):\n *   α S A_sun + ε q_IR F A_rad + Q_int = ε σ A_rad T⁴\n * Earth's infrared is absorbed with ε (the same infrared band: Kirchhoff).\n */\nexport function balance(b: Balance): BalanceTerms {\n  const S = b.solarWm2 ?? TSI;\n  const solarW = b.alpha * S * b.sunAreaM2;\n  const earthIrW = b.epsilon * (b.earthIrWm2 ?? 0) * (b.earthViewFactor ?? 0) * b.radiatingAreaM2;\n  const internalW = b.internalW ?? 0;\n  const inW = solarW + earthIrW + internalW;\n  if (!(b.epsilon > 0) || !(b.radiatingAreaM2 > 0)) throw new Error(\"A radiating body needs ε > 0 and an area.\");\n  return { solarW, earthIrW, internalW, inW, tK: (inW / (b.epsilon * SIGMA * b.radiatingAreaM2)) ** 0.25 };\n}\n\n/**\n * The isotherm T in the α–ε plane: every finish on this line runs at T. From the balance,\n *   α = ε (σT⁴ − q_IR F) A_rad / (S A_sun) − Q_int / (S A_sun)\n * a straight line; with no Earth and no internal power, a ray from the origin (T depends on α/ε only).\n */\nexport function isothermAlpha(epsilon: number, tK: number, b: Omit<Balance, \"alpha\" | \"epsilon\">): number {\n  const S = b.solarWm2 ?? TSI;\n  const slope = ((SIGMA * tK ** 4 - (b.earthIrWm2 ?? 0) * (b.earthViewFactor ?? 0)) * b.radiatingAreaM2) / (S * b.sunAreaM2);\n  return epsilon * slope - (b.internalW ?? 0) / (S * b.sunAreaM2);\n}"
   }
  },
  "sensor": {
@@ -109,6 +589,14 @@
    "code": "def solar_array(faces, illumination, in_shadow, irradiance, cell_efficiency, conversion_efficiency):\n    if len(illumination) != len(faces):\n        raise ValueError(\"One illumination factor per face is required.\")\n    per_face = []\n    for f, c in zip(faces, illumination):\n        if c < 0 or c > 1 + 1e-12:\n            raise ValueError(\"Illumination factors must lie in [0, 1].\")\n        per_face.append(0.0 if in_shadow else irradiance * f[\"cell_area\"] * cell_efficiency * c)\n    raw = sum(per_face)\n    return {\"per_face_w\": per_face, \"raw_w\": raw, \"bus_w\": raw * conversion_efficiency}"
   }
  },
+ "steady-state": {
+  "ts": {
+   "path": "packages/core/src/thermal-network.ts",
+   "firstLine": 267,
+   "lastLine": 299,
+   "code": "/**\n * Steady state for constant heat q: solves Σ flows = q at every free node by Newton–Raphson with the\n * exact Jacobian (∂/∂T of G ΔT is G; of σR(T_a⁴ − T_b⁴) it is 4σR T³). Dense solve: networks are small.\n */\nexport function steadyState(net: ThermalNetwork, q: ArrayLike<number>, guessK: number | readonly number[] = 280, tolW = 1e-10): SteadyState {\n  const c = compile(net);\n  const T = Float64Array.from(net.nodes, (x, i) => x.fixedK ?? (typeof guessK === \"number\" ? guessK : guessK[i]!));\n  const free = [...Array(c.n).keys()].filter((i) => !c.fixed[i]);\n  const pos = new Map(free.map((i, j) => [i, j] as const));\n  const m = free.length;\n  const r = new Float64Array(c.n);\n  let it = 0, res = Infinity;\n  for (; it < 200; it++) {\n    netHeat(c, T, q, r);\n    res = Math.max(...free.map((i) => Math.abs(r[i]!)));\n    if (res < tolW) break;\n    const J = Array.from({ length: m }, () => new Float64Array(m + 1));\n    free.forEach((i, j) => { J[j]![m] = r[i]!; });\n    for (let k = 0; k < c.la.length; k++) {\n      const a = c.la[k]!, b = c.lb[k]!;\n      const ga = c.rad[k] ? 4 * c.lk[k]! * T[a]! ** 3 : c.lk[k]!, gb = c.rad[k] ? 4 * c.lk[k]! * T[b]! ** 3 : c.lk[k]!;\n      // r_a = q_a − f, r_b = q_b + f; we solve (−∂r/∂T) ΔT = r\n      const ja = pos.get(a), jb = pos.get(b);\n      if (ja !== undefined) { J[ja]![ja]! += ga; if (jb !== undefined) J[ja]![jb]! -= gb; }\n      if (jb !== undefined) { J[jb]![jb]! += gb; if (ja !== undefined) J[jb]![ja]! -= ga; }\n    }\n    const d = solveDense(J, m);\n    let lim = 1;\n    free.forEach((i, j) => { const nt = T[i]! + d[j]!; if (nt < 0.2 * T[i]!) lim = Math.min(lim, (0.8 * T[i]!) / Math.abs(d[j]!)); });\n    free.forEach((i, j) => { T[i] = T[i]! + lim * d[j]!; });\n  }\n  return { T, iterations: it, residualW: res, flows: linkFlows(c, T) };\n}"
+  }
+ },
  "sun": {
   "ts": {
    "path": "packages/core/src/sun.ts",
@@ -121,6 +609,14 @@
    "firstLine": 15,
    "lastLine": 24,
    "code": "def sun_position(jd: float):\n    D = jd - JD_J2000\n    g = (357.529 + 0.98560028 * D) * DEG\n    q = 280.459 + 0.98564736 * D\n    L_deg = q + 1.915 * math.sin(g) + 0.02 * math.sin(2 * g)\n    L = L_deg * DEG\n    R = 1.00014 - 0.01671 * math.cos(g) - 0.00014 * math.cos(2 * g)\n    e = (23.439 - 0.00000036 * D) * DEG\n    direction = (math.cos(L), math.cos(e) * math.sin(L), math.sin(e) * math.sin(L))\n    return {\"direction\": direction, \"distance_m\": R * AU, \"ecliptic_longitude_deg\": ((L_deg % 360) + 360) % 360}"
+  }
+ },
+ "survival-bound": {
+  "ts": {
+   "path": "packages/core/src/survival.ts",
+   "firstLine": 158,
+   "lastLine": 176,
+   "code": "/** Power drawn in safe mode: computer, EPS, receiver, safe attitude control, the beacon, and the heater if it is enabled. */\nexport function safeModeLoadW(p: MissionParameters): number {\n  const L = p.loads;\n  return L.obc + L.epsOverhead + L.radioReceive + L.adcsSafe + L.safeBeaconDuty * L.radioTransmit + (p.thermal.heaterEnabled ? p.thermal.heaterPower : 0);\n}\n\n/** Depth of discharge of one whole eclipse spent in safe mode (fraction of usable capacity). */\nexport function safeEclipseDod(p: MissionParameters, eclipseS: number): number {\n  return (safeModeLoadW(p) * eclipseS) / (p.battery.dischargeEfficiency * batteryCapacity(p).effectiveJ);\n}\n\n/**\n * The lowest SOC safe mode can protect: safe mode starts at the entry threshold, and at worst the\n * whole eclipse is still ahead, so the battery can fall one safe-mode eclipse further. It holds when\n * the safe-mode orbit is energy-positive; if it is not, no threshold helps (the battery runs down).\n */\nexport function survivalBound(p: MissionParameters, eclipseS: number): number {\n  return p.operations.safeEntrySoc - safeEclipseDod(p, eclipseS);\n}"
   }
  },
  "synthetic": {
@@ -143,6 +639,30 @@
    "firstLine": 6,
    "lastLine": 11,
    "code": "def thermal_rate(temp_k, q, p):\n    if not temp_k > 0:\n        raise ValueError(\"Temperature must be positive kelvin.\")\n    emitted = p[\"emissivity\"] * STEFAN_BOLTZMANN * p[\"total_area_m2\"] * temp_k ** 4\n    net = q[\"solar\"] + q[\"albedo\"] + q[\"infrared\"] - q[\"battery_stored\"] - q[\"rf\"] - emitted\n    return net / p[\"heat_capacity\"]"
+  }
+ },
+ "thermal-modes": {
+  "ts": {
+   "path": "packages/core/src/thermal-3u.ts",
+   "firstLine": 296,
+   "lastLine": 349,
+   "code": "/**\n * Natural modes of the network linearised about operating temperatures T (one per free node):\n * C dδT/dt = −L δT, with L the conductance matrix (radiation as 4σR T̄³, T̄ the mean of the two\n * ends; to space 4σR T³). Generalised symmetric eigenproblem L v = λ C v, solved as\n * C^−½ L C^−½ u = λ u by Jacobi rotations. Time constants τ = 1/λ, slowest first. The slowest mode\n * is the whole body warming and cooling together: the one-node model's own time constant.\n */\nexport function thermalModes(model: BodyModel, TK: Record<BodyNodeId, number> | number): { tauS: number[]; shapes: Record<BodyNodeId, number>[] } {\n  const n = BODY_NODES.length;\n  const idx = new Map(BODY_NODES.map((id, i) => [id, i] as const));\n  const Tof = (id: BodyNodeId) => (typeof TK === \"number\" ? TK : TK[id]);\n  const L = Array.from({ length: n }, () => new Float64Array(n));\n  for (const l of model.net.links) {\n    const a = idx.get(l.a as BodyNodeId), b = idx.get(l.b as BodyNodeId);\n    if (a === undefined && b === undefined) continue;\n    let g: number;\n    if (l.kind === \"conduction\") g = l.conductanceWPerK;\n    else {\n      const Ta = a !== undefined ? Tof(l.a as BodyNodeId) : 0, Tb = b !== undefined ? Tof(l.b as BodyNodeId) : 0;\n      const Tm = a !== undefined && b !== undefined ? (Ta + Tb) / 2 : (a !== undefined ? Ta : Tb);\n      g = 4 * SIGMA * l.exchangeM2 * Tm ** 3;\n    }\n    if (a !== undefined) L[a]![a]! += g;\n    if (b !== undefined) L[b]![b]! += g;\n    if (a !== undefined && b !== undefined) { L[a]![b]! -= g; L[b]![a]! -= g; }\n  }\n  const s = BODY_NODES.map((id) => 1 / Math.sqrt(model.capacity[id]));\n  const M = Array.from({ length: n }, (_, i) => Float64Array.from({ length: n }, (_, j) => s[i]! * L[i]![j]! * s[j]!));\n  const V = Array.from({ length: n }, (_, i) => Float64Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));\n  for (let sweep = 0; sweep < 100; sweep++) {\n    let off = 0;\n    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += M[p]![q]! ** 2;\n    if (off < 1e-30) break;\n    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {\n      const apq = M[p]![q]!;\n      if (Math.abs(apq) < 1e-300) continue;\n      const theta = (M[q]![q]! - M[p]![p]!) / (2 * apq);\n      const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));\n      const c = 1 / Math.sqrt(t * t + 1), sn = t * c;\n      for (let k = 0; k < n; k++) { const mkp = M[k]![p]!, mkq = M[k]![q]!; M[k]![p] = c * mkp - sn * mkq; M[k]![q] = sn * mkp + c * mkq; }\n      for (let k = 0; k < n; k++) { const mpk = M[p]![k]!, mqk = M[q]![k]!; M[p]![k] = c * mpk - sn * mqk; M[q]![k] = sn * mpk + c * mqk; }\n      for (let k = 0; k < n; k++) { const vkp = V[k]![p]!, vkq = V[k]![q]!; V[k]![p] = c * vkp - sn * vkq; V[k]![q] = sn * vkp + c * vkq; }\n    }\n  }\n  const order = [...Array(n).keys()].sort((i, j) => M[i]![i]! - M[j]![j]!);\n  return {\n    tauS: order.map((i) => 1 / M[i]![i]!),\n    shapes: order.map((i) => {\n      const v = BODY_NODES.map((_, k) => s[k]! * V[k]![i]!);\n      const big = v.reduce((m, x) => (Math.abs(x) > Math.abs(m) ? x : m), 0) || 1;\n      return Object.fromEntries(BODY_NODES.map((id, k) => [id, v[k]! / big])) as Record<BodyNodeId, number>;\n    }),\n  };\n}"
+  }
+ },
+ "triad": {
+  "ts": {
+   "path": "packages/core/src/attitude-dynamics.ts",
+   "firstLine": 217,
+   "lastLine": 225,
+   "code": "/** TRIAD: the attitude (body → ECI) from two directions known in both frames. The first is trusted\n *  fully; the second only fixes the rotation about it. */\nexport function triad(s1Body: readonly number[], s2Body: readonly number[], s1Eci: readonly number[], s2Eci: readonly number[]): Quat {\n  const frame = (a: readonly number[], b: readonly number[]) => { const t1 = unit3(a), t2 = unit3(cross3(a, b)), t3 = cross3(t1, t2); return [t1, t2, t3] as const; };\n  const B = frame(s1Body, s2Body), R = frame(s1Eci, s2Eci);\n  // R_body→ECI = Σ_k r_k b_kᵀ\n  const m = [0, 1, 2].map((i) => [0, 1, 2].map((j) => R[0][i]! * B[0][j]! + R[1][i]! * B[1][j]! + R[2][i]! * B[2][j]!)) as unknown as Mat3;\n  return quatFromMat(m);\n}"
+  }
+ },
+ "two-band": {
+  "ts": {
+   "path": "packages/core/src/thermal-optics.ts",
+   "firstLine": 121,
+   "lastLine": 141,
+   "code": "/** Solar absorptance of a two-band surface: its ε(λ) averaged over the Sun's (5772 K) spectrum. */\nexport function twoBandAlpha(b: TwoBand): number {\n  const f = blackbodyFraction(b.cutM, T_SUN);\n  return b.short * f + b.long * (1 - f);\n}\n\n/** Hemispherical emittance of a two-band surface at its own temperature T: ε(λ) averaged over its own Planck curve. */\nexport function twoBandEpsilon(b: TwoBand, tK: number): number {\n  const f = blackbodyFraction(b.cutM, tK);\n  return b.short * f + b.long * (1 - f);\n}\n\n/** The two-band ε(λ) that reproduces a finish's tabulated α (solar) and ε (at 300 K) exactly. */\nexport function twoBandOf(f: { alpha: number; epsilon: number }, cutM = BAND_CUT_M): TwoBand {\n  const a = blackbodyFraction(cutM, T_SUN), e = blackbodyFraction(cutM, EMITTANCE_REF_K);\n  // α = a·s + (1−a)·l ;  ε = e·s + (1−e)·l\n  const det = a * (1 - e) - e * (1 - a); // = a − e\n  const short = (f.alpha * (1 - e) - f.epsilon * (1 - a)) / det;\n  const long = (a * f.epsilon - e * f.alpha) / det;\n  return { short, long, cutM };\n}"
   }
  }
 }

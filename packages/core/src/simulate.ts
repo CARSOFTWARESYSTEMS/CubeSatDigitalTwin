@@ -208,7 +208,28 @@ function inPeriodicWindow(t: number, period: number, start: number, width: numbe
   return { inside: width > 0 && t >= ws - EPS_T && t < ws + width - EPS_T, windowStart: ws };
 }
 
-export function simulate(params: MissionParameters): SimulationResult {
+// #region excerpt:coupling
+/**
+ * Opt-in coupling to another model (lesson 24); without it simulate is unchanged. A co-model, such as a
+ * thermal network, receives every sub-step's sample through `advance` and steps itself to the
+ * sub-step's end; at the start of the next sub-step the engine reads the co-model's state back: the
+ * temperature its heater thermostat sees, a factor per face on the cells' output, and how far the
+ * battery's series resistance has moved from the reference (the extra ohmic loss is I²ΔR with
+ * I = P / the nominal voltage). Each is held for the sub-step (sampled, like the engine's thermostat).
+ */
+export interface Coupling {
+  /** Temperature the heater thermostat reads at the start of the sub-step at t, °C (default: the one node's). */
+  thermostatC?: (t: number) => number;
+  /** Factor per face (spacecraft face order) on the cells' output for the sub-step at t (default 1). */
+  pvFactor?: (t: number) => readonly number[];
+  /** Change of the pack's series resistance from the reference for the sub-step at t, Ω (default 0). */
+  batteryExtraOhm?: (t: number) => number;
+  /** Called with every sub-step's sample once the engine has computed it. */
+  advance?: (sample: Sample) => void;
+}
+// #endregion excerpt:coupling
+
+export function simulate(params: MissionParameters, coupling?: Coupling): SimulationResult {
   const ctx = geometryContext(params);
   const p = params;
   const T = ctx.periodS;
@@ -265,7 +286,7 @@ export function simulate(params: MissionParameters): SimulationResult {
 
     // 1. Discrete state at t0 -------------------------------------------------------
     // Heater thermostat: sampled.
-    const tempC = toCelsius(s.tempK);
+    const tempC = coupling?.thermostatC ? coupling.thermostatC(t0) : toCelsius(s.tempK);
     if (!p.thermal.heaterEnabled) {
       s.heaterOn = false;
     } else if (!s.heaterOn && tempC < p.thermal.heaterOnBelow) {
@@ -345,17 +366,18 @@ export function simulate(params: MissionParameters): SimulationResult {
     // Energy is never snapped to a threshold; it always follows E0 + dE/dt * h.
     const t1Max = t1;
     const shadowAtMax = shadowEvent;
+    const kPv = coupling?.pvFactor?.(t0), dR = coupling?.batteryExtraOhm?.(t0);
     let iterations = 0;
     for (;; iterations++) {
       const h = t1 - t0;
       g0 = geometryAt(ctx, t0, attitudeMode);
       gm = geometryAt(ctx, t0 + h / 2, attitudeMode);
       g1 = geometryAt(ctx, t1, attitudeMode);
-      p0 = powerAt(ctx, g0, s.shadow);
-      pm = powerAt(ctx, gm, s.shadow);
-      p1 = powerAt(ctx, g1, s.shadow);
+      p0 = powerAt(ctx, g0, s.shadow, kPv);
+      pm = powerAt(ctx, gm, s.shadow, kPv);
+      p1 = powerAt(ctx, g1, s.shadow, kPv);
       const busMean = (p0.busW + 4 * pm.busW + p1.busW) / 6;
-      rates = batteryRates(s.energyJ, loadW - busMean, eMin, eMax, p);
+      rates = batteryRates(s.energyJ, loadW - busMean, eMin, eMax, p, dR);
       if (iterations >= 60) { diagnostics.unconvergedEventSteps++; break; }
       const candidates: { kind: SocEventKind; energy: number }[] = [];
       if (rates.dEdtW > 0) {
@@ -422,6 +444,8 @@ export function simulate(params: MissionParameters): SimulationResult {
       chargeW: r.chargeW, dischargeW: r.dischargeW, batteryHeatW: r.lossW, storedW: r.dEdtW, rfW,
       heatGeneratedW: Hmean1, radiatedW: radiatedJ / h,
     });
+
+    coupling?.advance?.(samples[samples.length - 1]!);
 
     // 8. Ledger ------------------------------------------------------------------------------
     ledger.pvJ += pvMean * h;
@@ -490,7 +514,7 @@ export function simulate(params: MissionParameters): SimulationResult {
   // Final state sample (zero-length interval, instantaneous geometry).
   const attitudeEnd: AttitudeMode = s.safe ? p.operations.safeAttitude : p.operations.attitude;
   const gEnd = geometryAt(ctx, s.t, attitudeEnd);
-  const pEnd = powerAt(ctx, gEnd, s.shadow);
+  const pEnd = powerAt(ctx, gEnd, s.shadow, coupling?.pvFactor?.(s.t));
   const last = samples.at(-1);
   samples.push({
     ...(last as Sample),
@@ -558,16 +582,25 @@ export function simulate(params: MissionParameters): SimulationResult {
 
 /** Instantaneous battery flows for a constant bus request (window limits act only at the boundary; crossings are events). */
 // #region excerpt:battery
-export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters) {
+export function batteryRates(energyJ: number, requestW: number, eMin: number, eMax: number, p: MissionParameters, extraOhm?: number) {
   const b = p.battery;
   const tol = 1e-9 * Math.max(1, eMax);
   if (requestW < 0) {
     const surplus = -requestW;
     const accepted = energyJ >= eMax - tol ? 0 : Math.min(surplus, b.maxChargePower);
+    if (extraOhm !== undefined) {
+      // lesson 24: the ohmic part of the loss follows the pack's resistance; the loss never goes below zero
+      const base = (1 - b.chargeEfficiency) * accepted, lossW = Math.max(0, base + (accepted / b.nominalVoltage) ** 2 * extraOhm);
+      return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW, dEdtW: accepted - lossW };
+    }
     return { chargeW: accepted, dischargeW: 0, curtailedW: surplus - accepted, unmetW: 0, lossW: (1 - b.chargeEfficiency) * accepted, dEdtW: b.chargeEfficiency * accepted };
   }
   if (requestW > 0) {
     const delivered = energyJ <= eMin + tol ? 0 : Math.min(requestW, b.maxDischargePower);
+    if (extraOhm !== undefined) {
+      const base = delivered * (1 / b.dischargeEfficiency - 1), lossW = Math.max(0, base + (delivered / b.nominalVoltage) ** 2 * extraOhm);
+      return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW, dEdtW: -(delivered + lossW) };
+    }
     return { chargeW: 0, dischargeW: delivered, curtailedW: 0, unmetW: requestW - delivered, lossW: delivered * (1 / b.dischargeEfficiency - 1), dEdtW: -delivered / b.dischargeEfficiency };
   }
   return { chargeW: 0, dischargeW: 0, curtailedW: 0, unmetW: 0, lossW: 0, dEdtW: 0 };

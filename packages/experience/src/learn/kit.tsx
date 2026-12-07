@@ -2,13 +2,13 @@
 // Reusable lesson parts (the "mathematical explanation renderer", "code example viewer",
 // "experiment launcher" and value readouts of the learning engine). They hold no physics:
 // every number they show is passed in from the engine by the lesson.
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../design/icons";
 import { Code, Tex, type Source } from "../ui/primitives";
 
 /** A value with its unit and provenance; `m` exposes the unrounded value for browser tests. */
 export function Readout({ label, value, unit, d = 2, src = "ENGINE", tone, m, note }: {
-  label: ReactNode; value: number; unit?: string; d?: number; src?: Source; tone?: "solar" | "power" | "charge" | "discharge" | "data" | "eclipse" | "fault" | "nominal"; m?: string; note?: ReactNode;
+  label: ReactNode; value: number; unit?: string; d?: number; src?: Source; tone?: "solar" | "power" | "charge" | "discharge" | "data" | "eclipse" | "fault" | "warning" | "nominal"; m?: string; note?: ReactNode;
 }) {
   return (
     <div className="ct-stat ct-readout" data-tone={tone}>
@@ -21,6 +21,38 @@ export function Readout({ label, value, unit, d = 2, src = "ENGINE", tone, m, no
 
 export interface DerivationStep { tex: string; say: ReactNode }
 
+/** A display equation that fits its column. Too wide, it is set smaller (never below `min` (72 %) of its
+ *  size, so it stays legible); still too wide, it scrolls, and a fading right edge says there is more
+ *  until the reader reaches the end. The scroller is focusable only while it actually scrolls. */
+export function FitEq({ tex, min = 0.72 }: { tex: string; min?: number }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const o = outer.current, i = inner.current;
+    if (!o || !i) return;
+    let s = 1;
+    const edge = () => {
+      const scrolls = o.scrollWidth > o.clientWidth + 2;
+      o.toggleAttribute("data-more", scrolls && o.scrollLeft + o.clientWidth < o.scrollWidth - 2);
+      if (scrolls) { o.tabIndex = 0; o.setAttribute("aria-label", "Equation, scrolls sideways"); } else { o.removeAttribute("tabindex"); o.removeAttribute("aria-label"); }
+    };
+    const fit = () => {
+      const natural = i.offsetWidth / s, cw = o.clientWidth;
+      if (natural > 0 && cw > 0) {
+        const next = Math.max(min, Math.min(1, Math.floor((cw / natural) * 1000) / 1000));
+        if (Math.abs(next - s) > 0.002) { s = next; i.style.fontSize = s < 1 ? `${s}em` : ""; }
+      }
+      edge();
+    };
+    fit();
+    o.addEventListener("scroll", edge, { passive: true });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
+    ro?.observe(o); ro?.observe(i);
+    return () => { ro?.disconnect(); o.removeEventListener("scroll", edge); };
+  }, [tex, min]);
+  return <div ref={outer} className="ct-deriv-eq"><div ref={inner} className="ct-eq-fit"><Tex block>{tex}</Tex></div></div>;
+}
+
 /** Equations introduced one step at a time; every step says what it means. */
 export function Derivation({ steps, label = "Derivation" }: { steps: DerivationStep[]; label?: string }) {
   const [shown, setShown] = useState(1);
@@ -30,7 +62,7 @@ export function Derivation({ steps, label = "Derivation" }: { steps: DerivationS
         {steps.slice(0, shown).map((s, i) => (
           <li key={i} className="ct-fade-in">
             <span className="ct-deriv-n">{i + 1}</span>
-            <div className="ct-deriv-eq"><Tex block>{s.tex}</Tex></div>
+            <FitEq tex={s.tex} />
             <p>{s.say}</p>
           </li>
         ))}

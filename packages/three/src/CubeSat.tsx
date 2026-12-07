@@ -52,6 +52,14 @@ export interface CubeSatProps {
    * temperature on the thermal scale) or a plain "digital model" render. null shows the normal materials.
    */
   uniformColor?: string | null;
+  /**
+   * Multi-node thermal view (lesson 23): one colour per node of the body's thermal network: the four
+   * long-face panels (+X −X +Y −Y), the end plates (+Z −Z), the frame (rails, side frames, ribs) and
+   * everything inside. Takes precedence over uniformColor. null shows the normal materials.
+   */
+  nodeColors?: Readonly<Record<ThermalNodeKey, string> & { battery?: string }> | null;
+  /** With nodeColors and a battery colour (lesson 24): everything but the battery pack translucent, so the pack shows inside. */
+  nodeXray?: boolean;
   /** Selected part: any hardware registry ID (L2–L4); drawn with its own border. */
   selectedPart?: string | null;
   hoveredPart?: string | null;
@@ -172,6 +180,21 @@ const FLOW_KIND: Record<string, "array" | "charge" | "load" | "rf"> = {
   "array-px": "array", "array-mx": "array", "array-py": "array", "array-my": "array", "battery-link": "charge", "load-bus": "load", coax: "rf",
 };
 
+/** Nodes of the lesson-23 body network, and the node a registry ID belongs to. */
+export type ThermalNodeKey = "+X" | "-X" | "+Y" | "-Y" | "+Z" | "-Z" | "frame" | "inside";
+export const THERMAL_NODE_KEYS: readonly ThermalNodeKey[] = ["+X", "-X", "+Y", "-Y", "+Z", "-Z", "frame", "inside"];
+const PANEL_NODE: Record<string, ThermalNodeKey> = { "solar-px": "+X", "solar-mx": "-X", "solar-py": "+Y", "solar-my": "-Y" };
+export function thermalNodeOf(id: string): ThermalNodeKey {
+  const face = PANEL_NODE[id.split(/[/:#]/)[0]!];
+  if (face) return face;
+  if (id.startsWith("structure/end-plate-pz")) return "+Z";
+  if (id.startsWith("structure/end-plate-mz")) return "-Z";
+  if (/^structure\/(rail|side-frame|rib)-/.test(id)) return "frame";
+  return "inside";
+}
+/** The battery pack's own parts (lesson 24's battery node): the cells, their cradles and strips, the heater film and the thermistors. */
+export const isBatteryPackPart = (id: string) => /^battery:(B\d|HTR|RT)/.test(id) || id.startsWith("battery/");
+
 /** IDs carried by a mesh: one per instance, or the nearest hwId up the tree. */
 function meshIds(m: Object3D): string[] {
   const inst = m.userData.instanceIds as string[] | undefined;
@@ -195,7 +218,7 @@ export default function CubeSat({
   dimensions, explode = 0, xray = false, selected = null, hovered = null, onSelect, onHover,
   assemblyStep = null, showHarness = true, flows = null, reducedMotion = false, onAnchors, uniformColor = null,
   selectedPart = null, hoveredPart = null, onSelectPart, onHoverPart, localExplode = 0, cutaway = false, revealInternals = false,
-  isolate = null, groundConfig = false, quality = "high", shading = "full", explodeLayout,
+  isolate = null, groundConfig = false, quality = "high", shading = "full", explodeLayout, nodeColors = null, nodeXray = false,
 }: CubeSatProps) {
   void dimensions;
   const mats = useMemo(() => createHardwareMaterials(), []);
@@ -239,15 +262,29 @@ export default function CubeSat({
 
   const uniformMat = useMemo(() => new MeshStandardMaterial({ color: "#888888", roughness: 0.7, metalness: 0, emissiveIntensity: 0.18 }), []);
   useEffect(() => () => uniformMat.dispose(), [uniformMat]);
+  const nodeMats = useMemo(() => Object.fromEntries(THERMAL_NODE_KEYS.map((k) => [k, new MeshStandardMaterial({ color: "#888888", roughness: 0.7, metalness: 0, emissiveIntensity: 0.18 })])) as Record<ThermalNodeKey, MeshStandardMaterial>, []);
+  useEffect(() => () => Object.values(nodeMats).forEach((m) => m.dispose()), [nodeMats]);
+  const batteryMat = useMemo(() => new MeshStandardMaterial({ color: "#888888", roughness: 0.55, metalness: 0, emissiveIntensity: 0.32 }), []);
+  useEffect(() => () => batteryMat.dispose(), [batteryMat]);
+  const xrayMats = useMemo(() => Object.fromEntries(THERMAL_NODE_KEYS.map((k) => [k, new MeshStandardMaterial({ color: "#888888", roughness: 0.7, metalness: 0, emissiveIntensity: 0.18, transparent: true, opacity: 0.13, depthWrite: false })])) as Record<ThermalNodeKey, MeshStandardMaterial>, []);
+  useEffect(() => () => Object.values(xrayMats).forEach((m) => m.dispose()), [xrayMats]);
 
   // Material overrides and per-part assembly visibility after every render (parts can mount later).
   useEffect(() => {
     const r = root.current;
     if (!r) return;
     if (uniformColor) { uniformMat.color.set(uniformColor); uniformMat.emissive.set(uniformColor); }
+    if (nodeColors) for (const k of THERMAL_NODE_KEYS) { nodeMats[k].color.set(nodeColors[k]); nodeMats[k].emissive.set(nodeColors[k]); }
+    if (nodeColors?.battery) { batteryMat.color.set(nodeColors.battery); batteryMat.emissive.set(nodeColors.battery); }
+    if (nodeColors && nodeXray) for (const k of THERMAL_NODE_KEYS) { xrayMats[k].color.set(nodeColors[k]); xrayMats[k].emissive.set(nodeColors[k]); }
     applyMaterialOverrides(
       r,
       (m, own) => {
+        if (nodeColors) {
+          const id = meshIds(m)[0] ?? "";
+          if (nodeColors.battery && isBatteryPackPart(id)) return batteryMat;
+          return (nodeXray && nodeColors.battery ? xrayMats : nodeMats)[thermalNodeOf(id)];
+        }
         if (uniformColor) return uniformMat;
         if (!isolate) return null;
         if (meshIds(m).some((id) => matchesTarget(id, isolate))) return null;

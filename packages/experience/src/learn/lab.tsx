@@ -55,9 +55,13 @@ export function eclipseBands(r: SimulationResult | null): { from: number; to: nu
 }
 
 /** The common timeline dock: play/pause, step, reset, scrubber with eclipse bands, speed. */
-export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, bands, step = 60, label = "Simulation time", reducedMotion }: {
+export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, bands, step = 60, label = "Simulation time", reducedMotion, speeds = SPEEDS, format }: {
   t: number; end: number; setT: (t: number) => void; playing: boolean; setPlaying: (p: boolean) => void; speed: number; setSpeed: (s: number) => void;
   bands?: { from: number; to: number }[]; step?: number; label?: string; reducedMotion?: boolean;
+  /** Playback speeds offered (simulated seconds per second); long runs pass faster ones. */
+  speeds?: readonly number[];
+  /** Time label (default T+ minutes). */
+  format?: (t: number) => string;
 }) {
   const fill = `${(t / (end || 1)) * 100}%`;
   return (
@@ -74,11 +78,11 @@ export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, b
         <input className="ct-range" type="range" min={0} max={end} step={1} value={t} aria-label={label} aria-valuetext={`T plus ${(t / 60).toFixed(1)} minutes`}
           onChange={(e) => { setPlaying(false); setT(+e.target.value); }} style={{ ["--ct-fill" as string]: fill }} />
       </div>
-      <span className="ct-time" aria-live="off">T+{(t / 60).toFixed(1)} min</span>
+      <span className="ct-time" aria-live="off">{format ? format(t) : `T+${(t / 60).toFixed(1)} min`}</span>
       <label className="ct-speed">
         <span className="ct-sr">Playback speed (simulated seconds per second)</span>
         <select className="ct-select" value={speed} onChange={(e) => setSpeed(+e.target.value)}>
-          {SPEEDS.map((s) => <option key={s} value={s}>{s}×</option>)}
+          {speeds.map((s) => <option key={s} value={s}>{s}×</option>)}
         </select>
       </label>
     </div>
@@ -96,6 +100,31 @@ export function useInView<T extends Element>(ref: RefObject<T | null>, margin = 
     return () => io.disconnect();
   }, [ref, margin]);
   return inView;
+}
+
+/** The content size of an element. Lesson diagrams choose a drawing from it (phone, wide band, tall
+ *  column) instead of scaling one drawing until its text is unreadable. */
+export function useBoxSize<T extends Element>(initial = { w: 720, h: 560 }) {
+  const ref = useRef<T | null>(null);
+  const [box, setBox] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => { if (e && e.contentRect.width > 0) setBox({ w: e.contentRect.width, h: e.contentRect.height }); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, box] as const;
+}
+
+/** The diagram layout for a box: phone (narrow), wide (a short band, e.g. tablets) or tall. */
+export type DiagramLayout = "phone" | "wide" | "tall";
+export function diagramLayout(w: number, h: number): DiagramLayout {
+  return w < 520 ? "phone" : w / Math.max(1, h) > 1.7 ? "wide" : "tall";
+}
+/** " zoom" when a drawing of W × H is shown below 0.9× in this box: its type is then set 15 % larger. */
+export function diagramZoom(box: { w: number; h: number }, W: number, H: number): string {
+  return Math.min(box.w / W, box.h / H) < 0.9 ? " zoom" : "";
 }
 
 /* ------------------------------------------------------------------ clock store (per-frame time without re-rendering the page)
@@ -142,9 +171,9 @@ export function usePlaybackClock(end: number, opts: { initial?: number; speed?: 
 }
 
 /** The timeline dock bound to a clock. */
-export function ClockTimeline({ pb, bands, step, label, reducedMotion }: {
-  pb: ReturnType<typeof usePlaybackClock>; bands?: { from: number; to: number }[]; step?: number; label?: string; reducedMotion?: boolean;
+export function ClockTimeline({ pb, bands, step, label, reducedMotion, speeds, format }: {
+  pb: ReturnType<typeof usePlaybackClock>; bands?: { from: number; to: number }[]; step?: number; label?: string; reducedMotion?: boolean; speeds?: readonly number[]; format?: (t: number) => string;
 }) {
   const t = useClockTime(pb.clock);
-  return <Timeline t={Math.min(t, pb.end)} end={pb.end} setT={pb.clock.set} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={bands} step={step} label={label} reducedMotion={reducedMotion} />;
+  return <Timeline t={Math.min(t, pb.end)} end={pb.end} setT={pb.clock.set} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={bands} step={step} label={label} reducedMotion={reducedMotion} speeds={speeds} format={format} />;
 }

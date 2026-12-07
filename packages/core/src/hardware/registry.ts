@@ -602,5 +602,12 @@ export function massProperties() {
     const box = [w * (d[1]! ** 2 + d[2]! ** 2) / 12, w * (d[0]! ** 2 + d[2]! ** 2) / 12, w * (d[0]! ** 2 + d[1]! ** 2) / 12];
     for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) I[i]![j]! += (i === j ? box[i]! + w * (p[0]! ** 2 + p[1]! ** 2 + p[2]! ** 2) : 0) - w * p[i]! * p[j]!;
   }
+  // The board laminates too (counted in the mass and centre of mass above): thin plates at their own height.
+  for (const b of BOARDS) {
+    const w = boardLaminateG(b) / 1000, p = [-com[0]! / 1000, -com[1]! / 1000, (b.z - PC104.thicknessMm / 2 - com[2]!) / 1000];
+    const d = (b.outline === "pc104" ? [PC104.lengthMm, PC104.widthMm, PC104.thicknessMm] : [83, 83, PC104.thicknessMm]).map((v) => v / 1000);
+    const box = [w * (d[1]! ** 2 + d[2]! ** 2) / 12, w * (d[0]! ** 2 + d[2]! ** 2) / 12, w * (d[0]! ** 2 + d[1]! ** 2) / 12];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) I[i]![j]! += (i === j ? box[i]! + w * (p[0]! ** 2 + p[1]! ** 2 + p[2]! ** 2) : 0) - w * p[i]! * p[j]!;
+  }
   return { massKg: m / 1000, comMm: com.map(r2) as [number, number, number], inertiaKgM2: I.map((row) => row.map((v) => Number(v.toExponential(4)))), parts: parts.length, cds: CDS };
 }

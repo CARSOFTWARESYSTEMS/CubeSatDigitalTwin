@@ -26,5 +26,22 @@ export function temperatureColor(tempC: number): string {
   return `#${ch(0)}${ch(1)}${ch(2)}`;
 }
 
+/**
+ * The same scale as ink for text and thin lines on the dark theme: the colour is mixed with white
+ * until its relative luminance reaches `minLuminance` (0.2 ≈ 4.6:1 against the #08090b surface),
+ * so the hue still says "cold" or "hot" but the coldest blues and the darkest red stay readable.
+ */
+export function temperatureInk(tempC: number, minLuminance = 0.2): string {
+  const hex = temperatureColor(tempC);
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const lin = (v: number) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  const lum = (c: number[]) => 0.2126 * lin(c[0]!) + 0.7152 * lin(c[1]!) + 0.0722 * lin(c[2]!);
+  for (let f = 0; f <= 1.0001; f += 0.02) {
+    const c = rgb.map((v) => Math.round(v + (255 - v) * f));
+    if (lum(c) >= minLuminance) return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  }
+  return "#ffffff";
+}
+
 /** CSS gradient matching the colour scale, for legends. */
 export const THERMAL_GRADIENT_CSS = `linear-gradient(90deg, ${STOPS.map(([x, c]) => `rgb(${c.join(",")}) ${x * 100}%`).join(", ")})`;

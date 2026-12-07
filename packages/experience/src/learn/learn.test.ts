@@ -339,3 +339,346 @@ describe("L09 flight and ground software — command path and twin check", () =>
     expect(mod.default).toBeTypeOf("function");
   });
 });
+
+describe("L10 gravity and Kepler — the lesson's claims", () => {
+  test("500 km → ≈ 95 min; GEO → one sidereal day; RK4 shows fourth-order convergence on the default orbit", async () => {
+    const { keplerPeriod, elementsToState, advance, apoapsisAfterBurn, apsides } = await import("../../../core/src/kepler");
+    const { R_EARTH, propagateTwoBody } = await import("@cubetwin/core");
+    const { SIDEREAL_DAY_S } = await import("../../../core/src/coverage");
+    expect(keplerPeriod(R_EARTH + 500e3) / 60).toBeGreaterThan(94); expect(keplerPeriod(R_EARTH + 500e3) / 60).toBeLessThan(96);
+    expect(Math.abs(keplerPeriod(R_EARTH + 35786e3) - SIDEREAL_DAY_S)).toBeLessThan(60);
+    // default journey orbit: perigee 500 km, apogee 2500 km
+    const rp = R_EARTH + 500e3, ra = R_EARTH + 2500e3;
+    const el = { a: (rp + ra) / 2, e: (ra - rp) / (ra + rp), i: 0.9, raan: 0.2, argp: 0.7, nu: 0 };
+    const T = keplerPeriod(el.a), s0 = elementsToState(el), truth = elementsToState(advance(el, T)).r;
+    const err = (h: number) => { const r = propagateTwoBody(s0, T, h).r; return Math.hypot(r[0] - truth[0], r[1] - truth[1], r[2] - truth[2]); };
+    const order = (Math.log10(err(160)) - Math.log10(err(20))) / (Math.log10(160) - Math.log10(20));
+    expect(order).toBeGreaterThan(3.5); expect(order).toBeLessThan(4.5);
+    expect(err(10)).toBeLessThan(1);
+    const b = apoapsisAfterBurn(el, 150);
+    expect(b.raM - apsides(el).raM).toBeGreaterThan(400e3);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["gravity-kepler-orbital-elements"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L11 frames and propagation — the lesson's claims", () => {
+  test("ground track steps west by ω⊕T per orbit; the engine's ECI positions are its circular orbit", async () => {
+    const { simulate, scenarioParameters, julianDate, circularOrbit } = await import("@cubetwin/core");
+    const { groundTrack, OMEGA_EARTH } = await import("../../../core/src/frames");
+    const p = scenarioParameters("nominal");
+    const run = simulate(p);
+    const el = { altitudeM: p.orbit.altitude, inclinationDeg: p.orbit.inclination, raanDeg: p.orbit.raan, argumentOfLatitudeDeg: p.orbit.argumentOfLatitudeAtEpoch };
+    for (const s of run.samples.filter((_, i) => i % 500 === 0)) { const r = circularOrbit(el, s.t).r; expect(Math.hypot(r[0] - s.r[0], r[1] - s.r[1], r[2] - s.r[2])).toBeLessThan(1e-3); }
+    const g = groundTrack(julianDate(p.epochUtc), run.samples.map((s) => ({ t: s.t, r: s.r })));
+    const asc = g.map((x, i) => ({ ...x, t: run.samples[i]!.t })).filter((x, i) => i > 0 && g[i - 1]!.latDeg < 0 && x.latDeg >= 0);
+    expect(asc.length).toBeGreaterThan(10);
+    const step = ((asc[1]!.lonDeg - asc[0]!.lonDeg + 540) % 360) - 180;
+    expect(Math.abs(step + (OMEGA_EARTH * run.metrics.periodS * 180) / Math.PI)).toBeLessThan(0.3); // westward by ω⊕T (sampling: 10 s ≈ 0.6° of track)
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["frames-and-propagation"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L12 sunlight, eclipse and perturbations — the lesson's claims", () => {
+  test("CT-REF-3U's β sweeps a cycle of weeks with J2 and stays nearly fixed without it over a month; SSO keeps β within a narrow band", async () => {
+    const { scenarioParameters, julianDate, sunPosition, betaAngleDeg, R_EARTH } = await import("@cubetwin/core");
+    const { j2SecularRates, sunSynchronousInclination } = await import("../../../core/src/perturbations");
+    const p = scenarioParameters("nominal"), jd0 = julianDate(p.epochUtc), a = R_EARTH + p.orbit.altitude, D = Math.PI / 180;
+    const beta = (iDeg: number, day: number, j2: boolean) => {
+      const i = iDeg * D, raan = p.orbit.raan * D + (j2 ? j2SecularRates(a, 0, i).raanDot * day * 86400 : 0);
+      return betaAngleDeg([Math.sin(raan) * Math.sin(i), -Math.cos(raan) * Math.sin(i), Math.cos(i)], sunPosition(jd0 + day).direction);
+    };
+    const rangeOf = (f: (d: number) => number, days: number) => { const v = Array.from({ length: days + 1 }, (_, d) => f(d)); return Math.max(...v) - Math.min(...v); };
+    expect(rangeOf((d) => beta(p.orbit.inclination, d, true), 60)).toBeGreaterThan(60); // a full swing within two months
+    expect(rangeOf((d) => beta(p.orbit.inclination, d, false), 30)).toBeLessThan(25); // only the Sun moves
+    const iSso = sunSynchronousInclination(a) / D;
+    expect(rangeOf((d) => beta(iSso, d, true), 365)).toBeLessThan(rangeOf((d) => beta(p.orbit.inclination, d, true), 365) / 2);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["sunlight-eclipse-perturbations"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L13 solar radiation and PV — the lesson's claims", () => {
+  test("hotter cells lose power; Isc ∝ G, Voc only logarithmic; L1's constant 28 % is close to the L2 cell at its rating", async () => {
+    const { referenceCell, cellAt, cellMpp, cellCurrent, cellVoltage, EPS_L2_PARAMETERS, scenarioParameters } = await import("@cubetwin/core");
+    const cell = referenceCell();
+    const p = (t: number, g = 1361) => cellMpp(cellAt(cell, g, t)).pW;
+    expect(p(80)).toBeLessThan(p(28) * 0.95);
+    const isc = (g: number) => cellCurrent(cellAt(cell, g, 28), 0), voc = (g: number) => cellVoltage(cellAt(cell, g, 28), 0);
+    expect(isc(680.5) / isc(1361)).toBeCloseTo(0.5, 2);
+    expect(voc(1361) - voc(680.5)).toBeGreaterThan(0.05); expect(voc(1361) - voc(680.5)).toBeLessThan(0.3);
+    const s = scenarioParameters("nominal");
+    const l1 = 1361 * s.solar.cellAreaPerLongFace * s.solar.cellEfficiency, l2 = p(28) * EPS_L2_PARAMETERS.string.cellsInSeries.value;
+    expect(Math.abs(l1 - l2) / l2).toBeLessThan(0.08);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["solar-radiation-photovoltaics"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L15 MPPT and arrays — the lesson's claims", () => {
+  test("direct connection wastes about half; MPPT through the converter recovers most; shading creates a second peak", async () => {
+    const { referenceCell, pvString, stringMaxima, stringCurrent, averagedAtInputVoltage, REFERENCE_BUCK, batteryLoad } = await import("@cubetwin/core");
+    const cell = referenceCell();
+    const u = pvString(cell, Array.from({ length: 6 }, () => ({ gWm2: 1361, tC: 28 })));
+    const m = stringMaxima(u)[0]!;
+    const direct = 7.4 * stringCurrent(u, 7.4), out = averagedAtInputVoltage(REFERENCE_BUCK, stringCurrent(u, m.vV), m.vV, batteryLoad(7.4)).pOutW;
+    expect(direct / m.pW).toBeLessThan(0.6);
+    expect(out / m.pW).toBeGreaterThan(0.9);
+    expect(out).toBeGreaterThan(1.5 * direct);
+    expect(stringMaxima(pvString(cell, [1, 1, 1, 1, 0.5, 0.5].map((x) => ({ gWm2: 1361 * x, tC: 28 })))).length).toBe(2);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["mppt-solar-array-modelling"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L16 battery capacity, energy and SOC — the lesson's claims", () => {
+  test("“20 Wh, 80 %” leaves 13.3 Wh usable in the engine's bookkeeping; 80 % charge holds < 80 % energy", async () => {
+    const { scenarioParameters, REFERENCE_CELL_ECM } = await import("@cubetwin/core");
+    const { energyFraction } = await import("../../../core/src/battery-lab");
+    const b = scenarioParameters("nominal").battery;
+    expect((0.8 - b.socMin) * b.nominalEnergy * b.dischargeEfficiency).toBeCloseTo(13.3, 6);
+    expect(energyFraction(REFERENCE_CELL_ECM, 0.8)).toBeLessThan(0.8);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["battery-capacity-energy-soc"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L17 equivalent circuit and estimation — the lesson's claims", () => {
+  test("the radio's transmit step from the engine's loads gives a ≈ 20 mV instant drop on one cell", async () => {
+    const { scenarioParameters, EPS_L2_PARAMETERS, REFERENCE_CELL_ECM } = await import("@cubetwin/core");
+    const L = scenarioParameters("nominal").loads, packV = EPS_L2_PARAMETERS.pack.cellsInSeries.value * EPS_L2_PARAMETERS.batteryCell.nominalVoltage.value;
+    const dI = (L.radioTransmit - L.radioReceive) / packV;
+    expect(dI * REFERENCE_CELL_ECM.r0Ohm * 1000).toBeGreaterThan(15); expect(dI * REFERENCE_CELL_ECM.r0Ohm * 1000).toBeLessThan(30);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["equivalent-circuit-state-estimation"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L18 temperature, ageing and uncertainty — the lesson's claims", () => {
+  test("CT-REF-3U's engine day gives sub-one daily full cycles; ageing leaves SOH below 1 but above 0.6 after 5 years at 20 °C", async () => {
+    const { simulate, scenarioParameters } = await import("@cubetwin/core");
+    const { sohAfter } = await import("../../../core/src/battery-ageing");
+    const p = scenarioParameters("nominal"), r = simulate(p);
+    let dis = 0, soc = 0, w = 0;
+    for (const s of r.samples) { dis += s.dischargeW * s.dt; soc += s.soc * s.dt; w += s.dt; }
+    const efc = dis / 3600 / p.battery.nominalEnergy;
+    expect(efc).toBeGreaterThan(0.05); expect(efc).toBeLessThan(2);
+    const soh = sohAfter(5 * 365, { tC: 20, meanSoc: soc / w, efcPerDay: efc }).soh;
+    expect(soh).toBeLessThan(1); expect(soh).toBeGreaterThan(0.6);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["battery-temperature-ageing-uncertainty"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L19 power chain — the lesson's claims", () => {
+  test("a fifth or less of the sunlight on the cells is served to the loads; distribution adds a few percent", async () => {
+    const { simulate, scenarioParameters } = await import("@cubetwin/core");
+    const { distribution, loadBreakdown } = await import("../../../core/src/power-chain");
+    const p = scenarioParameters("nominal"), r = simulate(p);
+    const sun = r.ledger.pvJ / p.solar.cellEfficiency;
+    expect(r.ledger.servedJ / sun).toBeLessThan(0.3);
+    let loss = 0; for (const s of r.samples) loss += distribution(loadBreakdown(p, s), 7.4).lossW * s.dt;
+    expect(loss / r.ledger.servedJ).toBeGreaterThan(0.01); expect(loss / r.ledger.servedJ).toBeLessThan(0.2);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["power-generation-to-distribution"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L20 modes and budgets — the lesson's claims", () => {
+  test("more payload never raises the day's minimum SOC; a heavy nadir plan enters safe mode and exits only above recovery", async () => {
+    const { simulate, scenarioParameters, applyOverrides } = await import("@cubetwin/core");
+    const base = scenarioParameters("nominal");
+    const run = (duty: number, att: string) => simulate(applyOverrides(base, { operations: { payloadDuty: duty, attitude: att } }));
+    expect(run(0.6, "sun-face").metrics.minSoc).toBeLessThanOrEqual(run(0.2, "sun-face").metrics.minSoc + 1e-12);
+    const heavy = run(0.8, "nadir");
+    expect(heavy.metrics.safeEntries).toBeGreaterThan(0);
+    for (let i = 1; i < heavy.samples.length; i++) if (heavy.samples[i - 1]!.mode === "safe" && heavy.samples[i]!.mode !== "safe") expect(heavy.samples[i]!.soc).toBeGreaterThanOrEqual(base.operations.recoverySoc - 1e-9);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["loads-modes-electrical-budgets"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L21 eclipse survival — the lesson's claims", () => {
+  test("numbers in the text: a 95 min orbit with a 36 min eclipse, 50 orbits ≈ 79 h, the quiz's 6.3 % eclipse", async () => {
+    const { simulate, scenarioParameters } = await import("@cubetwin/core");
+    const { periodOf, survival, survivalParameters } = await import("../../../core/src/survival");
+    const base = scenarioParameters("nominal");
+    const T = periodOf(base);
+    expect(Math.round(T / 60)).toBe(95);
+    expect((50 * T) / 3600).toBeCloseTo(79, 0);
+    const s = survival(simulate(survivalParameters(base, "reference", "none")));
+    expect(Math.round(s.meanEclipseS / 60)).toBe(36);
+    expect((2 * 0.6) / 0.95 / 20).toBeCloseTo(0.063, 3);
+  }, 60_000);
+  test("the default view (nadir science, no fault) goes through safe mode and recovers; half capacity doubles every eclipse's depth", async () => {
+    const { simulate, scenarioParameters } = await import("@cubetwin/core");
+    const { survival, survivalParameters } = await import("../../../core/src/survival");
+    const base = scenarioParameters("nominal");
+    expect(survival(simulate(survivalParameters(base, "nadir-science", "none"))).verdict).toBe("safe-recovers");
+    const full = survival(simulate(survivalParameters(base, "reference", "none")));
+    const half = survival(simulate(survivalParameters(base, "reference", "battery-capacity")));
+    const a = full.eclipses.filter((e) => e.complete && !e.safe), b = half.eclipses.filter((e) => e.complete && !e.safe);
+    // same loads, same eclipse: equal energy, twice the share of a half-size battery
+    let compared = 0;
+    for (let i = 0; i < Math.min(a.length, b.length); i++) if (Math.abs(a[i]!.servedWh - b[i]!.servedWh) < 1e-9) { expect(b[i]!.dod / a[i]!.dod).toBeCloseTo(2, 9); compared++; }
+    expect(compared).toBeGreaterThan(40);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["eclipse-survival-load-scheduling"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L22 radiation and optical properties — the lesson's claims", () => {
+  test("numbers in the text: the 3U body with one long face to the Sun (cells ≈ 0 °C, white −93 °C, OSR −127 °C, gold 184 °C, the extremes)", async () => {
+    const { scenarioParameters } = await import("@cubetwin/core");
+    const { FINISHES, balance, bodyAreas, finishById } = await import("../../../core/src/thermal-optics");
+    const base = scenarioParameters("nominal");
+    const dims = base.structure.dimensions as unknown as [number, number, number];
+    const ar = bodyAreas(dims, "long-face");
+    const t = (id: string) => { const f = finishById(id); return balance({ alpha: f.alpha, epsilon: f.epsilon, sunAreaM2: ar.sunAreaM2, radiatingAreaM2: ar.totalAreaM2, solarWm2: base.environment.solarIrradiance }).tK - 273.15; };
+    expect(Math.abs(t("solar-cell"))).toBeLessThan(0.5); // shown as "0 °C"
+    expect(Math.round(t("white-paint"))).toBe(-93);
+    expect(Math.round(t("osr"))).toBe(-127);
+    expect(Math.round(t("gold"))).toBe(184);
+    const all = FINISHES.map((f) => t(f.id));
+    expect(Math.min(...all)).toBe(t("osr"));
+    expect(Math.max(...all)).toBe(t("gold"));
+    // the cells' α and ε are the engine's own
+    expect(finishById("solar-cell").alpha).toBe(base.thermal.absorptivity);
+    expect(finishById("solar-cell").epsilon).toBe(base.thermal.emissivity);
+  });
+  test("the ideas and the quiz: 2^∓¼ (16 % and 19 %), 300 K → 252 K, 99.0 % of sunlight and 0.21 % of 300 K emission below 4 µm, the insulated white plate near −10 °C", async () => {
+    const { blackbodyFraction, BAND_CUT_M } = await import("../../../core/src/thermal-optics");
+    const { T_SUN } = await import("../../../core/src/solar-spectrum");
+    expect(Math.round((1 - 2 ** -0.25) * 100)).toBe(16);
+    expect(Math.round((2 ** 0.25 - 1) * 100)).toBe(19);
+    expect(Math.round(300 * 2 ** -0.25)).toBe(252);
+    expect((blackbodyFraction(BAND_CUT_M, T_SUN) * 100).toFixed(1)).toBe("99.0");
+    expect((blackbodyFraction(BAND_CUT_M, 300) * 100).toFixed(2)).toBe("0.21");
+    const plate = (0.18 * 1361 / (0.9 * 5.670374419e-8)) ** 0.25 - 273.15;
+    expect(plate).toBeGreaterThan(-15);
+    expect(plate).toBeLessThan(-5);
+  });
+  test("the default panel (1.6 mm aluminium, cells / white paint): G ≈ 1044 W/K, both faces ≈ 60 °C, conduction thousands of times the radiative conductance; FR-4 conducts hundreds of times worse", async () => {
+    const { finishById } = await import("../../../core/src/thermal-optics");
+    const { materialById, plateNetwork, radiativeConductance, steadyState } = await import("../../../core/src/thermal-network");
+    const front = finishById("solar-cell"), back = finishById("white-paint");
+    const pn = plateNetwork({ areaM2: 0.01, thicknessM: 0.0016, material: materialById("al6061"), front, back, sunCos: 1, solarWm2: 1361 });
+    expect(Math.round(pn.G)).toBe(1044);
+    const ss = steadyState(pn.net, pn.heat());
+    expect(ss.T[0]! - 273.15).toBeCloseTo(60.2, 1);
+    expect(ss.T[1]! - 273.15).toBeCloseTo(60.2, 1);
+    const gRad = radiativeConductance(front.epsilon * 0.01, ss.T[0]!) + radiativeConductance(back.epsilon * 0.01, ss.T[1]!);
+    expect(pn.G / gRad).toBeGreaterThan(1000);
+    expect(materialById("al6061").conductivity / materialById("fr4").conductivity).toBeGreaterThan(300);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["radiation-conduction-optical-properties"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L23 lumped thermal networks — the lesson's claims", () => {
+  const lastOrbitSpread = async (joint: number, stack: number, dtS = 60) => {
+    const { applyOverrides, orbitalPeriod, scenarioParameters, semiMajorAxis } = await import("@cubetwin/core");
+    const { BODY_NODES, DEFAULT_BODY, runBody } = await import("../../../core/src/thermal-3u");
+    const p = applyOverrides(scenarioParameters("nominal"), { operations: { attitude: "sun-face" } });
+    const run = simulate(p);
+    const body = runBody(p, { ...DEFAULT_BODY, jointWPerK: joint, stackWPerK: stack }, run, { dtS, recordEveryS: 60 });
+    const P = orbitalPeriod(semiMajorAxis(p.orbit.altitude)), tEnd = body.t.at(-1)!;
+    let spread = 0;
+    body.t.forEach((t, i) => { if (t >= tEnd - P - 1e-6) { const v = BODY_NODES.map((n) => body.T[n][i]!); spread = Math.max(spread, Math.max(...v) - Math.min(...v)); } });
+    return { spread, body, run, P, tEnd };
+  };
+  test("the default sun-facing network: tens of kelvin between nodes, +X the hottest face, more than half the one-node swing (\"misleads\")", async () => {
+    const { spread, body, run, P, tEnd } = await lastOrbitSpread(1, 0.3, 20);
+    expect(spread).toBeGreaterThan(20);
+    const win = body.t.map((t, i) => [t, i] as const).filter(([t]) => t >= tEnd - P - 1e-6);
+    const max = (n: "+X" | "-X" | "+Y" | "-Y" | "+Z" | "-Z") => Math.max(...win.map(([, i]) => body.T[n][i]!));
+    expect((["-X", "+Y", "-Y", "+Z", "-Z"] as const).every((f) => max("+X") > max(f))).toBe(true);
+    const eng = run.samples.filter((s) => s.t >= tEnd - P).map((s) => s.temperatureK);
+    expect(spread / (Math.max(...eng) - Math.min(...eng))).toBeGreaterThan(0.5);
+  }, 60_000);
+  test("the sweep and the quiz: with the stack at 0.3 W/K, 1 → 10 W/K joints about halves the spread and it then levels off; with the stack as stiff as the joints it keeps falling", async () => {
+    const s1 = (await lastOrbitSpread(1, 0.3)).spread, s10 = (await lastOrbitSpread(10, 0.3)).spread, s1000 = (await lastOrbitSpread(1000, 0.3)).spread;
+    expect(s10 / s1).toBeGreaterThan(0.35);
+    expect(s10 / s1).toBeLessThan(0.65);
+    expect(s1000).toBeGreaterThan(10); // levels off: the inside sets it
+    expect(Math.abs(s1000 - s10) / s10).toBeLessThan(0.1);
+    const k10 = (await lastOrbitSpread(10, 10)).spread, k1000 = (await lastOrbitSpread(1000, 1000)).spread;
+    expect(k10).toBeLessThan(s10);
+    expect(k1000).toBeLessThan(0.5);
+  }, 120_000);
+  test("view factors in the quiz (nadir ≈ 0.86, edge-on ≈ 0.27, sphere ≈ 0.31 at 500 km) and the modes (slowest ≥ the one-node time constant)", async () => {
+    const { R_EARTH, STEFAN_BOLTZMANN, scenarioParameters, semiMajorAxis, sphereViewFactorToEarth } = await import("@cubetwin/core");
+    const { DEFAULT_BODY, bodyNetwork, plateViewFactorToSphere, thermalModes } = await import("../../../core/src/thermal-3u");
+    const base = scenarioParameters("nominal"), r = semiMajorAxis(base.orbit.altitude);
+    expect(plateViewFactorToSphere(r, 0).toFixed(2)).toBe("0.86");
+    expect(plateViewFactorToSphere(r, Math.PI / 2).toFixed(2)).toBe("0.27");
+    expect(sphereViewFactorToEarth(r, R_EARTH).toFixed(2)).toBe("0.31");
+    const model = bodyNetwork(base, DEFAULT_BODY);
+    const m = thermalModes(model, 275);
+    const one = base.thermal.heatCapacity / (["+X", "-X", "+Y", "-Y", "+Z", "-Z"] as const).reduce((s, f) => s + 4 * STEFAN_BOLTZMANN * model.optics[f].epsilon * model.areaM2[f] * 275 ** 3, 0);
+    expect(m.tauS[0]!).toBeGreaterThanOrEqual(one);
+    expect(m.tauS.length).toBe(8);
+  });
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["lumped-thermal-networks"]!()).default).toBeTypeOf("function");
+  });
+});
+
+describe("L24 coupled electrical and thermal — the lesson's claims", () => {
+  const day = async (attitude: "nadir" | "sun-face", loops: Partial<{ pvTemperature: boolean; heaterOnBattery: boolean; batteryResistance: boolean }>, setC = 0) => {
+    const { ALL_OPEN, runJob } = await import("../lessons/l24/coupled");
+    return runJob({ kind: "run", setup: { attitude, setC, heaterW: 1, mountWPerK: 0.2, loops: { ...ALL_OPEN, ...loops } } }) as import("../lessons/l24/coupled").Summary;
+  };
+  test("nadir (Wonder): the thermostat on the battery and the other loops cut the heater's energy and the time in safe mode; the battery runs colder, its heater short of authority", async () => {
+    const open = await day("nadir", {}), all = await day("nadir", { pvTemperature: true, heaterOnBattery: true, batteryResistance: true });
+    expect(all.energy.heaterJ / open.energy.heaterJ).toBeLessThan(0.8);
+    expect(all.metrics.timeInSafeS).toBeLessThan(open.metrics.timeInSafeS - 3600);
+    expect(open.battery.min - 273.15).toBeGreaterThan(-0.05);
+    expect(all.battery.min - 273.15).toBeLessThan(0);
+    // the authority: 1 W (and the battery's own loss) through 0.2 W/K holds the battery at most ~5.7 K
+    // above the inside; the inside falls far enough that a 0 °C set point is out of reach at its coldest
+    const authority = (1 + all.energy.batteryHeatJ / 86400) / 0.2;
+    expect(authority).toBeGreaterThan(5);
+    expect(authority).toBeLessThan(6.5);
+    expect(all.inside.min - 273.15 + authority).toBeLessThan(0);
+    for (const s of [open, all]) { expect(Math.abs(s.ledger.closureJ)).toBeLessThan(1e-9 * s.ledger.inJ); expect(Math.abs(s.ledger.batteryInJ - s.energy.batteryHeatJ - s.energy.heaterJ)).toBeLessThan(1e-6); }
+  }, 60_000);
+  test("sun-facing (Experiment's 'try'): the engine's one-node thermostat heats a battery that is already warm", async () => {
+    const open = await day("sun-face", {}), bat = await day("sun-face", { heaterOnBattery: true });
+    expect(open.energy.heaterJ).toBeGreaterThan(40e3);
+    expect(bat.energy.heaterJ).toBeLessThan(0.1 * open.energy.heaterJ);
+  }, 60_000);
+  test("the quiz and the weak loops: cells at 10 °C give about 4 % more; the cells' and the resistance's loops change the day by a few per cent", async () => {
+    const { pvTemperatureFactor } = await import("../../../core/src/thermal-coupled");
+    expect(pvTemperatureFactor(10)).toBeGreaterThan(1.03);
+    expect(pvTemperatureFactor(10)).toBeLessThan(1.05);
+    const open = await day("nadir", {}), cells = await day("nadir", { pvTemperature: true }), res = await day("nadir", { batteryResistance: true });
+    expect(Math.abs(cells.cellGain - 1)).toBeLessThan(0.06);
+    expect(res.energy.batteryHeatJ).toBeGreaterThan(open.energy.batteryHeatJ);
+    expect(res.energy.batteryHeatJ / open.energy.batteryHeatJ).toBeLessThan(1.3);
+  }, 60_000);
+  test("the Validate identity: every loop open, the engine's run is its own, bit for bit", async () => {
+    const { ALL_OPEN, runJob } = await import("../lessons/l24/coupled");
+    const r = runJob({ kind: "identity", setup: { attitude: "nadir", setC: 0, heaterW: 1, mountWPerK: 0.2, loops: ALL_OPEN } }) as import("../lessons/l24/coupled").IdentityResult;
+    expect(r.maxEnergyDiffJ).toBe(0);
+    expect(r.maxTempDiffK).toBe(0);
+    expect(r.heaterMismatches).toBe(0);
+    expect(r.maxNodeGapK).toBeLessThan(0.01);
+  }, 60_000);
+  test("the lesson module loads", async () => {
+    expect((await LESSON_LOADERS["coupled-electrical-thermal"]!()).default).toBeTypeOf("function");
+  });
+});

@@ -162,7 +162,8 @@ export interface PowerAt {
   busW: number;
 }
 
-export function powerAt(ctx: GeometryContext, g: GeometryAt, shadow: boolean): PowerAt {
+/** pvFactor (optional, lesson 24): a factor per face on the cells' output, e.g. their temperature's effect. */
+export function powerAt(ctx: GeometryContext, g: GeometryAt, shadow: boolean, pvFactor?: readonly number[]): PowerAt {
   const p = ctx.params;
   const lit = shadow ? 0 : 1;
   const S = g.irradiance;
@@ -170,7 +171,8 @@ export function powerAt(ctx: GeometryContext, g: GeometryAt, shadow: boolean): P
   const pvPerFaceW = ctx.faces.map((f, i) => {
     const c = g.faceCos[i] ?? 0;
     incidentW += S * f.areaM2 * c * lit;
-    return S * f.cellAreaM2 * p.solar.cellEfficiency * c * lit;
+    const w = S * f.cellAreaM2 * p.solar.cellEfficiency * c * lit;
+    return pvFactor ? w * (pvFactor[i] ?? 1) : w;
   });
   const pvW = pvPerFaceW.reduce((s, x) => s + x, 0);
   const rMag = norm(g.r);

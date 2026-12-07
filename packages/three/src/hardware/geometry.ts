@@ -1,5 +1,5 @@
 // Parametric geometry for CT-REF-3U, in millimetres (the hardware root group scales by 0.001).
-import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, LatheGeometry, Path, Shape, ShapeGeometry, Vector2 } from "three";
+import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry, Path, Shape, ShapeGeometry, Vector2 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ADCS_MODULE, PC104, PC104_HOLES, STRUCTURE } from "@cubetwin/core";
 
@@ -33,13 +33,43 @@ export function square83Shape() {
   return s;
 }
 
-/** Board laminate (top copper at z = 0) and the separate top surface for the artwork. */
+/**
+ * Removes the lid triangles (material group 0) that lie in the plane z = zLid from a non-indexed
+ * ExtrudeGeometry. Used where a separate surface replaces that lid: two coplanar surfaces cannot
+ * be ordered by the depth buffer and flicker (z-fighting) as the camera moves.
+ */
+export function withoutLid(g: BufferGeometry, zLid: number, eps = 1e-6): BufferGeometry {
+  const pos = g.getAttribute("position"), nrm = g.getAttribute("normal"), uv = g.getAttribute("uv");
+  const groupOf = (v: number) => g.groups.find((x) => v >= x.start && v < x.start + x.count)?.materialIndex ?? 0;
+  const keep: number[][] = [[], []];
+  for (let v = 0; v < pos.count; v += 3) {
+    const mi = groupOf(v);
+    const lid = mi === 0 && [0, 1, 2].every((k) => Math.abs(pos.getZ(v + k) - zLid) < eps);
+    if (!lid) (keep[mi] ?? (keep[mi] = [])).push(v);
+  }
+  const order = keep.flat(), out = new BufferGeometry();
+  const copy = (a: typeof pos, n: number) => {
+    const arr = new Float32Array(order.length * 3 * n);
+    order.forEach((v, i) => { for (let k = 0; k < 3; k++) for (let c = 0; c < n; c++) arr[(i * 3 + k) * n + c] = a.getComponent(v + k, c); });
+    return new Float32BufferAttribute(arr, n);
+  };
+  out.setAttribute("position", copy(pos, 3));
+  if (nrm) out.setAttribute("normal", copy(nrm, 3));
+  if (uv) out.setAttribute("uv", copy(uv, 2));
+  let start = 0;
+  keep.forEach((tris, mi) => { if (tris.length) out.addGroup(start, tris.length * 3, mi); start += tris.length * 3; });
+  g.dispose();
+  return out;
+}
+
+/** Board laminate (top copper at z = 0) and the separate top surface for the artwork. The laminate
+ *  has no top lid: the artwork surface is the board's only top face (no coplanar duplicate). */
 export function boardGeometries(outline: "pc104" | "square83") {
   const shape = outline === "pc104" ? pc104Shape() : square83Shape();
-  const body = new ExtrudeGeometry(shape, { depth: PC104.thicknessMm, bevelEnabled: false, curveSegments: 18 });
-  body.translate(0, 0, -PC104.thicknessMm);
+  const extruded = new ExtrudeGeometry(shape, { depth: PC104.thicknessMm, bevelEnabled: false, curveSegments: 18 });
+  extruded.translate(0, 0, -PC104.thicknessMm);
+  const body = withoutLid(extruded, 0);
   const top = new ShapeGeometry(shape, 18);
-  top.translate(0, 0, 0.004);
   return { body, top };
 }
 

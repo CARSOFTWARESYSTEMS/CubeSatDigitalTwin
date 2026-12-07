@@ -17,7 +17,7 @@ export function useOrbitClock(running: boolean, periodS: number, t0: number, sec
     if (!running) return;
     let raf = 0, last = performance.now();
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       setT((x) => (x + (dt * periodS) / secondsPerOrbit) % periodS);
       raf = requestAnimationFrame(tick);

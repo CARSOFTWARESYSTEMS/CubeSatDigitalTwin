@@ -20,6 +20,11 @@ export const INTRODUCTION = [
   "The platform bridges fundamental science, mathematical modeling, software engineering and experimental research.",
 ] as const;
 
+/** The landing page's opening sentence with its three approaches as highlighted bullet points (owner's
+ *  request, 7 Dec 2026). INTRODUCTION[0] keeps the full sentence for the About page and metadata. */
+export const INTRODUCTION_LEAD = "CubeSat Digital Twin is an interactive spacecraft engineering and research platform designed to explore, understand, model and simulate CubeSat systems using three approaches:";
+export const APPROACHES = ["Physics-based", "Mathematical model-based", "Data-driven"] as const;
+
 /** "AI" added at the owner's request (5 Dec 2026); it matches the Keynote: AI assists analysis inside physical bounds.
  *  "Cybersecurity" replaced "Engineering" at the owner's request (7 Dec 2026). */
 export const FOUNDATION = ["Physics", "Mathematics", "Data", "AI", "Cybersecurity", "Research"] as const;

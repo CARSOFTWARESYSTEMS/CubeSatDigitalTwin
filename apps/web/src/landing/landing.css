@@ -261,8 +261,11 @@ html.lp-root { scrollbar-color: rgba(148, 163, 184, 0.35) #03060b; scrollbar-wid
 .lp-ecosystem { background: radial-gradient(60% 40% at 50% 0%, rgba(167, 139, 250, 0.045), transparent 70%); }
 .lp-researcher { background: radial-gradient(50% 45% at 30% 10%, rgba(34, 211, 238, 0.04), transparent 70%); }
 
-/* Intro: brand in bold */
+/* Intro: brand in bold; the three approaches as highlighted bullet points */
 .lp-lede strong { font-weight: 650; color: #fff; }
+.lp-approaches { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; }
+.lp-approaches li { position: relative; padding-left: 30px; font: 600 clamp(22px, 2.3vw, 32px)/1.25 var(--display); letter-spacing: -0.015em; color: #fff; }
+.lp-approaches li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
 
 /* Projects: featured layout, card spacing */
 @media (min-width: 1081px) { .lp-card-featured { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } }

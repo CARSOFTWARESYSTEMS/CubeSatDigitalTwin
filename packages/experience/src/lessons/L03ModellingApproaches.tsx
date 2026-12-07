@@ -172,7 +172,7 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
     if (reduced || !heroVisible || !runs) return;
     let raf = 0, last = performance.now();
     const end = runs.truthA.samples.at(-1)!.t;
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setHeroT((x) => (x + dt * 180 > end ? 0 : x + dt * 180)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setHeroT((x) => (x + dt * 180 > end ? 0 : x + dt * 180)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reduced, heroVisible, runs]);

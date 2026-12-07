@@ -21,6 +21,9 @@ export default function TutorialHero({ reducedMotion, onChapter }: { reducedMoti
   const [run, setRun] = useState<SimulationResult | null>(null);
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(!reducedMotion);
+  // × closes the card (and its 3D highlight); choosing a chip or a part opens it again.
+  const [closed, setClosed] = useState(false);
+  const pick = (k: number) => { setI(k); setAuto(false); setClosed(false); };
   const [anchors, setAnchors] = useState<Map<string, Object3D> | null>(null);
   const [t, setT] = useState(1500);
   const box = useRef<HTMLDivElement>(null);
@@ -35,7 +38,7 @@ export default function TutorialHero({ reducedMotion, onChapter }: { reducedMoti
   useEffect(() => {
     if (reducedMotion || !visible || !run) return;
     let raf = 0, last = performance.now();
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setT((x) => (x + dt * 6 > 2600 ? 1500 : x + dt * 6)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setT((x) => (x + dt * 6 > 2600 ? 1500 : x + dt * 6)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reducedMotion, visible, run]);
@@ -45,18 +48,18 @@ export default function TutorialHero({ reducedMotion, onChapter }: { reducedMoti
       <FullscreenFrame label="spacecraft" className="tu-fs">
       {run && (
         <SpacecraftStage result={run} t={t} earth={EARTH} quality="high" frameloop={visible ? "always" : "never"} reducedMotion={reducedMotion}
-          selected={h.id} onSelect={(id) => { if (!id) return; const k = HIGHLIGHTS.findIndex((x) => x.id === id); if (k >= 0) { setI(k); setAuto(false); } }} onAnchors={setAnchors}
+          selected={closed ? null : h.id} onSelect={(id) => { if (!id) return; const k = HIGHLIGHTS.findIndex((x) => x.id === id); if (k >= 0) pick(k); }} onAnchors={setAnchors}
           heroDistance={0.9} subjectOffset={0.04} label={`CT-REF-3U reference CubeSat, ${h.label} highlighted.`}>
-          <CalloutProjector anchor={anchors?.get(h.id) ?? null} card={card} leader={leader} />
+          <CalloutProjector anchor={closed ? null : anchors?.get(h.id) ?? null} card={card} leader={leader} />
         </SpacecraftStage>
       )}
-      {run && <CalloutLayer card={card} leader={leader} icon={h.id.startsWith("solar") ? <Icon.Sun /> : h.id === "battery" ? <Icon.Battery /> : h.id === "radio-uhf" ? <Icon.Signal /> : <Icon.Cube />}
-        title={h.label} detail={h.why} onClose={() => setAuto(false)}>
+      {run && !closed && <CalloutLayer card={card} leader={leader} icon={h.id.startsWith("solar") ? <Icon.Sun /> : h.id === "battery" ? <Icon.Battery /> : h.id === "radio-uhf" ? <Icon.Signal /> : <Icon.Cube />}
+        title={h.label} detail={h.why} onClose={() => { setAuto(false); setClosed(true); }}>
         <button type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open Module {String(h.chapter).padStart(2, "0")}</button>
       </CalloutLayer>}
       <div className="tu-chips" role="radiogroup" aria-label="Highlight a component">
         {HIGHLIGHTS.map((x, k) => (
-          <button key={x.id} type="button" role="radio" aria-checked={k === i} onClick={() => { setI(k); setAuto(false); }}>{x.label}</button>
+          <button key={x.id} type="button" role="radio" aria-checked={!closed && k === i} onClick={() => pick(k)}>{x.label}</button>
         ))}
       </div>
       </FullscreenFrame>

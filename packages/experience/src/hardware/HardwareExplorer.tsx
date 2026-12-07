@@ -88,17 +88,25 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
   }, [selected]);
 
   // Mission clock for live power flow and ENGINE telemetry: 1 s on screen = 2 simulated minutes.
+  // The clock runs every frame, but the page state changes only when the engine sample changes (one
+  // sample per simulation step): power flow and telemetry are per-sample values, so re-rendering the
+  // tree, stage and inspector 60 times a second showed nothing new and cost frame time.
+  const tNow = useRef(t);
+  useEffect(() => { tNow.current = t; }, [t]);
+  const sampleStep = result?.params.simulation.step ?? 10;
   useEffect(() => {
     if (!playing || !end) return;
-    let raf = 0, last = performance.now();
+    let raf = 0, last = performance.now(), sim = tNow.current;
     const tick = (now: number) => {
-      const dt = (now - last) / 1000; last = now;
-      setT((x) => (x + dt * 120 > end ? 0 : x + dt * 120));
+      const dt = Math.min(0.1, (now - last) / 1000); last = now; // a background tab never jumps
+      const prev = sim;
+      sim = sim + dt * 120 > end ? 0 : sim + dt * 120;
+      if (Math.floor(sim / sampleStep) !== Math.floor(prev / sampleStep)) setT(sim);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, end]);
+  }, [playing, end, sampleStep]);
 
   // Guided assembly: one step every 1.1 s, then the full spacecraft.
   useEffect(() => {
@@ -204,23 +212,44 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
             : step !== null ? <span>Assembly step {step} of {MAX_STEP}: <b>{COMPONENTS.filter((c) => c.assemblyStep === step).map((c) => c.name).join(", ")}</b></span>
             : <span className="ctk-muted">Click any part. Drag to orbit, scroll or pinch to zoom.</span>}
         </div>
+        {/* The same controls as before, in four labelled groups: layout, inspection, overlays, motion. */}
         <div className="ctk-hw-toolbar" role="toolbar" aria-label="3D view" ref={toolbarRef}>
-          <label className="ctk-hw-slider">Explode<input type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => userExplode(+e.target.value)} /></label>
-          <label className="ctk-hw-slider" title="Lift the parts off the selected assembly's boards (all boards when nothing is selected)">Lift parts<input type="range" min={0} max={1} step={0.01} value={lift} onChange={(e) => setLift(+e.target.value)} /></label>
-          <Toggle on={cutaway} set={userCutaway} title="Cut away the shell quadrant facing you">Cutaway</Toggle>
-          <Toggle on={xray} set={setXray}>X-ray</Toggle>
-          <Toggle on={reveal} set={setReveal} title="Wheel rotors, cells under the heater film, parts under the RF shield">Internals</Toggle>
-          <Toggle on={isolate} set={setIsolate} disabled={!focusTarget} title="Ghost everything except the selection">Isolate</Toggle>
-          <Toggle on={harness} set={setHarness}>Harness</Toggle>
-          <Toggle on={flow} set={setFlow} title="Power flow from the L1 engine (nominal scenario)">Power flow</Toggle>
-          <Toggle on={ground} set={setGround} title="RBF pin fitted, antenna elements stowed">Ground config</Toggle>
-          <button type="button" className="ctk-hw-pill" aria-pressed={playing} onClick={() => setPlaying((p) => !p)} disabled={!result}>{playing ? "Pause orbit" : "Play orbit"}</button>
-          <button type="button" className="ctk-hw-pill" aria-pressed={step !== null} onClick={() => { userExplode(0); setStep((s) => (s === null ? 1 : null)); }}>{step === null ? "Assemble" : "Stop"}</button>
-          <Toggle on={spin} set={setSpin}>Turntable</Toggle>
-          <Toggle on={cinematic} title="Spread the stack along the long axis, product-render lighting, slow turntable"
-            set={(v) => { setCinematic(v); select(null); setIsolate(false); userCutaway(false); setStep(null); userExplode(v ? 1 : 0); setSpin(false); setFocusNonce((n) => n + 1); }}>Cinematic</Toggle>
+          <div className="ctk-hw-tgroup" role="group" aria-label="Layout">
+            <span className="ctk-hw-tlabel" aria-hidden="true">Layout</span>
+            <span className="ctk-hw-tctl">
+              <label className="ctk-hw-slider">Explode<input type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => userExplode(+e.target.value)} /></label>
+              <label className="ctk-hw-slider" title="Lift the parts off the selected assembly's boards (all boards when nothing is selected)">Lift parts<input type="range" min={0} max={1} step={0.01} value={lift} onChange={(e) => setLift(+e.target.value)} /></label>
+              <button type="button" className="ctk-hw-pill" aria-pressed={step !== null} onClick={() => { userExplode(0); setStep((s) => (s === null ? 1 : null)); }}>{step === null ? "Assemble" : "Stop"}</button>
+              <Toggle on={cinematic} title="Spread the stack along the long axis, product-render lighting"
+                set={(v) => { setCinematic(v); select(null); setIsolate(false); userCutaway(false); setStep(null); userExplode(v ? 1 : 0); setSpin(false); setFocusNonce((n) => n + 1); }}>Cinematic</Toggle>
+            </span>
+          </div>
+          <div className="ctk-hw-tgroup" role="group" aria-label="Inspect">
+            <span className="ctk-hw-tlabel" aria-hidden="true">Inspect</span>
+            <span className="ctk-hw-tctl">
+              <Toggle on={cutaway} set={userCutaway} title="Cut away the shell quadrant facing you">Cutaway</Toggle>
+              <Toggle on={xray} set={setXray}>X-ray</Toggle>
+              <Toggle on={reveal} set={setReveal} title="Wheel rotors, cells under the heater film, parts under the RF shield">Internals</Toggle>
+              <Toggle on={isolate} set={setIsolate} disabled={!focusTarget} title="Ghost everything except the selection">Isolate</Toggle>
+            </span>
+          </div>
+          <div className="ctk-hw-tgroup" role="group" aria-label="Show">
+            <span className="ctk-hw-tlabel" aria-hidden="true">Show</span>
+            <span className="ctk-hw-tctl">
+              <Toggle on={harness} set={setHarness}>Harness</Toggle>
+              <Toggle on={flow} set={setFlow} title="Power flow from the L1 engine (nominal scenario)">Power flow</Toggle>
+              <Toggle on={ground} set={setGround} title="RBF pin fitted, antenna elements stowed">Ground config</Toggle>
+            </span>
+          </div>
+          <div className="ctk-hw-tgroup" role="group" aria-label="Motion">
+            <span className="ctk-hw-tlabel" aria-hidden="true">Motion</span>
+            <span className="ctk-hw-tctl">
+              <button type="button" className="ctk-hw-pill" aria-pressed={playing} onClick={() => setPlaying((p) => !p)} disabled={!result}>{playing ? "Pause orbit" : "Play orbit"}</button>
+              <Toggle on={spin} set={setSpin}>Turntable</Toggle>
+              <span className="ctk-hw-clock ctk-mono" title="Mission time of the L1 engine run (nominal scenario)">t = {Math.round(t / 60)} min</span>
+            </span>
+          </div>
           <button type="button" className="ctk-hw-pill" onClick={() => { select(null); setIsolate(false); userExplode(0); setLift(0); userCutaway(false); setXray(false); setCinematic(false); setSpin(false); setFocusNonce((n) => n + 1); }}>Reset</button>
-          <span className="ctk-hw-clock ctk-mono" title="Mission time of the L1 engine run (nominal scenario)">t = {Math.round(t / 60)} min</span>
         </div>
         </FullscreenFrame>
       </section>

@@ -112,7 +112,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
   useEffect(() => {
     if (reduced || !heroVisible) return;
     let raf = 0, last = performance.now();
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setHeroT((x) => (x + dt * 60 > 12000 ? 2000 : x + dt * 60)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setHeroT((x) => (x + dt * 60 > 12000 ? 2000 : x + dt * 60)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reduced, heroVisible]);

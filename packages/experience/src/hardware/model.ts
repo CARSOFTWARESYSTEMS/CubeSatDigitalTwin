@@ -85,6 +85,34 @@ export const BEHAVIOUR_SCALE: Record<string, string> = {
   B0: "Geometry only", B1: "Descriptive or conceptual", B2: "Analytical, functional", B3: "Dynamic, physics-based", B4: "Coupled subsystem", B5: "Experimentally validated, asset-specific",
 };
 
+// ---------- geometry basis: where a part's shape and dimensions come from ---------------------------
+/**
+ * The six-class physical-fidelity classification, derived only from what the registry records
+ * (geometry source, package, cited references, conceptual flag); nothing is asserted beyond them.
+ * "manufacturer" (verified manufacturer CAD) is listed for completeness: no HW-A part uses
+ * manufacturer CAD, so no record is placed in it.
+ */
+export type GeometryBasis = "manufacturer" | "datasheet" | "reference-design" | "approximation" | "placeholder" | "insufficient";
+export const GEOMETRY_BASIS: Record<GeometryBasis, { label: string; detail: string }> = {
+  manufacturer: { label: "Verified manufacturer geometry", detail: "Shape from the manufacturer's CAD, checked against the part. No HW-A part has this basis." },
+  datasheet: { label: "Datasheet-based reconstruction", detail: "Shape rebuilt from published dimensions: a cited data sheet, or the standard outline of the package family (typical values, not one manufacturer's part)." },
+  "reference-design": { label: "Reference-design geometry", detail: "Shape and position from the documented CT-REF-3U layout tables and the cited CubeSat and PC/104 specifications." },
+  approximation: { label: "Engineering approximation", detail: "Dimensioned to the class of part and the space it occupies; no single document defines it." },
+  placeholder: { label: "Illustrative placeholder", detail: "Drawn to explain the design (an internal feature); not a dimensioned part." },
+  insufficient: { label: "Insufficient source information", detail: "No geometry is modelled for this record itself; where it groups other parts, each of them shows its own basis." },
+};
+const DIMENSION_REFS = new Set(["CDS14.1", "PC104", "LIBRECUBE-BOARD"]);
+export function geometryBasis(r: HardwareRecord): GeometryBasis {
+  if (r.geometry.source === "none") return "insufficient";
+  if (r.conceptual || r.geometry.source === "conceptual") return "placeholder";
+  // Datasheet: a standard package outline, or the solar cell, whose format and area the AZUR data sheet
+  // gives. Cell build-up parts (coverglass, interconnects, bypass diodes) cite it for their existence
+  // and order only, not for dimensions, so they stay approximations.
+  if (r.geometry.package || (r.kind === "solar-cell" && r.referenceSources.some((s) => s.key === "AZUR-3G30-4x8"))) return "datasheet";
+  if (r.geometry.source === "layout-generated" || r.referenceSources.some((s) => DIMENSION_REFS.has(s.key))) return "reference-design";
+  return "approximation";
+}
+
 // ---------- references (cited, never redistributed) --------------------------------------------
 export const REFERENCE_TITLES: Record<string, string> = HARDWARE_REFERENCES;
 

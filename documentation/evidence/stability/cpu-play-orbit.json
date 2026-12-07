@@ -1,0 +1,55 @@
+{
+ "windowS": 10,
+ "before": [
+  {
+   "scriptS": 2.412,
+   "taskS": 2.928,
+   "layoutS": 0.003,
+   "styleS": 0.045,
+   "layouts": 20,
+   "styleRecalcs": 600
+  },
+  {
+   "scriptS": 2.542,
+   "taskS": 3.109,
+   "layoutS": 0.004,
+   "styleS": 0.047,
+   "layouts": 20,
+   "styleRecalcs": 600
+  },
+  {
+   "scriptS": 2.52,
+   "taskS": 3.124,
+   "layoutS": 0.004,
+   "styleS": 0.058,
+   "layouts": 20,
+   "styleRecalcs": 600
+  }
+ ],
+ "after": [
+  {
+   "scriptS": 1.969,
+   "taskS": 2.155,
+   "layoutS": 0.004,
+   "styleS": 0,
+   "layouts": 20,
+   "styleRecalcs": 0
+  },
+  {
+   "scriptS": 1.995,
+   "taskS": 2.196,
+   "layoutS": 0.004,
+   "styleS": 0,
+   "layouts": 20,
+   "styleRecalcs": 0
+  },
+  {
+   "scriptS": 1.999,
+   "taskS": 2.221,
+   "layoutS": 0.004,
+   "styleS": 0,
+   "layouts": 20,
+   "styleRecalcs": 0
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import {
 import { Badge, Tex, V } from "../ui/primitives";
 import Schematic from "./Schematic";
 import {
-  BEHAVIOUR_SCALE, REFERENCE_TITLES, ROOT_ID, VISUAL_SCALE, engineTelemetry, interfacesOf, kindLabel, levelName, parameterValue, physicalChildren,
+  BEHAVIOUR_SCALE, GEOMETRY_BASIS, REFERENCE_TITLES, ROOT_ID, VISUAL_SCALE, engineTelemetry, geometryBasis, interfacesOf, kindLabel, levelName, parameterValue, physicalChildren,
 } from "./model";
 
 export const TABS = [
@@ -16,6 +16,14 @@ export const TABS = [
   "Behaviour", "Firmware", "Telemetry", "Faults", "Source", "Verification", "References",
 ] as const;
 export type Tab = (typeof TABS)[number];
+
+/** The 15 sections in four families, so a reader sees at most six at a time (none added or removed). */
+export const TAB_GROUPS: { label: string; tabs: readonly Tab[] }[] = [
+  { label: "Hardware", tabs: ["Overview", "Hardware", "Internal construction", "Specifications", "Interfaces", "Schematic"] },
+  { label: "Science", tabs: ["Physics", "Mathematics", "Behaviour"] },
+  { label: "Software & data", tabs: ["Firmware", "Telemetry", "Faults"] },
+  { label: "Evidence", tabs: ["Source", "Verification", "References"] },
+];
 
 interface Props {
   id: string | null;
@@ -65,6 +73,7 @@ function Fidelity({ r }: { r: HardwareRecord }) {
     <div className="ctk-hw-fid">
       <div><span className="ctk-hw-k">Visual</span>{bar(vNow, vTo, 4)}<b>{f.visual}</b> {VISUAL_SCALE[f.visual]}{f.targetVisual !== f.visual && <span className="ctk-muted"> → {f.targetVisual}</span>}</div>
       <div><span className="ctk-hw-k">Behaviour</span>{bar(bNow, bTo, 5)}<b>{f.behavioral}</b> {BEHAVIOUR_SCALE[f.behavioral]}{f.targetBehavioral !== f.behavioral && <span className="ctk-muted"> → {f.targetBehavioral} in {f.phase}</span>}</div>
+      {r.level >= 2 && <div title={GEOMETRY_BASIS[geometryBasis(r)].detail}><span className="ctk-hw-k">Geometry</span><b className="ctk-hw-basis">{GEOMETRY_BASIS[geometryBasis(r)].label}</b></div>}
     </div>
   );
 }
@@ -138,7 +147,8 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
       body = (
         <>
           <Dl rows={[
-            ["Geometry source", r.geometry.source], ["Package", pkg ? `${pkg.label} (${pkg.id})` : r.geometry.package],
+            ["Geometry basis", <>{GEOMETRY_BASIS[geometryBasis(r)].label} <span className="ctk-muted">· {GEOMETRY_BASIS[geometryBasis(r)].detail} Generator: {r.geometry.source}.</span></>],
+            ["Package", pkg ? `${pkg.label} (${pkg.id})` : r.geometry.package],
             ["Body", pkg ? `${fmtMm(pkg.body)} mm` : null],
             ["Leads", pkg && pkg.leads.kind !== "none" ? `${pkg.leads.kind}${pkg.leads.perSide ? `, ${pkg.leads.perSide} per side × ${pkg.leads.sides ?? 2}` : ""}${pkg.leads.pitch ? `, pitch ${pkg.leads.pitch} mm` : ""}` : null],
             ["Envelope (body X × Y × Z)", r.geometry.dimensionsMm ? `${fmtMm(r.geometry.dimensionsMm)} mm` : null],
@@ -306,8 +316,14 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
         <Crumbs path={phys} label="Physical" onSelect={onSelect} onHover={onHover} />
         {func.length > 1 && <Crumbs path={func} label="Functional" onSelect={onSelect} onHover={onHover} />}
       </header>
+      <div className="ctk-hw-seg ctk-hw-groups" role="radiogroup" aria-label="Inspector section family">
+        {TAB_GROUPS.map((g) => (
+          <button key={g.label} type="button" role="radio" aria-checked={g.tabs.includes(tab)} className={g.tabs.includes(tab) ? "on" : ""}
+            onClick={() => { if (!g.tabs.includes(tab)) onTab(g.tabs[0]!); }}>{g.label}</button>
+        ))}
+      </div>
       <div className="ctk-hw-tabs" role="tablist" aria-label="Inspector sections">
-        {TABS.map((x) => {
+        {(TAB_GROUPS.find((g) => g.tabs.includes(tab)) ?? TAB_GROUPS[0]!).tabs.map((x) => {
           const n = count(r, x);
           return (
             <button key={x} type="button" role="tab" id={`ctk-hw-tab-${x}`} aria-selected={tab === x} aria-controls="ctk-hw-tabpanel" className={tab === x ? "on" : ""} onClick={() => onTab(x)}>

@@ -327,7 +327,7 @@ function InstantExplorer({ r, earth }: { r: RunResult; earth: EarthTextures | nu
     let raf = 0, last = performance.now();
     const speed = Math.max(60, r.metrics.periodS / 20); // one orbit in about 20 s
     const tick = (now: number) => {
-      const next = tRef.current + ((now - last) / 1000) * speed;
+      const next = tRef.current + Math.min(0.1, (now - last) / 1000) * speed; // a background tab never jumps
       last = now;
       setPicked(next > end ? 0 : next);
       raf = requestAnimationFrame(tick);

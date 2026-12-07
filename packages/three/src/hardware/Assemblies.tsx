@@ -53,8 +53,9 @@ export function SolarPanel({ face, mats, shell }: { face: FaceKey; mats: Hardwar
     const cells = PANEL_PARTS.cellZ.map((z) => new Matrix4().makeTranslation(0, z, 0.04));
     const cellIds = PANEL_PARTS.cellZ.map((_, i) => `${pid}/cell-${i + 1}`);
     const tabs: Matrix4[] = [], tabIds: string[] = [], diodes: Matrix4[] = [], diodeIds: string[] = [];
+    // Interconnect tabs are 0.1 mm thick and rest on the cell's top face (z = 0.42): no shared plane.
     PANEL_PARTS.cellZ.forEach((z, i) => {
-      for (const u of [-24, 0, 24]) { tabs.push(TRS(u, z + P.cellWidth / 2 + 0.6, 0.42, 5.6, 3.4, 0.09)); tabIds.push(`${pid}/cell-${i + 1}#interconnect`); }
+      for (const u of [-24, 0, 24]) { tabs.push(TRS(u, z + P.cellWidth / 2 + 0.6, 0.47, 5.6, 3.4, 0.1)); tabIds.push(`${pid}/cell-${i + 1}#interconnect`); }
       diodes.push(TRS(-P.cellLength / 2 + 4.6, z - P.cellWidth / 2 + 4.6, 0.25, 5.2, 2.6, 0.32, Math.PI / 4)); diodeIds.push(`${pid}/cell-${i + 1}#bypass-diode`);
     });
     return { cells, cellIds, tabs, tabIds, diodes, diodeIds };

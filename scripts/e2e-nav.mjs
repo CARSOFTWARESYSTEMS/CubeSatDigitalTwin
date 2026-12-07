@@ -26,6 +26,16 @@ async function ready(page) {
   await page.mouse.move(200, 300); // the Keynote hides its chrome when idle; any movement shows it
   await page.waitForTimeout(400);
 }
+/**
+ * Call before clicking a link; await the result after. The links are plain <a href>, so a link to the current page
+ * reloads it: the URL already matches, and waiting for it would let the next goto collide with that reload
+ * ("interrupted by another navigation"). For that link, wait for the reload's load event instead.
+ */
+function arrival(page, from, href) {
+  if (href !== from) return () => page.waitForURL((u) => norm(u.href) === href, { timeout: 8000 }).then(() => true, () => false);
+  const reloaded = page.waitForEvent("load", { timeout: 8000 }).then(() => norm(page.url()) === href, () => false);
+  return () => reloaded;
+}
 /** The visible link for a destination: the pill on wide windows, otherwise via the menu. */
 async function linkFor(page, href) {
   const nav = page.locator("[data-nav='site']").last();
@@ -58,8 +68,9 @@ for (const [w, h] of DESKTOP) {
       const hit = await link.evaluate((a) => { const r = a.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && (e === a || a.contains(e)); });
       check(`${tag}: topmost at its centre`, hit);
       check(`${tag}: target ≥ 40 px`, box && box.height >= 40 && box.width >= 40, { box });
+      const arrived = arrival(page, from, href);
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      const ok = await page.waitForURL((u) => norm(u.href) === href, { timeout: 8000 }).then(() => true, () => false);
+      const ok = await arrived();
       check(`${tag}: mouse click navigates`, ok, { at: norm(page.url()) });
     }
   }
@@ -138,8 +149,9 @@ for (const [w, h] of DESKTOP) {
       if (!visible) continue;
       const box = await item.boundingBox();
       check(`phone ${from} → ${label}: target ≥ 44 px tall`, box && box.height >= 44, { box });
+      const arrived = arrival(page, from, href);
       await item.tap();
-      check(`phone ${from} → ${label}: tap navigates`, await page.waitForURL((u) => norm(u.href) === href, { timeout: 8000 }).then(() => true, () => false));
+      check(`phone ${from} → ${label}: tap navigates`, await arrived());
     }
   }
   await ctx.close();

@@ -332,10 +332,13 @@ export default function CubeSat({
   useFrame(({ camera }, dt) => {
     const r = root.current;
     if (r && cutaway) {
-      // The cut opens the shell quadrant that faces the camera (with a 5 mm dead band against flicker).
+      // The cut opens the shell quadrant that faces the camera. Hysteresis: a side changes only once the
+      // camera is clearly past the plane (about 5° of azimuth, at least 5 mm), so the cut does not jump
+      // back and forth while the user orbits across a face normal.
       const c = tmpCam.copy(camera.position).applyMatrix4(tmpInvRoot.copy(r.matrixWorld).invert());
-      if (Math.abs(c.x) > 5) cutSide.current[0] = Math.sign(c.x);
-      if (Math.abs(c.y) > 5) cutSide.current[1] = Math.sign(c.y);
+      const band = Math.max(5, 0.09 * Math.hypot(c.x, c.y));
+      if (Math.abs(c.x) > band) cutSide.current[0] = Math.sign(c.x);
+      if (Math.abs(c.y) > band) cutSide.current[1] = Math.sign(c.y);
       setPlane(clip.local[0]!, -cutSide.current[0], 0);
       setPlane(clip.local[1]!, 0, -cutSide.current[1]);
       updateClipPlanes(clip.world, clip.local, r.matrixWorld);
@@ -352,7 +355,7 @@ export default function CubeSat({
       st.vis += (visibleTarget - st.vis) * k;
       animated.current.set(key, st);
       // Fly-in distance for assembly steps: at least 60 mm even where the explode offset is zero.
-      const dir = new Vector3(...off);
+      const dir = tmpDir.set(off[0], off[1], off[2]);
       if (dir.lengthSq() === 0 && st.offset > explode + 1e-3) dir.set(0, 0, key === "harness" ? 0 : 60);
       g.position.set(dir.x * st.offset, dir.y * st.offset, dir.z * st.offset);
       setVisible(g, key === "harness" ? showHarness && st.vis > 0.02 && explode < 0.35 : st.vis > 0.02);
@@ -484,19 +487,20 @@ export function computeTargetBox(root: Object3D, target: string, out = new Box3(
   return out;
 }
 
-const tmpCam = new Vector3(), tmpInvRoot = new Matrix4();
+const tmpCam = new Vector3(), tmpInvRoot = new Matrix4(), tmpDir = new Vector3();
 
 const EDGE_BOX = new EdgesGeometry(new BoxGeometry(1, 1, 1));
 const tmpM = new Matrix4(), tmpInv = new Matrix4(), tmpInst = new Matrix4(), tmpB = new Box3(), tmpBox = new Box3(), tmpC = new Vector3(), tmpS = new Vector3();
 
-/** Animated border (box edges, no fill) around an assembly or a single part. */
+/** Border (box edges, no fill) around an assembly or a single part; follows it as it moves. */
 function SelectionBorder({ root, target, mode, strong }: { root: RefObject<Group | null>; target: string; mode: "assembly" | "part"; strong: boolean }) {
   const ref = useRef<LineSegments>(null);
-  const mat = useMemo(() => new LineBasicMaterial({ color: strong ? "#22d3ee" : "#a5f3fc", transparent: true, opacity: 0.8, depthTest: false, toneMapped: false }), [strong]);
+  // Steady outline: selection is a state, not an event, so it does not pulse.
+  const mat = useMemo(() => new LineBasicMaterial({ color: strong ? "#22d3ee" : "#a5f3fc", transparent: true, opacity: strong ? 0.9 : 0.55, depthTest: false, toneMapped: false }), [strong]);
   useEffect(() => () => mat.dispose(), [mat]);
   const entries = useRef<{ mesh: Mesh; index: number }[] | null>(null);
   useEffect(() => { entries.current = null; });
-  useFrame(({ clock }) => {
+  useFrame(() => {
     const r = root.current, l = ref.current;
     if (!r || !l) return;
     if (!entries.current) {
@@ -529,7 +533,6 @@ function SelectionBorder({ root, target, mode, strong }: { root: RefObject<Group
     tmpBox.getSize(tmpS).addScalar(pad);
     l.position.copy(tmpC);
     l.scale.copy(tmpS);
-    setOpacity(mat, (strong ? 0.7 : 0.35) + 0.25 * Math.sin(clock.elapsedTime * 3));
   });
   return <lineSegments ref={ref} geometry={EDGE_BOX} material={mat} renderOrder={10} raycast={() => null} userData={{ keepMaterial: true }} />;
 }

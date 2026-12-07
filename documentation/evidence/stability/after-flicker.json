@@ -1,0 +1,213 @@
+{
+  "base": "http://127.0.0.1:5191",
+  "label": "after",
+  "date": "2026-12-07T07:20:55.058Z",
+  "viewport": "1440x900 @1x",
+  "thresholds": {
+    "reversal": 24,
+    "flash": 18
+  },
+  "results": [
+    {
+      "scene": "hardware-assembled-static",
+      "motion": "none",
+      "size": "700x807",
+      "framesCompared": 157,
+      "reversalsPpm": 0,
+      "worstFrameReversalsPpm": 0,
+      "changedPct": 0,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.77,
+      "p95FrameMs": 17.6,
+      "heatMap": "after-hardware-assembled-static-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-assembled-turntable",
+      "motion": "turntable",
+      "size": "700x807",
+      "framesCompared": 158,
+      "reversalsPpm": 13,
+      "worstFrameReversalsPpm": 32,
+      "changedPct": 0.177,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.78,
+      "p95FrameMs": 17.6,
+      "heatMap": "after-hardware-assembled-turntable-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-exploded-turntable",
+      "motion": "turntable",
+      "size": "700x807",
+      "framesCompared": 157,
+      "reversalsPpm": 26,
+      "worstFrameReversalsPpm": 64,
+      "changedPct": 0.4,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.77,
+      "p95FrameMs": 17.6,
+      "heatMap": "after-hardware-exploded-turntable-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-eps-mcu-cutaway-turntable",
+      "motion": "turntable",
+      "size": "700x807",
+      "framesCompared": 159,
+      "reversalsPpm": 174,
+      "worstFrameReversalsPpm": 246,
+      "changedPct": 0.459,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.66,
+      "p95FrameMs": 17.7,
+      "heatMap": "after-hardware-eps-mcu-cutaway-turntable-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-xray-internals-turntable",
+      "motion": "turntable",
+      "size": "700x807",
+      "framesCompared": 158,
+      "reversalsPpm": 43,
+      "worstFrameReversalsPpm": 87,
+      "changedPct": 0.142,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.88,
+      "p95FrameMs": 18.6,
+      "heatMap": "after-hardware-xray-internals-turntable-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-cinematic-turntable",
+      "motion": "turntable",
+      "size": "700x807",
+      "framesCompared": 160,
+      "reversalsPpm": 54,
+      "worstFrameReversalsPpm": 112,
+      "changedPct": 0.146,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 18.6,
+      "heatMap": "after-hardware-cinematic-turntable-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-resize-during-render",
+      "motion": "resize",
+      "size": "700x807",
+      "framesCompared": 162,
+      "reversalsPpm": 0,
+      "worstFrameReversalsPpm": 0,
+      "changedPct": 0,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "440x727",
+        "700x807",
+        "540x667",
+        "700x807"
+      ],
+      "meanFrameMs": 16.66,
+      "p95FrameMs": 18.6,
+      "heatMap": "after-hardware-resize-during-render-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "hardware-play-orbit-power-flow",
+      "motion": "none (animation)",
+      "size": "700x807",
+      "framesCompared": 162,
+      "reversalsPpm": 0,
+      "worstFrameReversalsPpm": 0,
+      "changedPct": 0,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "700x807"
+      ],
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 18.6,
+      "heatMap": "after-hardware-play-orbit-power-flow-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-orbit-drag",
+      "motion": "drag",
+      "size": "592x376",
+      "framesCompared": 424,
+      "reversalsPpm": 453,
+      "worstFrameReversalsPpm": 822,
+      "changedPct": 0.706,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "592x376"
+      ],
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 18.6,
+      "heatMap": "after-experiment-orbit-drag-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-orbit-play",
+      "motion": "none (animation)",
+      "size": "592x376",
+      "framesCompared": 161,
+      "reversalsPpm": 47,
+      "worstFrameReversalsPpm": 99,
+      "changedPct": 0.066,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "592x376"
+      ],
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 17.6,
+      "heatMap": "after-experiment-orbit-play-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "platform-close-drag",
+      "motion": "drag",
+      "size": "1440x900",
+      "framesCompared": 552,
+      "reversalsPpm": 139,
+      "worstFrameReversalsPpm": 275,
+      "changedPct": 0.4,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1440x900"
+      ],
+      "meanFrameMs": 22.88,
+      "p95FrameMs": 34.7,
+      "heatMap": "after-platform-close-drag-heat.png",
+      "consoleErrors": 0
+    }
+  ]
+}

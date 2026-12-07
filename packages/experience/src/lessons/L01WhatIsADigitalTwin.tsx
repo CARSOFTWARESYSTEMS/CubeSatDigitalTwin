@@ -149,7 +149,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
   useEffect(() => {
     if (reduced || !heroVisible) return;
     let raf = 0, last = performance.now();
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setHeroT((x) => (x + dt * 20 > 2800 ? 1200 : x + dt * 20)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setHeroT((x) => (x + dt * 20 > 2800 ? 1200 : x + dt * 20)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reduced, heroVisible]);

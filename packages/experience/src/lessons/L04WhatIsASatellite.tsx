@@ -51,7 +51,7 @@ function OrbitAtlas({ focus, minEl, animate, compact, labels = true }: { focus: 
     if (!animate) return;
     let raf = 0, last = performance.now();
     // 1 s on screen = 40 min of orbit time: angles advance at each regime's true mean motion.
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setPhase((p) => p + dt * 2400); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setPhase((p) => p + dt * 2400); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [animate]);

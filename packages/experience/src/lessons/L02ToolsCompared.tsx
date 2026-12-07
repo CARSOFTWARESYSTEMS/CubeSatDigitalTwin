@@ -138,7 +138,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
   useEffect(() => {
     if (reduced || !heroVisible) return;
     let raf = 0, last = performance.now();
-    const tick = (now: number) => { const dt = (now - last) / 1000; last = now; setHeroT((x) => (x + dt * 15 > 2400 ? 600 : x + dt * 15)); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { const dt = Math.min(0.1, (now - last) / 1000); last = now; setHeroT((x) => (x + dt * 15 > 2400 ? 600 : x + dt * 15)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [reduced, heroVisible]);

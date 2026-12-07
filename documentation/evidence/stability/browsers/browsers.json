@@ -1,0 +1,227 @@
+{
+ "base": "http://127.0.0.1:4180",
+ "date": "2026-12-07T07:49:40.909Z",
+ "note": "Playwright Chromium, Firefox and WebKit builds and the installed Google Chrome. Playwright WebKit is not native Safari.",
+ "results": [
+  {
+   "engine": "chromium",
+   "version": "151.0.7922.34",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.65,
+    "expOrbitCanvas": {
+     "w": 592,
+     "h": 376,
+     "bufW": 592,
+     "bufH": 376
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.349
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chromium",
+   "version": "151.0.7922.34",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.626,
+    "expOrbitCanvas": {
+     "w": 352,
+     "h": 352,
+     "bufW": 352,
+     "bufH": 352
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.347
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chrome",
+   "version": "158.0.8127.108",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.65,
+    "expOrbitCanvas": {
+     "w": 592,
+     "h": 376,
+     "bufW": 592,
+     "bufH": 376
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.349
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chrome",
+   "version": "158.0.8127.108",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.626,
+    "expOrbitCanvas": {
+     "w": 352,
+     "h": 352,
+     "bufW": 352,
+     "bufH": 352
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.347
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "firefox",
+   "version": "155.0",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 806,
+     "bufW": 700,
+     "bufH": 806
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.621,
+    "expOrbitCanvas": {
+     "w": 592,
+     "h": 376,
+     "bufW": 592,
+     "bufH": 376
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.325
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "firefox",
+   "version": "155.0",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.62,
+    "expOrbitCanvas": {
+     "w": 352,
+     "h": 352,
+     "bufW": 352,
+     "bufH": 352
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.339
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "webkit",
+   "version": "26.5",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.636,
+    "expOrbitCanvas": {
+     "w": 592,
+     "h": 376,
+     "bufW": 592,
+     "bufH": 376
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.324
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "webkit",
+   "version": "26.5",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.628,
+    "expOrbitCanvas": {
+     "w": 352,
+     "h": 352,
+     "bufW": 352,
+     "bufH": 352
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.347
+   },
+   "consoleErrors": []
+  }
+ ]
+}

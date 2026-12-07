@@ -6,7 +6,7 @@
 // Everything comes from the stored trajectory; this file computes no physics.
 import { Line, OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping, ArrowHelper, CanvasTexture, CylinderGeometry, MeshBasicMaterial, Quaternion, SpriteMaterial, Vector3 } from "three";
 import { positionAt, quaternionAt, R_EARTH, sampleIndexAt, type SimulationResult } from "@cubetwin/core";
 import CubeSat from "./CubeSat";
@@ -68,10 +68,23 @@ function orbitArcs(result: SimulationResult, orbit: number): Arc[] {
 }
 
 function Framing({ normal, sun, fixed, mode }: { normal: Vector3; sun: Vector3; fixed?: [number, number, number]; mode: "plane" | "terminator" }) {
-  const { camera, size } = useThree();
+  const { camera, size, controls } = useThree();
   const aspect = size.width / Math.max(1, size.height);
-  const key = fixed ? fixed.join(",") : `${mode}|${normal.toArray().map((x) => x.toFixed(3)).join(",")}|${aspect.toFixed(2)}`;
+  const base = fixed ? fixed.join(",") : `${mode}|${normal.toArray().map((x) => x.toFixed(3)).join(",")}`;
+  const key = `${base}|${aspect.toFixed(2)}`;
+  // Once the user has moved the camera, a change of aspect alone (window resize, entering or leaving
+  // full screen) keeps their view instead of snapping back to the default framing.
+  const touched = useRef(false), framed = useRef<string | null>(null);
   useEffect(() => {
+    const c = controls as unknown as { addEventListener?: (t: string, f: () => void) => void; removeEventListener?: (t: string, f: () => void) => void } | null;
+    if (!c?.addEventListener) return;
+    const on = () => { touched.current = true; };
+    c.addEventListener("start", on);
+    return () => c.removeEventListener?.("start", on);
+  }, [controls]);
+  useEffect(() => {
+    if (framed.current === base && touched.current) return;
+    framed.current = base; touched.current = false;
     if (fixed) camera.position.set(...fixed);
     else if (mode === "terminator") {
       // Look across the terminator from 25° above the orbit plane: day on one side, night lights on the other.
@@ -130,9 +143,20 @@ function Marker({ lit }: { lit: boolean }) {
   return <sprite material={mat} scale={[1.5, 1.5, 1]} renderOrder={20} />;
 }
 
+/**
+ * The shadow cylinder starts in the terminator plane, where its wall touches the Earth. A 64-sided
+ * cylinder drawn with its corners on the Earth's radius has flat faces 0.12 % inside it, which dip in and
+ * out of the Earth's mesh near the terminator and cut a scalloped edge into the shadow. The faces are
+ * placed on the radius instead (corners at R / cos(π/64)), so the wall never enters the sphere.
+ * The engine's shadow test is unchanged; this is the drawing only.
+ */
+const SHADOW_SIDES = 64;
 function ShadowCylinder({ sun }: { sun: Vector3 }) {
   const length = 26;
-  const geo = useMemo(() => new CylinderGeometry(R_EARTH * ORBIT_SCALE, R_EARTH * ORBIT_SCALE, length, 64, 1, true), []);
+  const geo = useMemo(() => {
+    const r = (R_EARTH * ORBIT_SCALE) / Math.cos(Math.PI / SHADOW_SIDES);
+    return new CylinderGeometry(r, r, length, SHADOW_SIDES, 1, true);
+  }, []);
   const mat = useMemo(() => new MeshBasicMaterial({ color: "#1e3a5f", transparent: true, opacity: 0.28, depthWrite: false }), []);
   useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
   const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), sun.clone().negate());
@@ -191,7 +215,10 @@ export default function OrbitStage(p: OrbitStageProps) {
       <Canvas
         dpr={dpr}
         gl={{ antialias: true, powerPreference: "high-performance" }}
-        camera={{ position: p.cameraPosition ?? [0, 12, 22], fov: 36, near: 0.02, far: 3000 }}
+        // near/far: the nearest geometry is > 1 unit (1000 km) from the camera (zoom limit 9 units, orbit radius
+        // ~6.9 units) and the star sphere (radius 900) stays inside 1200 at the 70-unit zoom limit. The ratio
+        // fell from 150 000 (near 0.02, far 3000) to 2400: ~60x finer depth steps on the spacecraft.
+        camera={{ position: p.cameraPosition ?? [0, 12, 22], fov: 36, near: 0.5, far: 1200 }}
         onCreated={({ gl, scene }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />

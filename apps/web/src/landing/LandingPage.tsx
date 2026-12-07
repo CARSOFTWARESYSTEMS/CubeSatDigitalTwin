@@ -9,7 +9,7 @@ import { IMAGES } from "../seo/images";
 import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
-  BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PROJECTS,
+  APPROACHES, BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PROJECTS,
   PROJECTS_SOURCE, RESEARCHER,
 } from "./content";
 import "./landing.css";
@@ -141,7 +141,10 @@ function Introduction() {
         <Reveal className="lp-intro-grid">
           <p className="lp-index">01 <span>Project</span></p>
           <div>
-            <p className="lp-lede"><strong>{BRAND}</strong>{INTRODUCTION[0].slice(BRAND.length)}</p>
+            <p className="lp-lede"><strong>{BRAND}</strong>{INTRODUCTION_LEAD.slice(BRAND.length)}</p>
+            <ul className="lp-approaches" aria-label="Approaches">
+              {APPROACHES.map((a) => <li key={a}>{a}</li>)}
+            </ul>
             <div className="lp-intro-more">
               <p>{INTRODUCTION[1]}</p>
               <p>{INTRODUCTION[2]}</p>

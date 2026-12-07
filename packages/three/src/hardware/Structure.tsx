@@ -65,12 +65,12 @@ export default function Structure({ mats, shell, groundConfig = false }: Structu
         const x = n[0] * out + w[0] * u, y = n[1] * out + w[1] * u;
         const rx = n[1] !== 0 ? Math.PI / 2 : 0, ry = n[0] !== 0 ? Math.PI / 2 : 0;
         heads.push(M(x, y, z, 4.4, 4.4, 1.4, rx, ry));
-        sockets.push(M(x + n[0] * 0.72, y + n[1] * 0.72, z, 1.8, 1.8, 0.05, rx, ry));
+        sockets.push(M(x + n[0] * 0.74, y + n[1] * 0.74, z, 1.8, 1.8, 0.1, rx, ry)); // 0.09 mm proud of the head
       }
     }
     for (const s of [-1, 1]) for (const [x, y] of [[-36, -36], [36, -36], [36, 36], [-36, 36]] as const) {
       const z = s < 0 ? -(STRUCTURE.endPlateInnerZ + STRUCTURE.endPlateThickness + 0.7) : ANTENNA_TOP_Z + 0.7;
-      heads.push(M(x, y, z, 4.4, 4.4, 1.4)); sockets.push(M(x, y, z + s * 0.72, 1.8, 1.8, 0.05));
+      heads.push(M(x, y, z, 4.4, 4.4, 1.4)); sockets.push(M(x, y, z + s * 0.74, 1.8, 1.8, 0.1));
     }
     return { spacers, spacerIds, nuts, nutIds, rods, rodIds, heads, sockets };
   }, []);
@@ -101,13 +101,13 @@ export default function Structure({ mats, shell, groundConfig = false }: Structu
       {[[1, 1, "structure/deploy-switch-1", 3, 1.5], [-1, -1, "structure/deploy-switch-2", 3, 1.5], [-1, 1, "structure/sep-spring-1", 4, 2.5], [1, -1, "structure/sep-spring-2", 4, 2.5]].map(([sx, sy, id, d, out]) => (
         <group key={id as string} position={[(sx as number) * (H - a / 2), (sy as number) * (H - a / 2), endZ]} userData={{ hwId: id }}>
           <mesh geometry={GEO.cyl} material={mats.stainless} position={[0, 0, -(out as number) / 2]} scale={[d as number, d as number, out as number]} userData={{ hwId: id }} />
-          <mesh geometry={GEO.cyl} material={mats.socket} position={[0, 0, 0.02]} scale={[(d as number) + 1.2, (d as number) + 1.2, 0.08]} userData={{ hwId: id }} />
+          <mesh geometry={GEO.cyl} material={mats.socket} position={[0, 0, -0.06]} scale={[(d as number) + 1.2, (d as number) + 1.2, 0.12]} userData={{ hwId: id }} />
         </group>
       ))}
       {/* RBF access port on the −Y panel; pin and streamer only in the ground configuration. */}
       <group position={[RBF.x, -PANEL_PARTS.outerMm, RBF.z]} userData={{ hwId: "structure/rbf" }}>
         <mesh geometry={GEO.cyl} material={mats.gold} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} scale={[6, 6, 0.1]} userData={{ hwId: "structure/rbf" }} />
-        <mesh geometry={GEO.cyl} material={mats.socket} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.08, 0]} scale={[3.4, 3.4, 0.1]} userData={{ hwId: "structure/rbf" }} />
+        <mesh geometry={GEO.cyl} material={mats.socket} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.16, 0]} scale={[3.4, 3.4, 0.12]} userData={{ hwId: "structure/rbf" }} />
         {groundConfig && (
           <group>
             <mesh geometry={GEO.cyl} material={mats.rbfRed} rotation={[Math.PI / 2, 0, 0]} position={[0, -2.6, 0]} scale={[8, 8, 1.6]} userData={{ hwId: "structure/rbf" }} />

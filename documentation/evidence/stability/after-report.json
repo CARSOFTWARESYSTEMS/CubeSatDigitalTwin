@@ -1,0 +1,51 @@
+{
+  "base": "http://127.0.0.1:5191",
+  "date": "2026-12-07T07:21:57.138Z",
+  "report": [
+    {
+      "name": "hardware-assembled",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-exploded",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-eps-mcu-closeup",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-solar-cell-closeup",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-battery-closeup",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-xray-internals",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-cinematic",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "hardware-phone",
+      "overflowPx": 0,
+      "errors": []
+    },
+    {
+      "name": "experiment-orbit",
+      "overflowPx": 0,
+      "errors": []
+    }
+  ]
+}

@@ -45,11 +45,17 @@ export function boardBatches(b: BoardDef, side: "top" | "bottom") {
       push("cyl", "rfGold", at(0, 0, 1.2 + (H - 1.2) / 2, 3.6, 3.6, H - 1.2), id);
       continue;
     }
-    push("rounded", mat, at(0, 0, H / 2, L, W, H), id);
     const l = pkg.leads;
+    // No two surfaces of a part share a plane (they would z-fight): the body of a chip part stops
+    // where its tin terminations begin, and a metal lid sits inset on its ceramic base.
+    const cap = l.kind === "end-cap" ? Math.min(L * 0.24, 0.6) : 0;
+    if (pkg.style === "metal-lid") {
+      const hb = Math.min(0.3, H * 0.35);
+      push("box", "ceramic", at(0, 0, hb / 2, L, W, hb), id);
+      push("rounded", mat, at(0, 0, hb + (H - hb) / 2, L * 0.92, W * 0.92, H - hb), id);
+    } else push("rounded", mat, at(0, 0, H / 2, L - 2 * cap, W, H), id);
     if (l.kind === "end-cap") {
-      const cap = Math.min(L * 0.24, 0.6);
-      for (const s of [-1, 1]) push("rounded", "tin", at(s * (L / 2 - cap / 2 + 0.01), 0, H / 2, cap, W * 1.03, H * 1.03), id);
+      for (const s of [-1, 1]) push("rounded", "tin", at(s * (L / 2 - cap / 2), 0, H * 0.51, cap, W * 1.04, H * 1.02), id);
     } else if (l.kind === "gull" && l.perSide && l.pitch && l.span) {
       const len = (l.span - W) / 2 + 0.05, wid = Math.min(l.pitch * 0.5, 0.45);
       const off = (i: number, n: number) => (i - (n - 1) / 2) * l.pitch!;
@@ -87,10 +93,9 @@ export function boardBatches(b: BoardDef, side: "top" | "bottom") {
     }
     if (pkg.pin1) {
       const d = Math.min(0.7, L * 0.16);
-      push("cyl", "marking", at(-L / 2 + Math.max(d, L * 0.16), W / 2 - Math.max(d, W * 0.16), H + 0.006, d, d, 0.012), id);
+      push("cyl", "marking", at(-L / 2 + Math.max(d, L * 0.16), W / 2 - Math.max(d, W * 0.16), H + 0.015, d, d, 0.03), id);
     }
     if (pkg.style === "photodiode") push("box", "glassDark", at(0, 0, H + 0.02, L * 0.62, W * 0.62, 0.05), id);
-    if (pkg.style === "metal-lid") push("box", "ceramic", at(0, 0, 0.12, L * 1.01, W * 1.01, 0.24), id);
   }
   return [...batches.values()];
 }

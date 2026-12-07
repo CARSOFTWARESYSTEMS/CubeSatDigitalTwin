@@ -117,6 +117,27 @@ function FocusRig({ model, focus, nonce, reducedMotion, homeDistance = HOME_DIST
   return null;
 }
 
+/**
+ * Depth precision follows the camera. A fixed near plane of 2 mm with a 40 m far plane (ratio 20 000)
+ * left ~0.03 mm of depth resolution at the 1 m overview distance, too coarse for millimetre hardware.
+ * The planes now scale with the orbit distance d: near = d/20 (1 mm to 50 mm), far = d + 4 m (the
+ * largest exploded layout and the zoom limit fit inside). That keeps the near/far ratio below ~100 and
+ * the depth step near 0.001 mm per metre of distance. Rendering only; the model's coordinates are unchanged.
+ */
+function ClipPlanes() {
+  const { camera, controls } = useThree() as unknown as { camera: PerspectiveCamera; controls: ControlsLike | null };
+  useFrame(() => {
+    const d = controls ? camera.position.distanceTo(controls.target) : camera.position.length();
+    const near = Math.min(0.05, Math.max(0.001, d / 20)), far = d + 4;
+    // Only touch the projection when the planes move by more than 2 % (no per-frame matrix churn).
+    if (Math.abs(camera.near - near) > near * 0.02 || Math.abs(camera.far - far) > far * 0.02) {
+      camera.near = near; camera.far = far;
+      camera.updateProjectionMatrix();
+    }
+  });
+  return null;
+}
+
 function Lights({ look = "studio" }: { look?: "studio" | "cinematic" }) {
   if (look === "cinematic") {
     return (
@@ -162,6 +183,7 @@ export default function HardwareStage({ focus = null, focusNonce = 0, label, cla
         </group>
         <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={0.03} maxDistance={look === "cinematic" ? 3.2 : 2.2} screenSpacePanning autoRotate={autoRotate && !reduced} autoRotateSpeed={0.4} />
         <FocusRig model={group} focus={focus} nonce={focusNonce} reducedMotion={reduced} homeDistance={homeDistance} homeDirection={homeDir} />
+        <ClipPlanes />
         {insets && <ViewInset top={insets.top} bottom={insets.bottom} />}
       </Canvas>
     </div>

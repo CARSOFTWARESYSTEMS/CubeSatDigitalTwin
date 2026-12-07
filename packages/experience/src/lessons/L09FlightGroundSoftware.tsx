@@ -1,5 +1,5 @@
 "use client";
-// Lesson 09 · Building a Physical CubeSat · "Flight software, ground software and integrated verification"
+// Study 09 · Building a Physical CubeSat · "Flight software, ground software and integrated verification"
 //
 // One telecommand from the operator's console to a load switch and back as telemetry: the packet
 // (CCSDS primary header, opcode, arguments, CRC), the eight checks of the onboard command handler,
@@ -109,7 +109,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
 
   const questions: Question[] = useMemo(() => [
     { id: "crc", prompt: "A command arrives with one bit flipped by noise. What stops it from being executed?", options: ["The sequence count", "The CRC over header and data no longer matches", "The flight rules", "Nothing; one bit is harmless"], answer: 1,
-      explain: <>CRC-16/CCITT detects every single-bit error (and every burst up to 16 bits); the lesson's test flips each of the {packet.length * 8} bits of a real command and all are rejected.</> },
+      explain: <>CRC-16/CCITT detects every single-bit error (and every burst up to 16 bits); the study's test flips each of the {packet.length * 8} bits of a real command and all are rejected.</> },
     { id: "seq", prompt: "Why does the onboard handler check the 14-bit sequence count?", options: ["To compress the packet", "To reject replays and detect lost commands, so each command runs exactly once and in order", "To measure the link rate", "To encrypt the command"], answer: 1,
       explain: <>A count equal to one already executed is a replay; a count ahead of the expected one means a command was lost. In the console, a corrupted packet makes the next command fail with a gap until the ground resynchronises.</> },
     { id: "lat", prompt: `At ${(uplink / 1000).toFixed(1)} kbit/s and ${elev}° elevation, which part of the round trip is largest on average?`, options: ["Light travel time", "Serialising the frames", "Onboard waiting (dispatcher period and housekeeping period)", "The I²C transfer"], answer: 2,
@@ -180,7 +180,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
       extraReferences={[
         { key: "ccsds-133", citation: "CCSDS 133.0-B-2, Space Packet Protocol (Blue Book), 2020.", supports: "Primary-header layout used for the packets (version, type, APID, sequence flags and count, data length).", status: "Not yet verified", url: "https://public.ccsds.org/Pubs/133x0b2e1.pdf" },
         { key: "ccsds-232-1", citation: "CCSDS 232.1-B-2, Communications Operation Procedure-1 (Blue Book), 2010.", supports: "Sequence-controlled delivery and resynchronisation of telecommands (the console's sequence behaviour is a simplified analogue).", status: "Not yet verified", url: "https://public.ccsds.org/Pubs/232x1b2e2c1.pdf" },
-        { key: "l09-dictionary", citation: "CT-REF-3U command dictionary (APIDs, opcodes, flight rules), this lesson.", supports: "Illustrative; CubeTwin contains no flight software and the registry assigns no APIDs.", status: "Not yet verified" },
+        { key: "l09-dictionary", citation: "CT-REF-3U command dictionary (APIDs, opcodes, flight rules), this study.", supports: "Illustrative; CubeTwin contains no flight software and the registry assigns no APIDs.", status: "Not yet verified" },
       ]}
       questions={questions}
     >
@@ -204,11 +204,11 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
 
       <Stage id="understand" title="Two segments, one software system." lead="The ground and the spacecraft are designed and verified together.">
         <Ideas items={[
-          { key: "ground", title: "Ground segment", body: <p>Mission control holds the <b>command and telemetry database</b> (every command's fields, ranges and meaning), builds and logs packets, plans passes, and checks commands against a model of the spacecraft before uplink. The ground station modulates frames onto the UHF carrier during a pass (lessons 06 and 27).</p> },
-          { key: "layers", title: "Flight-software layers", body: <p>From the bottom: a real-time kernel and drivers (radio UART, I²C to the EPS, lesson 08); services (command handler, housekeeping, storage, time); applications (mode manager, payload control, fault management, lessons 26 and 32). The command handler is the gate between the radio and everything that acts.</p> },
+          { key: "ground", title: "Ground segment", body: <p>Mission control holds the <b>command and telemetry database</b> (every command's fields, ranges and meaning), builds and logs packets, plans passes, and checks commands against a model of the spacecraft before uplink. The ground station modulates frames onto the UHF carrier during a pass (Studies 06 and 27).</p> },
+          { key: "layers", title: "Flight-software layers", body: <p>From the bottom: a real-time kernel and drivers (radio UART, I²C to the EPS, Study 08); services (command handler, housekeeping, storage, time); applications (mode manager, payload control, fault management, Studies 26 and 32). The command handler is the gate between the radio and everything that acts.</p> },
           { key: "packets", title: "Packets", body: <p>A CCSDS space packet starts with six octets: version, type (telecommand or telemetry), APID (which onboard application), sequence count and data length. The data field carries the opcode and arguments; a CRC protects the whole packet against corruption.</p> },
           { key: "rules", title: "Flight rules", body: <p>A command can be perfectly formed and still dangerous. Flight rules encode what must never happen (switching off the computer that executes commands; powering the payload in safe mode). Some are enforced on board, others on the ground with a twin of the spacecraft.</p> },
-          { key: "verify", title: "Integrated verification", body: <p>Unit tests check each function; integration tests check the handler with the EPS driver; software-in-the-loop runs the flight code against a simulated spacecraft; hardware-in-the-loop runs it on the real computer (lesson 35). "Test as you fly": the ground software and the flight software are verified together, with the same command database.</p> },
+          { key: "verify", title: "Integrated verification", body: <p>Unit tests check each function; integration tests check the handler with the EPS driver; software-in-the-loop runs the flight code against a simulated spacecraft; hardware-in-the-loop runs it on the real computer (Study 35). "Test as you fly": the ground software and the flight software are verified together, with the same command database.</p> },
         ]} />
       </Stage>
 
@@ -217,11 +217,11 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
           <Derivation steps={[
             { tex: "N = 6 + n_{\\mathrm{data}} + 2,\\qquad L_{\\mathrm{field}} = n_{\\mathrm{data}} + 2 - 1", say: <>Packet length: six header octets, the data field (opcode and arguments) and two CRC octets. The header's length field stores the data-field length minus one. This command: N = {packet.length} octets.</> },
             { tex: "\\mathrm{CRC}(x) = x^{16} M(x) \\bmod (x^{16}+x^{12}+x^{5}+1)", say: <>The CRC is the remainder of the message polynomial divided by the CCITT generator (0x1021), with the register preset to 0xFFFF. It detects all single- and double-bit errors and all bursts up to 16 bits; a random corruption slips through with probability 2⁻¹⁶.</> },
-            { tex: "t = \\frac{8(N+O)}{R_{\\uparrow}} + \\frac{d}{c} + \\frac{T_d}{2} + \\frac{9n+3}{f_{SCL}} + t_{ss} + \\frac{T_{hk}}{2} + \\frac{8(N_{tm}+O)}{R_{\\downarrow}} + \\frac{d}{c}", say: <>Expected round trip: serialisation, propagation, waiting for the dispatcher (uniform within its period), the I²C transfer to the EPS (lesson 08), soft start, waiting for housekeeping, telemetry serialisation and propagation back. Worst case: replace each T/2 by T.</> },
+            { tex: "t = \\frac{8(N+O)}{R_{\\uparrow}} + \\frac{d}{c} + \\frac{T_d}{2} + \\frac{9n+3}{f_{SCL}} + t_{ss} + \\frac{T_{hk}}{2} + \\frac{8(N_{tm}+O)}{R_{\\downarrow}} + \\frac{d}{c}", say: <>Expected round trip: serialisation, propagation, waiting for the dispatcher (uniform within its period), the I²C transfer to the EPS (Study 08), soft start, waiting for housekeeping, telemetry serialisation and propagation back. Worst case: replace each T/2 by T.</> },
           ]} />
           <VarTable caption="Timing inputs" rows={[
             { sym: "O", meaning: "frame overhead per packet", unit: "octet", value: 20, source: "assumption (link and frame layers)" },
-            { sym: "R", meaning: "link rate (up and down)", unit: "bit/s", value: uplink, source: "slider; 9600 as in lesson 06" },
+            { sym: "R", meaning: "link rate (up and down)", unit: "bit/s", value: uplink, source: "slider; 9600 as in Study 06" },
             { sym: "d", meaning: "slant range at the elevation", unit: "km", value: (slant / 1000).toFixed(0), source: `coverage(): ${(ALT_M / 1000).toFixed(0)} km altitude, ${elev}°` },
             { sym: "T_d", meaning: "dispatcher period", unit: "s", value: tick, source: "slider" },
             { sym: "t_{ss}", meaning: "load-switch soft start", unit: "ms", value: (LOAD_SWITCHES.LSW3.softStartS * 1000).toFixed(2), source: "EPS L2 parameters (eps-l2.json)" },
@@ -284,7 +284,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
           </>
         ) : <p className="ct-small" role="status">The engine is flying the 24-hour plan…</p>}
         <div className="ct-grid-2">
-          <Launch href="/lesson/requirements-budgets-lifecycle" title="Lesson 06: energy and data budgets" kind="lesson">Where the 9.6 kbit/s and the passes come from.</Launch>
+          <Launch href="/research/requirements-budgets-lifecycle" title="Study 06: energy and data budgets" kind="lesson">Where the 9.6 kbit/s and the passes come from.</Launch>
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">The same engine, with load scheduling and safe mode.</Launch>
         </div>
       </Stage>
@@ -307,7 +307,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
           </>
         )}
         <AtLevel min="research">
-          <Note kind="limitation">Verification here means the handler does what its specification says; it does not show the specification is right, nor that real flight code behaves like this model. Not modelled: frame layer and COP-1 retransmission, authentication and encryption (CCSDS SDLS), time-tagged commands, onboard queues and priorities, radio bit-error statistics. The twin check uses the L1 engine (lesson 14's models) with the payload as a duty fraction of each orbit.</Note>
+          <Note kind="limitation">Verification here means the handler does what its specification says; it does not show the specification is right, nor that real flight code behaves like this model. Not modelled: frame layer and COP-1 retransmission, authentication and encryption (CCSDS SDLS), time-tagged commands, onboard queues and priorities, radio bit-error statistics. The twin check uses the L1 engine (Study 14's models) with the payload as a duty fraction of each orbit.</Note>
         </AtLevel>
         <OnlyAt level="engineering"><Note kind="limitation">This verifies the model's handler against its specification. Retransmission, authentication and time-tagged commands are not modelled.</Note></OnlyAt>
       </Stage>
@@ -319,7 +319,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
           <li><h3 className="ct-h3">Coverage of the campaign</h3><p>Write a mutant the eleven tests do not catch (for example, a wrong flight rule for a different channel). Then add the test that catches it.</p><span className="ct-chip data">Mutation testing</span></li>
         </ol>
         <div className="ct-grid-2">
-          <Launch href="/lesson/firmware-sensors-interfaces" title="Lesson 08: I²C and drivers" kind="lesson">The bus the command crosses to reach the EPS.</Launch>
+          <Launch href="/research/firmware-sensors-interfaces" title="Study 08: I²C and drivers" kind="lesson">The bus the command crosses to reach the EPS.</Launch>
           <Launch href={links.hardware} title="Find obc:U1 and radio-uhf:U1" kind="hardware">The flight computer and the radio in 3D.</Launch>
         </div>
       </Stage>

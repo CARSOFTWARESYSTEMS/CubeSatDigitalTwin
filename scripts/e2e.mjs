@@ -22,8 +22,8 @@ const tag = args.find((a) => a.startsWith("--tag="))?.slice(6) ?? (site === "sta
 const OUT = fileURLToPath(new URL("../documentation/evidence/e2e/", import.meta.url));
 mkdirSync(OUT, { recursive: true });
 const R = site === "autonomousev"
-  ? { keynote: "/space/cubesat/keynote", lesson: "/space/cubesat/tutorial/orientation-energy-autonomy", experiment: "/space/cubesat/tutorial/orientation-energy-autonomy" }
-  : { keynote: "/keynote", lesson: "/lesson/orientation-energy-autonomy", experiment: "/experiment/eclipse-survival" };
+  ? { keynote: "/space/cubesat/keynote", lesson: "/space/cubesat/research/orientation-energy-autonomy", experiment: "/space/cubesat/research/orientation-energy-autonomy" }
+  : { keynote: "/keynote", lesson: "/research/orientation-energy-autonomy", experiment: "/experiment/eclipse-survival" };
 // Approved slide titles (R1 authorization §11): the transcript must contain all ten.
 const TITLES = [
   "Can we understand a spacecraft without touching it?", "A Digital Twin is more than a simulation.", "Physics. Mathematics. Data.", "Inside a CubeSat.",

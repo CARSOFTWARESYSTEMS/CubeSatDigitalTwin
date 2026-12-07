@@ -34,7 +34,7 @@ async function shot(page, errors, name) {
 const lessonSlug = process.argv[5] ?? "orientation-energy-autonomy";
 if (set === "lesson" || set === "all") {
   for (const size of ["desktop", "laptop", "phone"]) {
-    const { ctx, page, errors } = await open(size, `/lesson/${lessonSlug}${process.argv[6] ? "?" + process.argv[6] : ""}`);
+    const { ctx, page, errors } = await open(size, `/research/${lessonSlug}${process.argv[6] ? "?" + process.argv[6] : ""}`);
     await page.waitForTimeout(4500);
     await shot(page, errors, `${size}-${lessonSlug.slice(0, 18)}-hero`);
     for (const st of ["wonder", "observe", "understand", "derive", "implement", "experiment", "validate", "research", "check"]) {
@@ -48,7 +48,7 @@ if (set === "lesson" || set === "all") {
 }
 if (set === "pages" || set === "all") {
   for (const size of ["desktop", "laptop", "phone"]) {
-    for (const [path, name] of [["/", "landing"], ["/platform", "platform"], ["/hardware", "hardware"], ["/tutorial", "tutorial"], ["/experiment/eclipse-survival", "experiment"], ["/keynote", "keynote"], ["/docs", "docs"]]) {
+    for (const [path, name] of [["/", "landing"], ["/platform", "platform"], ["/hardware", "hardware"], ["/research", "tutorial"], ["/experiment/eclipse-survival", "experiment"], ["/keynote", "keynote"], ["/docs", "docs"]]) {
       const { ctx, page, errors } = await open(size, path);
       await page.waitForTimeout(4000);
       await shot(page, errors, `${size}-${name}`);
@@ -58,7 +58,7 @@ if (set === "pages" || set === "all") {
 }
 if (set === "tutorial") {
   for (const size of ["desktop", "laptop", "tablet", "phone"]) {
-    const { ctx, page, errors } = await open(size, "/tutorial");
+    const { ctx, page, errors } = await open(size, "/research");
     await page.waitForTimeout(3500);
     await shot(page, errors, `${size}-tutorial-hero`);
     await page.evaluate(() => document.getElementById("journey")?.scrollIntoView({ block: "start" }));

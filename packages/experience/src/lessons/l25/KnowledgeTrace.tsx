@@ -1,5 +1,5 @@
 "use client";
-// Knowing which way it faces (lesson 25). One orbit, nadir held; the estimator works from the
+// Knowing which way it faces (Study 25). One orbit, nadir held; the estimator works from the
 // sensors alone. In sunlight, TRIAD from the coarse sun sensors and the magnetometer gives a fresh
 // fix every second; in eclipse there is no Sun, so the last fix is carried forward on the gyro's
 // rates, and the gyro's bias turns into a growing error. Three gyros, the same sun sensors and
@@ -55,8 +55,8 @@ export default function KnowledgeTrace({ runs, label }: { runs: readonly GradeRu
         </g>
         {main?.shadow.map(([a, b], j) => <rect key={j} x={X(a)} y={T} width={Math.max(1, X(b) - X(a))} height={A} className="l24-ecl" />)}
         {ecl && <>
-          <text x={(X(ecl[0]) + X(ecl[1])) / 2} y={T + 14} textAnchor="middle" className="l24-tk">{phone ? "eclipse: gyro" : "eclipse: the gyro alone"}</text>
-          {!phone && <text x={X(ecl[0]) / 2 + L / 2} y={T + 14} textAnchor="middle" className="l24-tk">sunlit: TRIAD</text>}
+          <text x={(X(ecl[0]) + X(ecl[1])) / 2} y={T + A - 10} textAnchor="middle" className="l24-tk">{phone ? "eclipse: gyro" : "eclipse: the gyro alone"}</text>
+          {!phone && <text x={X(ecl[0]) / 2 + L / 2} y={T + A - 10} textAnchor="middle" className="l24-tk">sunlit: TRIAD</text>}
         </>}
         {[0.1, 1, 10, 100].map((v) => <g key={v}><line x1={L} x2={W - R} y1={Ya(v)} y2={Ya(v)} className="l24-grid" /><text x={L - 6} y={Ya(v) + 4} textAnchor="end" className="l24-tk">{v}</text></g>)}
         <text x={L} y={T - 10} className="l24-tk">{phone ? "error, ° (log)" : "attitude error, degrees (log scale)"}</text>

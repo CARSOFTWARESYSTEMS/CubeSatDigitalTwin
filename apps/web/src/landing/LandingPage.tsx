@@ -13,6 +13,8 @@ import {
   PROJECTS_SOURCE, RESEARCHER,
 } from "./content";
 import "./landing.css";
+import { CONTACT_PATH, CONTACT_RESEARCHER, WHATSAPP, WHATSAPP_MESSAGES, whatsappHref } from "../contact/contact";
+import { WhatsAppIcon } from "../contact/WhatsApp";
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
@@ -170,7 +172,18 @@ function Researcher() {
             <span><External href={RESEARCHER.identity.url} className="lp-identity">{RESEARCHER.identity.label}</External></span>
             {RESEARCHER.designation.map((d) => <span key={d}><b aria-hidden="true">|</b>{d}</span>)}
           </p>
-          <External href={RESEARCHER.profileUrl} className="lp-link">View Researcher Profile <Arrow external /></External>
+          <p className="lp-researcher-pitch">{CONTACT_RESEARCHER.pitch}</p>
+          <p className="lp-researcher-wa">
+            <span className="lp-researcher-wa-k">WhatsApp</span>
+            <External href={whatsappHref(WHATSAPP_MESSAGES.researcher)} className="lp-researcher-wa-n">{WHATSAPP.display}</External>
+          </p>
+          <div className="lp-ctas lp-researcher-ctas">
+            <a className="lp-btn primary lp-wa" href={whatsappHref(WHATSAPP_MESSAGES.researcher)} target="_blank" rel="noopener noreferrer" data-cta="researcher_whatsapp">
+              <WhatsAppIcon className="lp-wa-icon" />Contact Researcher on WhatsApp<span className="lp-sr"> (opens WhatsApp in a new tab)</span>
+            </a>
+            <External href={RESEARCHER.profileUrl} className="lp-btn ghost">View Researcher Profile <Arrow external /></External>
+          </div>
+          <p className="lp-researcher-more">More ways to work together: <a href={CONTACT_PATH} className="lp-link small" data-cta="researcher_contact_page">Contact Us</a></p>
         </Reveal>
       </div>
     </section>
@@ -309,8 +322,8 @@ function Footer() {
         <p className="lp-footer-mark">EV.ENGINEER™</p>
       </div>
       <nav className="lp-wrap lp-footer-nav" aria-label="Site">
-        <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/tutorial">Tutorial</a>
-        <a href={DOCS_PATH}>Documentation</a><a href={`${DOCS_PATH}/references`}>References</a><a href="/about">About</a>
+        <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/research">Research</a>
+        <a href={DOCS_PATH}>Documentation</a><a href={`${DOCS_PATH}/references`}>References</a><a href="/about">About</a><a href="/contact">Contact Us</a>
       </nav>
       <div className="lp-wrap lp-footer-fine">
         <p>{DISCLOSURE}</p>

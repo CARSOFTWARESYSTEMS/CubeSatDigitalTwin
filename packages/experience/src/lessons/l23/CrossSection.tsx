@@ -1,5 +1,5 @@
 "use client";
-// The 3U body in cross-section (lesson 23): the four long faces as the sides of the square, the four
+// The 3U body in cross-section (Study 23): the four long faces as the sides of the square, the four
 // rails at its corners (the frame node), the board stack in the middle (the inside node), the two
 // ends as tiles. Every part is coloured by its node's temperature at the chosen moment of the orbit;
 // the Sun and Earth sit where the engine's attitude puts them (projected on the cross-section), and

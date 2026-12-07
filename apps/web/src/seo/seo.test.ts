@@ -11,7 +11,7 @@ import { headContextFromEnv, siteUrlFromEnv } from "./env";
 import { AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS, llmsTxt, robotsTxt, SEARCH_CRAWLERS, sitemapXml } from "./files";
 import { headTags } from "./head";
 import { IMAGES } from "./images";
-import { NOT_FOUND, ROUTES } from "./routes";
+import { LEGACY_REDIRECTS, NOT_FOUND, ROUTES } from "./routes";
 import { structuredData } from "./schema";
 import { RESEARCH_LINKS } from "./site";
 
@@ -44,9 +44,15 @@ describe("route metadata", () => {
       expect(r.description.length, r.path).toBeLessThanOrEqual(165);
     }
   });
-  it("uses the requested homepage title and description", () => {
-    expect(ROUTES[0]!.title).toBe("CubeTwin | CubeSat Digital Twin & Satellite Engineering");
-    expect(ROUTES[0]!.description).toBe("Explore CubeSat design, satellite subsystems, physics-based simulation and digital twin technology. An interactive space engineering and research platform.");
+  it("uses the research-positioned homepage title and description (brief of 7 Dec 2026)", () => {
+    expect(ROUTES[0]!.title).toBe("CubeTwin | CubeSat Digital Twin Research & Engineering");
+    expect(ROUTES[0]!.description).toBe("CubeSat Digital Twin research: physics-based spacecraft simulation, satellite systems engineering and computational models of a reference 3U CubeSat, in 3D.");
+  });
+  it("redirects every legacy tutorial and lesson address permanently to its research equivalent", () => {
+    const redirects = (vercel as unknown as { redirects: { source: string; destination: string; permanent: boolean }[] }).redirects;
+    expect(redirects.map(({ source, destination }) => ({ source, destination }))).toEqual(LEGACY_REDIRECTS.map(({ source, destination }) => ({ source, destination })));
+    for (const r of redirects) expect(r.permanent, r.source).toBe(true);
+    for (const r of ROUTES) expect(r.path.startsWith("/tutorial") || r.path.startsWith("/lesson"), r.path).toBe(false);
   });
   it("is served by a vercel.json rewrite for every route but the root", () => {
     const match = (src: string, path: string) => new RegExp(`^${src.replace(/:[a-z]+/gi, "[^/]+")}$`).test(path);
@@ -63,7 +69,7 @@ describe("prerendered pages", () => {
     for (const [path, html] of rendered) {
       expect(html.match(/<h1[\s>]/g)?.length, path).toBe(1);
       const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-      expect(words, path).toBeGreaterThan(path === "/tutorial" ? 300 : 400);
+      expect(words, path).toBeGreaterThan(path === "/research" ? 300 : 400);
       expect(html, path).not.toMatch(/\bNaN\b|undefined|\[object Object\]/);
     }
   });
@@ -121,7 +127,7 @@ describe("structured data", () => {
   it("adds TechArticle and BreadcrumbList to documentation and FAQPage only to /about", () => {
     for (const [r, data] of graphs) {
       const types = (data["@graph"] as Record<string, unknown>[]).map((n) => n["@type"]);
-      expect(types.includes("TechArticle"), r.path).toBe(r.kind === "doc");
+      expect(types.includes("TechArticle"), r.path).toBe(r.kind === "doc" || r.path.startsWith("/research/"));
       expect(types.includes("BreadcrumbList"), r.path).toBe(r.path !== "/");
       expect(types.includes("FAQPage"), r.path).toBe(r.path === "/about");
     }

@@ -27,7 +27,7 @@ out.checks.keynoteArrowNavigates = (await page.evaluate(() => location.hash)) ==
 out.checks.keynoteCanvas = await page.locator("canvas").count();
 await page.screenshot({ path: `${OUT}webkit-keynote-1.jpg`, type: "jpeg", quality: 78 });
 
-await page.goto(`${base}/lesson/orientation-energy-autonomy`);
+await page.goto(`${base}/research/orientation-energy-autonomy`);
 await page.waitForSelector("#stage-6 .ctk-flagship [data-metric=meanBusW]", { timeout: 90000 });
 out.checks.lessonCanvas = await page.locator(".ctk-lesson-stage canvas").count();
 

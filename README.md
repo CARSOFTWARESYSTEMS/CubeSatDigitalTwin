@@ -11,7 +11,7 @@ An open, reproducible environment for understanding a CubeSat from first princip
 
 - `packages/core`: the L1 scientific engine in TypeScript (orbit, Sun and β modes, cylindrical eclipse, attitude, body-mounted solar array, battery energy reservoir, EPS modes, one-node thermal ledger, event handling).
 - `python/cubesat_twin`: an independent Python reference implementation of the same specifications (standard library only).
-- `packages/three` and `packages/experience`: the CT-REF-3U 3D model, orbit view, Keynote (10 chapters of short sub-slides), the flagship lesson and the flagship experiment *"Will the spacecraft survive its next eclipse — and the next fifty?"*.
+- `packages/three` and `packages/experience`: the CT-REF-3U 3D model, orbit view, Keynote (10 chapters of short sub-slides), the Research Framework (12 Research Modules, 36 Research Studies, of which the published ones are listed on `/research`) and the flagship engineering experiment *"Will the spacecraft survive its next eclipse — and the next fifty?"*.
 - `apps/web`: the standalone Vite app, offline after installation.
 - `labs/` and `scripts/build-labs.mjs`: Lab 01 as a deterministic, independently runnable ZIP.
 - `spec/`: model specifications, the versioned parameter file and its JSON Schema, and independent verification fixtures.
@@ -83,9 +83,13 @@ uv run pytest -q
 | `/` | Landing page |
 | `/platform` | 3D lab view: assembled, exploded, x-ray, guided assembly, power flow, camera presets, face normals with cos θ, one-node thermal view, orbit stage |
 | `/keynote` | The Keynote: 10 chapters, each a short sequence of sub-slides with at most three items on screen (keyboard, click, touch, deep links `#n` and `#n.s`, captions, transcript, optional narration and autoplay, Scientific Details, presenter view with speaker notes) |
-| `/tutorial` | Curriculum map: 12 chapters, 36 lessons, with an honest available/planned status |
-| `/lesson/orientation-energy-autonomy` | The flagship lesson (Concept, Engineering and Research levels) |
-| `/experiment/eclipse-survival` | The flagship experiment: 1 orbit to 14 days, attitude and scenario comparison, orbit view, per-face power, mode timeline, CSV/JSON export and validated JSON import |
+| `/hardware` | Every modelled part of CT-REF-3U in 3D |
+| `/research` | The Research Framework: 12 Research Modules and 36 Research Studies, each with its real status (available or planned) and the evidence level of the work (simulation-based, numerically verified; nothing experimentally validated or hardware-connected) |
+| `/research/<slug>` | One Research Study: 8 stages (research question to open questions) at 3 depth levels; the reference study is `/research/orientation-energy-autonomy`. A planned study's address shows its place in the framework |
+| `/experiment/eclipse-survival` | The flagship engineering experiment: 1 orbit to 14 days, attitude and scenario comparison, orbit view, per-face power, mode timeline, CSV/JSON export and validated JSON import |
+| `/docs`, `/docs/<page>`, `/about`, `/contact` | Documentation (models, equations, verification, references), about the researcher, and contact; static HTML without JavaScript |
+
+The former addresses `/tutorial`, `/lesson` and `/lesson/<slug>` redirect permanently (308) to `/research` and `/research/<slug>`, keeping the query string and the `#` fragment, so old bookmarks and links still open the same page.
 
 ## Verify
 
@@ -119,18 +123,18 @@ This writes `dist/labs/cubetwin-lab-01-orientation-energy.zip` (byte-identical f
 
 ## Deploy (Vercel)
 
-`vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve `index.html` for `/platform`, `/keynote`, `/tutorial`, `/lesson/*` and `/experiment/*`; any other unknown path is a real 404. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote's closing sub-slide offers the lesson and the experiment instead, and the lesson hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
+`vercel.json` configures a static deployment: `npm ci`, then `VITE_CUBETWIN_HOSTED=1 npm run build`, serving `apps/web/dist` (the app is an npm workspace, so its build output is not the repository-root `dist`). Rewrites serve each route's prerendered `index.html` (`/platform`, `/hardware`, `/keynote`, `/research`, `/research/*`, `/experiment/*`, `/docs`, `/docs/*`, `/about`, `/contact`); permanent redirects move `/tutorial`, `/lesson` and `/lesson/*` to `/research`; any other unknown path is a real 404. `scripts/serve-dist.mjs` applies the same rules locally. `VITE_CUBETWIN_HOSTED=1` removes the lab ZIP link, because the package is local and unreleased: the Keynote's closing sub-slide offers the reference Research Study and the experiment instead, and the study hides its download button. Offering the ZIP on a hosted site would publish it, which needs the owner's decision.
 
 ### Search and social metadata
 
-`apps/web/src/seo.ts` holds each route's title and description; the browser uses it for page titles and the build (a plugin in `apps/web/vite.config.ts`) writes the head tags: description, Open Graph and Twitter card with the share image `assets/og/cubetwin-og.jpg` (1200 × 630), and JSON-LD (`WebSite`, `SoftwareApplication`) on the landing page. Each route also gets its own HTML file (`platform/index.html`, `keynote/index.html`, …), because link previews do not run JavaScript; `vercel.json` serves those files. Canonical URLs, `og:url`, absolute image URLs and `sitemap.xml` need the public origin: `SITE_URL` if set, otherwise Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Local builds emit relative URLs and no sitemap. `robots.txt` allows everything. Re-create the share image and icons with `node scripts/build-seo-images.mjs`.
+`apps/web/src/seo/` holds each route's title and description (`routes.ts`), the head tags (`head.ts`), the JSON-LD graph (`schema.ts`) and `sitemap.xml`, `robots.txt` and `llms.txt` (`files.ts`); the browser uses it for page titles and `apps/web/prerender.mjs` writes each route's HTML file (`platform/index.html`, `research/<slug>/index.html`, …) with description, Open Graph and Twitter card (share image `assets/og/cubetwin-og.jpg`, 1200 × 630) and JSON-LD, because link previews and crawlers do not run JavaScript; `vercel.json` serves those files. `node scripts/seo-check.mjs <base>` checks a running build. Canonical URLs, `og:url`, absolute image URLs and `sitemap.xml` need the public origin: `SITE_URL` if set, otherwise Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Local builds emit relative URLs and no sitemap. `robots.txt` allows everything. Re-create the share image and icons with `node scripts/build-seo-images.mjs`.
 
 ## Repository layout
 
 ```
 packages/core        scientific engine (TypeScript)
 packages/three       rendering only: reads engine state, computes no physics
-packages/experience  Keynote, lesson, flagship experiment, shared UI
+packages/experience  Keynote, Research Studies, flagship experiment, shared UI
 apps/web             standalone Vite app
 python/              Python reference implementation and tests
 spec/                model specifications, parameters + schema, fixtures

@@ -1,11 +1,11 @@
 "use client";
-// Lesson 06 · Spacecraft Systems Engineering · "Mission requirements, system budgets and the engineering life cycle"
+// Study 06 · Spacecraft Systems Engineering · "Mission requirements, system budgets and the engineering life cycle"
 //
-// How a mission requirement becomes a mass, power and data budget. The learner states the mission
+// How a mission requirement becomes a mass, power and data budget. The reader states the mission
 // (payload duty, attitude, contacts, data rates); every requirement is then verified live:
 //  · energy: the engine flies the plan for 24 hours (orbit-average balance, safe-mode entries);
 //  · mass: bottom-up from the hardware registry roll-ups, with a stated growth allowance, against CDS;
-//  · data: the budgets module (stated rates; scheduled contacts until lesson 27 adds visibility).
+//  · data: the budgets module (stated rates; scheduled contacts until Study 27 adds visibility).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { applyOverrides, HARDWARE, scenarioParameters, type AttitudeMode, type SimulationResult } from "@cubetwin/core";
 import { SpacecraftStage } from "@cubetwin/three";
@@ -133,7 +133,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
       explain: <>margin = (available − required)/required. At −60 % the downlink moves only 40 % of what is generated; the rest accumulates on board until storage is full.</> },
     { id: "growth", prompt: "Why carry a mass growth allowance early in the life cycle?", options: ["To make the spacecraft heavier", "Because estimated masses grow as designs mature; the allowance protects the launch limit", "Because the CDS requires exactly 20 %", "To cover the payload"], answer: 1,
       explain: <>Early masses are estimates; real parts, harness and fasteners add up. The allowance (here a stated assumption you can change) shrinks as masses become measured.</> },
-    { id: "nadir", prompt: "In the trade study, why does nadir pointing run out of energy at lower payload duty than Sun pointing?", options: ["The payload draws more power in nadir", "Nadir pointing collects less orbit-average power (lesson 14), so less is left for the payload", "Eclipses are longer in nadir", "The radio transmits more"], answer: 1,
+    { id: "nadir", prompt: "In the trade study, why does nadir pointing run out of energy at lower payload duty than Sun pointing?", options: ["The payload draws more power in nadir", "Nadir pointing collects less orbit-average power (Study 14), so less is left for the payload", "Eclipses are longer in nadir", "The radio transmits more"], answer: 1,
       explain: <>The loads are the same; the generation is not. The engine's nadir orbit average is lower, so the energy balance crosses zero at a smaller duty.</> },
   ], []);
 
@@ -216,7 +216,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
             ))}</tbody>
           </table>
         </div>
-        <p className="ct-small">Ground contacts are scheduled ({p.passes} × {PASS_S / 60} min per day, an assumption); lesson 27 replaces them with geometric visibility. Data rates and protocol efficiency ({(p.eff * 100).toFixed(0)} %) are stated assumptions, not CT-REF-3U radio specifications.</p>
+        <p className="ct-small">Ground contacts are scheduled ({p.passes} × {PASS_S / 60} min per day, an assumption); Study 27 replaces them with geometric visibility. Data rates and protocol efficiency ({(p.eff * 100).toFixed(0)} %) are stated assumptions, not CT-REF-3U radio specifications.</p>
       </Stage>
 
       <Stage id="understand" title="Requirements, budgets, margins, life cycle." lead="Four ideas that run through every space project.">
@@ -234,7 +234,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
       <Stage id="derive" title="Three budgets, three equations." lead="Energy, data and mass, each with its margin.">
         <AtLevel min="engineering">
           <Derivation steps={[
-            { tex: "\\Delta E_{\\mathrm{orbit}} = \\int_{\\mathrm{orbit}} \\big(P_{\\mathrm{bus}} - P_{\\mathrm{load}}\\big)\\,dt - E_{\\mathrm{losses}}", say: <>Energy balance per orbit: generation on the bus minus loads and battery losses. The engine integrates it with located events and closes the ledger to about 10⁻¹¹ Wh (lesson 14).</> },
+            { tex: "\\Delta E_{\\mathrm{orbit}} = \\int_{\\mathrm{orbit}} \\big(P_{\\mathrm{bus}} - P_{\\mathrm{load}}\\big)\\,dt - E_{\\mathrm{losses}}", say: <>Energy balance per orbit: generation on the bus minus loads and battery losses. The engine integrates it with located events and closes the ledger to about 10⁻¹¹ Wh (Study 14).</> },
             { tex: "V_{\\mathrm{gen}} = \\big(R_{\\mathrm{pl}}\\,d + R_{\\mathrm{hk}}\\big)\\cdot 86\\,400\\ \\mathrm{s},\\qquad V_{\\mathrm{down}} = R_{\\mathrm{dl}}\\,\\eta\\, N_{\\mathrm{pass}}\\, t_{\\mathrm{pass}}", say: <>Data per day: generated by the payload while on (duty d) and by housekeeping; downlinked at the air rate times the protocol efficiency during the passes.</> },
             { tex: "m = \\sum_i m_i\\,(1 + g),\\qquad m \\le 6.00\\ \\mathrm{kg}\\ \\text{(CDS 3U)}", say: <>Mass: bottom-up from the parts, with a growth allowance g for immaturity, against the CubeSat Design Specification limit.</> },
             { tex: "\\mathrm{margin} = \\frac{\\mathrm{available} - \\mathrm{required}}{\\mathrm{required}}", say: <>One definition for every budget, so a review can compare them on one line.</> },
@@ -272,7 +272,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
         <p className="ct-small">Each point is a 24-hour engine run. With nadir pointing the balance turns negative between 0 % and 30 % duty; in the most negative plans the spacecraft enters safe mode, which sheds load, so the curve flattens: the budget is being "closed" by the safe mode, not by design.</p>
         <div className="ct-grid-2">
           <Launch href={links.experiment} title="Eclipse-survival experiment">Fly the plan for 14 days and watch the battery.</Launch>
-          <Launch href="/lesson/orientation-energy-autonomy" title="Lesson 14: why attitude sets the energy" kind="lesson">Where the nadir penalty comes from.</Launch>
+          <Launch href="/research/orientation-energy-autonomy" title="Study 14: why attitude sets the energy" kind="lesson">Where the nadir penalty comes from.</Launch>
         </div>
       </Stage>
 
@@ -293,7 +293,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
         <ol className="l14-research">
           <li><h3 className="ct-h3">Margin policy</h3><p>What energy margin would you require at PDR versus CDR, and why should it depend on how mature the generation and load estimates are?</p><span className="ct-chip data">Life cycle</span></li>
           <li><h3 className="ct-h3">Storage as a budget</h3><p>With a negative data margin, how many days until on-board storage fills? Add a storage requirement and verify it.</p><span className="ct-chip data">Budgets module</span></li>
-          <li><h3 className="ct-h3">Requirements that need tests</h3><p>Which of the five requirements can only be closed by test on hardware, and what would that test be?</p><span className="ct-chip data">Lessons 09 and 35</span></li>
+          <li><h3 className="ct-h3">Requirements that need tests</h3><p>Which of the five requirements can only be closed by test on hardware, and what would that test be?</p><span className="ct-chip data">Studies 09 and 35</span></li>
         </ol>
       </Stage>
     </LessonShell>

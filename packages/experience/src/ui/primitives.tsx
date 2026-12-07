@@ -198,11 +198,10 @@ export function Code({ code, path, firstLine, lang }: { code: string; path: stri
   );
 }
 
-/**
- * Wraps a stage with a full-screen toggle. Uses the Fullscreen API where it exists;
- * otherwise (e.g. iPhone Safari) it pins the frame over the page. Escape exits both.
- */
-export function FullscreenFrame({ children, className, label }: { children: ReactNode; className?: string; label: string }) {
+/** Full-screen state of one stage frame: the Fullscreen API where it exists; otherwise (e.g. iPhone
+ *  Safari) the frame is pinned over the page. Escape exits both. Pass it to FullscreenFrame (`control`)
+ *  when the page puts its own FullscreenButton somewhere else, such as a playback dock. */
+export function useFullscreen() {
   const ref = useRef<HTMLDivElement>(null);
   const [native, setNative] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -213,9 +212,6 @@ export function FullscreenFrame({ children, className, label }: { children: Reac
     window.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("fullscreenchange", onChange); window.removeEventListener("keydown", onKey); };
   }, []);
-  const on = native || pinned;
-  // The page's shared navigation, in compact form, while the frame is full screen (null when the host provides none).
-  const nav = useNavSlot();
   const toggle = () => {
     const el = ref.current;
     if (!el) return;
@@ -224,16 +220,41 @@ export function FullscreenFrame({ children, className, label }: { children: Reac
     if (typeof el.requestFullscreen === "function") el.requestFullscreen().catch(() => setPinned(true));
     else setPinned(true);
   };
+  return { ref, on: native || pinned, pinned, toggle };
+}
+export type FullscreenControl = ReturnType<typeof useFullscreen>;
+
+/** The enter/exit full-screen button: expand icon = enter, collapse icon = exit (also Esc). */
+export function FullscreenButton({ control, label, className = "ctk-fs-btn" }: { control: FullscreenControl; label: string; className?: string }) {
+  const { on, toggle } = control;
   return (
-    <div ref={ref} className={`ctk-fs${pinned ? " ctk-fs-pinned" : ""}${on ? " ctk-fs-on" : ""}${className ? ` ${className}` : ""}`}>
+    <button type="button" className={className} aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`} title={on ? "Exit full screen (Esc)" : "Full screen"}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        {on ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+      </svg>
+      <span className="ct-sr">{on ? "Exit full screen" : "Full screen"}</span>
+    </button>
+  );
+}
+
+/**
+ * Wraps a stage with a full-screen toggle: a round button in the frame's bottom-right corner. A page
+ * that offers the toggle elsewhere passes its own `control` and `button="fullscreen"`: the corner
+ * button then appears only in full screen, as the way out.
+ */
+export function FullscreenFrame({ children, className, label, control, button = "always" }: {
+  children: ReactNode; className?: string; label: string; control?: FullscreenControl; button?: "always" | "fullscreen";
+}) {
+  const own = useFullscreen();
+  const fs = control ?? own;
+  const { on, pinned } = fs;
+  // The page's shared navigation, in compact form, while the frame is full screen (null when the host provides none).
+  const nav = useNavSlot();
+  return (
+    <div ref={fs.ref} className={`ctk-fs${pinned ? " ctk-fs-pinned" : ""}${on ? " ctk-fs-on" : ""}${className ? ` ${className}` : ""}`}>
       {on && nav?.(true)}
       {children}
-      <button type="button" className="ctk-fs-btn" aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`} title={on ? "Exit full screen (Esc)" : "Full screen"}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-          {on ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
-        </svg>
-        <span>{on ? "Exit full screen" : "Full screen"}</span>
-      </button>
+      {(button === "always" || on) && <FullscreenButton control={fs} label={label} />}
     </div>
   );
 }

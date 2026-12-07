@@ -1,5 +1,5 @@
 "use client";
-// Lesson 12 · Orbital Mechanics · "Sunlight, eclipse geometry and perturbations"
+// Study 12 · Orbital Mechanics · "Sunlight, eclipse geometry and perturbations"
 //
 // How long the night lasts on a low orbit and what changes it: the β angle between the Sun and the
 // orbit plane, the engine's cylindrical shadow and its closed-form eclipse fraction (eclipse.ts),
@@ -203,7 +203,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
       questions={questions}
     >
       <Stage id="wonder" title="How long is the night up there?" lead="On Earth, night lasts hours. On CT-REF-3U's orbit it comes sixteen times a day. Move the days in the panel above: the night shortens, vanishes, returns.">
-        <p className="ct-body">On day 0 the Sun lies almost in the orbit plane (β ≈ {geometryAt(NOMINAL.orbit.altitude / 1000, NOMINAL.orbit.inclination, 0, true).beta.toFixed(0)}°) and the night is longest. A few weeks later the plane has turned and the night is shorter. Nothing on the spacecraft changed. The battery has to plan for both (lessons 16–21).</p>
+        <p className="ct-body">On day 0 the Sun lies almost in the orbit plane (β ≈ {geometryAt(NOMINAL.orbit.altitude / 1000, NOMINAL.orbit.inclination, 0, true).beta.toFixed(0)}°) and the night is longest. A few weeks later the plane has turned and the night is shorter. Nothing on the spacecraft changed. The battery has to plan for both (Studies 16–21).</p>
       </Stage>
 
       <Stage id="observe" title="Turn the year and the orbit." lead="Change the day, the altitude and the inclination; switch J2 off to freeze the orbit plane.">
@@ -226,7 +226,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
 
       <Stage id="understand" title="Sun, shadow, plane." lead="Six ideas, one at a time.">
         <Ideas items={[
-          { key: "beta", title: "The β angle", body: <p>β is the angle between the Sun direction and the orbit plane: 0 when the Sun lies in the plane, 90° when the plane faces the Sun. It is the single number that sets how much shadow an orbit crosses (and much of the power and thermal story, lesson 14).</p> },
+          { key: "beta", title: "The β angle", body: <p>β is the angle between the Sun direction and the orbit plane: 0 when the Sun lies in the plane, 90° when the plane faces the Sun. It is the single number that sets how much shadow an orbit crosses (and much of the power and thermal story, Study 14).</p> },
           { key: "cyl", title: "The cylindrical shadow", body: <p>The Sun is so far that its rays are nearly parallel; Earth's shadow is then a cylinder of Earth's radius pointing away from the Sun. The engine's L1 eclipse model is this cylinder.</p> },
           { key: "crit", title: "No night above β*", body: <p>If the orbit, seen from the Sun, never passes behind Earth's disc, there is no eclipse: β* = asin(R/r), {criticalBetaDeg(a).toFixed(1)}° at {alt} km.</p> },
           { key: "cone", title: "Umbra and penumbra", body: <p>The Sun is a disc 0.53° across, so the shadow is really a cone (umbra) with a fringe of partial light (penumbra). At 500 km the fade takes about 8 s; the cylinder's eclipse matches the half-light duration within seconds.</p> },
@@ -257,7 +257,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
       <Stage id="implement" title="Shadow and J2, in code." lead="The engine's eclipse fraction is in eclipse.ts; here are the conical shadow and the J2 rates.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.j2.ts} extra={[{ label: "Conical shadow", lang: "TypeScript", excerpt: excerpts.conical.ts }, { label: "Engine eclipse", lang: "TypeScript", excerpt: excerpts.eclipse.ts }]} />
-          <Note kind="honest" title="What runs where">The L1 mission run keeps a fixed orbit plane and the cylindrical shadow; J2 and the cone are analysis tools in this lesson, verified in <span className="ct-mono">perturbations.test.ts</span> (sun-synchronous inclination, ISS node rate, numerical J2 against the secular rate, penumbra duration).</Note>
+          <Note kind="honest" title="What runs where">The L1 mission run keeps a fixed orbit plane and the cylindrical shadow; J2 and the cone are analysis tools in this study, verified in <span className="ct-mono">perturbations.test.ts</span> (sun-synchronous inclination, ISS node rate, numerical J2 against the secular rate, penumbra duration).</Note>
         </AtLevel>
         <OnlyAt level="concept"><p className="ct-body">A few lines compare the Sun's and Earth's apparent sizes as seen from the spacecraft; a few more turn the orbit plane a little every day.</p></OnlyAt>
       </Stage>
@@ -281,7 +281,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
         <p className="ct-small">Bar length: log₁₀ of the acceleration from 10⁻¹⁰ to 10 m/s². Area {area.toFixed(3)} m², mass {NOMINAL.structure.mass} kg, C_D 2.2, C_R 1.3 (stated assumptions). Drag is small per second but it never stops: it is what eventually brings a CubeSat down.</p>
         <div className="ct-grid-2">
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">What a long night does to the battery.</Launch>
-          <Launch href="/lesson/orientation-energy-autonomy" title="Lesson 14: β and power" kind="lesson">How the same β sets the solar energy.</Launch>
+          <Launch href="/research/orientation-energy-autonomy" title="Study 14: β and power" kind="lesson">How the same β sets the solar energy.</Launch>
         </div>
       </Stage>
 
@@ -294,10 +294,10 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
         <ol className="l14-research">
           <li><h3 className="ct-h3">J2 in the mission run</h3><p>Add the secular node rate to the engine's orbit and run 60 days. How do the minimum battery SOC and the safe-mode entries change across a β cycle?</p><span className="ct-chip warning">Engine change (L2)</span></li>
           <li><h3 className="ct-h3">Orbit lifetime</h3><p>Integrate drag with an exponential atmosphere for CT-REF-3U at 500 km under low and high solar activity. How long until re-entry?</p><span className="ct-chip warning">Needs a density model</span></li>
-          <li><h3 className="ct-h3">Penumbra and power</h3><p>Use the conical shadow to taper the solar power at entry and exit. Is the energy difference per orbit measurable?</p><span className="ct-chip data">shadow.ts + lesson 14</span></li>
+          <li><h3 className="ct-h3">Penumbra and power</h3><p>Use the conical shadow to taper the solar power at entry and exit. Is the energy difference per orbit measurable?</p><span className="ct-chip data">shadow.ts + Study 14</span></li>
         </ol>
         <div className="ct-grid-2">
-          <Launch href="/lesson/solar-radiation-photovoltaics" title="Next chapter: solar radiation and PV" kind="lesson">From sunlight to watts.</Launch>
+          <Launch href="/research/solar-radiation-photovoltaics" title="Next module: solar radiation and PV" kind="lesson">From sunlight to watts.</Launch>
           <Launch href={links.platform} title="Fly the eclipses on the platform" kind="platform">The engine's day with its shadows.</Launch>
         </div>
       </Stage>

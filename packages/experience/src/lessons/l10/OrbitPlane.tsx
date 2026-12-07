@@ -1,5 +1,5 @@
 "use client";
-// Lesson 10's orbital-plane view (perifocal frame, to scale): Earth at one focus, the ellipse with
+// Study 10's orbital-plane view (perifocal frame, to scale): Earth at one focus, the ellipse with
 // a, b and c = ae, periapsis and apoapsis, twelve sectors swept in equal times (Kepler's second
 // law), the orbit coloured by speed (vis-viva), and the spacecraft at the current instant.
 // Every point comes from packages/core/src/kepler.ts.

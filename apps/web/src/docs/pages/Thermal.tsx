@@ -97,7 +97,7 @@ export default function Thermal({ meta }: { meta: RouteMeta }) {
           id: "try", title: "Run it in CubeTwin",
           body: <TryIt links={[
             { href: "/platform", label: "3D platform, thermal view", note: "Turn on “Thermal view (L1 one-node)” and scrub through eclipse.", cta: "docs_thermal_platform" },
-            { href: "/lesson/orientation-energy-autonomy", label: "Lesson", note: "The one-node thermal view beside the power model.", cta: "docs_thermal_lesson" },
+            { href: "/research/orientation-energy-autonomy", label: "Research Study 14", note: "The one-node thermal view beside the power model.", cta: "docs_thermal_lesson" },
           ]} />,
         },
       ]}

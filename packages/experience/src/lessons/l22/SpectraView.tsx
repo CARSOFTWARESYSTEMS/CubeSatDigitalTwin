@@ -1,5 +1,5 @@
 "use client";
-// Two spectra, one surface (lesson 22). Sunlight (a 5772 K blackbody at 1 AU) and the surface's own
+// Two spectra, one surface (Study 22). Sunlight (a 5772 K blackbody at 1 AU) and the surface's own
 // emission at its equilibrium temperature, both drawn as λ·E_λ on a logarithmic wavelength axis, so
 // that areas are powers. Each curve is scaled to its own peak (stated on the drawing); the surface's
 // spectral emittance ε(λ) = α(λ) (Kirchhoff) is the dashed step, and the filled parts are what it

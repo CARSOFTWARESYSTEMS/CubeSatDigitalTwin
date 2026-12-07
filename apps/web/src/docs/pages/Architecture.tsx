@@ -19,9 +19,9 @@ export default function Architecture({ meta }: { meta: RouteMeta }) {
       meta={meta}
       eyebrow="Documentation · Spacecraft architecture"
       h1="3U CubeSat architecture: the CT-REF-3U reference spacecraft"
-      lead={<p>CT-REF-3U is CubeTwin's fictional teaching spacecraft: a 3U CubeSat in a 500 km orbit whose mission is to study energy autonomy and spacecraft health. This page lists its subsystems and every component in the engineering graph that links the 3D model, the parameter file, the simulated telemetry and the lessons.</p>}
+      lead={<p>CT-REF-3U is CubeTwin's fictional reference spacecraft: a 3U CubeSat in a 500 km orbit whose mission is to study energy autonomy and spacecraft health. This page lists its subsystems and every component in the engineering graph that links the 3D model, the parameter file, the simulated telemetry and the lessons.</p>}
       status={<StatusPanel
-        implemented={[`${f.componentCount} components in ${f.subsystemCount} subsystems, each with purpose, principles, interfaces and failure modes`, "Procedural 3D model: assembled, exploded, x-ray and 16-step guided assembly", "Stable component IDs shared by the 3D model, parameters, telemetry and lessons"]}
+        implemented={[`${f.componentCount} components in ${f.subsystemCount} subsystems, each with purpose, principles, interfaces and failure modes`, "Procedural 3D model: assembled, exploded, x-ray and 16-step guided assembly", "Stable component IDs shared by the 3D model, parameters, telemetry and Research Studies"]}
         planned={["Visual subsystem builder and configurator with mass and power budgets (R3)", "Component mass roll-up and inertia from the parts (R3)", "Optional glTF export once implemented and tested"]}
       />}
       facts={<Facts items={[
@@ -80,7 +80,7 @@ export default function Architecture({ meta }: { meta: RouteMeta }) {
         },
         {
           id: "failures", title: "Failure scenarios",
-          body: <><p>Catalogued failure modes for every component. They support lessons and the planned fault-injection work; what the engine simulates today is on the <a href="/docs/fault-scenarios">fault scenarios</a> page.</p>
+          body: <><p>Catalogued failure modes for every component. They support the Research Studies and the planned fault-injection work; what the engine simulates today is on the <a href="/docs/fault-scenarios">fault scenarios</a> page.</p>
             <Table head={["Component", "Failure modes"]} rows={COMPONENTS.map((c) => [c.name, c.failureModes.join("; ")])} /></>,
         },
         {

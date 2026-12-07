@@ -1,4 +1,4 @@
-// Web Worker for lesson 24: one coupled day (or a check built from several) off the main thread.
+// Web Worker for Study 24: one coupled day (or a check built from several) off the main thread.
 import { runJob, type Job } from "./coupled";
 
 self.onmessage = (e: MessageEvent<{ id: number; job: Job }>) => {

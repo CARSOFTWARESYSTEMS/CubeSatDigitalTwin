@@ -285,7 +285,7 @@ export const CHAPTERS: Chapter[] = [
     scenes: [
       { id: "opener", kind: "opener", visual: "none", dim: "dim", notes: "What you can do next." },
       {
-        id: "offer", kind: "points", visual: "none", points: ["A tutorial from first principles.", "Experiments you can run and change.", "The same equations in TypeScript and Python."],
+        id: "offer", kind: "points", visual: "none", points: ["A research framework from first principles.", "Experiments you can run and change.", "The same equations in TypeScript and Python."],
         notes: "Experiments can be run, changed and downloaded. The TypeScript and Python implementations are checked against each other.",
       },
       { id: "close", kind: "closing", visual: "none", text: "From First Principles to Digital Twins.", notes: "End here. Leave the closing screen up for questions." },

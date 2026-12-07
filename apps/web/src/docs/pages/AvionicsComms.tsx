@@ -69,7 +69,7 @@ export default function AvionicsComms({ meta }: { meta: RouteMeta }) {
         { id: "interfaces", title: "Interfaces and dependencies", body: <Interfaces ids={PARTS} /> },
         {
           id: "failures", title: "Failure scenarios",
-          body: <><p>Catalogued for lessons and the planned fault-injection work; not simulated in R1:</p><FailureModes ids={PARTS} /></>,
+          body: <><p>Catalogued for the Research Studies and the planned fault-injection work; not simulated in R1:</p><FailureModes ids={PARTS} /></>,
         },
         {
           id: "fidelity", title: "Model fidelity, assumptions and limitations",

@@ -1,5 +1,5 @@
 "use client";
-// Lesson 16's energy view: the cell's open-circuit voltage against state of charge (eps/battery-ecm.ts
+// Study 16's energy view: the cell's open-circuit voltage against state of charge (eps/battery-ecm.ts
 // OCV table). The area under the curve from SOC 0 to the current SOC is the chemical energy left,
 // Q · ∫ OCV dSOC (shaded); an optional terminal-voltage curve from a constant-current discharge shows
 // the energy lost to resistance between them.

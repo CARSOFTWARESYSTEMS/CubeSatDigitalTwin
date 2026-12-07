@@ -16,9 +16,9 @@ export interface SlideCtx {
 }
 
 export interface KeynoteLinks {
-  /** The curriculum (enabled only if it exists). */
+  /** The Research Framework (enabled only if it exists). */
   tutorial?: string;
-  /** The flagship lesson. */
+  /** The reference Research Study. */
   lesson?: string;
   /** The flagship experiment. */
   experiment?: string;

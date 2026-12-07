@@ -1,5 +1,5 @@
 "use client";
-// Lesson 20's orbit clock and mode strip, drawn from an engine run:
+// Study 20's orbit clock and mode strip, drawn from an engine run:
 //  · the clock: one orbit as a dial (orbit phase from 0 at the epoch's argument of latitude), the
 //    eclipse arc from the run's own shadow flags, the payload window from its duty and phase, and the
 //    spacecraft's position now, with this orbit's energy in and out;

@@ -1,5 +1,5 @@
 "use client";
-// Lesson 13's I–V and P–V view of one Azur 3G30 cell (single-diode model of packages/core/src/eps/pv.ts,
+// Study 13's I–V and P–V view of one Azur 3G30 cell (single-diode model of packages/core/src/eps/pv.ts,
 // fitted to the datasheet): current and power against voltage at the chosen irradiance and temperature,
 // the datasheet condition as a faded reference, the maximum power point and the fill-factor rectangles.
 import { useId } from "react";

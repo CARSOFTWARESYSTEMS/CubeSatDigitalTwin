@@ -1,4 +1,4 @@
-// Web Worker for lesson 25: one attitude run (or the live checks) off the main thread.
+// Web Worker for Study 25: one attitude run (or the live checks) off the main thread.
 import { runJob, type Job } from "./attitude";
 
 self.onmessage = (e: MessageEvent<{ id: number; job: Job }>) => {

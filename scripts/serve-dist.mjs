@@ -1,4 +1,4 @@
-// A small static server that follows the deployment's vercel.json (rewrites, headers, clean 404s),
+// A small static server that follows the deployment's vercel.json (redirects, rewrites, headers, clean 404s),
 // so status codes, content types and caching can be tested locally against a production build.
 // `vite preview` falls back to index.html for every unknown path, which hides real 404s.
 //
@@ -31,6 +31,8 @@ function pattern(source) {
   return new RegExp(`^${re}$`);
 }
 const rewrites = (vercel.rewrites ?? []).map((r) => ({ re: pattern(r.source), destination: r.destination }));
+// Redirects run before the filesystem and rewrites, as on Vercel; the query string is kept.
+const redirects = (vercel.redirects ?? []).map((r) => ({ re: pattern(r.source), destination: r.destination, status: r.permanent ? 308 : 307 }));
 const headerRules = (vercel.headers ?? []).map((h) => ({ re: pattern(h.source), headers: h.headers }));
 
 const fileAt = (p) => {
@@ -61,6 +63,13 @@ createServer((req, res) => {
   // trailingSlash: false → 308 to the path without the slash (not for "/").
   if (vercel.trailingSlash === false && url.pathname.length > 1 && url.pathname.endsWith("/")) {
     res.writeHead(308, { location: url.pathname.replace(/\/+$/, "") + url.search });
+    res.end();
+    return;
+  }
+  for (const r of redirects) {
+    const m = url.pathname.match(r.re);
+    if (!m) continue;
+    res.writeHead(r.status, { location: r.destination.replace(/:([a-zA-Z]+)/g, (_, k) => m.groups?.[k] ?? "") + url.search });
     res.end();
     return;
   }

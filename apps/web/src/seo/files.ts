@@ -2,6 +2,7 @@
 // at build time so they always list exactly the pages that exist.
 import { IMAGES, type ImageKey } from "./images.ts";
 import { DOCS_PATH, ROUTES } from "./routes.ts";
+import { RESEARCH_HREF } from "../../../../packages/experience/src/learn/curriculum.ts";
 import { PERSON, RESEARCH_LINKS, SITE } from "./site.ts";
 
 /** Search engines: indexing for classic results and Google AI Overviews / AI Mode (Googlebot), Bing and Copilot (Bingbot). */
@@ -58,8 +59,12 @@ export function llmsTxt(siteUrl: string | undefined, facts: { summary: string; k
     "",
     ...facts.keyFacts.map((f) => `- ${f}`),
     "",
+    "## Research",
+    line(RESEARCH_HREF),
+    ...ROUTES.filter((r) => r.path.startsWith(`${RESEARCH_HREF}/`)).map((r) => line(r.path)),
+    "",
     "## Interactive tools",
-    line("/platform"), line("/keynote"), line("/lesson/orientation-energy-autonomy"), line("/experiment/eclipse-survival"), line("/tutorial"),
+    line("/platform"), line("/hardware"), line("/keynote"), line("/experiment/eclipse-survival"),
     "",
     "## Technical documentation",
     line(DOCS_PATH),
@@ -67,6 +72,7 @@ export function llmsTxt(siteUrl: string | undefined, facts: { summary: string; k
     "",
     "## About",
     line("/about"),
+    line("/contact"),
     `- [Researcher profile: ${PERSON.name}](${RESEARCH_LINKS.profile}): ${PERSON.identity} | ${PERSON.designation.join(" | ")}`,
     `- [Space research projects](${RESEARCH_LINKS.spaceProjects}): related research initiatives in satellite engineering, spacecraft systems and Digital Twins`,
     `- [Research and technology partners](${RESEARCH_LINKS.partners}): the EV.ENGINEER™ engineering ecosystem page`,

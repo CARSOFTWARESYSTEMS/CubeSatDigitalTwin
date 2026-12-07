@@ -1,5 +1,5 @@
 "use client";
-// Lesson 19 · Electrical Power System · "Generation, conversion, storage and distribution"
+// Study 19 · Electrical Power System · "Generation, conversion, storage and distribution"
 //
 // Where every watt goes between the solar cell and the radio: the engine's day (L1 mission run,
 // exact bus balance at every sample) drawn as a live power-flow diagram, the daily energy ledger from
@@ -86,7 +86,7 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
 
   const questions: Question[] = useMemo(() => [
     { id: "biggest", prompt: "Over a day, where is most of the sunlight that lands on CT-REF-3U's cells lost?", options: ["In the battery", "In the cells themselves: most photons' energy is never converted", "In the radio", "In the regulators"], answer: 1,
-      explain: <>{d ? `${d.sun.toFixed(0)} Wh of sunlight on the cells became ${d.pv.toFixed(1)} Wh of electricity: ${(100 - (100 * d.pv) / d.sun).toFixed(0)} % stays behind as heat (lesson 13).` : "Most of it: the cell efficiency is about 28 %."}</> },
+      explain: <>{d ? `${d.sun.toFixed(0)} Wh of sunlight on the cells became ${d.pv.toFixed(1)} Wh of electricity: ${(100 - (100 * d.pv) / d.sun).toFixed(0)} % stays behind as heat (Study 13).` : "Most of it: the cell efficiency is about 28 %."}</> },
     { id: "bus", prompt: "At every instant, the bus must balance. Which equation holds in the engine?", options: ["PV = loads", "bus + battery discharge = loads served + battery charge + curtailed", "loads = battery", "sunlight = loads"], answer: 1,
       explain: <>The bus cannot store energy; whatever arrives must leave the same instant. Validate checks this at all {run?.samples.length ?? "the"} samples.</> },
     { id: "curtail", prompt: "Why can energy be curtailed while the battery is not full in eclipse a few minutes later?", options: ["The engine is wrong", "In sunlight a full battery cannot accept more, or the charge-power limit is reached; surplus that cannot be stored is shed", "Curtailment means the radio is off", "It never happens"], answer: 1,
@@ -130,7 +130,7 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
       visual={(active) => {
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="EPS board" className="l01-fs">
-            {webgl ? <HardwareStage label="The EPS board with its regulators and load switches." className="ct-stage-fill" focus="eps" selectedPart="eps:U603" explode={0.4} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the power-flow diagram carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label="The EPS board with its regulators and load switches." className="ct-stage-fill" focus="eps" selectedPart="eps:U603" explode={0.4} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the power-flow diagram carries the study.</p></div>}
             <div className="l05-hud"><b>EPS: convert, store, regulate, switch</b><span>eps · MPPT bucks · 5 V and 3.3 V regulators · LSW1–LSW6</span></div>
           </FullscreenFrame></div>
         );
@@ -168,12 +168,12 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
 
       <Stage id="understand" title="Five jobs of an EPS." lead="Generate, condition, store, regulate, distribute.">
         <Ideas items={[
-          { key: "gen", title: "Generate", body: <p>Four body-mounted faces, each a six-cell string with its own MPPT converter (lessons 13–15). Output depends on attitude, β and temperature; it is zero in eclipse.</p> },
+          { key: "gen", title: "Generate", body: <p>Four body-mounted faces, each a six-cell string with its own MPPT converter (Studies 13–15). Output depends on attitude, β and temperature; it is zero in eclipse.</p> },
           { key: "bus", title: "The battery bus", body: <p>The converters charge a bus held at the battery's voltage (7.2 V nominal). Surplus charges the battery; deficit draws from it. A bus has no storage of its own, so power in equals power out at every instant.</p> },
           { key: "store", title: "Store", body: <p>The 2S pack carries the spacecraft through each eclipse and through power-hungry passes in sunlight. Every joule in and out pays about 5 % in the L1 model.</p> },
           { key: "reg", title: "Regulate", body: <p>Electronics want steady 5 V and 3.3 V; two synchronous buck regulators make them from the varying battery voltage. Their efficiency is high at moderate load and falls at light load, where fixed losses dominate.</p> },
-          { key: "dist", title: "Distribute and protect", body: <p>Six current-limited load switches (eps:U601–U606) feed the OBC, ADCS, payload, radio, heater and sensors; a short on one load trips its switch instead of the bus (lesson 21).</p> },
-          { key: "levels", title: "L1 and L2", body: <p>The engine's L1 mission run uses one array-to-bus efficiency and lumps distribution into the loads; the L2 parts model the rails and switches. This lesson shows both and keeps them apart.</p> },
+          { key: "dist", title: "Distribute and protect", body: <p>Six current-limited load switches (eps:U601–U606) feed the OBC, ADCS, payload, radio, heater and sensors; a short on one load trips its switch instead of the bus (Study 21).</p> },
+          { key: "levels", title: "L1 and L2", body: <p>The engine's L1 mission run uses one array-to-bus efficiency and lumps distribution into the loads; the L2 parts model the rails and switches. This study shows both and keeps them apart.</p> },
         ]} />
       </Stage>
 
@@ -198,7 +198,7 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">Every watt that arrives has to go somewhere immediately: into the loads, into the battery, or thrown away. Over a day, the battery ends up with whatever was left over, minus its own losses.</p></OnlyAt>
       </Stage>
 
-      <Stage id="implement" title="Loads and distribution, in code." lead="How the lesson names the engine's loads, and routes them through the L2 rails and switches.">
+      <Stage id="implement" title="Loads and distribution, in code." lead="How the study names the engine's loads, and routes them through the L2 rails and switches.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.distribution.ts} extra={[{ label: "Named loads", lang: "TypeScript", excerpt: excerpts.loads.ts }, { label: "L1 battery", lang: "TypeScript", excerpt: excerpts.battery.ts }]} />
           <Note kind="honest" title="Verified against the engine">The named loads are tested to sum to the engine's own load at every sample of a nominal and a payload-heavy (safe-mode) day; the bus balance and conversion identity hold to 10⁻⁹ W (<span className="ct-mono">power-chain.test.ts</span>). The L2 rails use the H2 regulator model unchanged.</Note>
@@ -218,7 +218,7 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
           </table></div>
         )}
         <div className="ct-grid-2">
-          <Launch href="/lesson/orientation-energy-autonomy" title="Lesson 14: attitude and energy" kind="lesson">Why the two attitudes differ so much.</Launch>
+          <Launch href="/research/orientation-energy-autonomy" title="Study 14: attitude and energy" kind="lesson">Why the two attitudes differ so much.</Launch>
           <Launch href={links.platform} title="The platform's power view" kind="platform">The same day with every subsystem.</Launch>
         </div>
       </Stage>

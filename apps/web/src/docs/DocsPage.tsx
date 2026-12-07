@@ -7,6 +7,7 @@ import Architecture from "./pages/Architecture";
 import Attitude from "./pages/Attitude";
 import AvionicsComms from "./pages/AvionicsComms";
 import Battery from "./pages/Battery";
+import Contact from "./pages/Contact";
 import Eps from "./pages/Eps";
 import FaultScenarios from "./pages/FaultScenarios";
 import Hub from "./pages/Hub";
@@ -33,6 +34,7 @@ export const DOC_PAGES: Record<string, ComponentType<{ meta: RouteMeta }>> = {
   [`${DOCS_PATH}/verification-and-validation`]: Verification,
   [`${DOCS_PATH}/references`]: ReferencesPage,
   "/about": About,
+  "/contact": Contact,
 };
 
 /** The page for a path, or the 404 page. */

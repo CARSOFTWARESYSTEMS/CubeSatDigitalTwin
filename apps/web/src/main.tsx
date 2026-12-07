@@ -4,16 +4,18 @@ import "katex/dist/katex.min.css";
 import "../../../packages/experience/src/experience.css";
 // The design system loads last so its tokens re-point the older surfaces (ctk-, lp-, dx-).
 import "../../../packages/experience/src/design/system.css";
-// The tutorial is prerendered and hydrated: its styles load with the page, not with its script.
+// The Research page is prerendered and hydrated: its styles load with the page, not with its script.
 import "./tutorial/tutorial.css";
 import "./app.css";
 import "./docs/docs.css";
+// The Contact Us page is static HTML too: its styles must be in the main stylesheet.
+import "./contact/contact.css";
 import LandingPage from "./landing/LandingPage";
 import { Root } from "./root";
-import { routeMeta } from "./seo/routes";
+import { legacyRedirect, routeMeta } from "./seo/routes";
 
 // Route-level code splitting: the landing page loads first; the platform, Keynote,
-// lessons and experiment (three.js, KaTeX, the experience package) load on demand.
+// research studies and experiment (three.js, KaTeX, the experience package) load on demand.
 const App = lazy(() => import("./App"));
 const ExperimentPage = lazy(() => import("./ExperimentPage"));
 const KeynotePage = lazy(() => import("./KeynotePage"));
@@ -27,15 +29,20 @@ const IN_PACKAGE = import.meta.env.VITE_CUBETWIN_PACKAGE === "1";
 // Documentation, about and 404 pages are prerendered to static HTML without JavaScript in
 // production (entry-server.tsx); this browser route is what the dev server shows.
 const DocsPage = IN_PACKAGE ? null : lazy(() => import("./docs/DocsPage"));
+// Legacy addresses of the earlier tutorial-oriented site (/tutorial, /lesson/<slug>) answer with a
+// permanent redirect on the hosted site (vercel.json); a server without redirects (the dev server)
+// lands here, and the address is rewritten in place with its query and #stage kept.
+const moved = legacyRedirect(window.location.pathname);
+if (moved) window.history.replaceState(window.history.state, "", `${moved}${window.location.search}${window.location.hash}`);
 const path = window.location.pathname.replace(/\/+$/, "");
 const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/platform" ? App
   : path === "/hardware" ? HardwarePage
   : path === "/keynote" ? KeynotePage
-  : path === "/tutorial" ? TutorialPage
-  : path.startsWith("/lesson/") ? LessonPage
+  : path === "/research" ? TutorialPage
+  : path.startsWith("/research/") ? LessonPage
   : path === "/experiment/eclipse-survival" ? ExperimentPage
-  : DocsPage && (path === "/docs" || path.startsWith("/docs/") || path === "/about") ? DocsPage
+  : DocsPage && (path === "/docs" || path.startsWith("/docs/") || path === "/about" || path === "/contact") ? DocsPage
   : App;
 
 // Titles come from the same table as the build-time search and social metadata (seo/routes.ts).

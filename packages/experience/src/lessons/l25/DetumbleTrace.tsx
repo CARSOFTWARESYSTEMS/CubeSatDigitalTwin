@@ -1,6 +1,6 @@
 "use client";
-// Stopping the tumble (lesson 25). Three B-dot runs from the same deployer tip-off, at three gains:
-// the body's rate (log scale) over three orbits, the 0.5 °/s line where the lesson calls it
+// Stopping the tumble (Study 25). Three B-dot runs from the same deployer tip-off, at three gains:
+// the body's rate (log scale) over three orbits, the 0.5 °/s line where the study calls it
 // detumbled, the eclipses (the magnetometer and torquers work in the dark too), and how much of the
 // torquers' dipole the chosen gain uses. Every number is from the engine's run.
 import { useId, useState, type PointerEvent } from "react";

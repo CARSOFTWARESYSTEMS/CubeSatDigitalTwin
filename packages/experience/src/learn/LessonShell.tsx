@@ -1,21 +1,27 @@
 "use client";
-// The Interactive Learning Engine's lesson shell. Every lesson is one component that owns its
-// simulation state and renders eight <Stage>s inside this shell; the shell supplies everything
-// that must behave identically in all 36 lessons:
+// The Research Study shell. Every study is one component that owns its simulation state and
+// renders eight <Stage>s inside this shell; the shell supplies everything that must behave
+// identically in all 36 studies:
 //
-//   opening (cinematic hero + question + objectives) → sticky lesson bar (stage rail, level)
-//   → continuous journey (sticky visual | narrative) → knowledge check → explicit completion
-//   → models used (fidelity cards from the model registry) → references → previous / next lesson.
+//   opening (cinematic hero + research question) → research objectives, evidence status, depth
+//   → sticky study bar (stage rail, depth) → continuous journey (sticky visual | narrative)
+//   → self-assessment → explicit completion → model fidelity and limitations (cards from the model
+//   registry) → reproducibility → scientific references → previous / next study.
 //
-// Levels (Concept, Engineering, Research) only change what is shown: lesson state lives in the
-// lesson component, so switching level never resets a simulation or a chart.
-// Deep links: /lesson/<slug>#<stage> (and the R1 form #stage-<n>). The URL follows the stage in
+// The eight stages follow a research structure: research question, observation, scientific
+// fundamentals, governing equations (physics and mathematical model), computational
+// implementation, engineering experiment, verification, open questions. Stage ids stay as they
+// were (wonder … research) so deep links and stored progress keep working.
+// Depth levels (Concept, Engineering, Research) only change what is shown: study state lives in the
+// study component, so switching level never resets a simulation or a chart.
+// Deep links: /research/<slug>#<stage> (and the R1 form #stage-<n>). The URL follows the stage in
 // view (replaceState), progress records the furthest stage reached, and Continue resumes there.
+// The internal names (LessonShell, lesson, chapter) are kept; readers see Research Study and Module.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { MODEL_REGISTRY, MATURITY_STATEMENT } from "@cubetwin/core";
 import { Icon } from "../design/icons";
 import { Tex } from "../ui/primitives";
-import { chapterOf, lessonHref, LESSONS, neighbours, type LessonInfo } from "./curriculum";
+import { chapterOf, lessonHref, LESSONS, moduleLabel, neighbours, RESEARCH_HREF, studyLabel, type LessonInfo } from "./curriculum";
 import { isComplete, progress, STAGE_IDS, useProgress, type StageId } from "./progress";
 import { referenceByKey, type Reference } from "./references";
 
@@ -27,12 +33,18 @@ const LEVEL_HINT: Record<Level, string> = {
   engineering: "Adds the equations, worked numbers and the real code",
   research: "Adds assumptions, uncertainty, verification and limits",
 };
+/** Each stage's place in the research structure (the stage kicker and the rail). */
 export const STAGE_NAME: Record<StageId, string> = {
-  wonder: "Wonder", observe: "Observe", understand: "Understand", derive: "Derive",
-  implement: "Implement", experiment: "Experiment", validate: "Validate", research: "Research",
+  wonder: "Research question", observe: "Observation", understand: "Scientific fundamentals", derive: "Governing equations",
+  implement: "Computational implementation", experiment: "Engineering experiment", validate: "Verification", research: "Open questions",
+};
+/** The same, shortened for the sticky stage rail. */
+export const STAGE_SHORT: Record<StageId, string> = {
+  wonder: "Question", observe: "Observation", understand: "Fundamentals", derive: "Equations",
+  implement: "Implementation", experiment: "Experiment", validate: "Verification", research: "Open questions",
 };
 
-/* ------------------------------------------------------------------ level (persisted, shared by all lessons) */
+/* ------------------------------------------------------------------ depth level (persisted, shared by all studies) */
 const LEVEL_KEY = "cubetwin.level";
 const levelListeners = new Set<() => void>();
 function readLevel(): Level {
@@ -165,10 +177,26 @@ function References({ keys, extra }: { keys: string[]; extra?: ExtraReference[] 
   );
 }
 
+/* ------------------------------------------------------------------ evidence status */
+/** What this study's results are, and are not: computed from the model registry, never typed. */
+function EvidenceStatus({ models }: { models: string[] }) {
+  const cards = models.map((id) => MODEL_REGISTRY.find((m) => m.id === id)).filter((m): m is (typeof MODEL_REGISTRY)[number] => !!m);
+  const verified = cards.filter((m) => m.verification !== "specified").length;
+  const validated = cards.filter((m) => m.validation !== "none").length;
+  return (
+    <ul className="ct-evidence">
+      <li data-state="yes"><Icon.Check /><span><b>Simulation-based investigation.</b> Every value is computed by the CubeTwin engine; all data are simulated.</span></li>
+      {cards.length > 0 && <li data-state={verified === cards.length ? "yes" : "partial"}><Icon.Check /><span><b>Numerically verified models.</b> {verified} of {cards.length} engine models used here are verified against independent fixtures.</span></li>}
+      <li data-state="no"><i aria-hidden="true" /><span><b>Experimentally validated: {validated ? `${validated} models` : "no"}.</b> No measured data from a physical spacecraft is compared here.</span></li>
+      <li data-state="no"><i aria-hidden="true" /><span><b>Hardware-connected Digital Twin: no.</b> No physical spacecraft is connected (internal maturity M2).</span></li>
+    </ul>
+  );
+}
+
 /* ------------------------------------------------------------------ the shell */
 export interface LessonShellProps {
   info: LessonInfo;
-  /** What the learner will be able to do. */
+  /** The research objectives: what the reader will be able to do. */
   objectives: string[];
   /** One-paragraph promise under the question. */
   summary: ReactNode;
@@ -243,22 +271,24 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
           {/* The scrim sits inside the stage so the stage's own controls (full screen) stay above it. */}
           <div className="ct-lesson-hero-stage ct-stage">{hero}<div className="ct-lesson-hero-scrim" aria-hidden="true" /></div>
           <div className="ct-lesson-hero-copy">
-            <p className="ct-eyebrow">Chapter {String(chapter.n).padStart(2, "0")} · {chapter.title} · <b>Lesson {info.n}</b></p>
+            <p className="ct-eyebrow">{moduleLabel(chapter.n)} · {chapter.title} · <b>{studyLabel(info)}</b></p>
             <h1 id="ct-lesson-title" className="ct-hero-title">{info.question}</h1>
             <p className="ct-lede">{summary}</p>
             <div className="ct-row ct-hero-actions">
-              <button type="button" className="ct-btn primary" onClick={() => go("wonder")}>Begin the lesson <Icon.Arrow /></button>
-              <span className="ct-micro">{duration} · 8 stages · 3 levels</span>
+              <button type="button" className="ct-btn primary" onClick={() => go("wonder")}>Begin the study <Icon.Arrow /></button>
+              <span className="ct-micro">{duration} · 8 stages · 3 depth levels</span>
             </div>
           </div>
           {heroPanel && <div className="ct-lesson-hero-panel">{heroPanel}</div>}
         </section>
 
-        {/* ---------------- objectives */}
-        <section className="ct-lesson-brief ct-wrap" aria-label="Before you start">
+        {/* ---------------- research objectives and evidence status */}
+        <section className="ct-lesson-brief ct-wrap" aria-label="Research objectives and evidence status">
           <div>
-            <h2 className="ct-eyebrow">You will be able to</h2>
+            <h2 className="ct-eyebrow">Research objectives</h2>
             <ol className="ct-objectives">{objectives.map((o) => <li key={o}>{o}</li>)}</ol>
+            <h2 className="ct-eyebrow ct-evidence-title">Evidence status</h2>
+            <EvidenceStatus models={models} />
           </div>
           <div className="ct-brief-side">
             {info.prerequisites.length > 0 && (
@@ -267,7 +297,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
               </div>
             )}
             <div><h2 className="ct-eyebrow">Choose your depth</h2>
-              <div className="ct-levels" role="radiogroup" aria-label="Learning level">
+              <div className="ct-levels" role="radiogroup" aria-label="Depth level">
                 {LEVELS.map((l) => (
                   <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>
                     <b>{LEVEL_LABEL[l]}</b><span>{LEVEL_HINT[l]}</span>
@@ -278,21 +308,22 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
           </div>
         </section>
 
-        {/* ---------------- sticky lesson bar */}
+        {/* ---------------- sticky study bar */}
         <div className="ct-lesson-bar">
           <div className="ct-lesson-bar-in">
             <a className="ct-lesson-bar-id" href="#ct-lesson-title" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}><b>{info.id}</b><span>{info.title}</span></a>
-            <nav className="ct-rail-stages" aria-label="Lesson stages" ref={rail}>
+            <nav className="ct-rail-stages" aria-label="Study stages" ref={rail}>
               {STAGE_IDS.map((id, i) => {
                 const seen = lp?.seen.includes(id);
                 return (
-                  <a key={id} href={`#${id}`} aria-current={active === id ? "step" : undefined} className={seen ? "seen" : undefined} onClick={(e) => { e.preventDefault(); go(id); }}>
-                    <i aria-hidden="true">{seen && active !== id ? <Icon.Check /> : i + 1}</i><span>{STAGE_NAME[id]}</span>
+                  <a key={id} href={`#${id}`} aria-current={active === id ? "step" : undefined} className={seen ? "seen" : undefined} onClick={(e) => { e.preventDefault(); go(id); }}
+                    aria-label={`Stage ${i + 1}: ${STAGE_NAME[id]}${seen ? " (visited)" : ""}`} title={STAGE_NAME[id]}>
+                    <i aria-hidden="true">{seen && active !== id ? <Icon.Check /> : i + 1}</i><span aria-hidden="true">{STAGE_SHORT[id]}</span>
                   </a>
                 );
               })}
             </nav>
-            <div className="ct-seg ct-lesson-level" role="radiogroup" aria-label="Learning level">
+            <div className="ct-seg ct-lesson-level" role="radiogroup" aria-label="Depth level">
               {LEVELS.map((l) => <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>{LEVEL_LABEL[l]}</button>)}
             </div>
           </div>
@@ -308,38 +339,40 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
         <section id="check" className="ct-lesson-end ct-wrap" aria-labelledby="check-title">
           <div className="ct-end-grid">
             <div>
-              <p className="ct-st-kicker"><span>✓</span>Knowledge check</p>
-              <h2 id="check-title" className="ct-h2">Check your understanding</h2>
+              <p className="ct-st-kicker"><span>✓</span>Self-assessment</p>
+              <h2 id="check-title" className="ct-h2">Check the reasoning</h2>
               <p className="ct-lede">Answer every question. Each one explains itself once you choose; you can change an answer at any time.</p>
               <KnowledgeCheck slug={info.slug} questions={questions} />
               <div className={`ct-complete${complete ? " done" : ""}`}>
                 {complete ? (
                   <>
-                    <p><Icon.Check /> <b>Lesson complete.</b> Completed {new Date(lp!.completedAt!).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>
+                    <p><Icon.Check /> <b>Study complete.</b> Completed {new Date(lp!.completedAt!).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>
                     <button type="button" className="ct-btn small" onClick={() => progress.reopen(info.slug)}>Mark as not complete</button>
                   </>
                 ) : (
                   <>
-                    <p>{answered ? "All answers are correct. Record the lesson as complete." : "Complete the lesson once every answer is correct."}</p>
-                    <button type="button" className="ct-btn primary" disabled={!answered} aria-disabled={!answered} onClick={() => answered && progress.complete(info.slug)}>Complete lesson</button>
+                    <p>{answered ? "All answers are correct. Record the study as complete." : "Complete the study once every answer is correct."}</p>
+                    <button type="button" className="ct-btn primary" disabled={!answered} aria-disabled={!answered} onClick={() => answered && progress.complete(info.slug)}>Mark study complete</button>
                   </>
                 )}
               </div>
             </div>
             <aside className="ct-end-side">
-              <h3 className="ct-eyebrow">Models used in this lesson</h3>
+              <h3 className="ct-eyebrow">Model fidelity and limitations</h3>
               <ModelCards ids={models} />
               <p className="ct-small">{MATURITY_STATEMENT}</p>
+              <h3 className="ct-eyebrow ct-repro-title">Reproducibility</h3>
+              <p className="ct-small">Every value in this study is computed in your browser by the deterministic CubeTwin engine from the parameters on the page: the same settings give the same numbers. Each engine model above names its specification and its TypeScript and Python sources.</p>
             </aside>
           </div>
           <div className="ct-end-refs">
-            <h3 className="ct-eyebrow">References</h3>
+            <h3 className="ct-eyebrow">Scientific references</h3>
             <References keys={references} extra={extraReferences} />
             <p className="ct-small">Verification status of every reference: documentation/11-REFERENCES.md. No reference is cited for a number it does not support.</p>
           </div>
-          <nav className="ct-prevnext" aria-label="Lessons">
+          <nav className="ct-prevnext" aria-label="Research Studies">
             {prev ? <Neighbour l={prev} dir="Previous" /> : <span />}
-            <a className="ct-prevnext-all" href="/tutorial">All lessons</a>
+            <a className="ct-prevnext-all" href={RESEARCH_HREF}>All Research Studies</a>
             {next ? <Neighbour l={next} dir="Next" /> : <span />}
           </nav>
         </section>
@@ -349,7 +382,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
 }
 
 function Neighbour({ l, dir }: { l: LessonInfo; dir: "Previous" | "Next" }) {
-  const body = <><small>{dir} · {l.id}</small><b>{l.title}</b></>;
+  const body = <><small>{dir} Study · {l.id}</small><b>{l.title}</b></>;
   return l.status === "available"
     ? <a className={`ct-prevnext-l ${dir === "Next" ? "next" : ""}`} href={lessonHref(l)}>{body}</a>
     : <span className={`ct-prevnext-l planned ${dir === "Next" ? "next" : ""}`} aria-disabled="true">{body}<em>Planned</em></span>;

@@ -12,7 +12,7 @@ const out = resolve(process.argv[2] ?? "documentation/evidence/premium/brand");
 const base = (process.argv[3] ?? "http://127.0.0.1:5191").replace(/\/$/, "");
 mkdirSync(out, { recursive: true });
 const VIEWPORTS = [["phone-360", 360, 780], ["phone-390", 390, 844], ["tablet-portrait", 834, 1194], ["laptop-1100", 1100, 800], ["tablet-landscape", 1194, 834], ["laptop-1280", 1280, 800], ["laptop-1366", 1366, 768], ["desktop-1440", 1440, 900], ["desktop-1920", 1920, 1080]];
-const PAGES = [["/", "landing"], ["/tutorial", "tutorial"], ["/lesson/orientation-energy-autonomy", "lesson"]];
+const PAGES = [["/", "landing"], ["/research", "tutorial"], ["/research/orientation-energy-autonomy", "lesson"]];
 const BRANDS = ["gamyaa", "evengineer", "cubetwin"];
 const b = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const res = [];
@@ -51,7 +51,7 @@ for (const [vp, w, h] of [["phone-390", 390, 844], ["desktop-1440", 1440, 900]])
   for (const brand of BRANDS) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } });
     const p = await ctx.newPage();
-    await p.goto(`${base}/lesson/orientation-energy-autonomy?brand=${brand}`, { waitUntil: "networkidle" });
+    await p.goto(`${base}/research/orientation-energy-autonomy?brand=${brand}`, { waitUntil: "networkidle" });
     await p.waitForTimeout(2500);
     await p.locator("button[aria-label^='Full screen']").first().click().catch(() => {});
     await p.waitForTimeout(900);

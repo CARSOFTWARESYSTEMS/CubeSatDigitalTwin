@@ -1,8 +1,8 @@
 "use client";
-// Lesson 24 · Thermal Engineering · "Coupled electrical and thermal behaviour"
+// Study 24 · Thermal Engineering · "Coupled electrical and thermal behaviour"
 //
 // How do power and temperature push on each other in orbit? The engine (simulate.ts) and the body
-// network of lesson 23, with the battery pack split out as its own node (thermal-coupled.ts), are
+// network of Study 23, with the battery pack split out as its own node (thermal-coupled.ts), are
 // stepped together. Three loops can be closed one by one: the cells follow their face's temperature,
 // the heater's thermostat reads the battery instead of the engine's one node, and the battery's
 // resistance follows its temperature. With every loop open the engine runs exactly as it does alone
@@ -90,7 +90,7 @@ function CoupledStage({ s, fixed, play, reduced, webgl, explode, label, insets, 
   const dist = homeDistance === undefined ? undefined : size.h < 520 ? homeDistance * (xray ? 1.15 : 1.45) : homeDistance;
   const h = s.t[i]! / 3600;
   return <div ref={box} className="l23-stage">
-    {webgl ? <HardwareStage label={label} className="ct-stage-fill" look="cinematic" nodeColors={colors} nodeXray={xray} explode={explode} homeDistance={dist} reducedMotion={reduced} autoRotate={autoRotate && !reduced} insets={insets} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the diagrams carry the lesson.</p></div>}
+    {webgl ? <HardwareStage label={label} className="ct-stage-fill" look="cinematic" nodeColors={colors} nodeXray={xray} explode={explode} homeDistance={dist} reducedMotion={reduced} autoRotate={autoRotate && !reduced} insets={insets} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the diagrams carry the study.</p></div>}
     {hud && <div className="l05-hud l23-hud" aria-live="off">
       <b>{`${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, "0")} min · ${lit ? "sunlit" : "eclipse"}`}</b>
       <span><i style={{ color: temperatureInk(s.T.battery[i]! - K) }}>{`battery ${c(s.T.battery[i]!, 1)}`}</i> · {`heater ${s.heaterW[i]! > 0 ? "on" : "off"}`} · {`charge ${s.soc[i]!.toFixed(2)}`}</span>
@@ -268,7 +268,7 @@ function Body(p: BodyProps) {
 
   const questions: Question[] = useMemo(() => [
     { id: "where", prompt: "The heater film is bonded to the battery's cells. Its thermostat reads the engine's one node, the whole spacecraft's average. What happens on a cold attitude?", options: ["Nothing: an average is close enough", "The heater can run while the battery is already warm, spending energy the battery then lacks", "The heater never runs", "The battery overheats"], answer: 1,
-      explain: <>The whole-spacecraft node includes the cold outer faces; the battery sits inside, near the electronics. In this lesson&apos;s {att.short.toLowerCase()} day the one-node thermostat runs the heater {(b.metrics.heaterDuty * 100).toFixed(0)} % of the time; reading the battery itself it runs {(only.heaterOnBattery.data ? only.heaterOnBattery.data.metrics.heaterDuty * 100 : a.metrics.heaterDuty * 100).toFixed(0)} %.</> },
+      explain: <>The whole-spacecraft node includes the cold outer faces; the battery sits inside, near the electronics. In this study&apos;s {att.short.toLowerCase()} day the one-node thermostat runs the heater {(b.metrics.heaterDuty * 100).toFixed(0)} % of the time; reading the battery itself it runs {(only.heaterOnBattery.data ? only.heaterOnBattery.data.metrics.heaterDuty * 100 : a.metrics.heaterDuty * 100).toFixed(0)} %.</> },
     { id: "cells", prompt: "Cells at 10 °C, against the datasheet's 28 °C. Their power at the same sunlight is…", options: ["About 4 % higher", "About 4 % lower", "The same", "About 40 % higher"], answer: 0,
       explain: <>Their voltage rises as they cool: about {(Math.abs((pvTemperatureFactor(28.5) - pvTemperatureFactor(27.5)) * 100)).toFixed(2)} % per kelvin for these cells, so 18 K colder gives ×{pvTemperatureFactor(10).toFixed(3)}. Hot cells give less, which is why this loop reinforces: less electricity out of a face leaves more of its sunlight as heat.</> },
     { id: "cold", prompt: "A colder battery has a higher resistance. Its own heating then…", options: ["Falls, so it cools further", "Rises, which warms it: a balancing loop", "Stays the same", "Reverses sign"], answer: 1,
@@ -332,7 +332,7 @@ function Body(p: BodyProps) {
     <LessonShell
       info={info}
       duration="45–55 min"
-      summary={`Lesson 23 split CT-REF-3U into eight thermal nodes; here the battery pack gets its own, and the engine's power and the network's temperatures are stepped together. Three couplings can be closed one at a time. One of them, where the heater's thermostat sits, decides most of the day.`}
+      summary={`Study 23 split CT-REF-3U into eight thermal nodes; here the battery pack gets its own, and the engine's power and the network's temperatures are stepped together. Three couplings can be closed one at a time. One of them, where the heater's thermostat sits, decides most of the day.`}
       objectives={[
         "Couple the electrical engine and a thermal network: what each model reads from the other, and when.",
         "Name the three loops (cells, heater, battery resistance), their signs, and whether each reinforces or balances.",
@@ -391,15 +391,15 @@ function Body(p: BodyProps) {
       references={["NASA SE Handbook"]}
       extraReferences={[
         { key: "gilmore", citation: "D. G. Gilmore (ed.), Spacecraft Thermal Control Handbook, Vol. I: Fundamental Technologies, 2nd ed., The Aerospace Press / AIAA, 2002, ch. 7 (heaters, thermostats and their control).", supports: "Film heaters, mechanical and electronic thermostats, set points and hysteresis, sensor placement on the controlled unit.", status: "Not yet verified" },
-        { key: "azur", citation: "AZUR SPACE Solar Power GmbH, 30% Triple Junction GaAs Solar Cell, type TJ Solar Cell 3G30C-Advanced (80 µm), datasheet.", supports: "The temperature coefficients of Voc, Isc, Vmp and Imp behind the cells' factor (through the single-diode fit of lesson 13).", status: "Partly verified" },
+        { key: "azur", citation: "AZUR SPACE Solar Power GmbH, 30% Triple Junction GaAs Solar Cell, type TJ Solar Cell 3G30C-Advanced (80 µm), datasheet.", supports: "The temperature coefficients of Voc, Isc, Vmp and Imp behind the cells' factor (through the single-diode fit of Study 13).", status: "Partly verified" },
         { key: "hd3", citation: "CT-REF-3U decision HD3 and eps-l2.json: 2S1P pack, R0 40 mΩ and R1 20 mΩ per cell, representative values.", supports: "The pack's reference series resistance, 2 × (R0 + R1) = 120 mΩ (assumptions, not measurements).", status: "Not yet verified" },
-        { key: "ageing-coeffs", citation: "CubeTwin representative ageing coefficients (battery-ageing.ts, lesson 18): Eₐ 25 kJ/mol for the ohmic resistance.", supports: "The resistance's Arrhenius temperature dependence. Illustrative, not fitted to any CT-REF-3U cell.", status: "Not yet verified" },
+        { key: "ageing-coeffs", citation: "CubeTwin representative ageing coefficients (battery-ageing.ts, Study 18): Eₐ 25 kJ/mol for the ohmic resistance.", supports: "The resistance's Arrhenius temperature dependence. Illustrative, not fitted to any CT-REF-3U cell.", status: "Not yet verified" },
         { key: "gomes", citation: "C. Gomes, C. Thule, D. Broman, P. G. Larsen and H. Vangheluwe, Co-simulation: a survey, ACM Computing Surveys 51(3), 49 (2018).", supports: "Coupling two simulators by exchanging values at communication steps; explicit (Jacobi / Gauss–Seidel) coupling and its first-order error.", status: "Not yet verified" },
       ]}
       questions={questions}
     >
       <Stage id="wonder" title="Which temperature does the heater read?" lead={`The battery has a heater: a ${gTxt(setup.heaterW)} W film bonded to its cells. Its thermostat switches it on below ${cc(setup.setC)}. On what?`}>
-        <p className="ct-body">Since lesson 1 the engine&apos;s thermostat has read its one temperature, the whole spacecraft&apos;s. {att.label}, that node falls to {c(Math.min(...b.engineK), 1)} while the battery, inside and near the electronics, never goes below {c(b.battery.min, 1)}: the heater runs {(b.metrics.heaterDuty * 100).toFixed(0)} % of the day and uses {kJ(b.energy.heaterJ)}{b.metrics.timeInSafeS > 0 ? `, energy the battery then lacks: the spacecraft spends ${hrs(b.metrics.timeInSafeS)} in safe mode` : ""}. Move the thermostat to the battery, let the cells and the battery feel their own temperatures, and the same day becomes: heater {kJ(a.energy.heaterJ)}, {hrs(a.metrics.timeInSafeS)} in safe mode, the battery&apos;s coldest {c(a.battery.min, 1)}{Math.abs(d.minC) >= 0.05 ? ` (${Math.abs(d.minC).toFixed(1)} K ${d.minC < 0 ? "colder" : "warmer"} than with the engine alone)` : ""}. Power heats; temperature changes power. Which of these pushes matter, and what does each cost?</p>
+        <p className="ct-body">Since Study 1 the engine&apos;s thermostat has read its one temperature, the whole spacecraft&apos;s. {att.label}, that node falls to {c(Math.min(...b.engineK), 1)} while the battery, inside and near the electronics, never goes below {c(b.battery.min, 1)}: the heater runs {(b.metrics.heaterDuty * 100).toFixed(0)} % of the day and uses {kJ(b.energy.heaterJ)}{b.metrics.timeInSafeS > 0 ? `, energy the battery then lacks: the spacecraft spends ${hrs(b.metrics.timeInSafeS)} in safe mode` : ""}. Move the thermostat to the battery, let the cells and the battery feel their own temperatures, and the same day becomes: heater {kJ(a.energy.heaterJ)}, {hrs(a.metrics.timeInSafeS)} in safe mode, the battery&apos;s coldest {c(a.battery.min, 1)}{Math.abs(d.minC) >= 0.05 ? ` (${Math.abs(d.minC).toFixed(1)} K ${d.minC < 0 ? "colder" : "warmer"} than with the engine alone)` : ""}. Power heats; temperature changes power. Which of these pushes matter, and what does each cost?</p>
       </Stage>
 
       <Stage id="observe" title="Close the loops one by one." lead="Each switch closes one coupling. The map shows what each changes; the day is rerun every time.">
@@ -430,7 +430,7 @@ function Body(p: BodyProps) {
           </table>
         </div>
         <p className="ct-small">Heater on below the set point, off {HYSTERESIS_K} K above (the engine&apos;s own band). With the thermostat loop open, the heater still warms the battery: only its sensor moves to the engine&apos;s one node. The battery pack is {a.batteryMassG.toFixed(1)} g of the registry&apos;s {totalG.toFixed(0)} g: {caps.battery.toFixed(0)} J/K of the engine&apos;s {BASE.thermal.heatCapacity}.</p>
-        <Note kind="assumption" title="What is assumed">The battery&apos;s mounting ({gTxt(mount)} W/K to the inside), the face joints and the stack mounting of lesson 23, and that all of the heater&apos;s power reaches the cells. The cells&apos; temperature is their face&apos;s. Everything else is the engine&apos;s: the orbit, eclipses, attitude, loads, modes and the battery&apos;s efficiency.</Note>
+        <Note kind="assumption" title="What is assumed">The battery&apos;s mounting ({gTxt(mount)} W/K to the inside), the face joints and the stack mounting of Study 23, and that all of the heater&apos;s power reaches the cells. The cells&apos; temperature is their face&apos;s. Everything else is the engine&apos;s: the orbit, eclipses, attitude, loads, modes and the battery&apos;s efficiency.</Note>
       </Stage>
 
       <Stage id="understand" title="Three loops, and which one matters." lead="Six ideas, with this day's numbers.">
@@ -450,7 +450,7 @@ function Body(p: BodyProps) {
           <Derivation steps={[
             { tex: "\\begin{aligned} C_b \\frac{dT_b}{dt} = {} & P_{loss} + h\\,P_h \\\\ & - G_m\\,(T_b - T_{in}) \\end{aligned}", say: <>The battery node: its loss, the heater when on (h = 1), the mounting to the inside. C_b = {caps.battery.toFixed(0)} J/K (the pack&apos;s {a.batteryMassG.toFixed(1)} g share), G_m = {gTxt(mount)} W/K. At {moment}: {c(a.T.battery[iNow]!, 1)}, heater {a.heaterW[iNow]! > 0 ? "on" : "off"}, inside {c(a.T.inside[iNow]!, 1)}.</> },
             { tex: "\\begin{gathered} \\Delta T_{max} = \\frac{P_h + P_{loss}}{G_m}, \\quad \\tau_b = \\frac{C_b}{G_m} \\end{gathered}", say: <>The heater&apos;s authority and the battery&apos;s time constant: {g.authority.toFixed(1)} K and {(g.tau / 60).toFixed(0)} min. A better-conducting mounting shortens the lag but costs authority.</> },
-            { tex: "\\begin{gathered} P_{cell}(T) = P_{ref}\\,k(T), \\quad k(T) \\approx 1 + \\beta\\,(T - 28\\,^{\\circ}\\mathrm{C}) \\end{gathered}", say: <>β = {m(g.beta * 100, 3)} %/K from the single-diode cell of lesson 13 (the datasheet&apos;s coefficients give {m(approxBeta * 100, 3)} %/K to first order). At the cells&apos; working {c(g.tCell)}: k = {g.kC.toFixed(3)}.</> },
+            { tex: "\\begin{gathered} P_{cell}(T) = P_{ref}\\,k(T), \\quad k(T) \\approx 1 + \\beta\\,(T - 28\\,^{\\circ}\\mathrm{C}) \\end{gathered}", say: <>β = {m(g.beta * 100, 3)} %/K from the single-diode cell of Study 13 (the datasheet&apos;s coefficients give {m(approxBeta * 100, 3)} %/K to first order). At the cells&apos; working {c(g.tCell)}: k = {g.kC.toFixed(3)}.</> },
             { tex: "\\begin{gathered} R(T) = R_{25}\\,e^{\\frac{E_a}{R_g}\\left(\\frac{1}{T} - \\frac{1}{T_{25}}\\right)}, \\quad P_{extra} = I^2\\,(R - R_{25}) \\end{gathered}", say: <>R₂₅ = {(PACK_RESISTANCE_OHM * 1000).toFixed(0)} mΩ, Eₐ = {(REFERENCE_AGEING.eaR / 1000).toFixed(0)} kJ/mol; I = P / {BASE.battery.nominalVoltage} V. At {cc(g.tb)}: ×{g.F.toFixed(2)}, ΔR = {m(packExtraOhm(g.tb) * 1000, 0)} mΩ, with the day&apos;s mean I² = {a.meanI2.toFixed(3)} A².</> },
             { tex: "\\begin{gathered} L_{B2} = \\frac{\\overline{I^2}\\,R_{25}\\,|dF/dT|}{G_m}, \\quad \\delta T_{closed} = \\frac{\\delta T_{open}}{1 + L} \\end{gathered}", say: <>The battery loop&apos;s gain: {a.meanI2.toFixed(3)} × {(PACK_RESISTANCE_OHM).toFixed(2)} × {Math.abs(g.dF).toFixed(3)} / {gTxt(mount)} = {g.batGain.toFixed(4)}. A disturbance of the battery&apos;s temperature is reduced by {(100 * (1 - 1 / (1 + g.batGain))).toFixed(1)} %; the cells&apos; loop (R1, gain {g.cellsGain.toFixed(4)}) enlarges a face&apos;s by {(100 * (1 / (1 - g.cellsGain) - 1)).toFixed(1)} %.</> },
           ]} />
@@ -507,8 +507,8 @@ function Body(p: BodyProps) {
         <div className="l24-traces-inline"><DayTraces {...tracesProps} /></div>
         <p className="ct-small">Try: sun-facing (the engine&apos;s thermostat heats a battery that is already warm), a 2 W heater on a 0.1 W/K mounting (more authority, slower), the edge-to-Sun attitude (no heater needed at all), each loop alone in the table above.</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/lumped-thermal-networks" title="Lesson 23: the thermal network" kind="lesson">The faces, frame and inside this lesson adds the battery to.</Launch>
-          <Launch href="/lesson/eclipse-survival-load-scheduling" title="Lesson 21: surviving eclipse" kind="lesson">The safe-mode logic the heater&apos;s energy pushes on.</Launch>
+          <Launch href="/research/lumped-thermal-networks" title="Study 23: the thermal network" kind="lesson">The faces, frame and inside this study adds the battery to.</Launch>
+          <Launch href="/research/eclipse-survival-load-scheduling" title="Study 21: surviving eclipse" kind="lesson">The safe-mode logic the heater&apos;s energy pushes on.</Launch>
         </div>
       </Stage>
 
@@ -518,14 +518,14 @@ function Body(p: BodyProps) {
           {heavyChecks ? heavyChecks.map((x) => <div key={x.name} className={`ctk-check l14-check ${x.pass ? "pass" : "fail"}`}><span className={`ct-chip ${x.pass ? "nominal" : "fault"}`}><i />{x.pass ? "Pass" : "Fail"}</span><span><b>{x.name}</b><small>{x.detail}</small></span><span /></div>)
             : <div className="ctk-check l14-check"><span className="ct-chip data"><i />Running</span><span><b>The open-loop identity and step halving</b><small>the engine alone against the coupled run with every loop open; both steps halved</small></span><span /></div>}
         </div>
-        <Note kind="limitation">The battery pack is one node: its cells, cradles, strips and heater film at one temperature (real cells have an internal gradient of a few kelvin under load). Its mounting conductance and the face and stack joints are assumptions. The engine&apos;s battery efficiency (95 % each way) stays; only the change of the pack&apos;s resistance from 25 °C is added, as I²ΔR at the nominal voltage. A cold battery also holds less charge (lesson 18): not applied here. The cells&apos; factor is taken at the datasheet&apos;s irradiance; the cells are at their face&apos;s temperature. The thermostat is read at the start of each engine sub-step (10 s or less). Heater power reaches the cells in full.</Note>
+        <Note kind="limitation">The battery pack is one node: its cells, cradles, strips and heater film at one temperature (real cells have an internal gradient of a few kelvin under load). Its mounting conductance and the face and stack joints are assumptions. The engine&apos;s battery efficiency (95 % each way) stays; only the change of the pack&apos;s resistance from 25 °C is added, as I²ΔR at the nominal voltage. A cold battery also holds less charge (Study 18): not applied here. The cells&apos; factor is taken at the datasheet&apos;s irradiance; the cells are at their face&apos;s temperature. The thermostat is read at the start of each engine sub-step (10 s or less). Heater power reaches the cells in full.</Note>
       </Stage>
 
       <Stage id="research" title="Beyond three loops." lead="Open questions.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Where exactly is the sensor?</h3><p>A thermistor on a cell reads the cell; one on the cradle reads later and lower. Split the battery node in two and find the sensor position that keeps the cells above {cc(setup.setC)} for the least energy.</p><span className="ct-chip warning">Model change (two battery nodes)</span></li>
           <li><h3 className="ct-h3">On–off or proportional?</h3><p>A thermostat switches the full {gTxt(setup.heaterW)} W. A proportional controller (PWM) applies only what is needed. Does it save energy, or only smooth the temperature?</p><span className="ct-chip data">thermal-coupled.ts → a controller hook</span></li>
-          <li><h3 className="ct-h3">A fourth loop: cold capacity</h3><p>Lesson 18&apos;s cells hold less charge when cold. Closing that loop links the battery&apos;s temperature to the time it reaches safe mode directly. How much does it change the {hrs(a.metrics.timeInSafeS)} here?</p><span className="ct-chip data">battery-ageing.ts → simulate.ts</span></li>
+          <li><h3 className="ct-h3">A fourth loop: cold capacity</h3><p>Study 18&apos;s cells hold less charge when cold. Closing that loop links the battery&apos;s temperature to the time it reaches safe mode directly. How much does it change the {hrs(a.metrics.timeInSafeS)} here?</p><span className="ct-chip data">battery-ageing.ts → simulate.ts</span></li>
           <li><h3 className="ct-h3">Correlate with flight data</h3><p>Heater duty and battery temperature are in most CubeSat telemetry. Fit the battery&apos;s mounting conductance to them: is it identifiable from a day of heater cycles?</p><span className="ct-chip warning">Data needed (flight telemetry)</span></li>
         </ol>
       </Stage>

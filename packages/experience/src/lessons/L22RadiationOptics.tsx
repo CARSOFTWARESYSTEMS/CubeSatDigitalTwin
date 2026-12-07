@@ -1,11 +1,11 @@
 "use client";
-// Lesson 22 · Thermal Engineering · "Radiation, conduction, absorptivity and emissivity"
+// Study 22 · Thermal Engineering · "Radiation, conduction, absorptivity and emissivity"
 //
 // Why can a spacecraft in full sunlight still freeze? Because what it absorbs is set by its solar
 // absorptance α and the area the Sun sees, and what it loses by its infrared emittance ε and its whole
 // area, and the two spectra (sunlight near 0.5 µm, its own emission near 10 µm) barely overlap: α and
 // ε are one spectral property, ε(λ) = α(λ) (Kirchhoff), averaged over two different spectra. The
-// lesson computes, with thermal-optics.ts, the radiative equilibrium of CT-REF-3U for representative
+// study computes, with thermal-optics.ts, the radiative equilibrium of CT-REF-3U for representative
 // surface finishes and attitudes; with thermal-network.ts (the new lumped network, verified against
 // analytic solutions), a panel sunlit on one face, conducting through its thickness and radiating from
 // both, at steady state and through orbits with eclipse. The engine's own one-node L1 model is the
@@ -211,7 +211,7 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
       visual={(active) => {
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="the spacecraft at its equilibrium temperature" className="l01-fs">
-            {webgl ? <HardwareStage label={`CT-REF-3U as one thermal node at ${c(terms.tK)}.`} className="ct-stage-fill" look="cinematic" uniformColor={temperatureColor(terms.tK - K)} explode={0} reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the α–ε map carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label={`CT-REF-3U as one thermal node at ${c(terms.tK)}.`} className="ct-stage-fill" look="cinematic" uniformColor={temperatureColor(terms.tK - K)} explode={0} reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the α–ε map carries the study.</p></div>}
             <div className="l05-hud"><b style={{ color: temperatureInk(terms.tK - K) }}>{c(terms.tK)} · {v.word}</b><span>{finish.label} · {att.short.toLowerCase()}</span></div>
           </FullscreenFrame></div>
         );
@@ -242,7 +242,7 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
       questions={questions}
     >
       <Stage id="wonder" title="Full sunlight, freezing cold." lead={`In low Earth orbit the Sun delivers ${S} W on every square metre facing it, more than at noon on any beach. Yet the same 3U box, in the same sunlight, can settle anywhere from ${c(tOsr)} to ${c(tGold)}.`}>
-        <p className="ct-body">Choose a finish in the panel beside the satellite. With its solar cells (the engine&apos;s own α {BASE.thermal.absorptivity}, ε {BASE.thermal.emissivity}) and one long face to the Sun, the body settles near {c(tCells)}; painted white, near {c(tWhite)}; gold-plated, near {c(tGold)}. The Sun did not change. This lesson finds out what did.</p>
+        <p className="ct-body">Choose a finish in the panel beside the satellite. With its solar cells (the engine&apos;s own α {BASE.thermal.absorptivity}, ε {BASE.thermal.emissivity}) and one long face to the Sun, the body settles near {c(tCells)}; painted white, near {c(tWhite)}; gold-plated, near {c(tGold)}. The Sun did not change. This study finds out what did.</p>
       </Stage>
 
       <Stage id="observe" title="Read the α–ε map." lead="Each dot is a finish; each line an isotherm of this body in this attitude: every finish on a line settles at its temperature.">
@@ -259,7 +259,7 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
           <Readout label="Absorbed" value={terms.inW} unit="W" d={2} tone="power" m="l22-in" />
           <Readout label="Equilibrium" value={terms.tK - K} unit="°C" d={1} tone={terms.tK - K < BAND_C[0] ? "data" : terms.tK - K > BAND_C[1] ? "fault" : "nominal"} m="l22-t" />
         </div>
-        <Note kind="assumption" title="Where heat comes from">Electronics powered by the solar cells add nothing: that power was absorbed sunlight already, and it ends up as heat inside the same node (the engine&apos;s heat ledger, spec/models/thermal.md). Only energy brought from elsewhere, here the battery, adds heat. Albedo is left out: it depends on where the Sun is under the spacecraft (lesson 23).</Note>
+        <Note kind="assumption" title="Where heat comes from">Electronics powered by the solar cells add nothing: that power was absorbed sunlight already, and it ends up as heat inside the same node (the engine&apos;s heat ledger, spec/models/thermal.md). Only energy brought from elsewhere, here the battery, adds heat. Albedo is left out: it depends on where the Sun is under the spacecraft (Study 23).</Note>
         <h3 className="ct-h3 l21-h3">Every finish, every attitude</h3>
         <div className="ct-table-wrap">
           <table className="ct-table l22-matrix">
@@ -352,14 +352,14 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
           ]} />
         <p className="ct-small">Try: FR-4 at 1.6 mm (the faces part); an MLI back (the front heats up, nothing leaves behind); white paint in front (cold in full sunlight); 60° incidence (cos 60° = 0.5: half the sunlight).</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/sunlight-eclipse-perturbations" title="Lesson 12: sunlight and eclipse" kind="lesson">Where the eclipse in these orbits comes from.</Launch>
+          <Launch href="/research/sunlight-eclipse-perturbations" title="Study 12: sunlight and eclipse" kind="lesson">Where the eclipse in these orbits comes from.</Launch>
           <Launch href={links.hardware} title="Hardware explorer" kind="hardware">The panels, the structure and their materials.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the radiation physics." lead="Run live on the finish, attitude and panel you chose.">
         <div className="l14-checks">{checks.map((x) => <div key={x.name} className={`ctk-check l14-check ${x.pass ? "pass" : "fail"}`}><span className={`ct-chip ${x.pass ? "nominal" : "fault"}`}><i />{x.pass ? "Pass" : "Fail"}</span><span><b>{x.name}</b><small>{x.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">Diffuse, two-band surfaces (real ε(λ) is a curve, and specular finishes such as OSR reflect directionally); representative α and ε at beginning of life (they degrade in orbit); the body as one isothermal node (its sunlit face is in fact hotter: lesson 23); no albedo; room-temperature conductivities; no contact resistance between parts; the panel exchanges heat only with deep space, not with the spacecraft behind it.</Note>
+        <Note kind="limitation">Diffuse, two-band surfaces (real ε(λ) is a curve, and specular finishes such as OSR reflect directionally); representative α and ε at beginning of life (they degrade in orbit); the body as one isothermal node (its sunlit face is in fact hotter: Study 23); no albedo; room-temperature conductivities; no contact resistance between parts; the panel exchanges heat only with deep space, not with the spacecraft behind it.</Note>
       </Stage>
 
       <Stage id="research" title="Beyond the beginning of life." lead="Open questions.">

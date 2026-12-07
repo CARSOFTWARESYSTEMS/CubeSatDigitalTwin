@@ -37,7 +37,7 @@ export default function SimulationEngine({ meta }: { meta: RouteMeta }) {
         },
         {
           id: "purpose", title: "Engineering purpose",
-          body: <p>A coupled simulation answers questions no single model can: whether a spacecraft in a given attitude and operating plan keeps a positive energy balance over many orbits, when it would enter safe mode, how much energy is curtailed or unmet, and how warm it runs. Because every number the 3D platform, the Keynote, the lesson and the experiment show comes from this engine, they always agree with each other.</p>,
+          body: <p>A coupled simulation answers questions no single model can: whether a spacecraft in a given attitude and operating plan keeps a positive energy balance over many orbits, when it would enter safe mode, how much energy is curtailed or unmet, and how warm it runs. Because every number the 3D platform, the Keynote, the Research Studies and the experiment show comes from this engine, they always agree with each other.</p>,
         },
         {
           id: "hardware", title: "Architecture",
@@ -77,7 +77,7 @@ export default function SimulationEngine({ meta }: { meta: RouteMeta }) {
         },
         {
           id: "interfaces", title: "Interfaces and dependencies",
-          body: <p>Input: the parameter file <code>spec/parameters/reference-3u.json</code> plus scenario overrides. Output consumers: the 3D platform, the Keynote, the lesson and the experiment (the last three run the engine in a Web Worker), CSV and JSON exports, and the cross-runtime reference fixtures.</p>,
+          body: <p>Input: the parameter file <code>spec/parameters/reference-3u.json</code> plus scenario overrides. Output consumers: the 3D platform, the Keynote, the reference Research Study and the experiment (the last three run the engine in a Web Worker), CSV and JSON exports, and the cross-runtime reference fixtures.</p>,
         },
         {
           id: "failures", title: "Failure scenarios",

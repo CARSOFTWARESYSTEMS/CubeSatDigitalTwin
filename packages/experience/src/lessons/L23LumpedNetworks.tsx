@@ -1,8 +1,8 @@
 "use client";
-// Lesson 23 · Thermal Engineering · "Lumped thermal models and multi-node networks"
+// Study 23 · Thermal Engineering · "Lumped thermal models and multi-node networks"
 //
 // When is one temperature enough to describe a spacecraft? The engine's mission run carries ONE
-// thermal node for CT-REF-3U (thermal.ts). This lesson splits it, with thermal-3u.ts, into the six
+// thermal node for CT-REF-3U (thermal.ts). This study splits it, with thermal-3u.ts, into the six
 // faces, the frame and the inside, drives that network with the engine's own orbit, shadow,
 // attitude and electrical run, and asks how far apart the nodes drift. The answer is set by the
 // joints: the conductance between each face and the frame against the face's own radiation (a Biot
@@ -116,7 +116,7 @@ function NodeStage({ orbit, fixed, play, reduced, webgl, explode, label, insets,
   const [box, size] = useBoxSize<HTMLDivElement>({ w: 720, h: 720 });
   const dist = homeDistance === undefined ? undefined : size.h < 520 ? homeDistance * 1.45 : homeDistance;
   return <div ref={box} className="l23-stage">
-    {webgl ? <HardwareStage label={label} className="ct-stage-fill" look="cinematic" nodeColors={colors} explode={explode} homeDistance={dist} reducedMotion={reduced} autoRotate={autoRotate && !reduced} insets={insets} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the cross-section carries the lesson.</p></div>}
+    {webgl ? <HardwareStage label={label} className="ct-stage-fill" look="cinematic" nodeColors={colors} explode={explode} homeDistance={dist} reducedMotion={reduced} autoRotate={autoRotate && !reduced} insets={insets} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the cross-section carries the study.</p></div>}
     {hud && <div className="l05-hud l23-hud" aria-live="off">
       <b>{`${((orbit.t[i]! - orbit.t[0]!) / 60).toFixed(0)} min · ${lit ? "sunlit" : "eclipse"}`}</b>
       <span><i style={{ color: temperatureInk(orbit.T[hot][i]! - K) }}>{`${id(hot)} ${c(orbit.T[hot][i]!)}`}</i> · <i style={{ color: temperatureInk(orbit.T[cold][i]! - K) }}>{`${id(cold)} ${c(orbit.T[cold][i]!)}`}</i> · <i style={{ color: temperatureInk(orbit.T.inside[i]! - K) }}>{`inside ${c(orbit.T.inside[i]!)}`}</i></span>
@@ -383,7 +383,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
       ]}
       questions={questions}
     >
-      <Stage id="wonder" title="One number for a whole spacecraft?" lead={`Since lesson 1 the engine has carried CT-REF-3U's temperature as one number. Over its last orbit of the day that number runs from ${c(stats.eng.min)} to ${c(stats.eng.max)}. But a spacecraft is not one thing.`}>
+      <Stage id="wonder" title="One number for a whole spacecraft?" lead={`Since Study 1 the engine has carried CT-REF-3U's temperature as one number. Over its last orbit of the day that number runs from ${c(stats.eng.min)} to ${c(stats.eng.max)}. But a spacecraft is not one thing.`}>
         <p className="ct-body">Split the same 3U into its six outer faces, the rails that join them and everything inside, and drive each part with the same orbit, the same sunlight and the same electrical run. {attitude === "tumbling" ? "Tumbling, every face sees the same average sunlight, and" : `${att.label}, the ${id(hotF)} face climbs to ${c(stats.per[hotF].max)} while the ${id(coldF)} face falls to ${c(stats.per[coldF].min)};`} at one moment two parts are {stats.spreadMax.toFixed(0)} K apart. The exploded view shows every part in its node&apos;s colour at that moment. When does the one number tell the truth, and when does it hide this?</p>
       </Stage>
 
@@ -455,7 +455,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">Each part keeps its own heat account: what comes in, what it passes to its neighbours, what it glows away. Add all the accounts and the passing between neighbours cancels: you are left with the spacecraft&apos;s single account, the one-temperature model.</p></OnlyAt>
       </Stage>
 
-      <Stage id="implement" title="The network, in code." lead="A new engine module drives the lesson-22 solver with the engine's own run.">
+      <Stage id="implement" title="The network, in code." lead="A new engine module drives the Study 22 solver with the engine's own run.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts["body-network"].ts} extra={[
             { label: "Faces' heat", lang: "TypeScript", excerpt: excerpts["face-environment"].ts },
@@ -473,7 +473,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
               <tbody>{modes.tauS.map((t, i) => <tr key={i}><td className="num">{i + 1}</td><td className="num">{tauText(t)}</td><td>{modeWords(modes.shapes[i]!)}</td></tr>)}</tbody>
             </table>
           </div>
-          <Note kind="honest" title="What is new and how it is checked"><span className="ct-mono">thermal-3u.ts</span>: the flat-plate view factor to a sphere, the capacity shares, the network, each face&apos;s heat from the engine&apos;s run, the run itself and the modes. <span className="ct-mono">thermal-3u.test.ts</span> (9) checks the view factor against 200 000 random rays and its orientation average against the sphere factor, the capacities against the engine&apos;s, the nadir face&apos;s Earth, the one-node limit against the engine&apos;s own temperature, the ledger and step halving, steps cut only at jumps against steps on every engine sub-step, the flows&apos; balance and the modes. The solver (lesson 22) gained one feature: steps that end exactly on the inputs&apos; jumps, which keeps TR-BDF2 second-order (a new test shows the difference). The mission run keeps its one node.</Note>
+          <Note kind="honest" title="What is new and how it is checked"><span className="ct-mono">thermal-3u.ts</span>: the flat-plate view factor to a sphere, the capacity shares, the network, each face&apos;s heat from the engine&apos;s run, the run itself and the modes. <span className="ct-mono">thermal-3u.test.ts</span> (9) checks the view factor against 200 000 random rays and its orientation average against the sphere factor, the capacities against the engine&apos;s, the nadir face&apos;s Earth, the one-node limit against the engine&apos;s own temperature, the ledger and step halving, steps cut only at jumps against steps on every engine sub-step, the flows&apos; balance and the modes. The solver (Study 22) gained one feature: steps that end exactly on the inputs&apos; jumps, which keeps TR-BDF2 second-order (a new test shows the difference). The mission run keeps its one node.</Note>
         </AtLevel>
         <OnlyAt level="concept"><p className="ct-body">The code lists the parts, how strongly each is joined to the others, and how much heat each receives at every moment of the engine&apos;s orbit. Then it steps all their temperatures forward together, checking that no energy is created or lost.</p></OnlyAt>
       </Stage>
@@ -516,7 +516,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
           ]} />
         <p className="ct-small">Try: loose joints (the faces part ways; the inside barely moves), nearly rigid (every line on the engine&apos;s), polished-aluminium ends (ε 0.05: they hardly radiate and follow the frame), the nadir attitude (the face toward Earth runs warm in eclipse from Earth&apos;s infrared).</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/radiation-conduction-optical-properties" title="Lesson 22: radiation and finishes" kind="lesson">The finishes, the solver and the panel through its thickness.</Launch>
+          <Launch href="/research/radiation-conduction-optical-properties" title="Study 22: radiation and finishes" kind="lesson">The finishes, the solver and the panel through its thickness.</Launch>
           <Launch href={links.hardware} title="Hardware explorer" kind="hardware">The panels, rails, end plates and boards whose masses set the capacities.</Launch>
         </div>
       </Stage>
@@ -527,14 +527,14 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
           {heavyChecks ? heavyChecks.map((x) => <div key={x.name} className={`ctk-check l14-check ${x.pass ? "pass" : "fail"}`}><span className={`ct-chip ${x.pass ? "nominal" : "fault"}`}><i />{x.pass ? "Pass" : "Fail"}</span><span><b>{x.name}</b><small>{x.detail}</small></span><span /></div>)
             : <div className="ctk-check l14-check"><span className="ct-chip data"><i />Running</span><span><b>Step halving, the one-node limit, random rays</b><small>two more day-long runs and 100 000 rays</small></span><span /></div>}
         </div>
-        <Note kind="limitation">Eight nodes: each face, the frame and the inside are isothermal (a real panel is warmer at its centre than at its bolts). The joint and mounting conductances and the interior emittance are assumptions, not measurements; contact conductance in vacuum varies several-fold with torque and flatness. Heat capacities share the engine&apos;s 3600 J/K by mass, with one specific heat. Earth is a uniform infrared emitter and albedo follows the engine&apos;s approximation; faces do not see each other (a convex box) and nothing outside is shaded. The battery is inside the inside node: its own temperature, and its effect on its capacity and resistance, are lesson 24.</Note>
+        <Note kind="limitation">Eight nodes: each face, the frame and the inside are isothermal (a real panel is warmer at its centre than at its bolts). The joint and mounting conductances and the interior emittance are assumptions, not measurements; contact conductance in vacuum varies several-fold with torque and flatness. Heat capacities share the engine&apos;s 3600 J/K by mass, with one specific heat. Earth is a uniform infrared emitter and albedo follows the engine&apos;s approximation; faces do not see each other (a convex box) and nothing outside is shaded. The battery is inside the inside node: its own temperature, and its effect on its capacity and resistance, are Study 24.</Note>
       </Stage>
 
       <Stage id="research" title="Beyond eight nodes." lead="Open questions.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Measure the joint</h3><p>Contact conductance in vacuum depends on bolt torque, surface flatness and any filler. A thermal-vacuum test of one panel and its rail would replace the assumed {jointTxt} with a number and a range.</p><span className="ct-chip warning">Data needed (thermal-vacuum test)</span></li>
           <li><h3 className="ct-h3">How many nodes are enough?</h3><p>Split each face into a grid and the inside into boards and battery. When does the hottest temperature stop changing? That is a convergence study, as for a time step.</p><span className="ct-chip warning">Model change (finer network)</span></li>
-          <li><h3 className="ct-h3">The battery&apos;s own temperature</h3><p>Over this orbit the inside node runs {c(stats.per.inside.min)} to {c(stats.per.inside.max)}. Lithium-ion cells should not be charged below about 0 °C. With its own node and its own heat, how cold does the battery get in a long eclipse?</p><span className="ct-chip data">thermal-3u.ts → lesson 24</span></li>
+          <li><h3 className="ct-h3">The battery&apos;s own temperature</h3><p>Over this orbit the inside node runs {c(stats.per.inside.min)} to {c(stats.per.inside.max)}. Lithium-ion cells should not be charged below about 0 °C. With its own node and its own heat, how cold does the battery get in a long eclipse?</p><span className="ct-chip data">thermal-3u.ts → Study 24</span></li>
           <li><h3 className="ct-h3">Correlate with flight data</h3><p>Flight telemetry gives a few temperatures per spacecraft. Fit the joint conductances to them: which are identifiable from a sensor on the +X face and one on the battery?</p><span className="ct-chip warning">Data needed (flight telemetry)</span></li>
         </ol>
       </Stage>

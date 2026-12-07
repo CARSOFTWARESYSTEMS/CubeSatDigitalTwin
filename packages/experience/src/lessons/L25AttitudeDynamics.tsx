@@ -1,7 +1,7 @@
 "use client";
-// Lesson 25 · Attitude, Avionics and Communications · "Attitude dynamics, quaternions, sensors and actuators"
+// Study 25 · Attitude, Avionics and Communications · "Attitude dynamics, quaternions, sensors and actuators"
 //
-// How does a spacecraft know which way it faces, and turn itself? For twenty-four lessons the engine
+// How does a spacecraft know which way it faces, and turn itself? For twenty-four studies the engine
 // put CT-REF-3U where a mode said, instantly (attitude.kinematic.l1). Here the body turns only as
 // torques make it: Euler's equations with the registry's inertia tensor, a unit quaternion, Earth's
 // field as IGRF's dipole, gravity gradient, magnetorquers, reaction wheels; and it has to find out
@@ -30,6 +30,8 @@ import SlewTrace from "./l25/SlewTrace";
 
 const DEG = Math.PI / 180;
 const TIPOFF = Math.hypot(...TIPOFF_DEG);
+/** "76°", or "70–82°" when the range is wider than the rounding. */
+const degRange = (lo: number, hi: number) => (lo.toFixed(0) === hi.toFixed(0) ? `${lo.toFixed(0)}°` : `${lo.toFixed(0)}–${hi.toFixed(0)}°`);
 const SPINS: { id: Spin; label: string; short: string }[] = [
   { id: "z", label: "About Z, the long axis (least inertia)", short: "Long axis Z" },
   { id: "y", label: "About Y, the middle axis", short: "Middle Y" },
@@ -59,7 +61,7 @@ function useJob<T>(job: Job | null): { data: T | null; pending: boolean } {
 }
 
 /** CT-REF-3U turning as a free-motion run says, H fixed in space, ω moving, the long axis's trail. */
-function SpinStage({ s, webgl, reduced, label, hud = true, speed = 1, onTime }: { s: FreeSummary; webgl: boolean; reduced: boolean; label: string; hud?: boolean; speed?: number; onTime?: (t: number) => void }) {
+function SpinStage({ s, webgl, reduced, label, hud = true, hero = false, speed = 1, onTime }: { s: FreeSummary; webgl: boolean; reduced: boolean; label: string; hud?: boolean; hero?: boolean; speed?: number; onTime?: (t: number) => void }) {
   const [t, setT] = useState(0);
   const i = useMemo(() => { let lo = 0, hi = s.t.length - 1; while (hi - lo > 1) { const k = (lo + hi) >> 1; if (s.t[k]! <= t) lo = k; else hi = k; } return lo; }, [s, t]);
   const vectors = useMemo(() => [
@@ -67,9 +69,9 @@ function SpinStage({ s, webgl, reduced, label, hud = true, speed = 1, onTime }: 
     { id: "w", label: "ω · the rate", color: "#f2f4f7", length: 0.3, dirs: s.wEci },
   ], [s]);
   return <div className="l23-stage">
-    {webgl ? <AttitudeStage label={label} className="ct-stage-fill" t={s.t} q={s.q} vectors={vectors} bodyAxes trailS={90} playing={!reduced} speed={speed} at={reduced ? 0 : undefined} reducedMotion={reduced} onTime={(x) => { setT(x); onTime?.(x); }} view={{ dir: [0.75, -0.55, 0.42], distance: 1.25 }} />
-      : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the diagrams carry the lesson.</p></div>}
-    {hud && <div className="l05-hud l23-hud" aria-live="off">
+    {webgl ? <AttitudeStage label={label} className="ct-stage-fill" t={s.t} q={s.q} vectors={vectors} bodyAxes trailS={90} playing={!reduced} speed={speed} at={reduced ? 0 : undefined} reducedMotion={reduced} onTime={(x) => { setT(x); onTime?.(x); }} view={{ dir: [0.75, -0.55, 0.42], distance: hero ? 2.2 : 1.25 }} subjectOffset={hero ? 0.12 : 0} subjectOffsetY={hero ? -0.1 : 0} labels={!hero} />
+      : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the diagrams carry the study.</p></div>}
+    {hud && <div className="l05-hud l23-hud" aria-live="off" data-label-avoid="">
       <b>{`${Math.floor(t / 60)} min ${String(Math.floor(t % 60)).padStart(2, "0")} s · ${Math.hypot(...s.wDeg[i]!).toFixed(1)} °/s`}</b>
       <span>{`long axis ${s.coneDeg[i]!.toFixed(0)}° from H · ω ${(s.wDeg[i]!.map((x) => m(x, 1))).join(", ")} °/s`}</span>
     </div>}
@@ -167,7 +169,7 @@ function Body(p: BodyProps) {
     ? (o.flips.length ? { word: `It turns over: every ${flipGap ? flipGap.toFixed(0) : "…"} s`, color: "#ffc53d", sub: `the first flip at ${o.flips[0]!.toFixed(0)} s; linear theory: a wobble grows ×e every ${(1 / o.theory.growth!).toFixed(0)} s` } : { word: "Not yet turned over", color: "#ffc53d", sub: `a wobble grows ×e every ${(1 / o.theory.growth!).toFixed(0)} s; the run is ${o.durationS} s` })
     : spin === "z" ? { word: `Stable: the long axis cones ${coneMax.toFixed(1)}° around H`, color: "#45e0a8", sub: `ω circles the long axis at ${(o.theory.nutation! / DEG).toFixed(2)} °/s in the body` }
     : spin === "x" ? (maxMid < 0.5 ? { word: "Stable, but only just", color: "#45e0a8", sub: `H stays within ${(Math.asin(maxMid) / DEG).toFixed(1)}° of X; past about ${sepDeg.toFixed(1)}° (in H) it crosses the separatrix` } : { word: "It tumbles: across the separatrix", color: "#ff6b6b", sub: `H wanders round the long axis: the band about X is only ${sepDeg.toFixed(1)}° wide in H` })
-    : { word: `Tumbling end over end`, color: "#ffc53d", sub: `the long axis sweeps ${coneMin.toFixed(0)}–${coneMax.toFixed(0)}° from H, round and round` };
+    : { word: `Tumbling end over end`, color: "#ffc53d", sub: `the long axis sweeps round at ${degRange(coneMin, coneMax)} from H` };
 
   const gainRuns: GainRun[] = [
     { id: "a", label: "the textbook gain (×1)", short: "×1", data: d1 },
@@ -216,16 +218,16 @@ function Body(p: BodyProps) {
     { id: "two", prompt: "The sun sensors give the Sun's direction perfectly. What is still unknown?", options: ["Nothing", "The rotation about the Sun's direction", "The distance to the Sun", "Which face is lit"], answer: 1,
       explain: <>One direction fixes two angles; any rotation about it leaves it unchanged. A second direction that is not parallel (the field, from the magnetometer) fixes the third: TRIAD. Here the two are {Math.min(...k1.sunFieldDeg).toFixed(0)}° to {Math.max(...k1.sunFieldDeg).toFixed(0)}° apart through the orbit; near 0° or 180° the second adds little and the error grows.</> },
     { id: "gyro", prompt: `A gyro with a bias of 0.01 °/s carries the attitude through a ${eclMin.toFixed(0)}-minute eclipse. Roughly how far off is it when the Sun returns?`, options: ["0.01°", "0.4°", "About 20°", "180°"], answer: 2,
-      explain: <>0.01 °/s × {k1.eclipseS.toFixed(0)} s = {(0.01 * k1.eclipseS).toFixed(0)}°, added to the last fix&apos;s error. The engine&apos;s run gives {deg(k1.eclipseEndDeg)}: a little less, because the body turns at the orbital rate and part of a fixed bias averages out. A tactical gyro (1 °/h): {kTac ? deg(kTac.eclipseEndDeg) : "…"}. Estimating the bias in flight is lesson 29.</> },
+      explain: <>0.01 °/s × {k1.eclipseS.toFixed(0)} s = {(0.01 * k1.eclipseS).toFixed(0)}°, added to the last fix&apos;s error. The engine&apos;s run gives {deg(k1.eclipseEndDeg)}: a little less, because the body turns at the orbital rate and part of a fixed bias averages out. A tactical gyro (1 °/h): {kTac ? deg(kTac.eclipseEndDeg) : "…"}. Estimating the bias in flight is Study 29.</> },
   ];
 
-  const stageHero = (lbl: string, hud = true) => <SpinStage s={h} webgl={webgl} reduced={reduced} label={lbl} hud={hud} />;
+  const stageHero = (lbl: string, hud = true, hero = false) => <SpinStage s={h} webgl={webgl} reduced={reduced} label={lbl} hud={hud} hero={hero} />;
 
   return (
     <LessonShell
       info={info}
       duration="50–60 min"
-      summary={`For twenty-four lessons the engine has put CT-REF-3U where a mode says, instantly. Released from its deployer it tumbles, and nothing aboard knows which way it faces. Here it turns only as torques make it, and it has to find out where it points.`}
+      summary={`For twenty-four studies the engine has put CT-REF-3U where a mode says, instantly. Released from its deployer it tumbles, and nothing aboard knows which way it faces. Here it turns only as torques make it, and it has to find out where it points.`}
       objectives={[
         "Step a rigid body's rotation: Euler's equations with the registry's inertia tensor, and a unit quaternion for its attitude.",
         "Explain why spins about the least and greatest axes are stable and the middle axis flips; read the momentum sphere.",
@@ -236,7 +238,7 @@ function Body(p: BodyProps) {
       hero={
         <div ref={heroRef} className="l01-hero">
           <FullscreenFrame label="CT-REF-3U tumbling after release, its angular momentum fixed in space" className="l01-hero-fs">
-            {heroVisible ? stageHero(`CT-REF-3U tumbling at ${TIPOFF.toFixed(1)} °/s after release: its angular momentum H stays fixed in space while the rate ω and the body move round it.`, false) : <div className="ct-stage-fill l14-poster" />}
+            {heroVisible ? stageHero(`CT-REF-3U tumbling at ${TIPOFF.toFixed(1)} °/s after release: its angular momentum H stays fixed in space while the rate ω and the body move round it.`, false, true) : <div className="ct-stage-fill l14-poster" />}
           </FullscreenFrame>
         </div>
       }
@@ -294,8 +296,8 @@ function Body(p: BodyProps) {
       ]}
       questions={questions}
     >
-      <Stage id="wonder" title="Which way is it facing?" lead="For twenty-four lessons the engine has put CT-REF-3U where a mode says: nadir, Sun-facing, edge-on. Released from its deployer, it is put nowhere.">
-        <p className="ct-body">It leaves the rails turning at about {TIPOFF.toFixed(1)} °/s (a tip-off of {TIPOFF_DEG.map((x) => m(x, 0)).join(", ")} °/s about its axes) and nothing aboard knows which way it faces. On screen, the engine&apos;s own rotation: the long axis sweeps round and round, {Math.min(...h.coneDeg).toFixed(0)}–{Math.max(...h.coneDeg).toFixed(0)}° from a direction that never moves: its angular momentum. Before any attitude of the last twenty-four lessons means anything, the spacecraft has to stop tumbling (its magnetorquers, pushing on Earth&apos;s field: {d1.detumbledS ? mins(d1.detumbledS) : "more than three orbits"}), find out where it points (sun sensors and a magnetometer: {k1.rmsSunlitDeg.toFixed(1)}° in sunlight; in eclipse the gyro alone, {deg(k1.eclipseEndDeg)} off when the Sun returns) and turn ({angle}° on its wheels in {s.settle1S ? `${s.settle1S.toFixed(0)} s` : "…"}). How does a body turn when nothing touches it, and how does it know?</p>
+      <Stage id="wonder" title="Which way is it facing?" lead="For twenty-four studies the engine has put CT-REF-3U where a mode says: nadir, Sun-facing, edge-on. Released from its deployer, it is put nowhere.">
+        <p className="ct-body">It leaves the rails turning at about {TIPOFF.toFixed(1)} °/s (a tip-off of {TIPOFF_DEG.map((x) => m(x, 0)).join(", ")} °/s about its axes) and nothing aboard knows which way it faces. On screen, the engine&apos;s own rotation: the long axis sweeps round and round, {degRange(Math.min(...h.coneDeg), Math.max(...h.coneDeg))} from a direction that never moves: its angular momentum. Before any attitude of the last twenty-four studies means anything, the spacecraft has to stop tumbling (its magnetorquers, pushing on Earth&apos;s field: {d1.detumbledS ? mins(d1.detumbledS) : "more than three orbits"}), find out where it points (sun sensors and a magnetometer: {k1.rmsSunlitDeg.toFixed(1)}° in sunlight; in eclipse the gyro alone, {deg(k1.eclipseEndDeg)} off when the Sun returns) and turn ({angle}° on its wheels in {s.settle1S ? `${s.settle1S.toFixed(0)} s` : "…"}). How does a body turn when nothing touches it, and how does it know?</p>
       </Stage>
 
       <Stage id="observe" title="Spin it about each axis." lead="With no torque at all, the spin you set evolves on its own. The sphere shows where its angular momentum goes, seen from the body.">
@@ -323,7 +325,7 @@ function Body(p: BodyProps) {
           </table>
         </div>
         <p className="ct-small">Bottom-up from the hardware registry: {mp.parts} parts and the board laminates, {mp.massKg.toFixed(3)} kg, about the centre of mass ({mp.comMm.map((x) => m(x, 1)).join(", ")} mm from the geometric centre). Principal axes within {(Math.acos(Math.abs(INERTIA.axes[1][1])) / DEG).toFixed(1)}° of the body axes. X and Y differ by {((Ig / Ii - 1) * 100).toFixed(1)} %: a 3U is nearly symmetric about its long axis, which makes the band of stable spins about X thin.</p>
-        <Note kind="assumption" title="What is assumed">A rigid body: no flexing panels or antennas, no sloshing, nothing that dissipates energy. No outside torque in this stage (gravity gradient, the field and the wheels come in later stages). The inertia is the registry&apos;s, with every part as a box at its envelope centre (lesson 7).</Note>
+        <Note kind="assumption" title="What is assumed">A rigid body: no flexing panels or antennas, no sloshing, nothing that dissipates energy. No outside torque in this stage (gravity gradient, the field and the wheels come in later stages). The inertia is the registry&apos;s, with every part as a box at its envelope centre (Study 7).</Note>
       </Stage>
 
       <Stage id="understand" title="A body that keeps its angular momentum." lead="Six ideas, with this run's numbers. The 3D shows the spin you set.">
@@ -338,7 +340,7 @@ function Body(p: BodyProps) {
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">A spinning object in space keeps its spin: the amount and the direction. Its body can wobble round that direction, and if it spins about the wrong axis it flips over and back again. To change the spin it needs something to push against: wheels inside it (which spin the other way) or Earth&apos;s magnetic field (which the magnetorquers push on). To know which way it faces it looks at the Sun and at Earth&apos;s field.</p></OnlyAt>
       </Stage>
 
-      <Stage id="derive" title="Euler's equations, quaternions and B-dot." lead="Five steps, with this lesson's numbers. Beside them: the tip-off stopped by the torquers at three gains.">
+      <Stage id="derive" title="Euler's equations, quaternions and B-dot." lead="Five steps, with this study's numbers. Beside them: the tip-off stopped by the torquers at three gains.">
         <AtLevel min="engineering">
           <Derivation steps={[
             { tex: "\\begin{gathered} I\\,\\dot{\\omega} + \\omega \\times (I\\omega + h) = \\tau_{ext} + \\tau_w, \\quad \\dot h = -\\tau_w \\end{gathered}", say: <>Euler&apos;s equations in the body, with wheels storing h. Without outside torque, d(R(Iω + h))/dt = 0: the total angular momentum in space stays. I from the registry: diag ≈ ({fmtI(INERTIA.I[0][0])}, {fmtI(INERTIA.I[1][1])}, {fmtI(INERTIA.I[2][2])}) kg·m².</> },
@@ -349,7 +351,7 @@ function Body(p: BodyProps) {
           ]} />
           <AtLevel min="research">
             <Derivation label="The fastest slew the wheels allow" steps={[
-              { tex: "\\begin{gathered} t_{min} = \\frac{\\theta}{\\omega_{max}} + \\frac{\\omega_{max}}{\\alpha}, \\quad \\alpha = \\frac{\\tau_{max}}{I}, \\ \\omega_{max} = \\frac{h_{max}}{I} \\\\ \\text{(bang-bang if } \\theta < \\omega_{max}^2/\\alpha:\\ t = 2\\sqrt{\\theta/\\alpha}) \\end{gathered}", say: <>Accelerate at the torque limit, coast at the momentum limit, brake. Lesson 7 asked what a 90° slew about X in 60 s needs: τ = 4Iθ/T² = {(l07.torqueNm * 1e6).toFixed(1)} µN·m and a peak h = 2Iθ/T = {(l07.peakMomentumNms * 1e3).toFixed(2)} mN·m·s, within the assumed wheels ({(ADCS_DEFAULTS.wheelTauMaxNm * 1e3).toFixed(1)} mN·m, {(ADCS_DEFAULTS.wheelHMaxNms * 1e3).toFixed(1)} mN·m·s).</> },
+              { tex: "\\begin{gathered} t_{min} = \\frac{\\theta}{\\omega_{max}} + \\frac{\\omega_{max}}{\\alpha}, \\quad \\alpha = \\frac{\\tau_{max}}{I}, \\ \\omega_{max} = \\frac{h_{max}}{I} \\\\ \\text{(bang-bang if } \\theta < \\omega_{max}^2/\\alpha:\\ t = 2\\sqrt{\\theta/\\alpha}) \\end{gathered}", say: <>Accelerate at the torque limit, coast at the momentum limit, brake. Study 7 asked what a 90° slew about X in 60 s needs: τ = 4Iθ/T² = {(l07.torqueNm * 1e6).toFixed(1)} µN·m and a peak h = 2Iθ/T = {(l07.peakMomentumNms * 1e3).toFixed(2)} mN·m·s, within the assumed wheels ({(ADCS_DEFAULTS.wheelTauMaxNm * 1e3).toFixed(1)} mN·m, {(ADCS_DEFAULTS.wheelHMaxNms * 1e3).toFixed(1)} mN·m·s).</> },
             ]} />
           </AtLevel>
         </AtLevel>
@@ -409,8 +411,8 @@ function Body(p: BodyProps) {
         </details>
         <p className="ct-small">Try: 180° about Z (the long axis turns fastest: least inertia); 0.25 mN·m·s wheels (slow, momentum-bound); its own estimate with the uncalibrated gyro (the slew lands where it believes the target is). Gains: ωₙ = {POINT_WN} rad/s, ζ = {POINT_ZETA}; control every 0.5 s.</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/structure-hardware-bom" title="Lesson 7: mass, centre of mass, inertia" kind="lesson">The bottom-up inertia this lesson turns, and the slew it asked about.</Launch>
-          <Launch href="/lesson/frames-and-propagation" title="Lesson 11: reference frames" kind="lesson">The inertial and Earth-fixed frames the field and the attitude live in.</Launch>
+          <Launch href="/research/structure-hardware-bom" title="Study 7: mass, centre of mass, inertia" kind="lesson">The bottom-up inertia this study turns, and the slew it asked about.</Launch>
+          <Launch href="/research/frames-and-propagation" title="Study 11: reference frames" kind="lesson">The inertial and Earth-fixed frames the field and the attitude live in.</Launch>
         </div>
       </Stage>
 
@@ -420,14 +422,14 @@ function Body(p: BodyProps) {
           {heavy ? heavy.map((x) => <div key={x.name} className={`ctk-check l14-check ${x.pass ? "pass" : "fail"}`}><span className={`ct-chip ${x.pass ? "nominal" : "fault"}`}><i />{x.pass ? "Pass" : "Fail"}</span><span><b>{x.name}</b><small>{x.detail}</small></span><span /></div>)
             : <div className="ctk-check l14-check"><span className="ct-chip data"><i />Running</span><span><b>Closed forms, convergence and the field</b><small>the middle-axis growth, nutation, libration, step halving, the wheels, TRIAD and the dipole</small></span><span /></div>}
         </div>
-        <Note kind="limitation">A rigid body: no flexible panels, antennas or sloshing, so no energy loss (a real spacecraft spinning about its long axis slowly goes flat: Research). Earth&apos;s field is IGRF&apos;s dipole only (the full model differs by tens of per cent in places) and the truth and the estimator use the same model, so field-model error is absent from the knowledge error. No Earth albedo on the sun sensors (it can bias them by several degrees), no aerodynamic or solar-pressure torque, no magnetometer pollution by the torquers (they are assumed off while it samples). The wheels are ideal momentum stores with a torque and a momentum limit: no friction, no speed-dependent torque, no jitter. Sensor noise and biases are assumed values ({ADCS_ASSUMPTIONS.gyroBiasRadS}). The gyro&apos;s bias is not estimated (lesson 29).</Note>
+        <Note kind="limitation">A rigid body: no flexible panels, antennas or sloshing, so no energy loss (a real spacecraft spinning about its long axis slowly goes flat: Research). Earth&apos;s field is IGRF&apos;s dipole only (the full model differs by tens of per cent in places) and the truth and the estimator use the same model, so field-model error is absent from the knowledge error. No Earth albedo on the sun sensors (it can bias them by several degrees), no aerodynamic or solar-pressure torque, no magnetometer pollution by the torquers (they are assumed off while it samples). The wheels are ideal momentum stores with a torque and a momentum limit: no friction, no speed-dependent torque, no jitter. Sensor noise and biases are assumed values ({ADCS_ASSUMPTIONS.gyroBiasRadS}). The gyro&apos;s bias is not estimated (Study 29).</Note>
       </Stage>
 
       <Stage id="research" title="Beyond a rigid body with perfect models." lead="Open questions.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">Estimate the gyro&apos;s bias</h3><p>A Kalman filter that carries the bias as a state learns it in sunlight and subtracts it in eclipse. How much of the {deg(k1.eclipseEndDeg)} at the end of eclipse would it remove?</p><span className="ct-chip data">Lesson 29 (state estimation)</span></li>
-          <li><h3 className="ct-h3">Explorer 1&apos;s lesson</h3><p>Explorer 1 was spun about its long axis, the least; its flexible antennas lost energy, and within hours it was tumbling about its greatest. Add a damper to the rigid body: how long would CT-REF-3U&apos;s long-axis spin last?</p><span className="ct-chip warning">Model change (energy dissipation)</span></li>
-          <li><h3 className="ct-h3">Earth&apos;s albedo on the sun sensors</h3><p>Sunlight reflected by Earth reaches the coarse sun sensors too. Model it from the albedo of lessons 22 and 23 and find how far it pulls the TRIAD fix, and where in the orbit.</p><span className="ct-chip warning">Model change (albedo on sensors)</span></li>
+          <li><h3 className="ct-h3">Estimate the gyro&apos;s bias</h3><p>A Kalman filter that carries the bias as a state learns it in sunlight and subtracts it in eclipse. How much of the {deg(k1.eclipseEndDeg)} at the end of eclipse would it remove?</p><span className="ct-chip data">Study 29 (state estimation)</span></li>
+          <li><h3 className="ct-h3">Explorer 1&apos;s study</h3><p>Explorer 1 was spun about its long axis, the least; its flexible antennas lost energy, and within hours it was tumbling about its greatest. Add a damper to the rigid body: how long would CT-REF-3U&apos;s long-axis spin last?</p><span className="ct-chip warning">Model change (energy dissipation)</span></li>
+          <li><h3 className="ct-h3">Earth&apos;s albedo on the sun sensors</h3><p>Sunlight reflected by Earth reaches the coarse sun sensors too. Model it from the albedo of Studies 22 and 23 and find how far it pulls the TRIAD fix, and where in the orbit.</p><span className="ct-chip warning">Model change (albedo on sensors)</span></li>
           <li><h3 className="ct-h3">The real field and the real magnetometer</h3><p>IGRF to degree 13 differs from the dipole; a magnetometer in a spacecraft sees its harness too. Calibrate both from flight data: which matters more for B-dot, and which for TRIAD?</p><span className="ct-chip warning">Data needed (magnetometer telemetry)</span></li>
         </ol>
       </Stage>

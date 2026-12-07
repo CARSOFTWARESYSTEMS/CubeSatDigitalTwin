@@ -6,7 +6,7 @@
 // first (deterministic, worker-backed); playback only chooses which stored instant to show.
 // Changing the speed therefore never changes a physical result, only how fast the stored
 // trajectory is replayed. Reduced motion: playback does not start on its own.
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import type { SimulationResult } from "@cubetwin/core";
 import { Icon } from "../design/icons";
 
@@ -55,13 +55,15 @@ export function eclipseBands(r: SimulationResult | null): { from: number; to: nu
 }
 
 /** The common timeline dock: play/pause, step, reset, scrubber with eclipse bands, speed. */
-export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, bands, step = 60, label = "Simulation time", reducedMotion, speeds = SPEEDS, format }: {
+export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, bands, step = 60, label = "Simulation time", reducedMotion, speeds = SPEEDS, format, after }: {
   t: number; end: number; setT: (t: number) => void; playing: boolean; setPlaying: (p: boolean) => void; speed: number; setSpeed: (s: number) => void;
   bands?: { from: number; to: number }[]; step?: number; label?: string; reducedMotion?: boolean;
   /** Playback speeds offered (simulated seconds per second); long runs pass faster ones. */
   speeds?: readonly number[];
   /** Time label (default T+ minutes). */
   format?: (t: number) => string;
+  /** Extra controls at the end of the dock, after the speed (e.g. the stage's full-screen button). */
+  after?: ReactNode;
 }) {
   const fill = `${(t / (end || 1)) * 100}%`;
   return (
@@ -85,6 +87,7 @@ export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, b
           {speeds.map((s) => <option key={s} value={s}>{s}×</option>)}
         </select>
       </label>
+      {after}
     </div>
   );
 }

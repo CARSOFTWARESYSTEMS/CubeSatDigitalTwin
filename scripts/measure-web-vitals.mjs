@@ -20,8 +20,8 @@ const DEFAULT_PAGES = [
   { path: "/", interact: { mobile: ".lp-menu-btn", desktop: ".lp-lede" } },
   { path: "/platform", interact: { mobile: "label:has-text('X-ray') input", desktop: "label:has-text('X-ray') input" } },
   { path: "/keynote", interact: { mobile: "body", desktop: "body" }, key: "ArrowRight" },
-  { path: "/tutorial", interact: { mobile: "h1", desktop: "h1" } },
-  { path: "/lesson/orientation-energy-autonomy", interact: { mobile: "h1", desktop: "h1" } },
+  { path: "/research", interact: { mobile: "h1", desktop: "h1" } },
+  { path: "/research/orientation-energy-autonomy", interact: { mobile: "h1", desktop: "h1" } },
   { path: "/experiment/eclipse-survival", interact: { mobile: "h1", desktop: "h1" } },
 ];
 const pages = pathArg ? pathArg.split(",").map((p) => DEFAULT_PAGES.find((d) => d.path === p) ?? { path: p, interact: { mobile: "h1", desktop: "h1" } }) : DEFAULT_PAGES;

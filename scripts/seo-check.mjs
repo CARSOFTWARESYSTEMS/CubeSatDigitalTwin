@@ -78,7 +78,7 @@ check("pages: at most one analytics loader per page", P.every(([, p]) => p.gtag 
 check("pages: static pages ship no JavaScript bundle", P.filter(([, p]) => p.prerender === "static").every(([, p]) => !/<script type="module"/.test(p.html)));
 
 // ---------------------------------------------------------------- 404s and redirects
-for (const p of ["/does-not-exist", "/lesson/unknown-slug", "/experiment/unknown", "/docs/unknown-page", "/assets/missing.js", "/platform/extra"]) {
+for (const p of ["/does-not-exist", "/research/unknown-slug", "/experiment/unknown", "/docs/unknown-page", "/assets/missing.js", "/platform/extra"]) {
   const r = await get(`${base}${p}`);
   check(`404: ${p}`, r.status === 404, r.status);
 }
@@ -86,6 +86,11 @@ const nf = await get(`${base}/does-not-exist`);
 check("404: branded HTML page with noindex and links home", /text\/html/.test(nf.type) && nf.body.includes("noindex") && nf.body.includes('href="/"'));
 const slash = await get(`${base}/docs/battery/`);
 check("trailing slash: 308 to the canonical path", slash.status === 308 && slash.location === "/docs/battery", [slash.status, slash.location]);
+// Legacy addresses of the tutorial-oriented site: permanent redirects that keep the query string.
+for (const [from, to] of [["/tutorial", "/research"], ["/lesson", "/research"], ["/lesson/orientation-energy-autonomy?x=1", "/research/orientation-energy-autonomy?x=1"]]) {
+  const r = await get(`${base}${from}`);
+  check(`legacy redirect: ${from} → ${to}`, r.status === 308 && r.location === to, [r.status, r.location]);
+}
 
 // ---------------------------------------------------------------- crawler user agents
 for (const ua of ["Googlebot/2.1 (+http://www.google.com/bot.html)", "Mozilla/5.0 (compatible; bingbot/2.0)", "GPTBot/1.1", "OAI-SearchBot/1.0", "ClaudeBot/1.0", "Claude-SearchBot/1.0", "PerplexityBot/1.0"]) {
@@ -119,7 +124,7 @@ check("images: Open Graph image cached for a day", (og.headers.get("cache-contro
 
 // ---------------------------------------------------------------- browser
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const browserPaths = ["/", "/platform", "/hardware", "/keynote", "/tutorial", "/lesson/orientation-energy-autonomy", "/experiment/eclipse-survival", "/docs", "/docs/orbit-and-eclipse", "/docs/battery", "/about", "/does-not-exist"];
+const browserPaths = ["/", "/platform", "/hardware", "/keynote", "/research", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/docs", "/docs/orbit-and-eclipse", "/docs/battery", "/about", "/contact", "/does-not-exist"];
 const sizes = [{ n: "desktop", width: 1440, height: 900 }, { n: "tablet", width: 768, height: 1024 }, { n: "phone", width: 390, height: 844 }];
 const errors = {};
 const overflow = {};
@@ -131,7 +136,7 @@ for (const s of sizes) {
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 200)); });
     page.on("pageerror", (e) => errs.push(`pageerror: ${String(e).slice(0, 200)}`));
     await page.goto(`${base}${p}`, { waitUntil: "load" });
-    await page.waitForTimeout(p === "/" || p === "/platform" || p === "/hardware" || p.startsWith("/experiment") || p.startsWith("/lesson") ? 3500 : 1200);
+    await page.waitForTimeout(p === "/" || p === "/platform" || p === "/hardware" || p.startsWith("/experiment") || p.startsWith("/research/") ? 3500 : 1200);
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     // A missing resource (the 404 page's own status) is not an error of the page.
     errors[`${s.n} ${p}`] = errs.filter((e) => !(p === "/does-not-exist" && /404/.test(e)));
@@ -146,7 +151,7 @@ check("browser: no horizontal overflow at 1440, 768 and 390 px", Object.values(o
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const seen = {};
-  for (const p of ["/", "/tutorial", "/docs/thermal-control", "/about", "/platform", "/hardware"]) {
+  for (const p of ["/", "/research", "/docs/thermal-control", "/about", "/contact", "/platform", "/hardware"]) {
     await page.goto(`${base}${p}`, { waitUntil: "load" });
     seen[p] = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent?.trim().slice(0, 60) ?? null, visibleText: document.body.innerText.length }));
   }

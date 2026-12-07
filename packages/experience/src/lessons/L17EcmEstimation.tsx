@@ -1,5 +1,5 @@
 "use client";
-// Lesson 17 · Battery Engineering · "Equivalent-circuit models, voltage response and state estimation"
+// Study 17 · Battery Engineering · "Equivalent-circuit models, voltage response and state estimation"
 //
 // Why the voltage drops the moment the radio transmits: the Thevenin equivalent circuit of the L2
 // cell (eps/battery-ecm.ts, unchanged) under CT-REF-3U's real load steps (engine load powers), its
@@ -178,7 +178,7 @@ export default function L17EcmEstimation({ info, links }: LessonModuleProps) {
 
       <Stage id="understand" title="Three elements, three physical effects." lead="What each part of the circuit stands for.">
         <Ideas items={[
-          { key: "ocv", title: "OCV: the chemistry", body: <p>The voltage source is the open-circuit voltage at the present SOC (lesson 16). It changes slowly, only as charge leaves.</p> },
+          { key: "ocv", title: "OCV: the chemistry", body: <p>The voltage source is the open-circuit voltage at the present SOC (Study 16). It changes slowly, only as charge leaves.</p> },
           { key: "r0", title: "R0: the instant part", body: <p>Electronic and ionic resistance of current collectors, electrodes and electrolyte. It acts immediately: the vertical step on the scope.</p> },
           { key: "rc", title: "R1 ∥ C1: the slow part", body: <p>Charge-transfer and diffusion: lithium concentration gradients build up near the electrode surfaces. One RC pair is the simplest model of this; it charges with time constant τ = R1 C1 and relaxes the same way when the load stops.</p> },
           { key: "lookup", title: "Why voltage lies", body: <p>Under load the terminal voltage sits below the OCV by I R0 + v1. Looking the SOC up from it reads low during every transmission, and high briefly after charging.</p> },
@@ -200,7 +200,7 @@ export default function L17EcmEstimation({ info, links }: LessonModuleProps) {
             { sym: "R_0", meaning: "series resistance", unit: "mΩ", value: (REFERENCE_CELL_ECM.r0Ohm * 1000).toFixed(0), source: "eps-l2.json (assumption)" },
             { sym: "R_1, C_1", meaning: "polarisation pair", unit: "mΩ, F", value: `${(REFERENCE_CELL_ECM.r1Ohm * 1000).toFixed(0)}, ${REFERENCE_CELL_ECM.c1F}`, source: "eps-l2.json (assumption)" },
             { sym: "\\sigma_I, b_I", meaning: "current sensor noise, bias", unit: "mA", value: `20, ${(bias * 1000).toFixed(0)}`, source: "experiment setting" },
-            { sym: "\\sigma_V", meaning: "voltage sensor noise", unit: "mV", value: (vSigma * 1000).toFixed(1), source: "experiment setting (cf. lesson 08's ADC)" },
+            { sym: "\\sigma_V", meaning: "voltage sensor noise", unit: "mV", value: (vSigma * 1000).toFixed(1), source: "experiment setting (cf. Study 08's ADC)" },
           ]} />
         </AtLevel>
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">A battery behaves like an ideal voltage with a resistor in front of it (instant losses) and a small slow sponge (delayed losses). Knowing that shape lets software tell a busy battery from an empty one.</p></OnlyAt>
@@ -229,21 +229,21 @@ export default function L17EcmEstimation({ info, links }: LessonModuleProps) {
         </div>
         <p className="ct-small">End of run: truth {(last.trueSoc * 100).toFixed(1)} %, EKF {(last.ekfSoc * 100).toFixed(1)} ± {(2 * last.ekfSigma * 100).toFixed(1)} %, coulomb {(last.coulombSoc * 100).toFixed(1)} %, lookup {(last.lookupSoc * 100).toFixed(1)} %.</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/what-is-a-digital-twin" title="Lesson 01: the shadow twin" kind="lesson">The same filter idea on the engine's energy model.</Launch>
+          <Launch href="/research/what-is-a-digital-twin" title="Study 01: the shadow twin" kind="lesson">The same filter idea on the engine's energy model.</Launch>
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">Why the SOC estimate decides safe mode.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the circuit and the filter." lead="Run live.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">One RC pair at one temperature with constant R0, R1, C1 (real values depend on SOC, temperature and age, lesson 18); the filter uses the same model as the truth (no model mismatch, which flatters it); sensors are white Gaussian noise plus a constant bias. A filter tuned on a model must be validated on a real cell before it is trusted.</Note>
+        <Note kind="limitation">One RC pair at one temperature with constant R0, R1, C1 (real values depend on SOC, temperature and age, Study 18); the filter uses the same model as the truth (no model mismatch, which flatters it); sensors are white Gaussian noise plus a constant bias. A filter tuned on a model must be validated on a real cell before it is trusted.</Note>
       </Stage>
 
       <Stage id="research" title="Harder estimation." lead="Open questions.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Model mismatch</h3><p>Run the truth with R0 50 % higher than the filter believes. How large does the SOC error get, and does NEES reveal the mismatch?</p><span className="ct-chip data">ecm-estimation.ts</span></li>
-          <li><h3 className="ct-h3">Estimate R0 too</h3><p>Add R0 as a slowly varying third state (joint estimation). Can the filter track a resistance that grows with age?</p><span className="ct-chip data">lesson 18</span></li>
-          <li><h3 className="ct-h3">Fit the circuit</h3><p>From the scope's step responses, identify R0, R1 and τ by least squares (lesson 02's fit.ts). How much data is enough?</p><span className="ct-chip data">fit.ts</span></li>
+          <li><h3 className="ct-h3">Estimate R0 too</h3><p>Add R0 as a slowly varying third state (joint estimation). Can the filter track a resistance that grows with age?</p><span className="ct-chip data">Study 18</span></li>
+          <li><h3 className="ct-h3">Fit the circuit</h3><p>From the scope's step responses, identify R0, R1 and τ by least squares (Study 02's fit.ts). How much data is enough?</p><span className="ct-chip data">fit.ts</span></li>
         </ol>
       </Stage>
     </LessonShell>

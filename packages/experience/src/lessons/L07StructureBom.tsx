@@ -1,5 +1,5 @@
 "use client";
-// Lesson 07 · Building a Physical CubeSat · "Structure, electrical hardware, components and bill of materials"
+// Study 07 · Building a Physical CubeSat · "Structure, electrical hardware, components and bill of materials"
 //
 // What it takes to assemble CT-REF-3U, part by part. The 16-step guided assembly, the bill of
 // materials (every L3 record of the hardware registry, exportable as CSV), and the mass properties
@@ -88,11 +88,11 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
 
   const questions: Question[] = useMemo(() => [
     { id: "order", prompt: "Why are the reaction wheels and magnetorquers installed right after the structure, before the boards?", options: ["Alphabetical order", "They sit at the bottom of the stack: once the boards are on the rods, there is no access below them", "They are the heaviest parts", "The CDS requires it"], answer: 1,
-      explain: <>Assembly order follows access: parts that end up enclosed go in first. The guided assembly in this lesson is CT-REF-3U's own sequence (steps 1–{MAX_STEP}).</> },
+      explain: <>Assembly order follows access: parts that end up enclosed go in first. The guided assembly in this study is CT-REF-3U's own sequence (steps 1–{MAX_STEP}).</> },
     { id: "com", prompt: "You add a 1.5 kg payload at the bottom of the reserved volume. What do you check first, besides total mass?", options: ["The colour of the payload", "That the centre of mass stays within ±20 mm (X, Y) and ±70 mm (Z) of the geometric centre (CDS)", "The orbit", "The battery voltage"], answer: 1,
       explain: <>The deployer and the launch vehicle need the centre of mass near the middle. A heavy payload at one end pulls it along Z; the experiment shows by how much.</> },
     { id: "basis", prompt: `${BASIS.estimate ?? 0} of ${PARTS.length} parts have an "estimate" mass basis. What should the BOM do about that?`, options: ["Nothing", "Carry a growth allowance on them and replace them with measured masses as parts arrive", "Delete them", "Double them"], answer: 1,
-      explain: <>A BOM is a living document: each mass carries its basis (published, computed, estimate) so the budget knows how much it can still grow (lesson 06).</> },
+      explain: <>A BOM is a living document: each mass carries its basis (published, computed, estimate) so the budget knows how much it can still grow (Study 06).</> },
     { id: "inertia", prompt: "Why is Izz (about the long axis) about four times smaller than Ixx and Iyy?", options: ["The spacecraft spins about Z", "Mass is distributed close to the long axis but far from the centre along it", "Because the battery is heavy", "It is a rounding error"], answer: 1,
       explain: <>I = Σ m r² measures how far mass sits from an axis. Along a 340 mm long, 100 mm wide body, the mass is far from the centre in Z (large Ixx, Iyy) but close to the long axis (small Izz).</> },
   ], []);
@@ -175,7 +175,7 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
         <Ideas items={[
           { key: "str", title: "Primary structure", body: <p>Machined aluminium rails and frames carry the launch loads and slide in the deployer's rails. The CDS fixes the envelope ({CDS.envelopeMm.join(" × ")} mm), the rail width ({CDS.railWidthMm} mm) and the maximum protrusion ({CDS.maxProtrusionMm} mm).</p> },
           { key: "stack", title: "Board stack", body: <p>PC/104-format boards (EPS, battery, OBC, ADCS, radio, payload) on four rods with spacers, connected through stack-through headers: power and data run up and down the stack bus instead of cables.</p> },
-          { key: "harness", title: "Harness", body: <p>Cables where the stack cannot reach: panels to the EPS, the payload, the antenna feed. Every cable is an interface record (lesson 05) with its own failure modes.</p> },
+          { key: "harness", title: "Harness", body: <p>Cables where the stack cannot reach: panels to the EPS, the payload, the antenna feed. Every cable is an interface record (Study 05) with its own failure modes.</p> },
           { key: "panels", title: "Body-mounted panels", body: <p>Four panels carry the solar cells, sun sensors and thermistors, and close the structure. They go on late, after the boards are integrated and tested.</p> },
           { key: "bom", title: "Bill of materials", body: <p>The list of every part, with quantity, mass and its basis, package, position and source. Budgets, procurement, assembly and the digital twin all read from it; CT-REF-3U's has {PARTS.length} parts with mass ({BASIS.published ?? 0} published, {BASIS.computed ?? 0} computed, {BASIS.estimate ?? 0} estimated).</p> },
         ]} />
@@ -184,9 +184,9 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
       <Stage id="derive" title="Mass properties from the BOM." lead="Three sums over the parts give everything the launch provider and the attitude engineer need.">
         <AtLevel min="engineering">
           <Derivation steps={[
-            { tex: "M = \\sum_i m_i", say: <>Total mass: {MP.massKg.toFixed(4)} kg from {MP.parts} positioned parts and the board laminates (the harness roll-up, which has no single position, is listed separately in lesson 06).</> },
+            { tex: "M = \\sum_i m_i", say: <>Total mass: {MP.massKg.toFixed(4)} kg from {MP.parts} positioned parts and the board laminates (the harness roll-up, which has no single position, is listed separately in Study 06).</> },
             { tex: "\\mathbf r_{cm} = \\frac{1}{M}\\sum_i m_i\\,\\mathbf r_i", say: <>Centre of mass: ({MP.comMm.join(", ")}) mm from the geometric centre, inside the CDS box of ±{CDS.comLimitXYMm} × ±{CDS.comLimitXYMm} × ±{CDS.comLimitZMm} mm.</> },
-            { tex: "\\mathbf I = \\sum_i \\Big[\\mathbf I_i^{(box)} + m_i\\big(|\\boldsymbol\\rho_i|^2\\mathbf 1 - \\boldsymbol\\rho_i\\boldsymbol\\rho_i^{\\mathsf T}\\big)\\Big],\\quad \\boldsymbol\\rho_i = \\mathbf r_i - \\mathbf r_{cm}", say: <>Inertia about the centre of mass: each part as a solid box plus the parallel-axis term. Used for attitude dynamics in lesson 25.</> },
+            { tex: "\\mathbf I = \\sum_i \\Big[\\mathbf I_i^{(box)} + m_i\\big(|\\boldsymbol\\rho_i|^2\\mathbf 1 - \\boldsymbol\\rho_i\\boldsymbol\\rho_i^{\\mathsf T}\\big)\\Big],\\quad \\boldsymbol\\rho_i = \\mathbf r_i - \\mathbf r_{cm}", say: <>Inertia about the centre of mass: each part as a solid box plus the parallel-axis term. Used for attitude dynamics in Study 25.</> },
           ]} />
           <VarTable caption="Mass properties of CT-REF-3U HW-A (registry)" rows={[
             { sym: "M", meaning: "bottom-up mass", unit: "kg", value: MP.massKg.toFixed(4), source: "massProperties(), hardware registry" },
@@ -231,7 +231,7 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
         <p className="ct-small">{inBox && added.massKg <= CDS.massLimitKg3U ? "Within the CDS mass and centre-of-mass limits." : "Outside a CDS limit: move the payload toward the centre, lighten it, or add ballast at the other end."} The payload is a point mass; its own inertia is not added.</p>
         <div className="ct-grid-2">
           <Launch href={links.hardware} title="Hardware Explorer, Cinematic view" kind="hardware">The full exploded stack, every part selectable.</Launch>
-          <Launch href="/lesson/cubesat-anatomy-interfaces" title="Lesson 05: interfaces" kind="lesson">How these parts connect, and what a broken link takes with it.</Launch>
+          <Launch href="/research/cubesat-anatomy-interfaces" title="Study 05: interfaces" kind="lesson">How these parts connect, and what a broken link takes with it.</Launch>
         </div>
       </Stage>
 
@@ -252,9 +252,9 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
 
       <Stage id="research" title="From reference design to flight unit." lead="Questions that real integration teams answer.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">Mass growth to CDR</h3><p>Apply 20 % growth to estimated parts and 5 % to computed ones. Does CT-REF-3U still leave room for a 2 kg payload?</p><span className="ct-chip data">Lessons 06 and 07</span></li>
-          <li><h3 className="ct-h3">Inertia and pointing</h3><p>How do the inertia ratios set the torque the reaction wheels must provide for a 90° slew in 60 s?</p><span className="ct-chip data">Lesson 25</span></li>
-          <li><h3 className="ct-h3">Assembly verification</h3><p>Which electrical and functional tests belong between steps, so a fault is found before the next layer hides it?</p><span className="ct-chip data">Lesson 09</span></li>
+          <li><h3 className="ct-h3">Mass growth to CDR</h3><p>Apply 20 % growth to estimated parts and 5 % to computed ones. Does CT-REF-3U still leave room for a 2 kg payload?</p><span className="ct-chip data">Studies 06 and 07</span></li>
+          <li><h3 className="ct-h3">Inertia and pointing</h3><p>How do the inertia ratios set the torque the reaction wheels must provide for a 90° slew in 60 s?</p><span className="ct-chip data">Study 25</span></li>
+          <li><h3 className="ct-h3">Assembly verification</h3><p>Which electrical and functional tests belong between steps, so a fault is found before the next layer hides it?</p><span className="ct-chip data">Study 09</span></li>
         </ol>
         <p className="ct-small">Mass-property sums: <Tex>{"M=\\sum m_i"}</Tex>, centre of mass and the parallel-axis theorem; limits from the CubeSat Design Specification Rev. 14.1.</p>
       </Stage>

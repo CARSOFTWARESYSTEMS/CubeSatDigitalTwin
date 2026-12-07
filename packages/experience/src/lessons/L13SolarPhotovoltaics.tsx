@@ -1,5 +1,5 @@
 "use client";
-// Lesson 13 · Solar Energy Engineering · "Solar radiation and photovoltaic physics"
+// Study 13 · Solar Energy Engineering · "Solar radiation and photovoltaic physics"
 //
 // From 1361 W/m² to watts on CT-REF-3U's bus: the solar spectrum (blackbody approximation at
 // 1 AU scaled to the engine's irradiance, solar-spectrum.ts), why one bandgap wastes most of it and
@@ -145,7 +145,7 @@ export default function L13SolarPhotovoltaics({ info, links }: LessonModuleProps
           {[5, 15, 30, 60].map((x, i) => <button key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x} %</button>)}
         </div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} The Azur 3G30 cells on CT-REF-3U reach {(efficiency(cellMpp(cellAt(cell, DS.gRefWm2, DS.tRefC)).pW, DS.gRefWm2) * 100).toFixed(1)} % at 28 °C: three stacked junctions, each harvesting its own slice of the spectrum. The rest is reflected, passes through, or turns into heat.</p>}
-        <p className="ct-body">Use the chips on the 3D view. Each 4 × 8 cm cell is a stack of three junctions under a thin coverglass that shields it from radiation; each has its own bypass diode (lesson 15), and six cells in series make one face's string.</p>
+        <p className="ct-body">Use the chips on the 3D view. Each 4 × 8 cm cell is a stack of three junctions under a thin coverglass that shields it from radiation; each has its own bypass diode (Study 15), and six cells in series make one face's string.</p>
       </Stage>
 
       <Stage id="observe" title="Move the cell's operating conditions." lead="The left view is the cell's current and power against its voltage. Dim the light and heat the cell.">
@@ -193,7 +193,7 @@ export default function L13SolarPhotovoltaics({ info, links }: LessonModuleProps
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">Light pushes current out of the cell; the cell's own diode pushes some back as the voltage rises. The best power is where the product of voltage and current is largest: the knee of the curve.</p></OnlyAt>
       </Stage>
 
-      <Stage id="implement" title="The cell model and the spectrum, in code." lead="The engine's single-diode cell (H2 EPS L2 model) and this lesson's spectrum.">
+      <Stage id="implement" title="The cell model and the spectrum, in code." lead="The engine's single-diode cell (H2 EPS L2 model) and this study's spectrum.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.junctions.ts} extra={[{ label: "Planck spectrum", lang: "TypeScript", excerpt: excerpts.planck.ts }, { label: "PV string", lang: "TypeScript", excerpt: excerpts["pv-string"].ts }]} />
           <Note kind="honest" title="Two models of the same cell">The engine's L1 mission run uses a constant cell efficiency of {(NOMINAL.solar.cellEfficiency * 100).toFixed(0)} %; the L2 cell model (eps/pv.ts) adds irradiance, temperature and bypass diodes, verified against the datasheet in <span className="ct-mono">pv.test.ts</span>. The spectrum is a blackbody approximation of AM0, verified in <span className="ct-mono">solar-spectrum.test.ts</span>.</Note>
@@ -217,14 +217,14 @@ export default function L13SolarPhotovoltaics({ info, links }: LessonModuleProps
           series={[{ id: "p", label: "Face power at 1/d² irradiance", color: "#ff8a3d", points: year.map((x) => ({ x: x.d, y: x.p })) }]} />
         <p className="ct-small">Irradiance from the engine's Sun distance: {Math.min(...year.map((x) => x.s)).toFixed(0)}–{Math.max(...year.map((x) => x.s)).toFixed(0)} W/m² (highest in early January, at perihelion).</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/orientation-energy-autonomy" title="Lesson 14: orientation and energy" kind="lesson">The same cells, now at an angle to the Sun.</Launch>
+          <Launch href="/research/orientation-energy-autonomy" title="Study 14: orientation and energy" kind="lesson">The same cells, now at an angle to the Sun.</Launch>
           <Launch href={links.hardware} title="The +X panel in 3D" kind="hardware">Cells, coverglass, interconnects and bypass diodes.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the cell against its datasheet." lead="Run live.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">Beginning-of-life parameters only (no radiation degradation); one effective diode for three junctions; uniform temperature; no spectral mismatch between AM0 and the blackbody approximation; no angle-dependent coverglass reflection beyond the cosine law of lesson 14. The cell fit reproduces the datasheet; nothing here has been compared with measured CT-REF-3U panels.</Note>
+        <Note kind="limitation">Beginning-of-life parameters only (no radiation degradation); one effective diode for three junctions; uniform temperature; no spectral mismatch between AM0 and the blackbody approximation; no angle-dependent coverglass reflection beyond the cosine law of Study 14. The cell fit reproduces the datasheet; nothing here has been compared with measured CT-REF-3U panels.</Note>
       </Stage>
 
       <Stage id="research" title="Beyond the datasheet." lead="Questions that need more physics or more data.">

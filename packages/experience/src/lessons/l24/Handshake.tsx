@@ -1,5 +1,5 @@
 "use client";
-// How the two models talk (lesson 24), as a sequence diagram: the engine (power, loads, battery,
+// How the two models talk (Study 24), as a sequence diagram: the engine (power, loads, battery,
 // modes) and the thermal network (nine nodes) on two lifelines, time running down. At the start of
 // every engine sub-step the engine reads the network's state; it computes the sub-step; it hands the
 // sub-step's heat to the network, which steps to the same end time. Numbers: the chosen moment.

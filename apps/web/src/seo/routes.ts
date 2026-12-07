@@ -4,13 +4,13 @@
 // Titles stay near 60 characters and descriptions near 155 so results are not truncated.
 import { CONTENT_REVIEWED } from "./site.ts";
 import type { ImageKey } from "./images.ts";
-import { AVAILABLE_LESSONS, chapterOf } from "../../../../packages/experience/src/learn/curriculum.ts";
+import { AVAILABLE_LESSONS, chapterOf, lessonHref, moduleLabel, RESEARCH_HREF, studyLabel } from "../../../../packages/experience/src/learn/curriculum.ts";
 
 /**
- * home: landing page · app: interactive tool · learning: Keynote, lesson, experiment · tutorial: curriculum
- * docs-hub / doc: technical documentation · about: project and researcher.
+ * home: landing page · app: interactive tool · learning: Keynote, research study, experiment · research: the Research Framework
+ * docs-hub / doc: technical documentation · about: project and researcher · contact: consultation and contact.
  */
-export type PageKind = "home" | "app" | "learning" | "tutorial" | "docs-hub" | "doc" | "about";
+export type PageKind = "home" | "app" | "learning" | "research" | "docs-hub" | "doc" | "about" | "contact";
 
 /**
  * hydrate: prerendered HTML that React hydrates · static: prerendered HTML, no JavaScript ·
@@ -44,8 +44,8 @@ export const DOCS_PATH = "/docs";
 export const ROUTES: readonly RouteMeta[] = [
   {
     path: "/", kind: "home", render: "hydrate", label: "Home", image: "cover", images: ["heroPoster", "portrait"], updated: D,
-    title: "CubeTwin | CubeSat Digital Twin & Satellite Engineering",
-    description: "Explore CubeSat design, satellite subsystems, physics-based simulation and digital twin technology. An interactive space engineering and research platform.",
+    title: "CubeTwin | CubeSat Digital Twin Research & Engineering",
+    description: "CubeSat Digital Twin research: physics-based spacecraft simulation, satellite systems engineering and computational models of a reference 3U CubeSat, in 3D.",
   },
   {
     path: "/platform", kind: "app", render: "client", label: "Platform", image: "platform", images: ["exploded", "subsystems"], updated: D,
@@ -63,9 +63,9 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",
   },
   {
-    path: "/lesson/orientation-energy-autonomy", kind: "learning", render: "client", label: "Lesson: orientation and energy", image: "faceNormals", updated: D,
+    path: `${RESEARCH_HREF}/orientation-energy-autonomy`, kind: "learning", render: "client", label: "Research Study 14: orientation and energy", image: "faceNormals", updated: D,
     title: "Why Spacecraft Orientation Determines Energy | CubeTwin",
-    description: "Incidence angle, face geometry and orbit averages: why a CubeSat's attitude sets its energy budget, from equations and code to a verified experiment.",
+    description: "Research Study 14: incidence angle, face geometry and orbit averages. Why a CubeSat's attitude sets its energy budget, from governing equations to verified code.",
   },
   {
     path: "/experiment/eclipse-survival", kind: "learning", render: "client", label: "Experiment: eclipse survival", image: "experiment", updated: D,
@@ -73,9 +73,9 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Will the spacecraft survive its next eclipse, and the next fifty? Compare attitudes and plans from one orbit to 14 days: battery SOC, safe mode and energy.",
   },
   {
-    path: "/tutorial", kind: "tutorial", render: "hydrate", label: "Tutorial", image: "cover", updated: D,
-    title: "Spacecraft Engineering Curriculum (12 Chapters) | CubeTwin",
-    description: "The CubeTwin curriculum: 12 chapters and 36 lessons from Digital Twin science and orbital mechanics to power, thermal and attitude, with each lesson's status.",
+    path: RESEARCH_HREF, kind: "research", render: "hydrate", label: "Research", image: "cover", updated: D,
+    title: "Spacecraft Engineering & Digital Twin Research | CubeTwin",
+    description: "Satellite Digital Twin research in 12 Research Modules and 36 Research Studies: physics-based simulation, computational models and each study's verification status.",
   },
   {
     path: DOCS_PATH, kind: "docs-hub", render: "static", label: "Documentation", image: "subsystems", updated: D,
@@ -159,23 +159,62 @@ export const ROUTES: readonly RouteMeta[] = [
     title: "About CubeTwin and Researcher Sudarshana Karkala",
     description: "Who builds CubeTwin, what it is and is not, how its models are verified, and answers to common questions. Research by Sudarshana Karkala, EV.ENGINEER™.",
   },
+  {
+    path: "/contact", kind: "contact", render: "static", label: "Contact Us", image: "cover", images: ["portrait"], updated: D,
+    title: "Contact Us: Satellite Digital Twin Consultation | CubeTwin",
+    description: "Discuss Satellite Digital Twin consultation, CubeSat systems engineering, simulation and research collaboration with researcher Sudarshana Karkala.",
+  },
 ];
 
 /**
- * Every available lesson has a page. Lessons with a hand-written entry above keep it; the others get
- * an entry generated from the curriculum registry (title = the lesson's question, description = its
- * chapter and opening question), so a lesson that passes the completion gate is published with
+ * Every available Research Study has a page. Studies with a hand-written entry above keep it; the
+ * others get an entry generated from the registry (title = the study's title, description = its
+ * module and research question), so a study that passes the completion gate is published with
  * its own HTML file, head tags and sitemap entry and nothing else to edit.
  */
+/** A search description from whole sentences: the longest variant that fits 110–160 characters. */
+function studyDescription(l: (typeof AVAILABLE_LESSONS)[number]): string {
+  const head = `${studyLabel(l)} (${moduleLabel(l.chapter, true)}, ${chapterOf(l).title}): ${l.question}`;
+  const tails = [" Physics-based simulation with the verified CT-REF-3U engine.", " Physics-based simulation of the CT-REF-3U CubeSat.", " Physics-based CubeSat simulation.", ""];
+  for (const t of tails) if ((head + t).length <= 160 && (head + t).length >= 110) return head + t;
+  const short = `${studyLabel(l)}: ${l.question}`;
+  for (const t of tails) if ((short + t).length <= 160 && (short + t).length >= 110) return short + t;
+  return short.length <= 160 ? short : `${short.slice(0, 159).replace(/\s+\S*$/, "")}…`;
+}
+
 for (const l of AVAILABLE_LESSONS) {
-  const path = `/lesson/${l.slug}`;
+  const path = lessonHref(l);
   if ((ROUTES as RouteMeta[]).some((r) => r.path === path)) continue;
   const short = l.title.length > 44 ? `${l.title.slice(0, 43).replace(/[\s,;:]+\S*$/, "")}…` : l.title;
   (ROUTES as RouteMeta[]).push({
-    path, kind: "learning", render: "client", label: `Lesson ${l.n}: ${l.title}`, image: "cover", updated: D,
+    path, kind: "learning", render: "client", label: `${studyLabel(l)}: ${l.title}`, image: "cover", updated: D,
     title: `${short} | CubeTwin`,
-    description: `Lesson ${l.n} of the CubeTwin curriculum (${chapterOf(l).title}): ${l.question} Interactive, with the verified CT-REF-3U engine.`.slice(0, 158),
+    description: studyDescription(l),
   });
+}
+
+/**
+ * Permanent (308) redirects from the URLs of the earlier, tutorial-oriented site: /tutorial became
+ * /research and /lesson/<slug> became /research/<slug>. vercel.json "redirects" lists exactly these
+ * (seo.test checks it); the host keeps the query string and the browser keeps the #stage fragment.
+ * The browser entry applies the same table for servers without redirects (the dev server).
+ */
+export const LEGACY_REDIRECTS: readonly { source: string; destination: string }[] = [
+  { source: "/tutorial", destination: RESEARCH_HREF },
+  { source: "/lesson", destination: RESEARCH_HREF },
+  { source: "/lesson/:slug", destination: `${RESEARCH_HREF}/:slug` },
+];
+
+/** Where a legacy pathname now lives (trailing slashes ignored), or null for a current path. */
+export function legacyRedirect(pathname: string): string | null {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  for (const r of LEGACY_REDIRECTS) {
+    if (!r.source.includes(":")) { if (p === r.source) return r.destination; continue; }
+    const prefix = r.source.slice(0, r.source.indexOf(":"));
+    const rest = p.startsWith(prefix) ? p.slice(prefix.length) : "";
+    if (rest && !rest.includes("/")) return r.destination.replace(/:[a-z]+$/, rest);
+  }
+  return null;
 }
 
 /** The unknown-path page (served as 404.html with status 404; never indexed). */

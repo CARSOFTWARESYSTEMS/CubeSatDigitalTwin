@@ -1,8 +1,8 @@
 "use client";
-// Lesson 17's circuit and oscilloscope: the Thevenin equivalent circuit of one cell (OCV source, R0,
+// Study 17's circuit and oscilloscope: the Thevenin equivalent circuit of one cell (OCV source, R0,
 // R1 ∥ C1) feeding CT-REF-3U's loads, each element labelled with its live voltage drop from the L2 cell
 // model, and the terminal voltage over the last minutes with the radio's transmit periods shaded:
-// the instant ohmic step and the slower RC polarisation are what the learner sees.
+// the instant ohmic step and the slower RC polarisation are what the reader sees.
 import { useId } from "react";
 
 export interface ScopePoint { t: number; v: number; i: number; ocv: number; v1: number; tx: boolean }

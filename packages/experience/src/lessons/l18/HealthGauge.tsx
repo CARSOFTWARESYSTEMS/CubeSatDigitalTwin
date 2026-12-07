@@ -1,5 +1,5 @@
 "use client";
-// Lesson 18's battery health gauge: one cell drawn as an 18650 whose height is its as-new capacity,
+// Study 18's battery health gauge: one cell drawn as an 18650 whose height is its as-new capacity,
 // divided into what calendar ageing took, what cycling took, what the cold locks away, and what is
 // usable now (battery-ageing.ts); a thermometer with the temperature's ageing and resistance
 // multipliers; and the eclipse energy margin of the pack against the engine's eclipse demand.

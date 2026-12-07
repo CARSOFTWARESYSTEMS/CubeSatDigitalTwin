@@ -1,7 +1,7 @@
 "use client";
-// Lesson 01 · Digital Twin Science · "What is a Digital Twin?"
+// Study 01 · Digital Twin Science · "What is a Digital Twin?"
 //
-// The lesson demonstrates the distinction between a digital model, a digital shadow and a digital
+// The study demonstrates the distinction between a digital model, a digital shadow and a digital
 // twin (Kritzinger et al. 2018; NASEM 2024) with the engine, honestly labelled:
 //  · the "stand-in asset" is an engine run whose battery health and initial charge the model does
 //    not know (CubeTwin has no physical spacecraft; nothing here is measured);
@@ -122,7 +122,7 @@ function TwinLoop({ link, study, t, active }: { link: Link; study: Study | null;
   );
 }
 
-/* ----------------------------------------------------------------- the lesson */
+/* ----------------------------------------------------------------- the study */
 export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModuleProps) {
   const webgl = useWebGL();
   const reduced = useReducedMotion();
@@ -246,7 +246,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
         </div>
         {guess !== null && (
           <div className="l14-reveal ct-fade-in" role="status">
-            <p className="ct-body">{guess === 1 ? "Exactly." : "Not quite."} Fidelity and speed matter, but they do not define a twin. What defines it is the <b>connection</b>: automatic data from one identified physical object, and, for a true twin, decisions that flow back to it. The rest of this lesson makes that distinction measurable.</p>
+            <p className="ct-body">{guess === 1 ? "Exactly." : "Not quite."} Fidelity and speed matter, but they do not define a twin. What defines it is the <b>connection</b>: automatic data from one identified physical object, and, for a true twin, decisions that flow back to it. The rest of this study makes that distinction measurable.</p>
           </div>
         )}
       </Stage>
@@ -271,7 +271,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
               <Readout label="Model error, RMS" value={stats.model.rms * 100} unit="pp" tone="fault" note="percentage points" />
               <Readout label={link === "model" ? "Shadow error (link off)" : "Shadow error, RMS"} value={link === "model" ? NaN : stats.shadow.rms * 100} unit="pp" tone="nominal" note="percentage points" />
             </div>
-            {link === "twin" && <Note kind="honest" title="The feedback path is an illustration">A twin would now act: for example, defer the payload when the estimated charge would fall below the reserve in the next eclipse. CubeTwin is not connected to any spacecraft, so no command is ever sent; the decision logic itself is taught in lessons 26 and 32.</Note>}
+            {link === "twin" && <Note kind="honest" title="The feedback path is an illustration">A twin would now act: for example, defer the payload when the estimated charge would fall below the reserve in the next eclipse. CubeTwin is not connected to any spacecraft, so no command is ever sent; the decision logic itself is taught in Studies 26 and 32.</Note>}
           </>
         ) : <p className="ct-small" role="status">Running the stand-in asset and the model…</p>}
       </Stage>
@@ -279,7 +279,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
       <Stage id="understand" title="Five parts, one loop." lead="A digital twin is not a single program. It is a relationship with parts you can name and test.">
         <Ideas items={[
           { key: "phys", title: "Physical entity", body: <p>One <b>identified</b> object: a serial-numbered spacecraft, not a design. Its twin is about that unit, with its own wear, its own battery, its own history.</p> },
-          { key: "model", title: "Virtual model", body: <p>Models of its behaviour: physics (orbit, power, heat), data-driven parts, or both. Each has a stated purpose and validity range. CubeTwin's models are listed with their credibility cards at the end of this lesson.</p> },
+          { key: "model", title: "Virtual model", body: <p>Models of its behaviour: physics (orbit, power, heat), data-driven parts, or both. Each has a stated purpose and validity range. CubeTwin's models are listed with their credibility cards at the end of this study.</p> },
           { key: "data", title: "Data connection", body: <p>Telemetry from the asset reaches the model automatically, with timestamps and provenance. Without it, the model can only predict; it cannot know what really happened.</p> },
           { key: "sync", title: "Synchronisation", body: <p>The model's state is pulled toward the measured state (state estimation), and its parameters toward the real ones (calibration). Here: a Kalman filter corrects the state of charge.</p> },
           { key: "fb", title: "Feedback", body: <p>Decisions flow back: commands, schedules, maintenance. Only with this path is it a twin rather than a shadow, and only after validation should anyone act on it.</p> },
@@ -308,14 +308,14 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
           <p className="ct-body l14-concept-only">In one sentence: <b>the model guesses, the sensor reports, and the twin blends the two</b>, trusting whichever is more certain. Switch to Engineering to see the equations.</p>
         </OnlyAt>
         <AtLevel min="research">
-          <Note kind="limitation">This is a scalar filter on one state with a known energy input. A real battery twin estimates state of charge from voltage and current through a nonlinear equivalent-circuit model (lesson 17), with an extended or unscented filter, and identifies capacity and resistance as they age (lesson 18). The tuning values q and σ here are stated choices, not identified from data.</Note>
+          <Note kind="limitation">This is a scalar filter on one state with a known energy input. A real battery twin estimates state of charge from voltage and current through a nonlinear equivalent-circuit model (Study 17), with an extended or unscented filter, and identifies capacity and resistance as they age (Study 18). The tuning values q and σ here are stated choices, not identified from data.</Note>
         </AtLevel>
       </Stage>
 
       <Stage id="implement" title="The estimator in the engine." lead="Two short functions make the shadow: a stated sensor model that produces synthetic readings, and the Kalman update.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.kalman.ts} extra={[{ label: "Synthetic sensor", lang: "TypeScript", excerpt: excerpts.synthetic.ts }]} />
-          <p className="ct-small">The estimator and the sensor model exist in TypeScript only; the Python reference implementation does not include them yet. Readings are generated with the engine's seeded xoshiro128** stream, so every run of this lesson shows the same noise (seed 2026).</p>
+          <p className="ct-small">The estimator and the sensor model exist in TypeScript only; the Python reference implementation does not include them yet. Readings are generated with the engine's seeded xoshiro128** stream, so every run of this study shows the same noise (seed 2026).</p>
         </AtLevel>
         <OnlyAt level="concept">
           <p className="ct-body">The engine contains a short function that blends prediction and measurement, and another that adds a stated amount of noise to simulated values to imitate a sensor. Both are labelled SYNTHETIC wherever their output appears.</p>
@@ -367,18 +367,18 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
         )}
         <Note kind="honest">The "asset" is the engine itself with hidden parameters, so this verifies the estimation method against a known truth. It says nothing about a real spacecraft. Validation would compare the shadow with measured telemetry from an identified CubeSat; CubeTwin has none, and therefore remains an integrated simulation (M2).</Note>
         <AtLevel min="research">
-          <Note kind="limitation">The ±2σ coverage depends on the tuning: the model's battery-health error is not white process noise, so a filter tuned with small q is over-confident when the model is badly wrong. Consistency tests (normalised estimation error squared, innovation whiteness) are the tools for this and are covered in lesson 29.</Note>
+          <Note kind="limitation">The ±2σ coverage depends on the tuning: the model's battery-health error is not white process noise, so a filter tuned with small q is over-confident when the model is badly wrong. Consistency tests (normalised estimation error squared, innovation whiteness) are the tools for this and are covered in Study 29.</Note>
         </AtLevel>
       </Stage>
 
       <Stage id="research" title="Open questions about twins." lead="Definitions are still being argued; these are good places to start.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">When does a twin need two-way automation?</h3><p>For which spacecraft decisions is an automatic feedback path safe, and which must keep a human in the loop?</p><span className="ct-chip data">Lessons 26 and 32</span></li>
-          <li><h3 className="ct-h3">How faithful is faithful enough?</h3><p>How do you choose model fidelity for a purpose, and show it is sufficient? NASA-STD-7009B's credibility factors are one framework.</p><span className="ct-chip data">Lesson 34</span></li>
+          <li><h3 className="ct-h3">When does a twin need two-way automation?</h3><p>For which spacecraft decisions is an automatic feedback path safe, and which must keep a human in the loop?</p><span className="ct-chip data">Studies 26 and 32</span></li>
+          <li><h3 className="ct-h3">How faithful is faithful enough?</h3><p>How do you choose model fidelity for a purpose, and show it is sufficient? NASA-STD-7009B's credibility factors are one framework.</p><span className="ct-chip data">Study 34</span></li>
           <li><h3 className="ct-h3">From M2 to M3</h3><p>What would CubeTwin need to connect to a laboratory CubeSat: telemetry format, time synchronisation, provenance, and which first validation experiment?</p><span className="ct-chip warning">Needs a physical demonstrator (planned R4)</span></li>
         </ol>
         <div className="ct-grid-2">
-          <Launch href="/lesson/orientation-energy-autonomy" title="Lesson 14: orientation and energy" kind="lesson">The reference lesson: a full model from photons to watts.</Launch>
+          <Launch href="/research/orientation-energy-autonomy" title="Study 14: orientation and energy" kind="lesson">The reference study: a full model from photons to watts.</Launch>
           <Launch href={links.experiment} title="Eclipse-survival experiment">The integrated simulation over 14 days.</Launch>
         </div>
       </Stage>

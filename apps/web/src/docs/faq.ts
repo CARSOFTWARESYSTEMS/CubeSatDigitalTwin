@@ -5,7 +5,7 @@ import type { FaqItem } from "../seo/schema";
 export const FAQ: readonly FaqItem[] = [
   {
     q: "What is CubeTwin?",
-    a: "CubeTwin (CubeSat Digital Twin) is an interactive spacecraft engineering and research platform. It lets you explore, model and simulate a 3U CubeSat, the fictional CT-REF-3U reference spacecraft, through a 3D model, a Keynote, a lesson and an experiment, all driven by a physics-based simulation engine.",
+    a: "CubeTwin (CubeSat Digital Twin) is an interactive spacecraft engineering and research platform. It lets you explore, model and simulate a 3U CubeSat, the fictional CT-REF-3U reference spacecraft, through a 3D model, a Keynote, a Research Framework of 36 Research Studies across 12 Research Modules and an engineering experiment, all driven by a physics-based simulation engine. Each study states whether it is available or planned, and what its results are verified against.",
   },
   {
     q: "Is CubeTwin a digital twin of a real satellite?",
@@ -17,7 +17,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     q: "How accurate are CubeTwin's models?",
-    a: "Every model is numerically verified: independent fixtures, convergence tests, energy closure within 1e-9 Wh per 24 hours and agreement between the TypeScript and Python implementations at relative 1e-9. No model is validated against flight or laboratory data, so results are for teaching, preliminary energy studies and research on methods, not for flight decisions.",
+    a: "Every model is numerically verified: independent fixtures, convergence tests, energy closure within 1e-9 Wh per 24 hours and agreement between the TypeScript and Python implementations at relative 1e-9. No model is validated against flight or laboratory data, so results are for preliminary engineering studies, research on modelling methods and engineering education, not for flight decisions.",
   },
   {
     q: "Is CubeTwin flight software?",
@@ -25,7 +25,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     q: "What do I need to use CubeTwin?",
-    a: "A current web browser. The 3D views need WebGL; the Keynote, the lesson and the experiment fall back to schematics with engine values when WebGL is not available. Nothing needs to be installed and there is no sign-in.",
+    a: "A current web browser. The 3D views need WebGL; the Keynote, the Research Studies and the experiment fall back to schematics with engine values when WebGL is not available. Nothing needs to be installed and there is no sign-in.",
   },
   {
     q: "Who is behind CubeTwin?",

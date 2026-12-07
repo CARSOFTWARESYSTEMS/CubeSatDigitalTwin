@@ -30,6 +30,15 @@
 .ct-objectives li { counter-increment: o; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-top: 1px solid var(--ct-hair); font: 400 clamp(17px, 1.3vw, 20px)/1.45 var(--ct-display); letter-spacing: -0.01em; color: var(--ct-ink); }
 .ct-objectives li::before { content: counter(o, decimal-leading-zero); font: 500 12px/2 var(--ct-mono); color: var(--ct-ink-3); }
 .ct-brief-side { display: grid; gap: 34px; align-content: start; }
+/* Evidence status: what the study's results are and are not (design-system tokens only). */
+.ct-evidence-title { margin-top: 34px !important; }
+.ct-evidence { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+.ct-evidence li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 0; border-top: 1px solid var(--ct-hair); font-size: 15px; line-height: 1.5; color: var(--ct-ink-2); }
+.ct-evidence li b { font-weight: 600; color: var(--ct-ink); }
+.ct-evidence li > svg { width: 16px; height: 16px; margin-top: 3px; color: var(--ct-nominal); }
+.ct-evidence li[data-state="partial"] > svg { color: var(--ct-warning); }
+.ct-evidence li[data-state="no"] > i { display: block; width: 12px; height: 2px; margin: 10px 2px 0; border-radius: 2px; background: var(--ct-ink-3); }
+.ct-repro-title { margin-top: 26px !important; }
 .ct-prereq { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 15px; color: var(--ct-ink-2); }
 .ct-levels { display: grid; gap: 8px; margin-top: 14px; }
 .ct-levels button { display: grid; gap: 3px; text-align: left; padding: 14px 18px; border-radius: 18px; border: 1px solid var(--ct-hair); background: rgba(255, 255, 255, 0.025); color: var(--ct-ink); cursor: pointer; transition: border-color var(--ct-t-fast), background var(--ct-t-fast); }
@@ -57,7 +66,9 @@
 .ct-rail-stages a[aria-current="step"] { background: #fff; color: var(--ct-on-light); }
 .ct-rail-stages a[aria-current="step"] i { border-color: var(--ct-on-light); color: var(--ct-on-light); }
 .ct-lesson-level button { min-height: 32px; padding: 0 12px; font-size: 13px; }
-@media (max-width: 1360px) { .ct-rail-stages a span { display: none; } .ct-rail-stages a { padding: 0 6px; } .ct-rail-stages a[aria-current="step"] span { display: inline; } .ct-rail-stages a[aria-current="step"] { padding-right: 12px; } }
+/* The eight stage names fit beside the title and the depth control only on wide screens; below that
+   the rail shows numbers and names only the current stage (each number keeps its name as a tooltip). */
+@media (max-width: 1800px) { .ct-rail-stages a span { display: none; } .ct-rail-stages a { padding: 0 6px; } .ct-rail-stages a[aria-current="step"] span { display: inline; } .ct-rail-stages a[aria-current="step"] { padding-right: 12px; } }
 @media (max-width: 760px) {
   .ct-lesson { --bar-h: 56px; }
   .ct-lesson-bar-in { grid-template-columns: minmax(0, 1fr); padding: 0 10px; }
@@ -279,7 +290,8 @@ a.ct-prevnext-l:hover { border-color: var(--ct-hair-3); background: rgba(255, 25
 .l14-fs, .l14-hero-fs { position: absolute; inset: 0; }
 .l14-fs { --ct-fs-right: 16px; --ct-fs-bottom: 22px; }
 .l14-fs .l14-dock { right: 76px; }
-.l14-hero-fs { --ct-fs-right: var(--ct-pad); --ct-fs-bottom: clamp(36px, 7vh, 88px); }
+/* Hero full-screen buttons stay right-aligned with the content and above the WhatsApp button. */
+.l14-hero-fs { --ct-fs-right: var(--ct-pad); --ct-fs-bottom: clamp(var(--ct-fab-zone), 7vh, 88px); }
 .l14-fs.ctk-fs-on .l14-hud { top: 84px; }
 .l14-fs > :first-child:not(.ct-nav):not(.ctk-fs-btn) { position: absolute; inset: 0; }
 @media (max-width: 1100px) { .l14-hero-fs { --ct-fs-right: 16px; --ct-fs-bottom: calc(100% - var(--ct-nav-h) - 56vh + 16px); } }
@@ -287,7 +299,7 @@ a.ct-prevnext-l:hover { border-color: var(--ct-hair-3); background: rgba(255, 25
 
 /* ---------------------------------------------------------------- L01 What is a Digital Twin? */
 .l01-hero, .l01-hero-fs { position: absolute; inset: 0; }
-.l01-hero-fs { --ct-fs-right: var(--ct-pad); --ct-fs-bottom: clamp(36px, 7vh, 88px); }
+.l01-hero-fs { --ct-fs-right: var(--ct-pad); --ct-fs-bottom: clamp(var(--ct-fab-zone), 7vh, 88px); }
 .l01-hero-panel { padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .l01-hero-panel .ct-seg { width: 100%; }
 .l01-hero-panel .ct-seg button { flex: 1; }

@@ -4,7 +4,7 @@
 .pf-stage { position: absolute; inset: 0; z-index: 0; }
 .pf-stage .stage-frame { position: absolute; inset: 0; }
 .pf-stage .stage-frame > :first-child:not(.ct-nav):not(.ctk-fs-btn) { height: 100%; }
-.pf-stage { --ct-fs-right: clamp(16px, 2.4vw, 32px); --ct-fs-bottom: 28px; }
+.pf-stage { --ct-fs-right: clamp(16px, 2.4vw, 32px); --ct-fs-bottom: 28px; } /* the exit button, shown only in full screen */
 .pf-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ct-ink-3); font: 500 14px var(--ct-mono); }
 .pf-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background: radial-gradient(120% 80% at 50% 40%, rgba(5, 6, 8, 0) 55%, rgba(5, 6, 8, 0.55) 100%), linear-gradient(90deg, rgba(5, 6, 8, 0.6) 0%, rgba(5, 6, 8, 0) 26%, rgba(5, 6, 8, 0) 70%, rgba(5, 6, 8, 0.55) 100%); }
@@ -57,6 +57,9 @@
 
 .pf-dock { position: absolute; z-index: 6; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(880px, calc(100vw - 2 * clamp(16px, 2.4vw, 32px) - 2 * min(360px, 27vw) - 40px)); min-width: 420px; display: flex; gap: 10px; align-items: flex-end; }
 .pf-dock .ct-dock { flex: 1; min-width: 0; }
+/* The dock row lies below the side panels (they end 104 px above the bottom), so the dock may be wider
+   than the gap between them: at least 700 px, room for its full-screen button after the speed. */
+@media (min-width: 1101px) { .pf-dock { width: min(880px, max(700px, calc(100vw - 2 * clamp(16px, 2.4vw, 32px) - 2 * min(360px, 27vw) - 40px))); } .pf-dock .ct-dock { gap: 10px; } }
 .pf-model { position: relative; border-radius: 999px; }
 .pf-model > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; height: 60px; padding: 0 20px; cursor: pointer; font: 500 14px var(--ct-text); border-radius: 999px; }
 .pf-model > summary::-webkit-details-marker { display: none; }
@@ -70,7 +73,7 @@
 @media (max-width: 1400px) {
   .pf-left { width: 300px; }
   .pf-right { width: 320px; }
-  .pf-dock { width: calc(100vw - 2 * clamp(16px, 2.4vw, 32px) - 640px - 40px); }
+  .pf-dock { width: max(700px, calc(100vw - 2 * clamp(16px, 2.4vw, 32px) - 640px - 40px)); }
   .pf-title .ct-h1 { font-size: 40px; }
   .pf-sub { display: none; }
 }

@@ -36,7 +36,7 @@ export default function SolarArray({ meta }: { meta: RouteMeta }) {
         },
         {
           id: "purpose", title: "Engineering purpose",
-          body: <p>The array is the spacecraft's only energy source in sunlight. It must cover the loads and recharge the battery before the next eclipse. Because body-mounted cells cannot be pointed independently, the whole spacecraft's <a href="/docs/attitude-control">attitude</a> decides how much power is available. That coupling between orientation and energy is the subject of the <a href="/lesson/orientation-energy-autonomy">CubeTwin lesson on energy autonomy</a>.</p>,
+          body: <p>The array is the spacecraft's only energy source in sunlight. It must cover the loads and recharge the battery before the next eclipse. Because body-mounted cells cannot be pointed independently, the whole spacecraft's <a href="/docs/attitude-control">attitude</a> decides how much power is available. That coupling between orientation and energy is the subject of the <a href="/research/orientation-energy-autonomy">CubeTwin Research Study on energy autonomy</a>.</p>,
         },
         {
           id: "hardware", title: "Hardware architecture and components",
@@ -92,7 +92,7 @@ export default function SolarArray({ meta }: { meta: RouteMeta }) {
         {
           id: "failures", title: "Failure scenarios",
           body: <>
-            <p>The component registry lists the failure modes below. They are catalogued for lessons and for the planned fault-injection work; the L1 solar model does not inject them. See <a href="/docs/fault-scenarios">fault scenarios</a> for what is simulated today.</p>
+            <p>The component registry lists the failure modes below. They are catalogued for the Research Studies and for the planned fault-injection work; the L1 solar model does not inject them. See <a href="/docs/fault-scenarios">fault scenarios</a> for what is simulated today.</p>
             <FailureModes ids={PANELS.slice(0, 1)} />
           </>,
         },
@@ -113,7 +113,7 @@ export default function SolarArray({ meta }: { meta: RouteMeta }) {
         {
           id: "try", title: "Run it in CubeTwin",
           body: <TryIt links={[
-            { href: "/lesson/orientation-energy-autonomy", label: "Lesson: why orientation determines energy autonomy", note: "Incidence angle, face geometry and orbit averages, with an experiment and live checks.", cta: "docs_solar_lesson" },
+            { href: "/research/orientation-energy-autonomy", label: "Research Study: why orientation determines energy autonomy", note: "Incidence angle, face geometry and orbit averages, with an experiment and live checks.", cta: "docs_solar_lesson" },
             { href: "/platform", label: "3D platform", note: "Turn on “Face normals and cos θ” and change the attitude.", cta: "docs_solar_platform" },
             { href: "/keynote#3", label: "Keynote slide 3", note: "Physics, mathematics and data: the cosine law with live values.", cta: "docs_solar_keynote" },
           ]} />,

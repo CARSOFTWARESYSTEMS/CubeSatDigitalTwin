@@ -20,8 +20,9 @@ export const INTRODUCTION = [
   "The platform bridges fundamental science, mathematical modeling, software engineering and experimental research.",
 ] as const;
 
-/** "AI" added at the owner's request (5 Dec 2026); it matches the Keynote: AI assists analysis inside physical bounds. */
-export const FOUNDATION = ["Physics", "Mathematics", "Data", "AI", "Engineering", "Research"] as const;
+/** "AI" added at the owner's request (5 Dec 2026); it matches the Keynote: AI assists analysis inside physical bounds.
+ *  "Cybersecurity" replaced "Engineering" at the owner's request (7 Dec 2026). */
+export const FOUNDATION = ["Physics", "Mathematics", "Data", "AI", "Cybersecurity", "Research"] as const;
 
 /** Researcher: name, designation and link as given by the product owner; photograph from the researcher's own profile page. */
 export const RESEARCHER = {

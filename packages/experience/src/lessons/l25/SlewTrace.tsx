@@ -1,5 +1,5 @@
 "use client";
-// Turning itself (lesson 25). A rest-to-rest slew on the reaction wheels: the pointing error (log
+// Turning itself (Study 25). A rest-to-rest slew on the reaction wheels: the pointing error (log
 // scale) with the 1° line, the wheels' momentum against their limit (the body's spin goes into the
 // wheels and comes back), and the trade: how long the same slew takes with smaller or larger wheels,
 // against the fastest any controller could do with those limits (accelerate, coast, brake).
@@ -66,14 +66,14 @@ export default function SlewTrace({ s, trade, axis, hMax, label }: { s: SlewSumm
         {s?.knowErrDeg && <path d={line(s.knowErrDeg, Ya)} className="l24-line b" />}
         {s?.settle1S != null && <g><circle cx={X(s.settle1S)} cy={Ya(1)} r={5} className="l24-dot a" /><text x={X(s.settle1S) + 8} y={Ya(1) - 8} className="l24-pt">{`within 1° at ${s.settle1S.toFixed(0)} s`}</text></g>}
         {s && <line x1={X(s.fastestS)} x2={X(s.fastestS)} y1={T} y2={T + A} className="l25-fast" />}
-        {s && !phone && <text x={X(s.fastestS) - 6} y={T + 14} textAnchor="end" className="l24-tk">{`fastest possible ${s.fastestS.toFixed(0)} s`}</text>}
+        {s && !phone && (() => { const xf = X(s.fastestS), right = xf > W - R - 170; return <text x={xf + (right ? -6 : 6)} y={T + 14} textAnchor={right ? "end" : "start"} className="l24-tk">{`fastest possible ${s.fastestS.toFixed(0)} s`}</text>; })()}
         {/* wheel momentum */}
         <text x={L} y={m0 - 10} className="l24-tk">{phone ? "wheel momentum, mN·m·s" : "wheel momentum, mN·m·s (limit dashed)"}</text>
         <line x1={L} x2={W - R} y1={Ym(0)} y2={Ym(0)} className="l24-grid" />
         {[hMax, -hMax].map((v) => <g key={v}><line x1={L} x2={W - R} y1={Ym(v)} y2={Ym(v)} className="l25-lim" /><text x={W - R + 6} y={Ym(v) + 4} className="l24-tk">{(v > 0 ? "+" : "−") + Math.abs(v)}</text></g>)}
         {s && [0, 1, 2].filter((k) => k !== axis).map((k) => <path key={k} d={line(s.h[k as 0 | 1 | 2], Ym)} className="l24-line eng" />)}
         {s && <path d={line(s.h[axis], Ym)} className="l24-line a" />}
-        {s && !phone && <text x={X(s.t[s.h[axis].reduce((b, v, i, a) => (Math.abs(v) > Math.abs(a[b]!) ? i : b), 0)]!) + 8} y={Ym(s.h[axis].reduce((b, v) => (Math.abs(v) > Math.abs(b) ? v : b), 0)) + (s.h[axis].reduce((b, v) => (Math.abs(v) > Math.abs(b) ? v : b), 0) < 0 ? 16 : -8)} className="l24-pt">{`${AX[axis]} wheel · others dashed`}</text>}
+        {s && !phone && <text x={W - R - 4} y={Ym(0) - 8} textAnchor="end" className="l24-pt">{`${AX[axis]} wheel · others dashed`}</text>}
         {ticks.map((x) => <text key={x} x={X(x)} y={m0 + M + 18} textAnchor="middle" className="l24-tk">{x}</text>)}
         <text x={W - R} y={m0 + M + (phone ? 34 : 38)} textAnchor="end" className="l24-tk">seconds</text>
         {at !== null && s && <g>

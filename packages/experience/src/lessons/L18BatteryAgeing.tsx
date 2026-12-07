@@ -1,5 +1,5 @@
 "use client";
-// Lesson 18 · Battery Engineering · "Temperature, ageing, state of health and uncertainty"
+// Study 18 · Battery Engineering · "Temperature, ageing, state of health and uncertainty"
 //
 // How much sooner an aged battery runs out, and how sure we can be: calendar and cycle ageing with
 // Arrhenius temperature and SOC stress (battery-ageing.ts, stated representative coefficients), the
@@ -139,8 +139,8 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
         );
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="battery pack" className="l01-fs">
-            {webgl ? <HardwareStage label="The pack, its thermistor RT1 and its heater." className="ct-stage-fill" focus="battery" selectedPart="battery:RT1" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the health gauge carries the lesson.</p></div>}
-            <div className="l05-hud"><b>Temperature is measured and controlled</b><span>battery:RT1 thermistor (lesson 08) · heater on LSW5</span></div>
+            {webgl ? <HardwareStage label="The pack, its thermistor RT1 and its heater." className="ct-stage-fill" focus="battery" selectedPart="battery:RT1" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the health gauge carries the study.</p></div>}
+            <div className="l05-hud"><b>Temperature is measured and controlled</b><span>battery:RT1 thermistor (Study 08) · heater on LSW5</span></div>
           </FullscreenFrame></div>
         );
         return <div className="l01-visual"><FullscreenFrame label="battery health" className="l01-fs"><div className="l13-wrap"><HealthGauge d={gauge} /></div></FullscreenFrame></div>;
@@ -150,12 +150,12 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
       extraReferences={[
         { key: "schmalstieg", citation: "J. Schmalstieg, S. Käbitz, M. Ecker and D. U. Sauer, A holistic aging model for Li(NiMnCo)O2 based 18650 lithium-ion batteries, J. Power Sources 257, 325–334 (2014).", supports: "Structure of the ageing law: calendar fade ∝ √t with temperature and SOC stress, cycle fade with charge throughput, resistance growth.", status: "Not yet verified" },
         { key: "birkl", citation: "C. R. Birkl et al., Degradation diagnostics for lithium ion cells, J. Power Sources 341, 373–386 (2017).", supports: "Degradation modes (loss of lithium inventory, loss of active material) behind capacity fade and resistance growth.", status: "Not yet verified" },
-        { key: "ageing-coeffs", citation: "CubeTwin representative ageing coefficients (battery-ageing.ts): 3 %/year calendar at 25 °C, 50 % SOC; 20 % per 1000 full cycles; Eₐ 50 / 30 / 25 kJ/mol; ±30 % coefficient uncertainty.", supports: "Every number of this lesson's ageing results. Illustrative, not fitted to any CT-REF-3U cell.", status: "Not yet verified" },
+        { key: "ageing-coeffs", citation: "CubeTwin representative ageing coefficients (battery-ageing.ts): 3 %/year calendar at 25 °C, 50 % SOC; 20 % per 1000 full cycles; Eₐ 50 / 30 / 25 kJ/mol; ±30 % coefficient uncertainty.", supports: "Every number of this study's ageing results. Illustrative, not fitted to any CT-REF-3U cell.", status: "Not yet verified" },
       ]}
       questions={questions}
     >
       <Stage id="wonder" title="How much sooner does it run out?" lead="On launch day the battery holds 20 Wh. Five years later, at the same eclipse, how much is left, and how sure are we?">
-        <p className="ct-body">Move the years in the panel above. Every lap of Earth is a small charge and discharge; every hour at a warm full charge is calendar wear. CT-REF-3U carries a thermistor on its cells (lesson 08) and a heater on load switch LSW5 for a reason: temperature is the lever operations can pull.</p>
+        <p className="ct-body">Move the years in the panel above. Every lap of Earth is a small charge and discharge; every hour at a warm full charge is calendar wear. CT-REF-3U carries a thermistor on its cells (Study 08) and a heater on load switch LSW5 for a reason: temperature is the lever operations can pull.</p>
       </Stage>
 
       <Stage id="observe" title="Age it, heat it, cool it." lead="The gauge on the left splits one cell's as-new capacity into what is gone, what is locked by the cold, and what is usable.">
@@ -180,12 +180,12 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
           { key: "cal", title: "Calendar ageing", body: <p>Happens even on the shelf, faster when warm and full. Because the layer slows its own growth, fade goes like √t: the first year costs most.</p> },
           { key: "cyc", title: "Cycle ageing", body: <p>Every charge and discharge moves lithium in and out and strains the particles. Counting in equivalent full cycles, a LEO battery doing sixteen shallow cycles a day does about {duty.efcPerDay.toFixed(1)} full cycles of throughput.</p> },
           { key: "arr", title: "Arrhenius", body: <p>Chemical rates grow exponentially with temperature: with 50 kJ/mol, every 10 K roughly doubles calendar ageing. Cold slows ageing, but costs performance now.</p> },
-          { key: "cold", title: "Cold is reversible", body: <p>Below about 25 °C less capacity is accessible and the resistance climbs; warming restores both. Charging in the cold risks lithium plating, which is why the BMS blocks charge below its temperature limit (lesson 21).</p> },
+          { key: "cold", title: "Cold is reversible", body: <p>Below about 25 °C less capacity is accessible and the resistance climbs; warming restores both. Charging in the cold risks lithium plating, which is why the BMS blocks charge below its temperature limit (Study 21).</p> },
           { key: "unc", title: "State of health is uncertain", body: <p>Coefficients vary from cell to cell and are known only roughly; the temperature history is uncertain too. Propagating that spread gives a band, and design uses its pessimistic edge.</p> },
         ]} />
       </Stage>
 
-      <Stage id="derive" title="The ageing law." lead="Semi-empirical forms of the kind fitted to cell tests; this lesson's coefficients are representative.">
+      <Stage id="derive" title="The ageing law." lead="Semi-empirical forms of the kind fitted to cell tests; this study's coefficients are representative.">
         <AtLevel min="engineering">
           <Derivation steps={[
             { tex: "k(T) = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T} - \\frac{1}{T_{ref}}\\right)\\right]", say: <>Arrhenius acceleration relative to 25 °C; at {tC} °C, k = {arrhenius(tC, REFERENCE_AGEING.eaCal).toFixed(2)} for calendar ageing.</> },
@@ -204,7 +204,7 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">Heat and a full charge make batteries wear out faster; every cycle wears them a little; cold makes them weaker for a while. Because we do not know the exact numbers, we predict a range and plan for the bad end of it.</p></OnlyAt>
       </Stage>
 
-      <Stage id="implement" title="Ageing and uncertainty, in code." lead="The ageing law and the aged cell, as the lessons and experiments call them.">
+      <Stage id="implement" title="Ageing and uncertainty, in code." lead="The ageing law and the aged cell, as the studies and experiments call them.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.ageing.ts} />
           <Note kind="honest" title="An illustrative model">The forms follow published semi-empirical ageing models; the coefficients are representative and stated, not fitted to CT-REF-3U's cells. <span className="ct-mono">battery-ageing.test.ts</span> checks the Arrhenius normalisation, the √t law, the stated calibration, Monte Carlo reproducibility and that the engine's day only gets worse with lower health.</Note>
@@ -230,7 +230,7 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
         {runs && <p className="ct-small">Minimum SOC: {runs.map((x) => `${x.label} ${(x.r.metrics.minSoc * 100).toFixed(1)} %`).join(" · ")}; safe-mode entries: {runs.map((x) => x.r.metrics.safeEntries).join(" / ")}. The engine's SOC is a fraction of the aged capacity, so the same energy use is a deeper cycle for a worn battery.</p>}
         <div className="ct-grid-2">
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">Fly the long night with an aged battery.</Launch>
-          <Launch href="/lesson/battery-capacity-energy-soc" title="Lesson 16: capacity and energy" kind="lesson">What the percentages count.</Launch>
+          <Launch href="/research/battery-capacity-energy-soc" title="Study 16: capacity and energy" kind="lesson">What the percentages count.</Launch>
         </div>
       </Stage>
 
@@ -243,7 +243,7 @@ export default function L18BatteryAgeing({ info, links }: LessonModuleProps) {
         <ol className="l14-research">
           <li><h3 className="ct-h3">Fit to data</h3><p>Use a published 18650 ageing dataset to fit a, b and the activation energies. How wide are the confidence intervals, and how do they change the fan?</p><span className="ct-chip warning">Needs measured data</span></li>
           <li><h3 className="ct-h3">Operate for life</h3><p>Lower the mean SOC by charging to 90 % instead of 100 %. What does it cost in eclipse margin today, and what does it buy in five years?</p><span className="ct-chip data">battery-ageing.ts + engine</span></li>
-          <li><h3 className="ct-h3">Estimate health in orbit</h3><p>Combine lesson 17's filter with a slowly varying capacity state. How many days of telemetry does it take to see a 2 % fade?</p><span className="ct-chip data">ecm-estimation.ts</span></li>
+          <li><h3 className="ct-h3">Estimate health in orbit</h3><p>Combine Study 17's filter with a slowly varying capacity state. How many days of telemetry does it take to see a 2 % fade?</p><span className="ct-chip data">ecm-estimation.ts</span></li>
         </ol>
       </Stage>
     </LessonShell>

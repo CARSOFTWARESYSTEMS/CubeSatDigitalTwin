@@ -30,6 +30,8 @@ Verified after the fixes: no horizontal overflow at the three sizes on any page;
 - Icons: `favicon.svg` (3U CubeSat glyph), 32 px PNG, Apple touch icon, 512 px icon, `site.webmanifest`.
 - JSON-LD on `/`: `WebSite` and `SoftwareApplication` (educational, web browser, free), author Sudarshana Karkala with the profile URL. No repository URL (D17), no ratings, offers or claims beyond the page.
 - Per-route HTML files so link previews show the right title for `/platform`, `/keynote`, the lesson, the experiment and `/tutorial`; `vercel.json` rewrites to them.
+
+*Update, 7 Dec 2026:* the SEO code now lives in `apps/web/src/seo/` (routes, head, JSON-LD, sitemap, robots and llms.txt) and covers every route; `/tutorial` and `/lesson/*` became `/research` and `/research/*` with permanent redirects ([D24](10-RISKS-AND-DECISIONS.md)). The list above records the original release.
 - `robots.txt` (allow all) and `sitemap.xml` (six URLs). Absolute URLs come from `SITE_URL` or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`; checked with a stand-in domain.
 
 ## Not done

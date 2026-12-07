@@ -1,10 +1,10 @@
 "use client";
-// Lesson 21 · Electrical Power System · "Eclipse survival, load scheduling and fault propagation"
+// Study 21 · Electrical Power System · "Eclipse survival, load scheduling and fault propagation"
 //
 // Will CT-REF-3U survive its next eclipse, and the next fifty? The engine flies 50 orbits (L1 mission
 // run, its own mode logic: payload deferral below the reserve, safe mode with hysteresis) for an
 // operating plan and a fault expressed as parameters the L1 model already has (survival.ts). The
-// lesson reads each eclipse's depth of discharge, the orbit balance, the safe-mode survival bound
+// study reads each eclipse's depth of discharge, the orbit balance, the safe-mode survival bound
 // derived from the parameters alone, the fault's propagation from device to mission, and a matrix of
 // every fault against every plan. The EPS L2 load switch (eps/load-switch.ts, unchanged) shows the
 // barrier a switch puts between a short and the bus.
@@ -211,7 +211,7 @@ export default function L21EclipseSurvival({ info, links }: LessonModuleProps) {
       visual={(active) => {
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="fault location" className="l01-fs">
-            {webgl ? <HardwareStage label={`Where the fault sits: ${f.label}.`} className="ct-stage-fill" focus={focusPart} selectedPart={focusPart} explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the survival ribbon carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label={`Where the fault sits: ${f.label}.`} className="ct-stage-fill" focus={focusPart} selectedPart={focusPart} explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the survival ribbon carries the study.</p></div>}
             <div className="l05-hud"><b>{f.label}</b><span>{f.id === "none" ? "the plan as flown" : `${f.layer} · ${f.part}`}</span></div>
           </FullscreenFrame></div>
         );
@@ -271,7 +271,7 @@ export default function L21EclipseSurvival({ info, links }: LessonModuleProps) {
           ) },
           { key: "bound", title: "Safe mode is not instant", body: <p>Safe mode starts at the threshold, but the rest of that eclipse still runs on the battery. So the lowest SOC it can protect is the threshold minus one safe-mode eclipse{Number.isFinite(bound) ? `: ${pct(bound)} here, above the ${pct(BASE.battery.socMin, 0)} floor` : ""}. It works only if a whole orbit in safe mode gains energy.</p> },
           { key: "chain", title: "Faults propagate through layers", body: <p>A device fails; generation or load changes; the orbit balance moves; the battery dips deeper; modes change; the mission loses payload time, downlink or, at worst, power. A barrier (a load switch, safe mode) can stop the chain at one layer.</p> },
-          { key: "noshed", title: "Some loads cannot be shed", body: <p>Safe mode sheds through the load switches. A heater stuck on, or a transmitter whose switch has failed closed, stays on in safe mode: then only isolating the device helps, which is fault detection, isolation and recovery (lesson 32).</p> },
+          { key: "noshed", title: "Some loads cannot be shed", body: <p>Safe mode sheds through the load switches. A heater stuck on, or a transmitter whose switch has failed closed, stays on in safe mode: then only isolating the device helps, which is fault detection, isolation and recovery (Study 32).</p> },
         ]} />
       </Stage>
 
@@ -319,21 +319,21 @@ export default function L21EclipseSurvival({ info, links }: LessonModuleProps) {
         <p className="ct-small">The switch holds the short at its {lsw.P.limitA} A limit for its {lsw.P.faultDelayS * 1000} ms fault timer, then latches off: the payload is lost, the bus is not. The fault stops at the first layer.</p>
         <div className="ct-grid-2">
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">One orbit, fifty, two weeks: the original research experiment.</Launch>
-          <Launch href="/lesson/loads-modes-electrical-budgets" title="Lesson 20: modes and budgets" kind="lesson">Plan the payload against the eclipse.</Launch>
+          <Launch href="/research/loads-modes-electrical-budgets" title="Study 20: modes and budgets" kind="lesson">Plan the payload against the eclipse.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the survival analysis." lead="Run live on the plan and fault you chose.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">β fixed at the epoch (equal eclipses, no seasons: lesson 12); faults present from the first orbit, as parameter changes; no per-string array geometry; the L1 safe mode does not open the heater switch; constant load powers per mode; battery capacity and resistance independent of temperature (lessons 18 and 24).</Note>
+        <Note kind="limitation">β fixed at the epoch (equal eclipses, no seasons: Study 12); faults present from the first orbit, as parameter changes; no per-string array geometry; the L1 safe mode does not open the heater switch; constant load powers per mode; battery capacity and resistance independent of temperature (Studies 18 and 24).</Note>
       </Stage>
 
       <Stage id="research" title="Beyond the reference cases." lead="Open questions.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">Isolate what safe mode cannot shed</h3><p>Let safe mode open LSW4 and LSW5 when their loads persist. Which brownouts become survivable, and what new risk does a wrongly opened switch add?</p><span className="ct-chip warning">Engine change (FDIR, lesson 32)</span></li>
+          <li><h3 className="ct-h3">Isolate what safe mode cannot shed</h3><p>Let safe mode open LSW4 and LSW5 when their loads persist. Which brownouts become survivable, and what new risk does a wrongly opened switch add?</p><span className="ct-chip warning">Engine change (FDIR, Study 32)</span></li>
           <li><h3 className="ct-h3">Faults at random times</h3><p>Draw fault times and durations from failure rates and run the matrix as a Monte Carlo. What is the probability of a brownout within a year?</p><span className="ct-chip data">engine + prng.ts</span></li>
-          <li><h3 className="ct-h3">The season&apos;s worst eclipse</h3><p>Repeat the bound at the longest eclipse of the year (lesson 12). Is a 30 % threshold still enough with half the battery?</p><span className="ct-chip data">engine + perturbations.ts</span></li>
-          <li><h3 className="ct-h3">One string, real geometry</h3><p>Lose a string on the Sun-facing panel only, using the string model of lesson 15. How different is it from the evenly spread loss?</p><span className="ct-chip warning">Engine change (per-string array)</span></li>
+          <li><h3 className="ct-h3">The season&apos;s worst eclipse</h3><p>Repeat the bound at the longest eclipse of the year (Study 12). Is a 30 % threshold still enough with half the battery?</p><span className="ct-chip data">engine + perturbations.ts</span></li>
+          <li><h3 className="ct-h3">One string, real geometry</h3><p>Lose a string on the Sun-facing panel only, using the string model of Study 15. How different is it from the evenly spread loss?</p><span className="ct-chip warning">Engine change (per-string array)</span></li>
         </ol>
       </Stage>
     </LessonShell>

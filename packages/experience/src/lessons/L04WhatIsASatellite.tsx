@@ -1,11 +1,11 @@
 "use client";
-// Lesson 04 · Spacecraft Systems Engineering · "What is a satellite? Types, missions and architectures"
+// Study 04 · Spacecraft Systems Engineering · "What is a satellite? Types, missions and architectures"
 //
 // Why satellites with different missions look so different: the mission chooses the orbit, the orbit
 // sets the environment (period, speed, eclipse, footprint), and the environment and the payload set
 // the architecture. Every orbital number comes from the engine's closed forms (orbit, eclipse) and the
 // coverage module; they hold for any circular orbit. The integrated simulation itself is specified for
-// LEO (150–2000 km) and is used only there; the lesson says so.
+// LEO (150–2000 km) and is used only there; the study says so.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { circularSpeed, criticalBetaDeg, eclipseFraction, MU_EARTH, orbitalPeriod, R_EARTH, semiMajorAxis } from "@cubetwin/core";
 import { HardwareStage } from "@cubetwin/three";
@@ -25,7 +25,7 @@ const GEO_ALT = Math.cbrt(MU_EARTH * (SIDEREAL_DAY_S / (2 * Math.PI)) ** 2) - R_
 type RegimeId = "leo" | "sso" | "meo" | "geo";
 const REGIMES: { id: RegimeId; name: string; alt: number; color: string; mission: string; note: string }[] = [
   { id: "leo", name: "Low Earth orbit", alt: 500e3, color: "#338ced", mission: "CubeSats, science, technology demonstration (CT-REF-3U flies here)", note: "Close to Earth: short periods, frequent eclipses, small footprint, drag and atomic oxygen." },
-  { id: "sso", name: "Sun-synchronous LEO", alt: 700e3, color: "#00a888", mission: "Earth observation: the same local solar time on every pass", note: "Sun-synchronism needs Earth's oblateness (J2) to turn the orbit plane once a year; lesson 12." },
+  { id: "sso", name: "Sun-synchronous LEO", alt: 700e3, color: "#00a888", mission: "Earth observation: the same local solar time on every pass", note: "Sun-synchronism needs Earth's oblateness (J2) to turn the orbit plane once a year; Study 12." },
   { id: "meo", name: "Medium Earth orbit", alt: 20200e3, color: "#d28e05", mission: "Navigation constellations (GNSS)", note: "Long periods, large footprints: a few dozen satellites cover the globe; harsher radiation belts." },
   { id: "geo", name: "Geostationary orbit", alt: GEO_ALT, color: "#e24d8b", mission: "Broadcast, communications, weather imaging", note: "Period equals one sidereal day: the satellite hangs over one longitude; eclipses only near the equinoxes." },
 ];
@@ -94,14 +94,14 @@ function OrbitAtlas({ focus, minEl, animate, compact, labels = true }: { focus: 
   );
 }
 
-/* ----------------------------------------------------------------- the lesson */
+/* ----------------------------------------------------------------- the study */
 const ARCH = [
   { id: "payload-hm", name: "Payload", role: "Why the mission exists: here a health-monitoring sensor head." },
-  { id: "eps", name: "Power", role: "Generates, stores, regulates and distributes energy (chapters 5–7)." },
-  { id: "obc", name: "Command and data", role: "Runs the software, stores data, decides modes (lesson 26)." },
-  { id: "radio-uhf", name: "Communications", role: "Telemetry down, commands up (lesson 27)." },
-  { id: "adcs-reaction-wheels", name: "Attitude control", role: "Points the payload, the antenna and the panels (lesson 25)." },
-  { id: "structure", name: "Structure", role: "Carries launch loads and holds everything in place (lesson 07)." },
+  { id: "eps", name: "Power", role: "Generates, stores, regulates and distributes energy (Modules 5–7)." },
+  { id: "obc", name: "Command and data", role: "Runs the software, stores data, decides modes (Study 26)." },
+  { id: "radio-uhf", name: "Communications", role: "Telemetry down, commands up (Study 27)." },
+  { id: "adcs-reaction-wheels", name: "Attitude control", role: "Points the payload, the antenna and the panels (Study 25)." },
+  { id: "structure", name: "Structure", role: "Carries launch loads and holds everything in place (Study 07)." },
 ] as const;
 
 export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) {
@@ -136,8 +136,8 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
     { id: "foot", prompt: "Which orbit sees the largest fraction of Earth at once?", options: ["LEO", "SSO", "MEO", "GEO"], answer: 3,
       explain: <>The footprint grows with altitude: above 10° elevation, LEO at 500 km sees {(100 * coverage(500e3, 10).areaFraction).toFixed(1)} % of Earth, GEO {(100 * coverage(GEO_ALT, 10).areaFraction).toFixed(0)} %.</> },
     { id: "arch", prompt: "What decides a satellite's architecture first?", options: ["The launcher's colour", "Its mission: the payload and the orbit it needs, which set power, pointing, data and thermal needs", "The number of solar cells", "The ground station"], answer: 1,
-      explain: <>Missions drive orbits and payloads; orbits and payloads drive every subsystem budget (lesson 06). That is why an imaging satellite and a broadcast satellite look nothing alike.</> },
-    { id: "valid", prompt: "Why does this lesson not run CubeTwin's integrated simulation for GEO?", options: ["It would be too slow", "Its models are specified and verified for LEO (150–2000 km); the closed-form orbit, eclipse and coverage results hold for any circular orbit", "GEO has no eclipses", "GEO satellites have no batteries"], answer: 1,
+      explain: <>Missions drive orbits and payloads; orbits and payloads drive every subsystem budget (Study 06). That is why an imaging satellite and a broadcast satellite look nothing alike.</> },
+    { id: "valid", prompt: "Why does this study not run CubeTwin's integrated simulation for GEO?", options: ["It would be too slow", "Its models are specified and verified for LEO (150–2000 km); the closed-form orbit, eclipse and coverage results hold for any circular orbit", "GEO has no eclipses", "GEO satellites have no batteries"], answer: 1,
       explain: <>A model is credible only inside its intended use. The engine's thermal environment (albedo, Earth infrared view factors) and drag-free assumptions are stated for LEO; the closed-form geometry is not limited that way.</> },
   ], []);
 
@@ -193,7 +193,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
       )}
       models={["orbit.circular.l1", "environment.eclipse.cylindrical.l1"]}
       references={["CDS 14.1", "SST-SoA", "WGS 84", "NASA SE Handbook"]}
-      extraReferences={[{ key: "sidereal", citation: "Mean sidereal day 86164.0905 s (standard astronomical value).", supports: "Derivation of the geostationary radius in this lesson.", status: "Not yet verified" }]}
+      extraReferences={[{ key: "sidereal", citation: "Mean sidereal day 86164.0905 s (standard astronomical value).", supports: "Derivation of the geostationary radius in this study.", status: "Not yet verified" }]}
       questions={questions}
     >
       <Stage id="wonder" title="Why do satellites look so different?" lead="A 3U CubeSat fits in a shoebox; a broadcast satellite is the size of a bus. Both are satellites. What makes the difference?">
@@ -226,7 +226,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
       </Stage>
 
       <Stage id="understand" title="One spacecraft, two parts: payload and bus." lead="The payload is why the mission exists. The bus keeps the payload alive, powered, pointed and talking. Select a subsystem to see it in CT-REF-3U.">
-        <Ideas items={ARCH.map((a) => ({ key: a.id, title: a.name, body: <p>{a.role} {a.id === "payload-hm" ? "Imaging payloads demand fine pointing and high data rates; communication payloads demand power and antennas; navigation payloads demand precise clocks." : a.id === "eps" ? "Orbit sets the sunlight and eclipse; the payload sets the load (lessons 14, 19–21)." : a.id === "structure" ? "CubeSats standardise the structure: a 3U is 100 × 100 × 340.5 mm and at most 6 kg (CDS Rev. 14.1)." : ""}</p> }))} />
+        <Ideas items={ARCH.map((a) => ({ key: a.id, title: a.name, body: <p>{a.role} {a.id === "payload-hm" ? "Imaging payloads demand fine pointing and high data rates; communication payloads demand power and antennas; navigation payloads demand precise clocks." : a.id === "eps" ? "Orbit sets the sunlight and eclipse; the payload sets the load (Studies 14, 19–21)." : a.id === "structure" ? "CubeSats standardise the structure: a 3U is 100 × 100 × 340.5 mm and at most 6 kg (CDS Rev. 14.1)." : ""}</p> }))} />
         <Note kind="assumption">CT-REF-3U is a fictional educational reference design. Its parts are engineering-informed, not a manufacturer's design and not flight hardware.</Note>
       </Stage>
 
@@ -235,7 +235,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
           <Derivation steps={[
             { tex: "T = 2\\pi\\sqrt{a^3/\\mu},\\qquad v = \\sqrt{\\mu/a},\\qquad a = R_E + h", say: <>Kepler's third law and the circular speed. μ = GM of Earth; the period depends only on the orbit's size.</> },
             { tex: "a_{\\mathrm{GEO}} = \\Big(\\mu\\,\\big(T_\\star/2\\pi\\big)^2\\Big)^{1/3}", say: <>Geostationary: choose the period equal to one sidereal day T⋆ and solve for the radius: {((GEO_ALT + R_EARTH) / 1e3).toFixed(1)} km from Earth's centre, {(GEO_ALT / 1e3).toFixed(0)} km altitude.</> },
-            { tex: "f = \\frac{1}{\\pi}\\arccos\\frac{\\sqrt{h^2 + 2R_E h}}{a\\cos\\beta}", say: <>Fraction of the orbit in Earth's cylindrical shadow (lesson 12). High orbits spend a smaller fraction in shadow, and none at all for |β| above asin(R_E/a).</> },
+            { tex: "f = \\frac{1}{\\pi}\\arccos\\frac{\\sqrt{h^2 + 2R_E h}}{a\\cos\\beta}", say: <>Fraction of the orbit in Earth's cylindrical shadow (Study 12). High orbits spend a smaller fraction in shadow, and none at all for |β| above asin(R_E/a).</> },
             { tex: "\\sin\\eta = \\frac{R_E\\cos\\varepsilon}{R_E + h},\\quad \\lambda = 90^\\circ - \\varepsilon - \\eta,\\quad A/A_\\oplus = \\frac{1 - \\cos\\lambda}{2}", say: <>Footprint: the Earth central angle λ to where the satellite appears at elevation ε, and the spherical-cap fraction of Earth's surface it covers.</> },
           ]} />
           <VarTable caption="Constants and the selected orbit" rows={[
@@ -278,7 +278,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
           series={[{ id: "C", label: `Footprint above ${minEl}° elevation`, color: "#00a888", points: sweep.C }]} />
         <p className="ct-small">The eclipse first lengthens with altitude (Earth's shadow is a cylinder, so a bigger orbit stays in it longer) while its share of the orbit falls. Above |β| = {custom.betaCrit.toFixed(1)}° at {alt} km there is no eclipse.</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/what-is-a-digital-twin" title="Chapter 1: Digital Twin science" kind="lesson">Where the engine you are using comes from.</Launch>
+          <Launch href="/research/what-is-a-digital-twin" title="Module 1: Digital Twin science" kind="lesson">Where the engine you are using comes from.</Launch>
           <Launch href={links.hardware} title="Open the Hardware Explorer" kind="hardware">Every part of CT-REF-3U, with its interfaces.</Launch>
         </div>
       </Stage>
@@ -295,14 +295,14 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
             <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>
           ))}</div>;
         })()}
-        <Note kind="limitation">Circular orbits around a spherical, non-rotating Earth. Real GNSS and imaging orbits are slightly eccentric, Earth's oblateness (J2) turns their planes (lesson 12), and the footprint ignores terrain and Earth's rotation. CubeTwin's integrated simulation is specified for LEO between 150 and 2000 km; its environment models (albedo, Earth infrared, no drag) are not claimed for MEO or GEO.</Note>
+        <Note kind="limitation">Circular orbits around a spherical, non-rotating Earth. Real GNSS and imaging orbits are slightly eccentric, Earth's oblateness (J2) turns their planes (Study 12), and the footprint ignores terrain and Earth's rotation. CubeTwin's integrated simulation is specified for LEO between 150 and 2000 km; its environment models (albedo, Earth infrared, no drag) are not claimed for MEO or GEO.</Note>
       </Stage>
 
-      <Stage id="research" title="Choosing an orbit is a trade, not a lookup." lead="Questions that connect this lesson to the rest of the curriculum.">
+      <Stage id="research" title="Choosing an orbit is a trade, not a lookup." lead="Questions that connect this study to the rest of the Research Framework.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Lifetime against drag</h3><p>Below about 400 km a CubeSat re-enters within months. Add a drag model and estimate CT-REF-3U's lifetime at 400, 500 and 600 km.</p><span className="ct-chip warning">Needs an atmospheric drag model · not implemented</span></li>
-          <li><h3 className="ct-h3">Coverage of a constellation</h3><p>How many satellites at 550 km, in how many planes, keep at least one above 30° elevation everywhere below 60° latitude?</p><span className="ct-chip data">Coverage module + lesson 27</span></li>
-          <li><h3 className="ct-h3">Sun-synchronous design</h3><p>Compute the inclination that makes a 700 km orbit sun-synchronous, and how β then varies over a year.</p><span className="ct-chip data">Lesson 12 (J2)</span></li>
+          <li><h3 className="ct-h3">Coverage of a constellation</h3><p>How many satellites at 550 km, in how many planes, keep at least one above 30° elevation everywhere below 60° latitude?</p><span className="ct-chip data">Coverage module + Study 27</span></li>
+          <li><h3 className="ct-h3">Sun-synchronous design</h3><p>Compute the inclination that makes a 700 km orbit sun-synchronous, and how β then varies over a year.</p><span className="ct-chip data">Study 12 (J2)</span></li>
         </ol>
       </Stage>
     </LessonShell>

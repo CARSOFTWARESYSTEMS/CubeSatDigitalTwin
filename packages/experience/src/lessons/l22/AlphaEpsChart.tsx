@@ -1,5 +1,5 @@
 "use client";
-// The α–ε design map (lesson 22). Every point is a surface finish (solar absorptance α against
+// The α–ε design map (Study 22). Every point is a surface finish (solar absorptance α against
 // infrared emittance ε); every line is an isotherm of the chosen body: all finishes on it run at that
 // temperature. From the radiative balance the isotherms are straight lines; without Earth and
 // internal power they are rays from the origin, because then only α/ε matters. The shaded band is an

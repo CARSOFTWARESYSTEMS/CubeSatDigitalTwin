@@ -1,5 +1,5 @@
 "use client";
-// Lesson 08's signal-chain view: one battery-temperature reading travelling from the thermistor to
+// Study 08's signal-chain view: one battery-temperature reading travelling from the thermistor to
 // telemetry, drawn from the engine's sensor-chain model (packages/core/src/sensors.ts).
 //   · the chain, with the live value at every stage and a sample travelling along it;
 //   · the divider curve V(T) over −40…85 °C and the ADC staircase around the operating point;

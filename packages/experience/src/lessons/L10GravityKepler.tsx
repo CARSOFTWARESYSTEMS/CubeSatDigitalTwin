@@ -1,5 +1,5 @@
 "use client";
-// Lesson 10 · Orbital Mechanics · "Gravity, Keplerian motion and orbital elements"
+// Study 10 · Orbital Mechanics · "Gravity, Keplerian motion and orbital elements"
 //
 // Why 500 km means about 95 minutes: gravity's inverse square, the circular speed, Kepler's three
 // laws and the six classical elements, explored in a 3D orbit laboratory (the elements drawn on
@@ -221,7 +221,7 @@ export default function L10GravityKepler({ info, earth, links }: LessonModulePro
           <Readout label="Period" value={T / 60} unit="min" d={1} tone="data" m="l10-period" />
           <Readout label="Perigee speed" value={ap.vpMs / 1000} unit="km/s" d={3} tone="solar" />
         </div>
-        <p className="ct-small">Retrograde orbits have i &gt; 90°. Sun-synchronous orbits sit just beyond 90° for a reason you will meet in lesson 12.</p>
+        <p className="ct-small">Retrograde orbits have i &gt; 90°. Sun-synchronous orbits sit just beyond 90° for a reason you will meet in Study 12.</p>
       </Stage>
 
       <Stage id="understand" title="Falling around Earth." lead="Five ideas, one after another. The view on the left is the orbit in its own plane, to scale.">
@@ -279,26 +279,26 @@ export default function L10GravityKepler({ info, earth, links }: LessonModulePro
           <Readout label="Observed order of accuracy" value={order} d={2} tone="nominal" m="l10-order" note="slope; RK4 is 4th order" />
           <Readout label="Error at 10 s steps" value={study[1]!.err} unit="m" d={4} tone="data" />
         </div>
-        <AtLevel min="research"><Note kind="limitation">Very small steps eventually stop improving because rounding errors accumulate (about 10⁻¹⁶ relative per step); very large steps lose the fourth-order behaviour. The engine's L1 run uses the circular closed form, not this integrator, so no integration error enters the mission results (lesson 11 compares the two).</Note></AtLevel>
+        <AtLevel min="research"><Note kind="limitation">Very small steps eventually stop improving because rounding errors accumulate (about 10⁻¹⁶ relative per step); very large steps lose the fourth-order behaviour. The engine's L1 run uses the circular closed form, not this integrator, so no integration error enters the mission results (Study 11 compares the two).</Note></AtLevel>
         <div className="ct-grid-2">
-          <Launch href="/lesson/what-is-a-satellite" title="Lesson 04: orbit regimes" kind="lesson">LEO, MEO, GEO and their periods on one atlas.</Launch>
+          <Launch href="/research/what-is-a-satellite" title="Study 04: orbit regimes" kind="lesson">LEO, MEO, GEO and their periods on one atlas.</Launch>
           <Launch href={links.platform} title="Fly CT-REF-3U on the platform" kind="platform">The engine's 500 km orbit with power and thermal.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the mechanics." lead="Run live for the orbit you set.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">Two-body motion only: Earth as a point mass, no oblateness (J2, lesson 12), no drag, no Sun or Moon. These matter: J2 alone turns the orbit plane by several degrees a day at 500 km. Verification here means the code solves the stated equations; it says nothing about how closely a real spacecraft follows them.</Note>
+        <Note kind="limitation">Two-body motion only: Earth as a point mass, no oblateness (J2, Study 12), no drag, no Sun or Moon. These matter: J2 alone turns the orbit plane by several degrees a day at 500 km. Verification here means the code solves the stated equations; it says nothing about how closely a real spacecraft follows them.</Note>
       </Stage>
 
-      <Stage id="research" title="Beyond two bodies." lead="Questions that need more than this lesson's model.">
+      <Stage id="research" title="Beyond two bodies." lead="Questions that need more than this study's model.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Near-parabolic orbits</h3><p>Newton's method for Kepler's equation slows down as e → 1. Implement a universal-variable formulation that works for ellipses, parabolas and hyperbolas alike.</p><span className="ct-chip data">kepler.ts</span></li>
           <li><h3 className="ct-h3">Energy drift</h3><p>Fly 1000 orbits with RK4 and with a symplectic (Störmer–Verlet) integrator. Which conserves energy over long times, and why?</p><span className="ct-chip data">orbit.ts</span></li>
           <li><h3 className="ct-h3">The cheapest transfer</h3><p>Two burns, Hohmann-style, from 500 km to GEO: compute the total Δv with vis-viva and compare with what a CubeSat's propulsion could deliver.</p><span className="ct-chip warning">No propulsion on CT-REF-3U</span></li>
         </ol>
         <div className="ct-grid-2">
-          <Launch href="/lesson/frames-and-propagation" title="Next: frames and propagation" kind="lesson">Where is the spacecraft, and in whose coordinates?</Launch>
+          <Launch href="/research/frames-and-propagation" title="Next: frames and propagation" kind="lesson">Where is the spacecraft, and in whose coordinates?</Launch>
           <Launch href={links.keynote} title="The Keynote's orbit chapter" kind="keynote">The same orbit in the presentation.</Launch>
         </div>
       </Stage>

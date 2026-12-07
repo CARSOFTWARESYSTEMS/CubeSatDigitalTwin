@@ -1,5 +1,5 @@
 "use client";
-// Lesson 16 · Battery Engineering · "Electrochemistry, capacity, energy and state of charge"
+// Study 16 · Battery Engineering · "Electrochemistry, capacity, energy and state of charge"
 //
 // What "20 Wh, 80 % charged" means: lithium shuttling between graphite and oxide (an animated cell),
 // charge in ampere-hours, energy as the area under the open-circuit voltage curve, power and C-rate,
@@ -108,7 +108,7 @@ export default function L16BatteryEnergy({ info, links }: LessonModuleProps) {
         if (active === "derive" || active === "implement" || active === "experiment" || active === "validate") return <div className="l01-visual"><FullscreenFrame label="OCV curve and energy" className="l01-fs"><div className="l13-wrap"><OcvArea table={P.ocv} soc={soc} capacityAh={P.capacityAh} cutoffV={CUTOFF} discharge={active === "experiment" ? { label: `${sel.c} C`, points: sel.r.points.map((x) => ({ soc: x.soc, v: x.v })) } : null} /></div></FullscreenFrame></div>;
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="battery pack" className="l01-fs">
-            {webgl ? <HardwareStage label="The battery pack with its cells, thermistor and heater." className="ct-stage-fill" focus="battery" selectedPart="battery" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the cell diagram carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label="The battery pack with its cells, thermistor and heater." className="ct-stage-fill" focus="battery" selectedPart="battery" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the cell diagram carries the study.</p></div>}
             <div className="l05-hud"><b>2S1P Li-ion pack</b><span>battery · 2 × {P.capacityAh} Ah · RT1 thermistor · heater</span></div>
           </FullscreenFrame></div>
         );
@@ -139,7 +139,7 @@ export default function L16BatteryEnergy({ info, links }: LessonModuleProps) {
           <Readout label="Power at the terminals" value={terminal * iA} unit="W" d={2} tone="power" />
           <Readout label="Energy fraction at this SOC" value={energyFraction(P, soc) * 100} unit="%" d={1} tone="data" m="l16-efrac" />
         </div>
-        <p className="ct-small">Charging raises the terminal voltage above the OCV; discharging pulls it below: the internal resistance in action (lesson 17).</p>
+        <p className="ct-small">Charging raises the terminal voltage above the OCV; discharging pulls it below: the internal resistance in action (Study 17).</p>
       </Stage>
 
       <Stage id="understand" title="Charge, energy, power, percentage." lead="Seven ideas, built on the cell on the left.">
@@ -194,13 +194,13 @@ export default function L16BatteryEnergy({ info, links }: LessonModuleProps) {
           series={[{ id: "e", label: "Energy-SOC of this cell", color: "#45e0a8", points: Array.from({ length: 51 }, (_, k) => ({ x: k * 2, y: energyFraction(P, k / 50) * 100 })) }, { id: "d", label: "Equal (if the voltage were constant)", color: "#8a919c", dash: "4 3", points: [{ x: 0, y: 0 }, { x: 100, y: 100 }] }]} />
         <div className="ct-grid-2">
           <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">The pack carrying the spacecraft through the night.</Launch>
-          <Launch href="/lesson/equivalent-circuit-state-estimation" title="Next: the voltage response" kind="lesson">Why the voltage drops the moment the radio transmits.</Launch>
+          <Launch href="/research/equivalent-circuit-state-estimation" title="Next: the voltage response" kind="lesson">Why the voltage drops the moment the radio transmits.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the bookkeeping." lead="Run live with the cell model.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">Representative cell (generic 2.8 Ah 18650 with a published OCV shape), not a measured CT-REF-3U pack. One temperature, no ageing (lesson 18), no hysteresis between charge and discharge OCV, no concentration (diffusion) limits beyond one RC element. "Capacity" here is the model's Q; real capacity depends on rate and temperature.</Note>
+        <Note kind="limitation">Representative cell (generic 2.8 Ah 18650 with a published OCV shape), not a measured CT-REF-3U pack. One temperature, no ageing (Study 18), no hysteresis between charge and discharge OCV, no concentration (diffusion) limits beyond one RC element. "Capacity" here is the model's Q; real capacity depends on rate and temperature.</Note>
       </Stage>
 
       <Stage id="research" title="What a percentage hides." lead="Questions for better battery bookkeeping.">

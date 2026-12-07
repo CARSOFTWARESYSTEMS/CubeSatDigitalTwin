@@ -1,8 +1,8 @@
-// Subsystem interface analysis of CT-REF-3U (lessons 05, 07, 31), derived only from the hardware
+// Subsystem interface analysis of CT-REF-3U (Studies 05, 07, 31), derived only from the hardware
 // registry's interface table (packages/core/src/hardware). No physics: a directed graph of which
 // subsystem supplies, commands or informs which, and what a broken link takes with it.
 //
-// Dependency rules (stated in lesson 05):
+// Dependency rules (stated in Study 05):
 //  · PWR and RF links are supplies: without them the receiving subsystem cannot operate;
 //  · the EPS bus is supplied by the battery OR any solar panel (redundant sources);
 //  · DATA links from the OBC are commands: the receiver keeps running but loses commanding

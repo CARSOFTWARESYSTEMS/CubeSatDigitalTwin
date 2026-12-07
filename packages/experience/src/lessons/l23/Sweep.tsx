@@ -1,11 +1,11 @@
 "use client";
-// When is one temperature enough? (lesson 23). The largest difference between two nodes over the last
+// When is one temperature enough? (Study 23). The largest difference between two nodes over the last
 // orbit, against the conductance of the face-to-frame joints, both on logarithmic axes. Each point is
 // a full day-long run of the body network with everything else as chosen: once with the stack
 // mounting as set (the curve levels off when the inside, on its weaker links, takes over) and once
 // with the stack as stiff as the joints (it keeps falling as 1/G). The bands compare that
 // spread with how far the one-node temperature itself swings over the orbit (a teaching criterion,
-// stated in the lesson, not a standard): under a tenth of it, one temperature is enough; over half
+// stated in the study, not a standard): under a tenth of it, one temperature is enough; over half
 // of it, one temperature misleads.
 import { useId } from "react";
 import { diagramLayout, diagramZoom, useBoxSize } from "../../learn/lab";

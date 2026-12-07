@@ -6,7 +6,8 @@
 // VideoObject (no CubeTwin video exists) and ScholarlyArticle (no publication exists).
 import { IMAGES, type ImageKey } from "./images.ts";
 import { breadcrumbs, ROUTES, type RouteMeta } from "./routes.ts";
-import { CONTENT_REVIEWED, ORGANIZATION, PERSON, RESEARCH_LINKS, SITE } from "./site.ts";
+import { CONTENT_REVIEWED, ORGANIZATION, PERSON, PRIMARY_KEYWORDS, RESEARCH_LINKS, SITE } from "./site.ts";
+import { AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, RESEARCH_HREF } from "../../../../packages/experience/src/learn/curriculum.ts";
 
 export interface FaqItem { q: string; a: string }
 
@@ -18,7 +19,8 @@ export const FEATURES: readonly string[] = [
   "Reference scenarios and five attitude modes: sun-face, sun-edge, nadir, inertial, tumbling",
   "Eclipse-survival experiment from one orbit to 14 days with CSV and JSON export",
   "Ten-chapter interactive Keynote with values computed live by the engine",
-  "Lesson: why spacecraft orientation determines energy autonomy",
+  `Research Framework: ${CHAPTERS.length} Research Modules and ${LESSONS.length} Research Studies, ${AVAILABLE_LESSONS.length} available, each simulation-based with its verification status`,
+  "Research Study: why spacecraft orientation determines energy autonomy",
   "Numerically verified L1 models with credibility cards (verification G2; not physically validated)",
 ];
 
@@ -59,16 +61,16 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
   };
   const software: Node = {
     "@type": "WebApplication", "@id": ids.software, name: SITE.name, alternateName: "CubeSat Digital Twin", url: abs("/"),
-    applicationCategory: "EducationalApplication", applicationSubCategory: "Spacecraft engineering simulation",
-    operatingSystem: "Any (web browser)",
-    browserRequirements: "Requires JavaScript. 3D views require WebGL; the Keynote, lesson and experiment fall back to schematics without WebGL.",
+    applicationCategory: "EducationalApplication", applicationSubCategory: "Spacecraft engineering research and physics-based simulation",
+    operatingSystem: "Any (web browser)", keywords: PRIMARY_KEYWORDS.join(", "),
+    browserRequirements: "Requires JavaScript. 3D views require WebGL; the Keynote, Research Studies and experiment fall back to schematics without WebGL.",
     description: ROUTES[0]!.description, inLanguage: SITE.language, isAccessibleForFree: true,
     image: [ref(ids.image("cover")), ref(ids.image("logo"))], screenshot: [ref(ids.image("platform")), ref(ids.image("exploded")), ref(ids.image("subsystems"))],
     featureList: [...FEATURES], author: ref(ids.person), creator: ref(ids.person), publisher: ref(ids.org),
   };
 
   const trail = breadcrumbs(meta);
-  const pageType = meta.kind === "about" ? "AboutPage" : meta.kind === "docs-hub" ? "CollectionPage" : "WebPage";
+  const pageType = meta.kind === "about" ? "AboutPage" : meta.kind === "contact" ? "ContactPage" : meta.kind === "docs-hub" || meta.kind === "research" ? "CollectionPage" : "WebPage";
   const webpage: Node = {
     "@type": pageType, "@id": ids.webpage, url, name: meta.title, description: meta.description, inLanguage: SITE.language,
     isPartOf: ref(ids.website), about: ref(ids.software), primaryImageOfPage: ref(ids.image(meta.image)), image: ref(ids.image(meta.image)),
@@ -98,13 +100,31 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
       "@type": "ItemList", itemListElement: docs.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.label, url: abs(d.path) })),
     };
   }
-  if (meta.kind === "learning") {
-    const type = meta.path === "/keynote" ? "Presentation" : meta.path.startsWith("/lesson/") ? "Lesson" : "Interactive simulation";
+  if (meta.kind === "research") {
+    // The Research Framework lists the published studies (planned ones are named on the page but not linked).
+    webpage.keywords = PRIMARY_KEYWORDS.join(", ");
+    webpage.mainEntity = {
+      "@type": "ItemList", name: "Available Research Studies", numberOfItems: AVAILABLE_LESSONS.length,
+      itemListElement: AVAILABLE_LESSONS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.title, url: abs(`${RESEARCH_HREF}/${l.slug}`) })),
+    };
+  }
+  const study = meta.path.startsWith(`${RESEARCH_HREF}/`) ? lessonBySlug(meta.path.slice(RESEARCH_HREF.length + 1)) : null;
+  if (study) {
+    // A Research Study: a simulation-based technical article (not a ScholarlyArticle: nothing is peer-reviewed or published).
+    const module = CHAPTERS.find((c) => c.n === study.chapter)!;
+    graph.push({
+      "@type": "TechArticle", "@id": `${url}#article`, headline: meta.title.replace(/ \| CubeTwin$/, ""), description: meta.description,
+      image: [ref(ids.image(meta.image))], author: ref(ids.person), publisher: ref(ids.org), datePublished: CONTENT_REVIEWED, dateModified: meta.updated,
+      mainEntityOfPage: ref(ids.webpage), isPartOf: { "@type": "CollectionPage", name: "CubeTwin Research Framework", url: abs(RESEARCH_HREF) }, about: { "@type": "Thing", name: module.title },
+      articleSection: `Research Module ${String(module.n).padStart(2, "0")}: ${module.title}`, genre: "Simulation-based research study",
+      abstract: study.question, keywords: PRIMARY_KEYWORDS.join(", "), inLanguage: SITE.language, isAccessibleForFree: true,
+    });
+  } else if (meta.kind === "learning") {
+    const type = meta.path === "/keynote" ? "Presentation" : "Interactive simulation";
     graph.push({
       "@type": "LearningResource", "@id": `${url}#resource`, name: meta.title.replace(/ \| CubeTwin$/, ""), description: meta.description, url,
       learningResourceType: type, inLanguage: SITE.language, isAccessibleForFree: true, image: ref(ids.image(meta.image)),
       author: ref(ids.person), publisher: ref(ids.org), mainEntityOfPage: ref(ids.webpage), isPartOf: ref(ids.website),
-      ...(type === "Lesson" ? { teaches: "How spacecraft attitude, through incidence angle, face geometry and orbit averages, determines solar power and energy autonomy" } : {}),
     });
   }
   if (extras.faq?.length) {

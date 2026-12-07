@@ -1,6 +1,6 @@
 // Offline check: load pages from a local static server with every non-local request
 // blocked, and report blocked requests, console errors and whether content rendered.
-// Usage: node scripts/check-offline.mjs http://localhost:8765 /lesson/orientation-energy-autonomy/ /keynote/#8 /tutorial/
+// Usage: node scripts/check-offline.mjs http://localhost:8765 /research/orientation-energy-autonomy/ /keynote/#8 /research/
 import { chromium } from "playwright";
 const [base, ...paths] = process.argv.slice(2);
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });

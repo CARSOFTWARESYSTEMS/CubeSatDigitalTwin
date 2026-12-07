@@ -4,7 +4,7 @@
 // the long axis's tip. The stars are fixed in the same frame. Rendering only: every orientation and
 // vector comes from the engine (packages/core); this component computes no physics.
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { ACESFilmicToneMapping, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, Group, Line as ThreeLine, LineBasicMaterial, MeshBasicMaterial, Quaternion, Vector3 } from "three";
 import { useAdaptiveQuality } from "./adaptive";
@@ -46,6 +46,11 @@ export interface AttitudeStageProps {
   quality?: "high" | "low";
   /** Camera direction (inertial frame, any length) and distance (m). */
   view?: { dir: V; distance: number };
+  /** Shift the subject across the frame (fractions of width and height; positive = right, down) to leave room for text. Ignored below 900 px wide. */
+  subjectOffset?: number;
+  subjectOffsetY?: number;
+  /** The floating labels at the vectors' and axes' tips; default true. */
+  labels?: boolean;
 }
 
 const AXIS_COLORS = ["#ff8a80", "#5fe3b0", "#7cc8ff"] as const;
@@ -76,9 +81,9 @@ function locate(t: readonly number[], x: number): [number, number] {
   return [lo, (x - t[lo]!) / (t[lo + 1]! - t[lo]!)];
 }
 
-interface Labels { els: MutableRefObject<Map<string, HTMLSpanElement>> }
+interface Labels { els: MutableRefObject<Map<string, HTMLSpanElement>>; root: MutableRefObject<HTMLDivElement | null> }
 
-function Scene({ p, els }: { p: AttitudeStageProps } & Labels) {
+function Scene({ p, els, root }: { p: AttitudeStageProps } & Labels) {
   const body = useRef<Group>(null);
   const vecRefs = useRef(new Map<string, Group>());
   const clock = useRef(p.at ?? 0);
@@ -121,13 +126,20 @@ function Scene({ p, els }: { p: AttitudeStageProps } & Labels) {
     // trail: the records over the last trailS seconds
     if (p.trailS) { const [j] = locate(p.t, clock.current - p.trailS); trail.setDrawRange(j, Math.max(0, i - j + 1)); }
     // labels at the vectors' and axes' tips
+    // overlays beside the canvas that labels must not cover (e.g. a HUD), as centre and half-size boxes
     const placed: [number, number, number, number][] = [];
+    const host = root.current, frame = host?.getBoundingClientRect();
+    if (host && frame && els.current.size) host.parentElement?.querySelectorAll<HTMLElement>("[data-label-avoid]").forEach((o) => {
+      const r = o.getBoundingClientRect();
+      if (r.width && r.height) placed.push([r.left - frame.left + r.width / 2, r.top - frame.top + r.height / 2, r.width / 2 + 4, r.height / 2 + 4]);
+    });
     const put = (id: string, world: Vector3) => {
       const el = els.current.get(id);
       if (!el) return;
       world.project(camera);
-      const x = ((world.x + 1) / 2) * size.width, y = ((1 - world.y) / 2) * size.height;
       const w = el.offsetWidth / 2 + 2, h = el.offsetHeight / 2 + 2;
+      // the tip's position, kept inside the frame so a label is never cut by its edge
+      const x = Math.min(size.width - w - 4, Math.max(w + 4, ((world.x + 1) / 2) * size.width)), y = Math.min(size.height - h - 4, Math.max(h + 4, ((1 - world.y) / 2) * size.height));
       const clash = placed.some(([x0, y0, w0, h0]) => Math.abs(x - x0) < w + w0 && Math.abs(y - y0) < h + h0);
       const visible = world.z < 1 && !clash;
       if (visible) placed.push([x, y, w, h]);
@@ -144,6 +156,7 @@ function Scene({ p, els }: { p: AttitudeStageProps } & Labels) {
   return (
     <>
       <CameraAt dir={camDir} distance={dist} />
+      <ViewOffset fraction={p.subjectOffset ?? 0} fractionY={p.subjectOffsetY ?? 0} />
       <Environment intensity={0.38} background={null} />
       <ambientLight intensity={0.05} />
       <directionalLight position={[-3.2, 2.6, 1.8]} intensity={3.2} color="#ffe2b8" />
@@ -161,6 +174,20 @@ function Scene({ p, els }: { p: AttitudeStageProps } & Labels) {
       {p.trailS ? <primitive object={trailLine} /> : null}
     </>
   );
+}
+
+/** Frames the subject off-centre with a camera view offset (the scene itself is unchanged). */
+function ViewOffset({ fraction, fractionY }: { fraction: number; fractionY: number }) {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const cam = camera as import("three").PerspectiveCamera;
+    if (!cam.isPerspectiveCamera) return;
+    if ((fraction || fractionY) && size.width >= 900) cam.setViewOffset(size.width, size.height, -fraction * size.width, -fractionY * size.height, size.width, size.height);
+    else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    return () => { cam.clearViewOffset(); cam.updateProjectionMatrix(); };
+  }, [camera, size.width, size.height, fraction, fractionY]);
+  return null;
 }
 
 function CameraAt({ dir, distance }: { dir: Vector3; distance: number }) {
@@ -183,16 +210,17 @@ export default function AttitudeStage(p: AttitudeStageProps) {
   const maxDpr = Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, p.quality === "high" ? 1.75 : 1.5);
   const q = useAdaptiveQuality(maxDpr);
   const els = useRef(new Map<string, HTMLSpanElement>());
-  const labels = [
+  const root = useRef<HTMLDivElement | null>(null);
+  const labels = p.labels === false ? [] : [
     ...(p.vectors ?? []).map((v) => ({ id: `v-${v.id}`, text: v.label, color: v.color })),
     ...(p.bodyAxes ? (["X", "Y", "Z"] as const).map((a, k) => ({ id: `a-${k}`, text: `body ${a}`, color: AXIS_COLORS[k] })) : []),
   ];
   return (
-    <div className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
+    <div ref={root} className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas dpr={q.dpr} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: [0.7, 0.5, 0.8], fov: 32, near: 0.01, far: 80 }}
         onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
-        <Scene p={p} els={els} />
+        <Scene p={p} els={els} root={root} />
         <OrbitControls makeDefault enablePan={false} enableDamping dampingFactor={0.12} minDistance={0.45} maxDistance={3} />
       </Canvas>
       <div className="ctk-lab-labels" aria-hidden="true">

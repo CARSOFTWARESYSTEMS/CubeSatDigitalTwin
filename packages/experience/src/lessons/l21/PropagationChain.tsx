@@ -1,5 +1,5 @@
 "use client";
-// Lesson 21's propagation chain: the fault's path from the device to the mission, one step per layer,
+// Study 21's propagation chain: the fault's path from the device to the mission, one step per layer,
 // each measured from the faulted engine run against the same plan without the fault (survival.ts).
 import type { PropagationStep } from "../../../../core/src/survival";
 

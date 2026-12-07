@@ -17,7 +17,7 @@ export default function FaultScenarios({ meta }: { meta: RouteMeta }) {
       status={<StatusPanel
         implemented={["Degraded battery through the state-of-health factor", "Energy deficit leading to reserve, payload deferral and safe mode", "Safe-mode entry, recovery with dwell, unmet and curtailed energy", "Artificial eclipse override for what-if studies (labelled)", `${catalogued} catalogued failure modes across ${COMPONENTS.length} components`]}
         experimental={["SOC estimation from synthetic noisy measurements (Kalman filter demonstration)"]}
-        planned={["Fault injection for the catalogued failure modes (R5 research laboratory)", "Fault detection, isolation and recovery (FDIR) and prognostics (curriculum chapter 11)", "Fault propagation between subsystems (lesson 21)"]}
+        planned={["Fault injection for the catalogued failure modes (R5 research laboratory)", "Fault detection, isolation and recovery (FDIR) and prognostics (Research Module 11)", "Fault propagation between subsystems (lesson 21)"]}
       />}
       facts={<Facts items={[
         ["Simulated fault types", "battery degradation (SOH), energy deficit, safe-mode cycles, unmet load"],

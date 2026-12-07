@@ -13,8 +13,17 @@ export const SITE = {
   themeColor: "#03060b",
 } as const;
 
+/**
+ * The research positioning's primary search phrases (owner's brief, 7 Dec 2026). They are used where
+ * they describe the page truthfully: JSON-LD keywords, the home and Research page metadata and copy.
+ */
+export const PRIMARY_KEYWORDS: readonly string[] = [
+  "CubeSat Digital Twin Research", "Satellite Digital Twin Research", "Spacecraft Engineering Research",
+  "Physics-Based Spacecraft Simulation", "Computational Spacecraft Engineering", "Satellite Systems Engineering",
+];
+
 /** The date the published text was last reviewed against the code (ISO 8601). Update when content changes. */
-export const CONTENT_REVIEWED = "2026-12-05";
+export const CONTENT_REVIEWED = "2026-12-07";
 
 export const PERSON = {
   name: RESEARCHER.name,

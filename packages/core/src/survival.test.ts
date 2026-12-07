@@ -56,7 +56,7 @@ describe("survival.ts (lesson 21)", () => {
       tightest = Math.min(tightest, s.minSoc - bound);
     }
     expect(tightest).toBeLessThan(0.05); // the bound is a useful design number, not a loose one
-  });
+  }, 120_000); // ~8 s alone; the full parallel suite can stretch it past the 30 s default
 
   test("verdicts: the reference plan survives every fault but a stuck transmitter; unmet power only at the battery floor", () => {
     for (const f of FAULTS) {

@@ -1,5 +1,5 @@
 "use client";
-// Lesson 21's fault matrix: every fault against every operating plan, one 50-orbit engine run per
+// Study 21's fault matrix: every fault against every operating plan, one 50-orbit engine run per
 // cell. The verdict comes from the run's metrics (survival.ts verdictOf); selecting a cell flies it.
 import type { FaultDef, PlanDef, Verdict } from "../../../../core/src/survival";
 import { VERDICT_LABEL } from "../../../../core/src/survival";

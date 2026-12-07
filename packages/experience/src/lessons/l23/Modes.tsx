@@ -1,5 +1,5 @@
 "use client";
-// The network's natural modes (lesson 23): eight time constants on a logarithmic axis, slowest at the
+// The network's natural modes (Study 23): eight time constants on a logarithmic axis, slowest at the
 // top, each with its shape (how far and which way every node moves in that mode: amber one way, blue
 // the other, grey not at all). The slowest mode is the whole body moving together; its time constant
 // sits on the one-node model's own (dashed line). The faster modes are the differences between nodes,

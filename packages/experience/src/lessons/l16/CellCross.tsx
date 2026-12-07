@@ -1,5 +1,5 @@
 "use client";
-// Lesson 16's cell cross-section: graphite anode, separator with electrolyte, layered-oxide cathode,
+// Study 16's cell cross-section: graphite anode, separator with electrolyte, layered-oxide cathode,
 // current collectors and the external circuit. The lithium content of each electrode follows the
 // state of charge; during discharge lithium ions cross the separator towards the cathode while
 // electrons flow through the load (reversed when charging). Values come from the L2 cell model

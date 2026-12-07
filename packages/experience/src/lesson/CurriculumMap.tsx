@@ -1,14 +1,14 @@
 "use client";
-// The complete planned curriculum. Only available lessons are links.
+// The complete Research Framework (12 Research Modules, 36 Research Studies). Only available studies are links.
 import { CURRICULUM } from "../curriculum";
 
 export default function CurriculumMap({ hrefFor }: { hrefFor: (slug: string) => string }) {
   return (
     <div className="ctk-lesson ctk-curriculum">
       <header className="ctk-lesson-head">
-        <div className="ctk-eyebrow">CubeTwin tutorial · 12 chapters · 36 lessons</div>
+        <div className="ctk-eyebrow">CubeTwin Research Framework · 12 Research Modules · 36 Research Studies</div>
         <h1>From first principles to Digital Twins.</h1>
-        <p className="ctk-lede">The complete planned curriculum. One lesson is available in this release (R1); the others are planned and labelled with their status. Nothing here is linked until it exists.</p>
+        <p className="ctk-lede">The complete Research Framework. Available studies are linked; planned studies are labelled with their status and linked only once they exist.</p>
       </header>
       <ol className="ctk-chapters">
         {CURRICULUM.map((c) => (

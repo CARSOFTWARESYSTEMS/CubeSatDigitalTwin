@@ -338,10 +338,10 @@ function SceneWords({ ch, scene, reveal, facts, links }: { ch: Chapter; scene: S
       return <>{title}<div className="ctk-w ctk-w-statement"><p>{words(scene.text, f)}</p></div></>;
     case "closing": {
       const ctas = [
-        links.lesson && { href: links.lesson, label: "Start the lesson", primary: true },
+        links.lesson && { href: links.lesson, label: "Open the Research Study", primary: true },
         links.experiment && { href: links.experiment, label: "Run the experiment" },
         links.localPackage && { href: links.localPackage, label: "Download the lab package" },
-        links.tutorial && { href: links.tutorial, label: "Explore the tutorial" },
+        links.tutorial && { href: links.tutorial, label: "Explore Research" },
       ].filter(Boolean).slice(0, 3) as { href: string; label: string; primary?: boolean }[];
       return (
         <>{title}

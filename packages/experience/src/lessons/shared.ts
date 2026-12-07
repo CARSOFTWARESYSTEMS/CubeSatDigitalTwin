@@ -1,4 +1,4 @@
-// Engine helpers shared by several lessons (no React, no physics of their own: they configure
+// Engine helpers shared by several studies (no React, no physics of their own: they configure
 // engine runs and read engine results).
 import { applyOverrides, orbitalPeriod, scenarioParameters, semiMajorAxis, type AttitudeMode, type SimulationResult } from "@cubetwin/core";
 

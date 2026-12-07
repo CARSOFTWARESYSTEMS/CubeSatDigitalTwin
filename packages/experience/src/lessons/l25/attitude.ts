@@ -1,4 +1,4 @@
-// Lesson 25's runs: the engine's rigid-body attitude (attitude-dynamics.ts), summarised to what the
+// Study 25's runs: the engine's rigid-body attitude (attitude-dynamics.ts), summarised to what the
 // page draws and run in Web Workers so the page never waits on them. The same functions run on the
 // main thread when workers are unavailable, and in the tests.
 import { DEG, circularOrbit, geometryContext, quatFromMat, scenarioParameters } from "@cubetwin/core";
@@ -13,7 +13,7 @@ const CTX = geometryContext(BASE);
 export const PERIOD_S = CTX.periodS;
 export const MEAN_MOTION = CTX.meanMotion;
 export const BDOT_GAIN = bdotGain(BASE, INERTIA);
-/** The deployer tip-off of the lesson: about 10.8 °/s, a little about every axis. */
+/** The deployer tip-off of the study: about 10.8 °/s, a little about every axis. */
 export const TIPOFF_DEG: readonly [number, number, number] = [4, -6, 8];
 export const DETUMBLED_DEG = 0.5;
 

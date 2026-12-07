@@ -1,5 +1,5 @@
 "use client";
-// Lesson 08 · Building a Physical CubeSat · "Embedded firmware, sensors, drivers and interfaces"
+// Study 08 · Building a Physical CubeSat · "Embedded firmware, sensors, drivers and interfaces"
 //
 // How a temperature becomes a number in the flight computer: thermistor (the registry's beta
 // model) → divider → ADC → I²C → driver → telemetry, computed by packages/core/src/sensors.ts with
@@ -63,7 +63,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
     { id: "ntc", prompt: "The battery warms from 0 °C to 40 °C. What does its NTC thermistor's resistance do?", options: ["Rises", "Falls, exponentially in 1/T (beta model)", "Stays the same", "Falls linearly"], answer: 1,
       explain: <>Negative temperature coefficient: R(T) = R₂₅·exp(B(1/T − 1/T₂₅)). With the stated R₂₅ = 10 kΩ and B = 3435 K it falls from {(ntcResistance(K, BASE) / 1000).toFixed(1)} kΩ to {(ntcResistance(40 + K, BASE) / 1000).toFixed(2)} kΩ.</> },
     { id: "lsb", prompt: "Going from a 12-bit to an 8-bit ADC, what happens to the temperature resolution near 25 °C?", options: ["Nothing", "It becomes about 16 times coarser (2⁴ fewer codes)", "It improves", "It doubles"], answer: 1,
-      explain: <>Each bit halves the voltage step; four fewer bits make each step 16 times larger, and the temperature step follows (lesson experiment).</> },
+      explain: <>Each bit halves the voltage step; four fewer bits make each step 16 times larger, and the temperature step follows (study experiment).</> },
     { id: "alias", prompt: `The engine's spacecraft temperature cycles once per orbit (about ${day ? day.metrics.periodS / 60 : 94.6} min). Telemetry samples it every 60 min. What do you see?`, options: ["The true orbital cycle", "A false, slower oscillation (aliasing), because 60 min is longer than half the cycle", "A constant", "Noise only"], answer: 1,
       explain: <>The sampling theorem needs f_s &gt; 2f. Sampling every 60 min is slower than every {day ? (day.metrics.periodS / 120).toFixed(1) : "47"} min, so the cycle aliases to a period of about {day ? (1 / aliasFrequency(1 / day.metrics.periodS, 1 / 3600) / 60).toFixed(0) : "164"} min. Try it in the experiment.</> },
     { id: "i2c", prompt: "Why do housekeeping sensors usually share one I²C bus rather than each having its own wires?", options: ["I²C is faster than everything", "Two wires and addressing serve many devices; the readings are slow, so bus time is cheap", "Because the CDS requires it", "I²C needs no ground"], answer: 1,
@@ -127,7 +127,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
       )}
       models={["thermal.one-node.l1"]}
       references={["NASA SE Handbook"]}
-      extraReferences={[{ key: "ntc-values", citation: "Thermistor R₂₅ = 10 kΩ, B = 3435 K; divider 10 kΩ; Vref 3.3 V; 12-bit ADC.", supports: "Stated example component values for this lesson, typical of NTC sensing; not CT-REF-3U specifications.", status: "Not yet verified" }]}
+      extraReferences={[{ key: "ntc-values", citation: "Thermistor R₂₅ = 10 kΩ, B = 3435 K; divider 10 kΩ; Vref 3.3 V; 12-bit ADC.", supports: "Stated example component values for this study, typical of NTC sensing; not CT-REF-3U specifications.", status: "Not yet verified" }]}
       questions={questions}
     >
       <Stage id="wonder" title="How does a temperature become a number?" lead="The battery is at 18 °C. Telemetry says 18.0 °C. How many things had to go right in between?">
@@ -167,7 +167,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
           { key: "cond", title: "Signal conditioning", body: <p>The thermistor and a fixed resistor form a divider that turns resistance into voltage within the ADC's range. The resistor choice sets where the chain is most sensitive: near its value, the curve is steepest.</p> },
           { key: "adc", title: "Analog-to-digital converter", body: <p>An N-bit ADC splits its reference voltage into 2ᴺ − 1 steps. Quantisation error is at most half a step in voltage; in temperature it depends on how steep the chain is at that point.</p> },
           { key: "bus", title: "Buses and interfaces", body: <p>I²C (two wires, addressed, ≤ 400 kHz here) for slow housekeeping; SPI (four wires, MHz) for wheels and payload; UART for the radio. Each has a protocol, timing and failure modes (stuck bus, lost acknowledge).</p> },
-          { key: "fw", title: "Firmware and drivers", body: <p>Layers: hardware abstraction (registers), drivers (one per device: read the ADC, convert the code), services (housekeeping, storage), applications (modes, lesson 26). A scheduler runs each task at its rate; a watchdog resets the processor if a task hangs.</p> },
+          { key: "fw", title: "Firmware and drivers", body: <p>Layers: hardware abstraction (registers), drivers (one per device: read the ADC, convert the code), services (housekeeping, storage), applications (modes, Study 26). A scheduler runs each task at its rate; a watchdog resets the processor if a task hangs.</p> },
         ]} />
       </Stage>
 
@@ -183,7 +183,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
           <VarTable caption="Chain values (stated assumptions)" rows={[
             { sym: "R_{25}", meaning: "thermistor resistance at 25 °C", unit: "Ω", value: BASE.r25Ohm, source: "assumption (typical NTC)" },
             { sym: "B", meaning: "beta constant", unit: "K", value: BASE.betaK, source: "assumption (typical NTC)" },
-            { sym: "V_{\\mathrm{ref}}", meaning: "ADC reference", unit: "V", value: BASE.vRefV, source: "assumption (3.3 V rail, lesson 05)" },
+            { sym: "V_{\\mathrm{ref}}", meaning: "ADC reference", unit: "V", value: BASE.vRefV, source: "assumption (3.3 V rail, Study 05)" },
             { sym: "N", meaning: "ADC resolution", unit: "bit", value: bits, source: "slider" },
           ]} />
         </AtLevel>
@@ -218,7 +218,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
           </>
         ) : <p className="ct-small" role="status">The engine is flying 24 hours…</p>}
         <div className="ct-grid-2">
-          <Launch href="/lesson/cubesat-anatomy-interfaces" title="Lesson 05: interfaces" kind="lesson">IF-DATA-001 and the rest of the bus.</Launch>
+          <Launch href="/research/cubesat-anatomy-interfaces" title="Study 05: interfaces" kind="lesson">IF-DATA-001 and the rest of the bus.</Launch>
           <Launch href={links.hardware} title="Find battery:RT1 in the Hardware Explorer" kind="hardware">The thermistor, the ADC and the MCU in 3D.</Launch>
         </div>
       </Stage>
@@ -233,14 +233,14 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
           ];
           return <div className="l14-checks">{rows.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>;
         })()}
-        <Note kind="limitation">The model is ideal: no thermistor tolerance or self-heating, no resistor tolerance or reference drift, no ADC offset, gain or noise, no thermal gradient between the cell and its sensor. Each of these is usually larger than the quantisation error, which is why flight sensors are calibrated (lesson 30). The engine's one-node temperature is one value for the whole spacecraft (lesson 23).</Note>
+        <Note kind="limitation">The model is ideal: no thermistor tolerance or self-heating, no resistor tolerance or reference drift, no ADC offset, gain or noise, no thermal gradient between the cell and its sensor. Each of these is usually larger than the quantisation error, which is why flight sensors are calibrated (Study 30). The engine's one-node temperature is one value for the whole spacecraft (Study 23).</Note>
       </Stage>
 
       <Stage id="research" title="Better measurements." lead="Where this goes next.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Error budget</h3><p>Add resistor tolerance (±1 %), B tolerance (±1 %) and reference drift (±0.5 %). Which term dominates at −20 °C, and is a 12-bit ADC then worth it?</p><span className="ct-chip data">Sensor module</span></li>
           <li><h3 className="ct-h3">Steinhart–Hart</h3><p>Replace the beta model with the three-term Steinhart–Hart equation. How much better is it over −40…85 °C?</p><span className="ct-chip warning">Needs manufacturer curves</span></li>
-          <li><h3 className="ct-h3">Sampling plans</h3><p>Choose sample rates for every CT-REF-3U telemetry channel so none aliases, and compute the resulting data volume (lesson 06).</p><span className="ct-chip data">Lessons 06 and 28</span></li>
+          <li><h3 className="ct-h3">Sampling plans</h3><p>Choose sample rates for every CT-REF-3U telemetry channel so none aliases, and compute the resulting data volume (Study 06).</p><span className="ct-chip data">Studies 06 and 28</span></li>
         </ol>
       </Stage>
     </LessonShell>

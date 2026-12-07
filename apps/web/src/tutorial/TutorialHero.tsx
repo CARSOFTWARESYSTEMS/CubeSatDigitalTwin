@@ -1,5 +1,5 @@
-// The tutorial's opening scene: the live CT-REF-3U (engine trajectory, nominal scenario) with
-// component highlights that say which chapter explains each part. Loaded after hydration only.
+// The Research page's opening scene: the live CT-REF-3U (engine trajectory, nominal scenario) with
+// component highlights that say which Research Module studies each part. Loaded after hydration only.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { applyOverrides, orbitalPeriod, scenarioParameters, semiMajorAxis, type SimulationResult } from "@cubetwin/core";
 import { SpacecraftStage } from "@cubetwin/three";
@@ -8,13 +8,13 @@ import type { Object3D } from "three";
 import { EARTH } from "../earth";
 
 export const HIGHLIGHTS: { id: string; label: string; chapter: number; why: string }[] = [
-  { id: "solar-px", label: "Solar panels", chapter: 5, why: "Chapter 05 · Solar Energy: why orientation decides power" },
-  { id: "battery", label: "Battery pack", chapter: 6, why: "Chapter 06 · Battery: capacity, energy and state of charge" },
-  { id: "eps", label: "Power system", chapter: 7, why: "Chapter 07 · EPS: generation to distribution" },
-  { id: "obc", label: "Flight computer", chapter: 9, why: "Chapter 09 · Avionics: scheduling and state machines" },
-  { id: "adcs-reaction-wheels", label: "Reaction wheels", chapter: 9, why: "Chapter 09 · Attitude: sensors and actuators" },
-  { id: "radio-uhf", label: "UHF radio", chapter: 9, why: "Chapter 09 · Communications: links and visibility" },
-  { id: "structure", label: "Structure", chapter: 3, why: "Chapter 03 · Physical CubeSat: structure and BOM" },
+  { id: "solar-px", label: "Solar panels", chapter: 5, why: "Module 05 · Solar Energy: why orientation decides power" },
+  { id: "battery", label: "Battery pack", chapter: 6, why: "Module 06 · Battery: capacity, energy and state of charge" },
+  { id: "eps", label: "Power system", chapter: 7, why: "Module 07 · EPS: generation to distribution" },
+  { id: "obc", label: "Flight computer", chapter: 9, why: "Module 09 · Avionics: scheduling and state machines" },
+  { id: "adcs-reaction-wheels", label: "Reaction wheels", chapter: 9, why: "Module 09 · Attitude: sensors and actuators" },
+  { id: "radio-uhf", label: "UHF radio", chapter: 9, why: "Module 09 · Communications: links and visibility" },
+  { id: "structure", label: "Structure", chapter: 3, why: "Module 03 · Physical CubeSat: structure and BOM" },
 ];
 
 export default function TutorialHero({ reducedMotion, onChapter }: { reducedMotion: boolean; onChapter: (n: number) => void }) {
@@ -52,7 +52,7 @@ export default function TutorialHero({ reducedMotion, onChapter }: { reducedMoti
       )}
       {run && <CalloutLayer card={card} leader={leader} icon={h.id.startsWith("solar") ? <Icon.Sun /> : h.id === "battery" ? <Icon.Battery /> : h.id === "radio-uhf" ? <Icon.Signal /> : <Icon.Cube />}
         title={h.label} detail={h.why} onClose={() => setAuto(false)}>
-        <button type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open chapter {String(h.chapter).padStart(2, "0")}</button>
+        <button type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open Module {String(h.chapter).padStart(2, "0")}</button>
       </CalloutLayer>}
       <div className="tu-chips" role="radiogroup" aria-label="Highlight a component">
         {HIGHLIGHTS.map((x, k) => (

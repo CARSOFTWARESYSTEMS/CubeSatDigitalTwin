@@ -1,5 +1,5 @@
 "use client";
-// Lesson 11 · Orbital Mechanics · "Coordinate systems, reference frames and numerical propagation"
+// Study 11 · Orbital Mechanics · "Coordinate systems, reference frames and numerical propagation"
 //
 // One spacecraft, many coordinates: the engine's ECI state, Earth turning under it (Earth Rotation
 // Angle, IERS 2010), ECEF and WGS 84 geodetic coordinates, the ground track, the orbital RSW frame and
@@ -155,7 +155,7 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
 
   const questions: Question[] = useMemo(() => [
     { id: "west", prompt: "Why does each orbit's ground track cross the equator further west than the previous one?", options: ["The orbit plane turns west", "Earth turns east underneath the orbit during one lap", "Drag slows the spacecraft", "The map projection distorts it"], answer: 1,
-      explain: <>In one {(T / 60).toFixed(1)}-minute lap Earth turns ω⊕T = {WEST_STEP_DEG.toFixed(1)}°, so the next crossing is that far west. The orbit plane itself is fixed in this model (J2 turns it slowly, lesson 12).</> },
+      explain: <>In one {(T / 60).toFixed(1)}-minute lap Earth turns ω⊕T = {WEST_STEP_DEG.toFixed(1)}°, so the next crossing is that far west. The orbit plane itself is fixed in this model (J2 turns it slowly, Study 12).</> },
     { id: "geo", prompt: "A geostationary satellite moves at 3.07 km/s in ECI. How fast does it move in ECEF?", options: ["3.07 km/s", "About 0", "0.46 km/s", "11 km/s"], answer: 1,
       explain: <>ECEF turns with Earth; subtracting ω⊕ × r cancels the orbital velocity exactly when the period equals Earth's rotation. The check in Validate gives below 0.5 m/s.</> },
     { id: "nadir", prompt: "Which frame makes nadir pointing a constant attitude?", options: ["ECI", "ECEF", "The orbital frame RSW (LVLH)", "None"], answer: 2,
@@ -204,7 +204,7 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
       models={["orbit.circular.l1", "environment.sun.l1", "attitude.kinematic.l1"]}
       references={["WGS 84"]}
       extraReferences={[
-        { key: "iers2010", citation: "G. Petit and B. Luzum (eds.), IERS Conventions (2010), IERS Technical Note No. 36, 2010.", supports: "Earth Rotation Angle, eq. 5.15; the terrestrial–celestial transformation and what this lesson neglects.", status: "Not yet verified", url: "https://www.iers.org/IERS/EN/Publications/TechnicalNotes/tn36.html" },
+        { key: "iers2010", citation: "G. Petit and B. Luzum (eds.), IERS Conventions (2010), IERS Technical Note No. 36, 2010.", supports: "Earth Rotation Angle, eq. 5.15; the terrestrial–celestial transformation and what this study neglects.", status: "Not yet verified", url: "https://www.iers.org/IERS/EN/Publications/TechnicalNotes/tn36.html" },
         { key: "vallado", citation: "D. A. Vallado, Fundamentals of Astrodynamics and Applications, 4th ed., Microcosm Press, 2013.", supports: "Coordinate frames, RSW, geodetic conversion and numerical propagation.", status: "Not yet verified" },
         { key: "hairer", citation: "E. Hairer, C. Lubich and G. Wanner, Geometric Numerical Integration, 2nd ed., Springer, 2006.", supports: "Symplectic integrators and their bounded long-time energy error.", status: "Not yet verified" },
       ]}
@@ -212,7 +212,7 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
     >
       <Stage id="wonder" title="Where is it, exactly?" lead="The spacecraft above is at one point in space. Look at the panel: five different sets of numbers, all correct.">
         <p className="ct-body">Inertial coordinates do not care that Earth turns; Earth-fixed ones do; latitude and longitude follow the ellipsoid; the orbital frame rides with the spacecraft; the body frame turns with it. Every subsystem speaks a different one, and every conversion is a place where a sign or a second of time can go wrong.</p>
-        <Note kind="insight" title="A famous lesson">Mixing up frames or units is a classic failure mode in spacecraft software. This lesson's validation checks each conversion both ways.</Note>
+        <Note kind="insight" title="A famous lesson">Mixing up frames or units is a classic failure mode in spacecraft software. This study's validation checks each conversion both ways.</Note>
       </Stage>
 
       <Stage id="observe" title="Turn the frames on and off." lead="Use the chips on the view. Play the timeline: Earth turns under the inertial axes; the orbital frame turns once per orbit; the body frame follows the attitude.">
@@ -225,11 +225,11 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
 
       <Stage id="understand" title="Five frames, five jobs." lead="Each frame answers a different question.">
         <Ideas items={[
-          { key: "eci", title: "Inertial (ECI)", body: <p>Origin at Earth's centre, Z along the spin axis, X towards the vernal equinox γ. Newton's laws hold without fictitious forces, so orbits are propagated here. The engine's L1 frame is of this kind; the precise realisation (GCRF, J2000) adds precession and nutation, which this lesson leaves out.</p> },
+          { key: "eci", title: "Inertial (ECI)", body: <p>Origin at Earth's centre, Z along the spin axis, X towards the vernal equinox γ. Newton's laws hold without fictitious forces, so orbits are propagated here. The engine's L1 frame is of this kind; the precise realisation (GCRF, J2000) adds precession and nutation, which this study leaves out.</p> },
           { key: "ecef", title: "Earth-fixed (ECEF)", body: <p>Turns with Earth: X through Greenwich on the equator, Z north. Ground stations, maps and GNSS positions live here. The angle between ECI and ECEF is the Earth Rotation Angle θ, growing 360.9856° per day.</p> },
           { key: "geo", title: "Geodetic (WGS 84)", body: <p>Latitude, longitude and height above an ellipsoid flattened by 1/298.257: the equatorial radius is 21.4 km larger than the polar one. Geodetic latitude is the angle of the ellipsoid's normal, not of the line to Earth's centre.</p> },
           { key: "rsw", title: "Orbital (RSW / LVLH)", body: <p>R radial (up), S along-track, W cross-track (along the angular momentum). It turns once per orbit. Relative motion, nadir pointing and orbit manoeuvres are simplest here.</p> },
-          { key: "body", title: "Body", body: <p>Fixed to the structure: +Z along the 3U long axis on CT-REF-3U. Sensors and actuators are mounted in it; the attitude quaternion rotates body vectors into ECI (lesson 25).</p> },
+          { key: "body", title: "Body", body: <p>Fixed to the structure: +Z along the 3U long axis on CT-REF-3U. Sensors and actuators are mounted in it; the attitude quaternion rotates body vectors into ECI (Study 25).</p> },
           { key: "time", title: "Time is a frame too", body: <p>UTC (civil, with leap seconds), UT1 (Earth's actual rotation, within 0.9 s of UTC), TAI and TT (uniform). One second of time error moves a point on the equator by 465 m in ECEF. Each orbit, Earth turns {WEST_STEP_DEG.toFixed(1)}° under the spacecraft, hence the westward ground-track steps.</p> },
         ]} />
       </Stage>
@@ -286,7 +286,7 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
         </div>
         <AtLevel min="research"><Note kind="limitation">Fixed steps only; production propagators use adaptive error control (e.g. Dormand–Prince) and higher-fidelity force models (J2 and beyond, drag, third bodies). The engine's L1 run uses the circular closed form, so none of these integration errors reach the mission results.</Note></AtLevel>
         <div className="ct-grid-2">
-          <Launch href="/lesson/gravity-kepler-orbital-elements" title="Lesson 10: Kepler and elements" kind="lesson">The exact solution the integrators are compared with.</Launch>
+          <Launch href="/research/gravity-kepler-orbital-elements" title="Study 10: Kepler and elements" kind="lesson">The exact solution the integrators are compared with.</Launch>
           <Launch href={links.platform} title="See the frames on the platform" kind="platform">The engine's attitude modes in 3D.</Launch>
         </div>
       </Stage>
@@ -298,12 +298,12 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
 
       <Stage id="research" title="Toward precise frames." lead="Where the simplified transformation ends.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">The full IERS chain</h3><p>Implement GCRS → CIRS → TIRS → ITRS with IAU 2006/2000A precession–nutation and polar motion. How large is the difference from this lesson's rotation for CT-REF-3U today?</p><span className="ct-chip warning">Needs IERS data</span></li>
+          <li><h3 className="ct-h3">The full IERS chain</h3><p>Implement GCRS → CIRS → TIRS → ITRS with IAU 2006/2000A precession–nutation and polar motion. How large is the difference from this study's rotation for CT-REF-3U today?</p><span className="ct-chip warning">Needs IERS data</span></li>
           <li><h3 className="ct-h3">Adaptive steps</h3><p>Implement an embedded Runge–Kutta (5(4)) with step control. For a 1 m tolerance, how many force evaluations does one orbit take compared with fixed-step RK4?</p><span className="ct-chip data">integrators.ts</span></li>
           <li><h3 className="ct-h3">Repeat ground tracks</h3><p>Find an altitude where the ground track repeats after a whole number of days. Why do Earth-observation missions want one?</p><span className="ct-chip data">frames.ts + kepler.ts</span></li>
         </ol>
         <div className="ct-grid-2">
-          <Launch href="/lesson/sunlight-eclipse-perturbations" title="Next: sunlight and perturbations" kind="lesson">How long is the night on a low Earth orbit?</Launch>
+          <Launch href="/research/sunlight-eclipse-perturbations" title="Next: sunlight and perturbations" kind="lesson">How long is the night on a low Earth orbit?</Launch>
           <Launch href={links.hardware} title="Body axes on the hardware" kind="hardware">+X, +Y, +Z on CT-REF-3U.</Launch>
         </div>
       </Stage>

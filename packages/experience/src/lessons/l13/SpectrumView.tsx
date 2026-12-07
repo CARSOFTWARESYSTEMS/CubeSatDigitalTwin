@@ -1,5 +1,5 @@
 "use client";
-// Lesson 13's spectrum view: sunlight at 1 AU (blackbody approximation scaled to 1361 W/m²,
+// Study 13's spectrum view: sunlight at 1 AU (blackbody approximation scaled to 1361 W/m²,
 // packages/core/src/solar-spectrum.ts) against wavelength, coloured by the junction of a triple-junction
 // cell that absorbs it; photons beyond the bottom gap pass through. Each band shows its photocurrent;
 // the smallest one limits the series stack.

@@ -1,11 +1,11 @@
 "use client";
-// Lesson 05 · Spacecraft Systems Engineering · "Interactive CubeSat anatomy and subsystem interfaces"
+// Study 05 · Spacecraft Systems Engineering · "Interactive CubeSat anatomy and subsystem interfaces"
 //
 // What is inside a 3U CubeSat and how each part depends on the others. Everything comes from the
 // hardware registry (packages/core/src/hardware): the 3D parts, the 36 interfaces (kind, endpoints,
 // nominal values, protocol, route) and the N² chart built from them. The dependency analysis
 // (lessons/interfaces.ts) applies stated rules to that table; it is a functional analysis, not a
-// physical fault simulation (that comes in lesson 31).
+// physical fault simulation (that comes in Study 31).
 import { useMemo, useRef, useState } from "react";
 import { COMPONENTS, HARDWARE, hardwareById } from "@cubetwin/core";
 import { HardwareStage } from "@cubetwin/three";
@@ -83,7 +83,7 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
     { id: "n2", prompt: "In an N² chart, what does a filled cell in row EPS and column OBC mean?", options: ["The OBC supplies the EPS", "The EPS provides something to the OBC (here 3.3 V power through load switch LSW1, and the ground reference)", "They are the same subsystem", "The cell is empty by convention"], answer: 1,
       explain: <>Outputs go along rows and inputs down columns. Row EPS, column OBC lists what the EPS gives the OBC; the reverse direction (housekeeping commands over I²C) is in row OBC, column EPS.</> },
     { id: "redund", prompt: "The battery's link to the EPS breaks in sunlight. Does the spacecraft lose its power bus?", options: ["Yes, the battery is the only source", "No: in this dependency model the bus is fed by the battery or any solar panel; it survives on the panels (until eclipse)", "Only the OBC is affected", "The antenna stops"], answer: 1,
-      explain: <>Redundant sources are an OR: the analysis keeps the bus alive while any source remains. Physics adds the caveat the graph cannot: in eclipse there is no solar power (lessons 21 and 31).</> },
+      explain: <>Redundant sources are an OR: the analysis keeps the bus alive while any source remains. Physics adds the caveat the graph cannot: in eclipse there is no solar power (Studies 21 and 31).</> },
     { id: "obc", prompt: "Which mission functions are lost if the OBC's 3.3 V supply (IF-PWR-006) fails?", options: ["Only flight software", "Flight software, telemetry downlink and the payload; pointing is degraded (no commands)", "Nothing: the OBC has a battery", "Only the payload"], answer: 1,
       explain: <>Without power the OBC is lost; the radio and payload need its data to do their jobs, and the ADCS keeps running but loses commanding. Try it in the experiment.</> },
     { id: "icd", prompt: "What belongs in an interface control document for IF-PWR-001 (panel +X string power)?", options: ["Only the cable colour", "Both endpoints and connectors, the quantity and its nominal range (≈14.5 V, ≈0.5 A), the route, and who owns each side", "The battery chemistry", "The orbit"], answer: 1,
@@ -117,7 +117,7 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
           <p className="ct-panel-title"><Icon.Cube /> Inside CT-REF-3U</p>
           <div className="l14-hero-readouts">
             <Readout label="Components" value={COMPONENTS.length} d={0} src="SPEC" tone="data" />
-            <Readout label="Subsystems in this lesson" value={NODES.length} d={0} src="SPEC" tone="data" />
+            <Readout label="Subsystems in this study" value={NODES.length} d={0} src="SPEC" tone="data" />
             <Readout label="Modelled parts" value={PARTS} d={0} src="SPEC" tone="data" />
             <Readout label="Interfaces" value={HARDWARE.interfaces.length} d={0} src="SPEC" tone="data" />
           </div>
@@ -146,7 +146,7 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
     >
       <Stage id="wonder" title="Where does a CubeSat usually fail?" lead="Not inside a box, most often. At the boundary between two boxes: a connector, a voltage, a protocol, a timing assumption.">
         <p className="ct-body">The spacecraft in the opening view has {COMPONENTS.length} components, {PARTS} modelled parts and {HARDWARE.interfaces.length} interfaces between them. Before reading on: which single interface would you protect most carefully, and why?</p>
-        <Note kind="insight" title="Why interfaces">Each subsystem can be tested on its own bench. Interfaces can only be tested when both sides exist, which is late, expensive and where integration problems surface (lesson 09).</Note>
+        <Note kind="insight" title="Why interfaces">Each subsystem can be tested on its own bench. Interfaces can only be tested when both sides exist, which is late, expensive and where integration problems surface (Study 09).</Note>
       </Stage>
 
       <Stage id="observe" title="Every interface, in one chart." lead="Subsystems on the diagonal. Read across a row for what it provides, down a column for what it receives. Select a cell.">
@@ -165,11 +165,11 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
 
       <Stage id="understand" title="Six kinds of interface." lead="Every link carries one thing: power, signal, data, RF, heat or load.">
         <Ideas items={[
-          { key: "pwr", title: "Power", body: <p>A voltage and current crossing a boundary, through a connector, a harness or the stack bus. CT-REF-3U's EPS switches each consumer through its own load switch (LSW1–LSW6), so a fault downstream can be isolated (lesson 32).</p> },
-          { key: "data", title: "Data", body: <p>Commands and telemetry over a protocol: I²C for housekeeping, SPI for the ADCS and payload, UART for the radio. A data interface is defined by its protocol, rate, addressing and timing, not just its pins (lesson 08).</p> },
+          { key: "pwr", title: "Power", body: <p>A voltage and current crossing a boundary, through a connector, a harness or the stack bus. CT-REF-3U's EPS switches each consumer through its own load switch (LSW1–LSW6), so a fault downstream can be isolated (Study 32).</p> },
+          { key: "data", title: "Data", body: <p>Commands and telemetry over a protocol: I²C for housekeeping, SPI for the ADCS and payload, UART for the radio. A data interface is defined by its protocol, rate, addressing and timing, not just its pins (Study 08).</p> },
           { key: "sig", title: "Signal", body: <p>Analogue or discrete lines: thermistors, sun-sensor photodiodes, deployment and remove-before-flight inhibit switches. Inhibits are required by the CubeSat Design Specification to keep the spacecraft off until deployment.</p> },
           { key: "rf", title: "RF", body: <p>A 50 Ω coaxial feed from the transceiver to the antenna: about 1 W of RF in transmit (an assumption from 4 W DC and the RF fraction). Losing it silences the spacecraft even if everything else works.</p> },
-          { key: "thm", title: "Thermal", body: <p>Heat crossing a bond: the battery heater film bonded to the cells. Thermal interfaces are specified by conductance and contact area (lesson 23).</p> },
+          { key: "thm", title: "Thermal", body: <p>Heat crossing a bond: the battery heater film bonded to the cells. Thermal interfaces are specified by conductance and contact area (Study 23).</p> },
           { key: "mech", title: "Mechanical", body: <p>Loads and alignment: the board stack on four rods inside the CDS rail structure. They decide whether the spacecraft survives launch.</p> },
         ]} />
       </Stage>
@@ -180,7 +180,7 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
             { tex: "A_{ij} = \\begin{cases}1 & \\text{subsystem } i \\text{ provides something to } j\\\\ 0 & \\text{otherwise}\\end{cases}", say: <>The N² chart without the details: a directed adjacency matrix over the {NODES.length} subsystems.</> },
             { tex: "R = A \\lor A^2 \\lor A^3 \\lor \\dots \\lor A^{n-1}", say: <>Reachability (Boolean matrix powers, or Warshall's algorithm): R_ij = 1 if a failure of i can reach j along some chain of interfaces.</> },
             { tex: "\\mathrm{EPS}_{\\mathrm{up}} = \\mathrm{BAT} \\lor \\mathrm{SOL}_{+X} \\lor \\mathrm{SOL}_{-X} \\lor \\mathrm{SOL}_{+Y} \\lor \\mathrm{SOL}_{-Y}", say: <>Redundancy breaks the simple chain: the bus needs any one source. A fault tree writes this as an OR gate; dependencies through single links are AND gates.</> },
-            { tex: "\\mathrm{lost}(j) \\iff \\exists\\, i \\to j \\in \\{\\mathrm{PWR}, \\mathrm{RF}\\}:\\ \\lnot\\mathrm{up}(i)", say: <>The lesson's stated rule: a subsystem is lost if a supply (power or RF) is lost; data and signal losses degrade it. Iterate until nothing changes (a fixed point).</> },
+            { tex: "\\mathrm{lost}(j) \\iff \\exists\\, i \\to j \\in \\{\\mathrm{PWR}, \\mathrm{RF}\\}:\\ \\lnot\\mathrm{up}(i)", say: <>The study's stated rule: a subsystem is lost if a supply (power or RF) is lost; data and signal losses degrade it. Iterate until nothing changes (a fixed point).</> },
           ]} />
         </AtLevel>
         <OnlyAt level="concept">
@@ -251,15 +251,15 @@ for (const l of LINKS) {
           ];
           return <div className="l14-checks">{rows.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>;
         })()}
-        <Note kind="limitation">A dependency graph knows topology, not physics. It cannot tell that the panels give no power in eclipse, that a shorted load can pull the bus down (overcurrent), how long the battery lasts, or what an inhibit line's polarity is. Lessons 21 and 31 add time and physics to the same question.</Note>
+        <Note kind="limitation">A dependency graph knows topology, not physics. It cannot tell that the panels give no power in eclipse, that a shorted load can pull the bus down (overcurrent), how long the battery lasts, or what an inhibit line's polarity is. Studies 21 and 31 add time and physics to the same question.</Note>
         <Note kind="honest">CT-REF-3U HW-A is an educational reference design; its interfaces are engineering-informed, not taken from a flown spacecraft's ICD.</Note>
       </Stage>
 
-      <Stage id="research" title="Interfaces as a research topic." lead="Where this lesson leads.">
+      <Stage id="research" title="Interfaces as a research topic." lead="Where this study leads.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Single points of failure</h3><p>Which single interfaces, if lost, end the mission? Rank them and propose one design change that removes the worst.</p><span className="ct-chip data">Dependency analysis</span></li>
-          <li><h3 className="ct-h3">From graph to fault tree</h3><p>Turn the analysis into a fault tree with AND/OR gates and failure rates. What is the probability of losing the downlink in one year?</p><span className="ct-chip warning">Needs failure-rate data · lesson 31</span></li>
-          <li><h3 className="ct-h3">Interface verification</h3><p>For IF-DATA-001 (I²C housekeeping), write the interface tests you would run on the bench before integration.</p><span className="ct-chip data">Lessons 08 and 09</span></li>
+          <li><h3 className="ct-h3">From graph to fault tree</h3><p>Turn the analysis into a fault tree with AND/OR gates and failure rates. What is the probability of losing the downlink in one year?</p><span className="ct-chip warning">Needs failure-rate data · Study 31</span></li>
+          <li><h3 className="ct-h3">Interface verification</h3><p>For IF-DATA-001 (I²C housekeeping), write the interface tests you would run on the bench before integration.</p><span className="ct-chip data">Studies 08 and 09</span></li>
         </ol>
         <p className="ct-small"><Tex>{"N^2"}</Tex> charts are a standard systems-engineering tool for interface analysis (NASA Systems Engineering Handbook).</p>
       </Stage>

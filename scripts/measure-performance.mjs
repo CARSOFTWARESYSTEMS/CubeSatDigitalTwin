@@ -22,7 +22,7 @@ const SCENES_ALL = [
   { name: "Keynote slide 2 emulator state (x-ray)", path: "/keynote#2.3", dpr: 1 },
   { name: "Keynote slide 4 exploded + power flow", path: "/keynote#4.3", dpr: 1 },
   { name: "Keynote slide 5 assembly", path: "/keynote#5.2", dpr: 1 },
-  { name: "Lesson (3D + charts)", path: "/lesson/orientation-energy-autonomy", dpr: 1 },
+  { name: "Lesson (3D + charts)", path: "/research/orientation-energy-autonomy", dpr: 1 },
   { name: "Experiment (orbit view + charts)", path: "/experiment/eclipse-survival", dpr: 1, setup: async (page) => { await page.locator(".ctk-orbit-frame canvas").scrollIntoViewIfNeeded(); } },
 ];
 const SCENES = ONLY ? SCENES_ALL.filter((s) => s.name.includes(ONLY)) : SCENES_ALL;

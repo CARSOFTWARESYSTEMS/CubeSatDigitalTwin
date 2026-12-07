@@ -1,5 +1,5 @@
 "use client";
-// Lesson 19's power-flow diagram at one instant of the engine's day, drawn as a Sankey. Band widths
+// Study 19's power-flow diagram at one instant of the engine's day, drawn as a Sankey. Band widths
 // are proportional to power on ONE scale for the whole day (set by the day's peak sunlight), so a band
 // that narrows really carries less. Sunlight on the cells → cell output (what the cells do not convert
 // drops away as heat) → bus after the array converter (its conversion heat drops away) → loads, battery

@@ -1,5 +1,5 @@
 "use client";
-// Lesson 09's mission data path: the ground segment (operator, mission control, the twin check,
+// Study 09's mission data path: the ground segment (operator, mission control, the twin check,
 // the ground station), the RF link, and the spacecraft (radio, OBC command handler, EPS MCU, load
 // switch, payload). The last command's verdict decides how far the packet travels and which
 // onboard check stops it; hop times come from commandLatency (packages/core/src/flightsw.ts).

@@ -9,7 +9,7 @@ import {
   semiMajorAxis, stateAt, type AttitudeMode, type ComponentSpec, type Sample, type SimulationResult,
 } from "@cubetwin/core";
 import { OrbitStage, SpacecraftStage, type ViewPreset } from "@cubetwin/three";
-import { CalloutLayer, CalloutProjector, FullscreenFrame, Gauge, Icon, OrbitTracker, Timeline, eclipseBands, useMedia, usePlayback, useReducedMotion, useSimulation } from "@cubetwin/experience";
+import { CalloutLayer, CalloutProjector, FullscreenButton, FullscreenFrame, Gauge, Icon, OrbitTracker, Timeline, eclipseBands, useFullscreen, useMedia, usePlayback, useReducedMotion, useSimulation } from "@cubetwin/experience";
 import type { Object3D } from "three";
 import { EARTH } from "./earth";
 import PageShell from "./shell";
@@ -68,12 +68,15 @@ export default function App() {
   const comp = selected ? componentById(selected) : null;
   const sc = REFERENCE_SCENARIOS.find((x) => x.id === scenario)!;
   const sel = (id: string | null) => { setSelected(id); if (id) setStageView("close"); };
+  // Full screen is offered in the playback dock (after the speed), not in the stage's corner, which
+  // belongs to the floating WhatsApp button; the corner button appears only in full screen, to exit.
+  const fs = useFullscreen();
 
   return (
     <PageShell path="/platform" variant="overlay" className="pf-page">
       <main id="main" className="pf">
         <section className="pf-stage ct-stage viewport" aria-label="Spacecraft stage">
-          <FullscreenFrame label="spacecraft stage" className="stage-frame">
+          <FullscreenFrame label="spacecraft stage" className="stage-frame" control={fs} button="fullscreen">
             {result && s && st ? (stageView === "close" ? (
               <SpacecraftStage
                 result={result} t={t} earth={EARTH} explode={explode} xray={xray} showPowerFlow={flow} assemblyStep={step}
@@ -203,7 +206,8 @@ export default function App() {
 
         {/* ---------------- bottom dock: time and model controls */}
         <div className="pf-dock">
-          <Timeline t={t} end={end} setT={pb.setT} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={eclipseBands(result)} label="Mission time" step={60} reducedMotion={reducedMotion} />
+          <Timeline t={t} end={end} setT={pb.setT} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={eclipseBands(result)} label="Mission time" step={60} reducedMotion={reducedMotion}
+            after={<FullscreenButton control={fs} label="spacecraft stage" className="ct-icon-btn" />} />
           <details className="pf-model ct-glass strong">
             <summary><Icon.Layers /> Model</summary>
             <div className="pf-model-body">

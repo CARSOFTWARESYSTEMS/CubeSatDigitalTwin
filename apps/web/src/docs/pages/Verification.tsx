@@ -108,7 +108,7 @@ export default function Verification({ meta }: { meta: RouteMeta }) {
           id: "try", title: "Run it in CubeTwin",
           body: <TryIt links={[
             { href: "/keynote#9", label: "Keynote slide 9", note: "How do we know the model is credible? Verification tiles, synthetic validation and the maturity ladder.", cta: "docs_vv_keynote" },
-            { href: "/lesson/orientation-energy-autonomy#stage-7", label: "Lesson, stage 7", note: "Validate: live numerical checks against independently derived values.", cta: "docs_vv_lesson" },
+            { href: "/research/orientation-energy-autonomy#validate", label: "Research Study 14, stage 7", note: "Verification: live numerical checks against independently derived values.", cta: "docs_vv_lesson" },
             { href: "/platform", label: "3D platform", note: "The run summary shows the energy closure residual of every run.", cta: "docs_vv_platform" },
           ]} />,
         },

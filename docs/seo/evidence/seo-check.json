@@ -1,8 +1,8 @@
 {
- "run": "2026-12-05T17:22:14.963Z",
+ "run": "2026-12-07T03:36:31.174Z",
  "base": "http://localhost:4180",
  "origin": "https://cubetwin.ev.engineer",
- "passed": 51,
+ "passed": 54,
  "failed": 0,
  "results": [
   {
@@ -126,27 +126,52 @@
    "name": "pages: crawlable text before JavaScript (≥ 150 words)",
    "pass": true,
    "detail": {
-    "/": 636,
-    "/platform": 275,
-    "/hardware": 176,
-    "/keynote": 229,
-    "/lesson/orientation-energy-autonomy": 167,
-    "/experiment/eclipse-survival": 248,
-    "/tutorial": 407,
-    "/docs": 760,
-    "/docs/cubesat-architecture": 1970,
-    "/docs/orbit-and-eclipse": 2187,
-    "/docs/solar-array": 1908,
-    "/docs/battery": 2224,
-    "/docs/electrical-power-system": 1937,
-    "/docs/attitude-control": 1666,
-    "/docs/thermal-control": 1790,
-    "/docs/avionics-and-communications": 1422,
-    "/docs/simulation-engine": 1596,
-    "/docs/fault-scenarios": 1367,
-    "/docs/verification-and-validation": 1384,
-    "/docs/references": 751,
-    "/about": 828
+    "/": 699,
+    "/platform": 290,
+    "/hardware": 191,
+    "/keynote": 244,
+    "/research/orientation-energy-autonomy": 186,
+    "/experiment/eclipse-survival": 265,
+    "/research": 1668,
+    "/docs": 837,
+    "/docs/cubesat-architecture": 1992,
+    "/docs/orbit-and-eclipse": 2208,
+    "/docs/solar-array": 1931,
+    "/docs/battery": 2243,
+    "/docs/electrical-power-system": 1956,
+    "/docs/attitude-control": 1686,
+    "/docs/thermal-control": 1811,
+    "/docs/avionics-and-communications": 1443,
+    "/docs/simulation-engine": 1618,
+    "/docs/fault-scenarios": 1386,
+    "/docs/verification-and-validation": 1405,
+    "/docs/references": 770,
+    "/about": 894,
+    "/contact": 603,
+    "/research/what-is-a-digital-twin": 203,
+    "/research/model-simulator-emulator-twin": 219,
+    "/research/physics-data-hybrid-twins": 211,
+    "/research/what-is-a-satellite": 201,
+    "/research/cubesat-anatomy-interfaces": 208,
+    "/research/requirements-budgets-lifecycle": 212,
+    "/research/structure-hardware-bom": 210,
+    "/research/firmware-sensors-interfaces": 205,
+    "/research/flight-ground-software-verification": 216,
+    "/research/gravity-kepler-orbital-elements": 204,
+    "/research/frames-and-propagation": 206,
+    "/research/sunlight-eclipse-perturbations": 209,
+    "/research/solar-radiation-photovoltaics": 201,
+    "/research/mppt-solar-array-modelling": 209,
+    "/research/battery-capacity-energy-soc": 197,
+    "/research/equivalent-circuit-state-estimation": 204,
+    "/research/battery-temperature-ageing-uncertainty": 208,
+    "/research/power-generation-to-distribution": 204,
+    "/research/loads-modes-electrical-budgets": 204,
+    "/research/eclipse-survival-load-scheduling": 206,
+    "/research/radiation-conduction-optical-properties": 198,
+    "/research/lumped-thermal-networks": 200,
+    "/research/coupled-electrical-thermal": 201,
+    "/research/attitude-quaternions-sensors-actuators": 208
    }
   },
   {
@@ -163,7 +188,7 @@
    "detail": 404
   },
   {
-   "name": "404: /lesson/unknown-slug",
+   "name": "404: /research/unknown-slug",
    "pass": true,
    "detail": 404
   },
@@ -200,6 +225,30 @@
    ]
   },
   {
+   "name": "legacy redirect: /tutorial → /research",
+   "pass": true,
+   "detail": [
+    308,
+    "/research"
+   ]
+  },
+  {
+   "name": "legacy redirect: /lesson → /research",
+   "pass": true,
+   "detail": [
+    308,
+    "/research"
+   ]
+  },
+  {
+   "name": "legacy redirect: /lesson/orientation-energy-autonomy?x=1 → /research/orientation-energy-autonomy?x=1",
+   "pass": true,
+   "detail": [
+    308,
+    "/research/orientation-energy-autonomy?x=1"
+   ]
+  },
+  {
    "name": "user agent Googlebot: 200 with the same HTML",
    "pass": true
   },
@@ -228,12 +277,12 @@
    "pass": true
   },
   {
-   "name": "internal links: 28 distinct links resolve with 200",
+   "name": "internal links: 55 distinct links resolve with 200",
    "pass": true,
    "detail": []
   },
   {
-   "name": "images: 23 image URLs return 200 with an image content type",
+   "name": "images: 24 image URLs return 200 with an image content type",
    "pass": true,
    "detail": []
   },
@@ -258,27 +307,31 @@
    "detail": {
     "/": {
      "h1": "CubeSat Digital Twin & Satellite Engineering Platform",
-     "visibleText": 4751
+     "visibleText": 5085
     },
-    "/tutorial": {
-     "h1": "From first principles to Digital Twins.",
-     "visibleText": 3056
+    "/research": {
+     "h1": "From First Principles to Digital Twins.",
+     "visibleText": 10727
     },
     "/docs/thermal-control": {
      "h1": "CubeSat thermal control and the one-node thermal balance",
-     "visibleText": 9949
+     "visibleText": 10014
     },
     "/about": {
      "h1": "About CubeTwin",
-     "visibleText": 5853
+     "visibleText": 6254
+    },
+    "/contact": {
+     "h1": "Let's Discuss Your Satellite Digital Twin",
+     "visibleText": 4011
     },
     "/platform": {
      "h1": "CubeTwin platform: the CT-REF-3U CubeSat in 3D",
-     "visibleText": 1931
+     "visibleText": 1985
     },
     "/hardware": {
      "h1": "CubeTwin Hardware Explorer: CT-REF-3U part by part",
-     "visibleText": 1391
+     "visibleText": 1445
     }
    }
   }

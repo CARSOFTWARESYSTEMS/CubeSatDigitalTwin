@@ -1,5 +1,5 @@
 "use client";
-// The coupled day (lesson 24), three panels on one time axis: the battery's temperature (with the
+// The coupled day (Study 24), three panels on one time axis: the battery's temperature (with the
 // thermostat's band and the engine's one node, which the engine's own thermostat reads), when the
 // heater is on, and the battery's state of charge (with the safe-mode threshold and the time spent in
 // safe mode). Two runs: the loops as set (amber) and all loops open (blue: the engine alone, with the

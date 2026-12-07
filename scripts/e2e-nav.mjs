@@ -13,8 +13,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const args = process.argv.slice(2);
 const base = (args.find((a) => !a.startsWith("--")) ?? "http://localhost:4173").replace(/\/$/, "");
 const quick = args.includes("--quick");
-const PAGES = ["/", "/platform", "/hardware", "/tutorial", "/lesson/orientation-energy-autonomy", "/experiment/eclipse-survival", "/keynote", "/docs"];
-const DEST = { Platform: "/platform", Hardware: "/hardware", Tutorial: "/tutorial", Lesson: "/lesson/orientation-energy-autonomy", Experiment: "/experiment/eclipse-survival", Keynote: "/keynote", Docs: "/docs" };
+const PAGES = ["/", "/platform", "/hardware", "/research", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/keynote", "/docs", "/contact"];
+const DEST = { Platform: "/platform", Hardware: "/hardware", Research: "/research", Experiments: "/experiment/eclipse-survival", Keynote: "/keynote", Docs: "/docs", "Contact Us": "/contact" };
 const DESKTOP = quick ? [[1280, 800]] : [[1280, 800], [1366, 768], [1440, 900], [1920, 1080]];
 const results = [];
 const check = (name, pass, detail = {}) => { results.push({ name, pass: !!pass, ...detail }); if (!pass) console.log(`FAIL  ${name}  ${JSON.stringify(detail).slice(0, 260)}`); };
@@ -100,10 +100,10 @@ for (const [w, h] of DESKTOP) {
   check("⌘/Ctrl-click opens a new tab", !!popup && (await popup.waitForURL((u) => norm(u.href) === DEST.Keynote, { timeout: 8000 }).then(() => true, () => false)));
   check("⌘/Ctrl-click keeps the current tab", norm(page.url()) === "/platform");
   await popup?.close();
-  await page.locator(`.ct-nav-pill a[href="${DEST.Tutorial}"]`).click();
-  await page.waitForURL((u) => norm(u.href) === "/tutorial");
+  await page.locator(`.ct-nav-pill a[href="${DEST.Research}"]`).click();
+  await page.waitForURL((u) => norm(u.href) === "/research");
   await page.goBack(); check("Back returns to the previous page", await page.waitForURL((u) => norm(u.href) === "/platform", { timeout: 8000 }).then(() => true, () => false));
-  await page.goForward(); check("Forward returns again", await page.waitForURL((u) => norm(u.href) === "/tutorial", { timeout: 8000 }).then(() => true, () => false));
+  await page.goForward(); check("Forward returns again", await page.waitForURL((u) => norm(u.href) === "/research", { timeout: 8000 }).then(() => true, () => false));
   for (const href of Object.values(DEST)) {
     const res = await page.goto(base + href, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("[data-nav='site']", { timeout: 30000 }).catch(() => {});
@@ -118,8 +118,8 @@ for (const [w, h] of DESKTOP) {
   const fsNav = page.locator(".ctk-fs-on [data-nav='site']");
   check("full screen shows a compact navigation", (await fsNav.count()) === 1);
   await fsNav.locator(".ct-nav-menu > summary").click();
-  await fsNav.locator(`.ct-nav-sheet a[href="${DEST.Experiment}"]`).click();
-  check("navigation from full screen works", await page.waitForURL((u) => norm(u.href) === DEST.Experiment, { timeout: 8000 }).then(() => true, () => false));
+  await fsNav.locator(`.ct-nav-sheet a[href="${DEST.Experiments}"]`).click();
+  check("navigation from full screen works", await page.waitForURL((u) => norm(u.href) === DEST.Experiments, { timeout: 8000 }).then(() => true, () => false));
   await ctx.close();
 }
 

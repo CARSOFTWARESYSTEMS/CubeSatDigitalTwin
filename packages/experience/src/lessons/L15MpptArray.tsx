@@ -1,11 +1,11 @@
 "use client";
-// Lesson 15 · Solar Energy Engineering · "MPPT, conversion efficiency and solar array modelling"
+// Study 15 · Solar Energy Engineering · "MPPT, conversion efficiency and solar array modelling"
 //
 // Why an array delivers less than its cells could, and how the EPS gets it back: one face's six-cell
-// string with bypass diodes (eps/pv.ts) under learner-set shading, a direct battery connection versus
+// string with bypass diodes (eps/pv.ts) under user-set shading, a direct battery connection versus
 // maximum power point tracking, perturb and observe stepping along the live P–V curve (eps/buck.ts),
 // and the buck converter's loss budget at the tracked point. All models are the H2 EPS L2 models,
-// called unchanged; the lesson adds only the loss chain from sunlight to battery.
+// called unchanged; the study adds only the loss chain from sunlight to battery.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { averagedAtInputVoltage, batteryLoad, cellAt, cellMpp, EPS_L2_PARAMETERS, perturbAndObserve, pvString, referenceCell, REFERENCE_BUCK, scenarioParameters, stringCurrent, stringCurve, stringMaxima } from "@cubetwin/core";
 import { HardwareStage } from "@cubetwin/three";
@@ -140,7 +140,7 @@ export default function L15MpptArray({ info, links }: LessonModuleProps) {
         if (active === "derive" || active === "implement") return <div className="l01-visual"><FullscreenFrame label="buck converter" className="l01-fs"><div className="l13-wrap">{op ? <BuckView op={op} vInV={vTracked} fswHz={REFERENCE_BUCK.fswHz} /> : <p className="ct-small">No power: the string is dark.</p>}</div></FullscreenFrame></div>;
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="solar panel" className="l01-fs">
-            {webgl ? <HardwareStage label="The +X panel; the EPS board carries its MPPT converter." className="ct-stage-fill" focus="solar-px" selectedPart="solar-px" explode={0.3} reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the P–V view carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label="The +X panel; the EPS board carries its MPPT converter." className="ct-stage-fill" focus="solar-px" selectedPart="solar-px" explode={0.3} reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the P–V view carries the study.</p></div>}
             <div className="l05-hud"><b>+X panel → EPS MPPT</b><span>solar-px · 6S1P · IF-PWR to the EPS buck</span></div>
           </FullscreenFrame></div>
         );
@@ -251,14 +251,14 @@ export default function L15MpptArray({ info, links }: LessonModuleProps) {
         <LineChart title="Direct connection: power against battery voltage, compared with the global peak" xLabel="battery voltage" yLabel="power" yUnit="W" xUnit="V" fluid table xMin={6} xMax={8.4} yMin={0} cursor={vBat}
           series={[{ id: "direct", label: "Direct to the battery", color: "#ff5468", points: batSweep.map((x) => ({ x: x.vb, y: x.direct })) }, { id: "mpp", label: "Global peak (with MPPT, before converter losses)", color: "#ffd166", dash: "4 3", points: [{ x: 6, y: pMpp }, { x: 8.4, y: pMpp }] }]} />
         <div className="ct-grid-2">
-          <Launch href="/lesson/solar-radiation-photovoltaics" title="Lesson 13: the cell" kind="lesson">Where the string's curve comes from.</Launch>
+          <Launch href="/research/solar-radiation-photovoltaics" title="Study 13: the cell" kind="lesson">Where the string's curve comes from.</Launch>
           <Launch href={links.hardware} title="The EPS board in 3D" kind="hardware">Where the MPPT converters sit.</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the array and the converter." lead="Run live with the EPS L2 models.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">One face, one string, one temperature; shading levels are set by hand, not computed from geometry (the L1 engine has no self-shadowing); the tracker sees ideal measurements (no sensor noise or ADC quantisation, lesson 08); the converter is the averaged model with the reference parameters. Verification shows the models agree with their equations and the datasheet; no measured CT-REF-3U converter exists.</Note>
+        <Note kind="limitation">One face, one string, one temperature; shading levels are set by hand, not computed from geometry (the L1 engine has no self-shadowing); the tracker sees ideal measurements (no sensor noise or ADC quantisation, Study 08); the converter is the averaged model with the reference parameters. Verification shows the models agree with their equations and the datasheet; no measured CT-REF-3U converter exists.</Note>
       </Stage>
 
       <Stage id="research" title="Better trackers, better arrays." lead="Open questions.">

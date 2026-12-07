@@ -1,5 +1,5 @@
 "use client";
-// Where a torque-free spin can go (lesson 25). Seen from the body, the angular momentum H keeps its
+// Where a torque-free spin can go (Study 25). Seen from the body, the angular momentum H keeps its
 // length (no torque) and the energy keeps its value (no loss), so H's tip stays on a sphere AND on an
 // ellipsoid: on their intersection, a closed curve (a polhode). The curves here are those
 // intersections for CT-REF-3U's principal moments (from the registry); the two dashed great circles,
@@ -115,7 +115,7 @@ export default function MomentumSphere({ path, at, principal, label, spinLabel, 
         {lines}
         <g className="l25-run"><path d={run.b} className="back" /><path d={run.f} /></g>
         {now && <circle cx={nx} cy={ny} r={7} className={`l25-now${front(now) ? "" : " back"}`} />}
-        {ax.map((a) => { const [x, y] = S(a.p); const right = x >= cx - 4; return <g key={`l${a.t}`}><circle cx={x} cy={y} r={3.5} className="l25-axdot" /><text x={x + (right ? 9 : -9)} y={y + (a.p[2] ? -8 : 4)} textAnchor={right ? "start" : "end"} className="l25-axl">{a.t}</text></g>; })}
+        {ax.map((a) => { const [x, y] = S(a.p); const right = x >= cx - 4; return <g key={`l${a.t}`}><circle cx={x} cy={y} r={3.5} className="l25-axdot" /><text x={x + (right ? 9 : -9)} y={y + (a.p[2] ? -8 : -10)} textAnchor={right ? "start" : "end"} className="l25-axl">{a.t}</text></g>; })}
         {layout === "wide" ? (
           <g transform={`translate(${cx + R + 48} 96)`} className="l25-key">
             <line x1={0} x2={26} y1={-4} y2={-4} className="l25-key-pol" /><text x={34} y={0}>each curve: one torque-free motion</text>

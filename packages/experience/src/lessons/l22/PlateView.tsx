@@ -1,5 +1,5 @@
 "use client";
-// A panel in sunlight (lesson 22): a cross-section of a plate, sunlit on its front, both faces
+// A panel in sunlight (Study 22): a cross-section of a plate, sunlit on its front, both faces
 // radiating to deep space, joined by conduction through the thickness. Heat paths are bands whose
 // widths are proportional to their watts (steady state, from the network's Newton solution). Below:
 // the two face temperatures through orbits with eclipse (TR-BDF2 run of the same network).

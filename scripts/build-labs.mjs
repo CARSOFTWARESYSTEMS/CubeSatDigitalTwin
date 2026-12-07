@@ -98,7 +98,7 @@ run("npx", ["vite", "build", "--outDir", webTmp, "--emptyOutDir"], { cwd: join(r
 // the social share image (og/) serves only the hosted site, so it stays out too;
 // inside the package "/" opens the platform.
 cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !/\/og(\/|$)/.test(s) });
-for (const r of ["platform", "lesson/orientation-energy-autonomy", "keynote", "tutorial", "experiment/eclipse-survival"]) {
+for (const r of ["platform", "research/orientation-energy-autonomy", "keynote", "research", "experiment/eclipse-survival"]) {
   mkdirSync(join(out, "web", r), { recursive: true });
   cpSync(join(out, "web/index.html"), join(out, "web", r, "index.html"));
 }

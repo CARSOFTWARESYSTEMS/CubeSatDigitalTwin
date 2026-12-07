@@ -1,5 +1,5 @@
 "use client";
-// Lesson 14 (reference implementation of the learning engine):
+// Study 14 (reference implementation of the learning engine):
 // "Why does spacecraft orientation determine energy autonomy?"
 //
 // Every number on screen comes from the engine (@cubetwin/core) or the versioned parameter file:
@@ -139,7 +139,7 @@ function ProjectedArea({ theta }: { theta: number }) {
   );
 }
 
-/* ----------------------------------------------------------------- the lesson */
+/* ----------------------------------------------------------------- the study */
 
 export interface L14Props { info: LessonInfo; earth: EarthTextures | null; links: { experiment: string; platform: string; keynote: string; packageHref?: string } }
 
@@ -163,7 +163,7 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
   const run = useRun(attitude, beta);
   const end = run?.params.simulation.duration ?? PERIOD;
   // Replay clocks: their time lives in a small store, so a playing timeline re-renders only the 3D
-  // views, the HUD and the live readouts that subscribe to it (not the whole lesson).
+  // views, the HUD and the live readouts that subscribe to it (not the whole study).
   const pb = usePlaybackClock(end, { initial: 900, speed: 120 });
   const runs = useAllAttitudes(beta);
   const [guess, setGuess] = useState<number | null>(null);
@@ -329,7 +329,7 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
           <Note kind="limitation">
             <ul>
               <li><b>Temperature.</b> Real cells lose efficiency as they warm; η_cell here is constant. A hot sunlit face delivers less than this model says (Research question 3).</li>
-              <li><b>I–V curve and MPPT.</b> The model converts light to power with one efficiency; it does not solve the cell's current-voltage curve or the tracker's operating point (Lesson 15).</li>
+              <li><b>I–V curve and MPPT.</b> The model converts light to power with one efficiency; it does not solve the cell's current-voltage curve or the tracker's operating point (Study 15).</li>
               <li><b>Angular losses.</b> Cover glass reflects more light at grazing incidence than cos θ alone predicts, so faces near 90° deliver less.</li>
               <li><b>Albedo and shading.</b> Sunlight reflected by Earth and self-shadowing by antennas or deployables are not included.</li>
               <li><b>Shadow geometry.</b> The cylindrical shadow has no penumbra; entry and exit are instantaneous.</li>
@@ -415,11 +415,11 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
       </Stage>
 
       {/* ------------------------------------------------------------ 8 Research */}
-      <Stage id="research" title="Where this lesson stops, research starts." lead="Three open questions, each with the model it would need.">
+      <Stage id="research" title="Where this study stops, research starts." lead="Three open questions, each with the model it would need.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">Roll about the pointing axis</h3><p>A nadir-pointing imager may roll about its camera axis. Which roll angle maximises energy at each β, and how much does it gain over the fixed nadir attitude?</p><span className="ct-chip data">Uses L1 · attitude extension</span></li>
           <li><h3 className="ct-h3">β over a year</h3><p>At 51.6° inclination the orbit plane precesses under Earth's oblateness (J2), so β drifts through the year. What does that do to the energy margin, month by month?</p><span className="ct-chip warning">Needs J2 nodal regression · not implemented</span></li>
-          <li><h3 className="ct-h3">Hot cells lose power</h3><p>Add a cell temperature coefficient and couple it to a thermal node per panel. How much does a hot Sun-facing panel lose compared with this lesson's constant efficiency?</p><span className="ct-chip warning">Needs a temperature coefficient (L2, in development)</span></li>
+          <li><h3 className="ct-h3">Hot cells lose power</h3><p>Add a cell temperature coefficient and couple it to a thermal node per panel. How much does a hot Sun-facing panel lose compared with this study's constant efficiency?</p><span className="ct-chip warning">Needs a temperature coefficient (L2, in development)</span></li>
         </ol>
         <BetaSweep />
         <div className="ct-grid-2">

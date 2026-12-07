@@ -100,7 +100,7 @@ export default function Attitude({ meta }: { meta: RouteMeta }) {
         {
           id: "try", title: "Run it in CubeTwin",
           body: <TryIt links={[
-            { href: "/lesson/orientation-energy-autonomy", label: "Lesson: orientation and energy autonomy", note: "Compare attitudes over one orbit and sweep β.", cta: "docs_adcs_lesson" },
+            { href: "/research/orientation-energy-autonomy", label: "Research Study: orientation and energy autonomy", note: "Compare attitudes over one orbit and sweep β.", cta: "docs_adcs_lesson" },
             { href: "/platform", label: "3D platform", note: "Change the attitude and watch the face normals and power.", cta: "docs_adcs_platform" },
           ]} />,
         },

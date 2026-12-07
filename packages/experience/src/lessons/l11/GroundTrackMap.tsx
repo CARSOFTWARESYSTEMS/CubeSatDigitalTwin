@@ -1,5 +1,5 @@
 "use client";
-// Lesson 11's Earth-fixed view: the engine's ground track (sub-satellite points from ECI positions
+// Study 11's Earth-fixed view: the engine's ground track (sub-satellite points from ECI positions
 // through the Earth Rotation Angle and WGS 84 geodetic conversion, packages/core/src/frames.ts) on an
 // equirectangular map. Sunlit and eclipse segments differ in colour and dash; the current
 // sub-satellite point is marked; each orbit's equator crossing shows the westward shift.

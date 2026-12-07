@@ -1,8 +1,8 @@
 "use client";
-// Lesson 20 · Electrical Power System · "Mission loads, operating modes and electrical budgets"
+// Study 20 · Electrical Power System · "Mission loads, operating modes and electrical budgets"
 //
 // Can CT-REF-3U afford its payload on every orbit? The engine's mode logic (nominal, payload,
-// downlink, safe with hysteresis) flies a day for the plan the learner sets (payload duty and window
+// downlink, safe with hysteresis) flies a day for the plan the reader sets (payload duty and window
 // phase, passes, attitude); an orbit clock shows where the payload sits against the eclipse, a mode
 // strip shows the day, a per-mode budget and per-orbit energy balance give the verdict, and a grid of
 // engine days maps the design space. Models: the L1 mission run, power-chain.ts load breakdown.
@@ -153,7 +153,7 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
       visual={(active) => {
         if (active === "wonder" || active === "research") return (
           <div className="l01-visual"><FullscreenFrame label="payload and spacecraft" className="l01-fs">
-            {webgl ? <HardwareStage label="The payload and the subsystems that share its power." className="ct-stage-fill" focus="payload-hm" selectedPart="payload-hm" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the orbit clock carries the lesson.</p></div>}
+            {webgl ? <HardwareStage label="The payload and the subsystems that share its power." className="ct-stage-fill" focus="payload-hm" selectedPart="payload-hm" explode={0.5} xray reducedMotion={reduced} insets={{ top: 0, bottom: 40 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the orbit clock carries the study.</p></div>}
             <div className="l05-hud"><b>Payload on LSW3 (5 V rail)</b><span>payload-hm · {NOMINAL.loads.payload} W while active</span></div>
           </FullscreenFrame></div>
         );
@@ -198,7 +198,7 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
         <Ideas items={[
           { key: "modes", title: "Operating modes", body: <p>Nominal (computer, EPS, attitude control, receiver), payload (adds {NOMINAL.loads.payload} W in its window), downlink (the transmitter adds {NOMINAL.loads.radioTransmit} W during passes) and safe (minimal loads, sun-pointing, a beacon). The mode is decided every step from the plan and the battery.</p> },
           { key: "hyst", title: "Safe mode and hysteresis", body: <p>Safe mode starts below {(NOMINAL.operations.safeEntrySoc * 100).toFixed(0)} % SOC and ends only above {(NOMINAL.operations.recoverySoc * 100).toFixed(0)} % after {(NOMINAL.operations.recoveryDwell / 60).toFixed(0)} min there. Two thresholds and a dwell prevent the spacecraft from flipping back and forth.</p> },
-          { key: "budget", title: "The energy budget", body: <p>Power × time, mode by mode and load by load, against what the arrays deliver. Margin = (available − required) / required, as in lesson 06, now computed from a full engine day.</p> },
+          { key: "budget", title: "The energy budget", body: <p>Power × time, mode by mode and load by load, against what the arrays deliver. Margin = (available − required) / required, as in Study 06, now computed from a full engine day.</p> },
           { key: "orbit", title: "Per orbit, not per day", body: <p>Each orbit has a sunlit part that must cover the loads and refill what the eclipse took. A day can balance while one orbit dips below the reserve: the battery is the buffer, and its floor is a hard limit.</p> },
           { key: "phase", title: "Where the window sits", body: <p>A payload window in sunlight is carried by the arrays; the same window in eclipse is carried by the battery at its lowest point. Same energy, different minimum SOC.</p> },
           { key: "map", title: "The design space", body: <p>Two plan parameters, a grid of full mission runs, one colour per run: the map shows at a glance which plans are safe, which are marginal and where safe mode takes over.</p> },
@@ -211,7 +211,7 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
             { tex: "E_{load} = \\sum_{m} \\bar P_m\\, t_m = \\sum_{j} \\int P_j(t)\\,dt", say: <>Daily load energy by mode or by load; Validate checks both sums agree.</> },
             { tex: "\\bar P_{orbit} = \\frac{1}{T}\\int_0^T P_{load}\\,dt", say: <>Orbit-average load power.</> },
             { tex: "\\Delta E_k = \\int_{kT}^{(k+1)T} (P_{bus} - P_{load})\\,dt", say: <>Net energy of orbit k at the bus (before battery losses).</> },
-            { tex: "SOC_{min} = \\min_t SOC(t) \\geq SOC_{reserve} = " + `${NOMINAL.operations.reserveSoc}`, say: <>The design rule this lesson checks with the engine, with no safe-mode entries.</> },
+            { tex: "SOC_{min} = \\min_t SOC(t) \\geq SOC_{reserve} = " + `${NOMINAL.operations.reserveSoc}`, say: <>The design rule this study checks with the engine, with no safe-mode entries.</> },
             { tex: "\\text{safe: } SOC < " + `${NOMINAL.operations.safeEntrySoc}` + "\\ \\rightarrow\\ \\text{nominal: } SOC > " + `${NOMINAL.operations.recoverySoc}` + "\\text{ for } " + `${NOMINAL.operations.recoveryDwell}` + "\\,\\mathrm{s}", say: <>Mode hysteresis in the engine.</> },
           ]} />
           {an && (
@@ -225,7 +225,7 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
         <OnlyAt level="concept"><p className="ct-body l14-concept-only">Add up what each mode uses, compare it with what the Sun provides each orbit, and check that the battery never has to go below its safety floor.</p></OnlyAt>
       </Stage>
 
-      <Stage id="implement" title="The loads, in code." lead="The engine's mode decides which loads are on; the lesson's breakdown names them.">
+      <Stage id="implement" title="The loads, in code." lead="The engine's mode decides which loads are on; the study's breakdown names them.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.loads.ts} extra={[{ label: "L1 battery", lang: "TypeScript", excerpt: excerpts.battery.ts }]} />
           <Note kind="honest" title="One engine, one rule set">The mode rules run inside the engine (simulate.ts); the budget here only reads its samples. <span className="ct-mono">power-chain.test.ts</span> checks the named loads against the engine's load at every sample, including safe-mode days.</Note>
@@ -240,21 +240,21 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
             series={[{ id: "net", label: "net per orbit", color: everyOrbitPositive ? "#45e0a8" : "#ffc53d", markers: true, points: an.orbits.map((o) => ({ x: o.k, y: o.net })) }]} />
         )}
         <div className="ct-grid-2">
-          <Launch href="/lesson/requirements-budgets-lifecycle" title="Lesson 06: budgets and requirements" kind="lesson">The same question as a requirement.</Launch>
-          <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">Fault cases and load shedding (lesson 21).</Launch>
+          <Launch href="/research/requirements-budgets-lifecycle" title="Study 06: budgets and requirements" kind="lesson">The same question as a requirement.</Launch>
+          <Launch href={links.experiment} title="Eclipse-survival experiment" kind="experiment">Fault cases and load shedding (Study 21).</Launch>
         </div>
       </Stage>
 
       <Stage id="validate" title="Check the budget." lead="Run live on the plan you set.">
         <div className="l14-checks">{checks.map((c) => <div key={c.name} className={`ctk-check l14-check ${c.pass ? "pass" : "fail"}`}><span className={`ct-chip ${c.pass ? "nominal" : "fault"}`}><i />{c.pass ? "Pass" : "Fail"}</span><span><b>{c.name}</b><small>{c.detail}</small></span><span /></div>)}</div>
-        <Note kind="limitation">One reference day at the epoch's β (no seasonal change, lesson 12), loads at constant power per mode, no distribution losses in the run (lesson 19), passes evenly spaced rather than computed from ground-station geometry (lesson 27).</Note>
+        <Note kind="limitation">One reference day at the epoch's β (no seasonal change, Study 12), loads at constant power per mode, no distribution losses in the run (Study 19), passes evenly spaced rather than computed from ground-station geometry (Study 27).</Note>
       </Stage>
 
       <Stage id="research" title="Smarter operations." lead="Open questions.">
         <ol className="l14-research">
           <li><h3 className="ct-h3">An energy-aware scheduler</h3><p>Instead of a fixed phase, open the payload window whenever SOC is above a threshold and the spacecraft is sunlit. How much more payload time does it buy on a day of β changes?</p><span className="ct-chip warning">Engine change (scheduler)</span></li>
-          <li><h3 className="ct-h3">Margins through the year</h3><p>Repeat the map at the season's worst β (lesson 12). Which plans survive all year?</p><span className="ct-chip data">engine + perturbations.ts</span></li>
-          <li><h3 className="ct-h3">Pass geometry</h3><p>Replace the evenly spaced passes with real visibility windows (lesson 27). Do long passes cluster into one orbit and break it?</p><span className="ct-chip data">lesson 27</span></li>
+          <li><h3 className="ct-h3">Margins through the year</h3><p>Repeat the map at the season's worst β (Study 12). Which plans survive all year?</p><span className="ct-chip data">engine + perturbations.ts</span></li>
+          <li><h3 className="ct-h3">Pass geometry</h3><p>Replace the evenly spaced passes with real visibility windows (Study 27). Do long passes cluster into one orbit and break it?</p><span className="ct-chip data">Study 27</span></li>
         </ol>
       </Stage>
     </LessonShell>

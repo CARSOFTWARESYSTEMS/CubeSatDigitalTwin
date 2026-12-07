@@ -1,5 +1,5 @@
 "use client";
-// What the heater costs and what it buys (lesson 24). Each point is a full coupled day at one
+// What the heater costs and what it buys (Study 24). Each point is a full coupled day at one
 // thermostat set point: across, the heater's energy over the day; up, the battery's coldest
 // temperature. Two thermostats: on the battery itself (amber) and on the engine's one node (blue).
 // Up and to the left is better: a warmer battery for less energy. The ring is the day on the page.

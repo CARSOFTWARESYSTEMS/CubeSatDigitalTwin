@@ -1,5 +1,5 @@
 "use client";
-// Lesson 15's converter view: the MPPT buck converter between one face's string and the battery
+// Study 15's converter view: the MPPT buck converter between one face's string and the battery
 // (eps/buck.ts averaged model at the tracked operating point): a schematic with the input and output
 // voltages, currents and duty, and every loss as a bar (conduction, diode, inductor, capacitor,
 // switching edges, output path, gate drive).

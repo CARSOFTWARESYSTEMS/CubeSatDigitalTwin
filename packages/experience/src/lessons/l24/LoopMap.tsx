@@ -1,5 +1,5 @@
 "use client";
-// The three loops of lesson 24 as a causal-loop diagram: boxes are quantities (thermal or electrical),
+// The three loops of Study 24 as a causal-loop diagram: boxes are quantities (thermal or electrical),
 // arrows are influences with their sign (+: more gives more; −: more gives less). A loop whose signs
 // multiply to + reinforces (R), to − balances (B). Each loop has one switch, the arrow from a
 // temperature to an electrical quantity; with the loop open that arrow is drawn faint and dashed (the

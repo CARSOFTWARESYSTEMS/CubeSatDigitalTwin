@@ -1,5 +1,5 @@
 "use client";
-// Lesson 15's string view: one face's six-cell string (eps/pv.ts, bypass diodes, partial shading):
+// Study 15's string view: one face's six-cell string (eps/pv.ts, bypass diodes, partial shading):
 // the six cells with their light levels, the P–V curve with every local maximum, the operating point
 // of a direct battery connection, and the MPPT operating point (perturb and observe, eps/buck.ts).
 import { useId } from "react";

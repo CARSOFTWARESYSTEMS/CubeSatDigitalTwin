@@ -12,7 +12,7 @@ for (const vp of [{ n: "desktop-1440", width: 1440, height: 900 }, { n: "phone-3
   const page = await (await browser.newContext({ viewport: { width: vp.width, height: vp.height } })).newPage();
   page.on("console", (m) => { if (m.type() === "error") errors.push(`${vp.n}: ${m.text().slice(0, 160)}`); });
   page.on("pageerror", (e) => errors.push(`${vp.n}: ${String(e).slice(0, 160)}`));
-  await page.goto(`${base}/lesson/orientation-energy-autonomy`);
+  await page.goto(`${base}/research/orientation-energy-autonomy`);
   await page.waitForTimeout(5000);
   await page.getByRole("radio", { name: /Research level/ }).click();
   await page.getByRole("button", { name: /Pointing at Earth loses about half/ }).click();

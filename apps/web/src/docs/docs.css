@@ -122,7 +122,9 @@
 
 /* Footer */
 .dx-footer { margin-top: auto; }
-.dx-footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; }
+.dx-footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+/* .lp-wrap (margin: 0 auto) is loaded later, so the top margin needs the extra class. */
+.dx .dx-footer-links { margin-top: 28px; }
 .dx .dx-footer-links a { font-size: 14px; color: var(--ink-2); text-decoration: none; }
 .dx .dx-footer-links a:hover { color: var(--ink); text-decoration: underline; }
 
@@ -146,3 +148,4 @@
   .dx-table th, .dx-table td { padding: 8px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .dx-nav a::after, .dx .dx-try a, .dx .dx-cards a { transition: none; } }
+

@@ -1,9 +1,9 @@
 "use client";
-// One orbit, node by node (lesson 23): the last orbit of the day-long run of the body network.
+// One orbit, node by node (Study 23): the last orbit of the day-long run of the body network.
 // The hottest and the coldest face, the inside and the engine's own one-node temperature are drawn
 // and labelled; the other faces and the rails are thin grey lines; the band behind them is the
 // spread between the hottest and the coldest node at each moment: what one temperature hides.
-// Eclipse is shaded; the cursor marks the moment shown elsewhere in the lesson, and pointing at the
+// Eclipse is shaded; the cursor marks the moment shown elsewhere in the study, and pointing at the
 // chart moves it (the phase slider does the same from the keyboard).
 import { useId, type PointerEvent as RPointerEvent } from "react";
 import { diagramLayout, diagramZoom, useBoxSize } from "../../learn/lab";

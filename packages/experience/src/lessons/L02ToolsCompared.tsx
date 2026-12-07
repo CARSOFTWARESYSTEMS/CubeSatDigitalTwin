@@ -1,10 +1,10 @@
 "use client";
-// Lesson 02 · Digital Twin Science · "Digital model vs simulator vs emulator vs AI vs Digital Twin"
+// Study 02 · Digital Twin Science · "Digital model vs simulator vs emulator vs AI vs Digital Twin"
 //
-// Five tools, one spacecraft. The lesson's evidence is computed, not asserted:
+// Five tools, one spacecraft. The study's evidence is computed, not asserted:
 //  · the simulator is the CubeTwin engine (one-orbit runs through the worker pool);
 //  · the "AI" is a data-driven surrogate (polynomial least squares, packages/core/src/fit.ts)
-//    trained on engine results inside a β range the learner chooses, then compared with the
+//    trained on engine results inside a β range the reader chooses, then compared with the
 //    engine everywhere: it interpolates, and it fails outside its data;
 //  · the emulator and the twin's feedback path are concept illustrations and say so.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -29,8 +29,8 @@ const TOOLS: Tool[] = ["model", "simulator", "emulator", "ai", "twin"];
 const TOOL: Record<Tool, { name: string; short: string; is: string; needs: string; gives: string; cannot: string; here: string }> = {
   model: { name: "Digital model", short: "Model", is: "A digital representation of the object: geometry, parts, parameters.", needs: "Design data", gives: "Form, fit, mass, interfaces", cannot: "Say how the spacecraft behaves over time", here: "The CT-REF-3U hardware registry and 3D model" },
   simulator: { name: "Simulator", short: "Simulator", is: "Models of behaviour, integrated over time from stated initial conditions.", needs: "Equations, parameters, a scenario", gives: "Predicted states and their evolution", cannot: "Know what one real spacecraft actually did", here: "The CubeTwin engine (L1 models)" },
-  emulator: { name: "Emulator", short: "Emulator", is: "Software that reproduces a component's interface behaviour so other software runs against it unchanged.", needs: "An interface specification (bits, timing, protocol)", gives: "A stand-in for hardware that flight software cannot tell apart", cannot: "Predict physics it does not model", here: "Not in CubeTwin yet (concept; lesson 35)" },
-  ai: { name: "AI / data-driven model", short: "AI", is: "A mapping learned from data, chosen to minimise prediction error on examples.", needs: "Representative data", gives: "Fast predictions inside the range of its data", cannot: "Be trusted outside the conditions it was trained on", here: "The surrogate trained in this lesson's experiment" },
+  emulator: { name: "Emulator", short: "Emulator", is: "Software that reproduces a component's interface behaviour so other software runs against it unchanged.", needs: "An interface specification (bits, timing, protocol)", gives: "A stand-in for hardware that flight software cannot tell apart", cannot: "Predict physics it does not model", here: "Not in CubeTwin yet (concept; Study 35)" },
+  ai: { name: "AI / data-driven model", short: "AI", is: "A mapping learned from data, chosen to minimise prediction error on examples.", needs: "Representative data", gives: "Fast predictions inside the range of its data", cannot: "Be trusted outside the conditions it was trained on", here: "The surrogate trained in this study's experiment" },
   twin: { name: "Digital twin", short: "Twin", is: "Models synchronised with one identified physical asset by data, and able to act on it.", needs: "Models, live data, estimation, a decision path, validation", gives: "The state of that asset now, and decisions about it", cannot: "Exist without an identified, connected asset", here: "Not reached: CubeTwin is an integrated simulation (M2)" },
 };
 
@@ -45,9 +45,9 @@ const CAPS: { key: string; label: string; has: Tool[] }[] = [
 
 const QUESTIONS: { q: string; best: Tool; also: Tool[]; why: string }[] = [
   { q: "Does the harness fit between the battery and the side panel?", best: "model", also: ["twin"], why: "A geometric question: the digital model answers it before any part exists." },
-  { q: "Will the battery survive the next fifty eclipses with this operating plan?", best: "simulator", also: ["twin"], why: "Behaviour over time under stated assumptions: integrate the models (lessons 14 and 21)." },
-  { q: "Does the flight software enter safe mode when the EPS reports a low voltage?", best: "emulator", also: [], why: "The real software must run against an interface it cannot tell from hardware: an emulator (lesson 35)." },
-  { q: "Given years of telemetry, which pattern tends to precede a reaction-wheel fault?", best: "ai", also: ["twin"], why: "A pattern in data with no first-principles model: a data-driven method, used with care (lesson 33)." },
+  { q: "Will the battery survive the next fifty eclipses with this operating plan?", best: "simulator", also: ["twin"], why: "Behaviour over time under stated assumptions: integrate the models (Studies 14 and 21)." },
+  { q: "Does the flight software enter safe mode when the EPS reports a low voltage?", best: "emulator", also: [], why: "The real software must run against an interface it cannot tell from hardware: an emulator (Study 35)." },
+  { q: "Given years of telemetry, which pattern tends to precede a reaction-wheel fault?", best: "ai", also: ["twin"], why: "A pattern in data with no first-principles model: a data-driven method, used with care (Study 33)." },
   { q: "What is the state of charge of this particular spacecraft right now, and should we defer tonight's payload?", best: "twin", also: [], why: "One identified asset, its live data, and a decision back to it: only a twin answers this." },
   { q: "How much orbit-average power does a nadir-pointing 3U collect at β = 75°?", best: "simulator", also: ["ai", "twin"], why: "Physics answers it anywhere in its validity range; a surrogate only if it was trained near β = 75°. Try it in the experiment." },
 ];
@@ -115,7 +115,7 @@ function CapabilityMap({ focus, active }: { focus: Tool; active: StageId }) {
   );
 }
 
-/* ----------------------------------------------------------------- the lesson */
+/* ----------------------------------------------------------------- the study */
 export default function L02ToolsCompared({ info, earth, links }: LessonModuleProps) {
   const webgl = useWebGL();
   const reduced = useReducedMotion();
@@ -247,10 +247,10 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
         <AtLevel min="engineering">
           <Derivation steps={[
             { tex: "\\mathcal{M} = (G,\\ p)", say: <>Digital model: geometry G and parameters p. No time, no data. Evidence: drawings and inspections.</> },
-            { tex: "x(t) = x_0 + \\int_0^t f\\big(x(\\tau), u(\\tau), p\\big)\\,d\\tau", say: <>Simulator: behaviour from equations f, inputs u and an initial state. Evidence: verification against analytical cases and independent fixtures (lessons 14, 34).</> },
-            { tex: "y_{\\mathrm{emu}}(u) \\approx y_{\\mathrm{hw}}(u)\\quad \\text{at the interface}", say: <>Emulator: matches the hardware's input–output behaviour at an interface, bit for bit and on time, so other software runs unchanged. Evidence: interface conformance tests (lesson 35).</> },
+            { tex: "x(t) = x_0 + \\int_0^t f\\big(x(\\tau), u(\\tau), p\\big)\\,d\\tau", say: <>Simulator: behaviour from equations f, inputs u and an initial state. Evidence: verification against analytical cases and independent fixtures (Studies 14, 34).</> },
+            { tex: "y_{\\mathrm{emu}}(u) \\approx y_{\\mathrm{hw}}(u)\\quad \\text{at the interface}", say: <>Emulator: matches the hardware's input–output behaviour at an interface, bit for bit and on time, so other software runs unchanged. Evidence: interface conformance tests (Study 35).</> },
             { tex: "\\theta^\\star = \\arg\\min_\\theta \\sum_i \\big(y_i - g_\\theta(x_i)\\big)^2,\\qquad \\hat y = g_{\\theta^\\star}(x)", say: <>Data-driven model: parameters fitted to examples. Evidence: error on held-out data drawn from the same conditions, and nothing beyond them.</> },
-            { tex: "\\hat x_{k} = \\hat x^-_{k} + K_k\\,(y_k - h(\\hat x^-_k)),\\qquad u_k = \\pi(\\hat x_k)", say: <>Digital twin: a simulator corrected by one asset's data (estimation, lesson 01) and a policy π that acts on it. Evidence: validation against that asset for a stated purpose.</> },
+            { tex: "\\hat x_{k} = \\hat x^-_{k} + K_k\\,(y_k - h(\\hat x^-_k)),\\qquad u_k = \\pi(\\hat x_k)", say: <>Digital twin: a simulator corrected by one asset's data (estimation, Study 01) and a policy π that acts on it. Evidence: validation against that asset for a stated purpose.</> },
           ]} />
         </AtLevel>
         <OnlyAt level="concept">
@@ -261,7 +261,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
         </AtLevel>
       </Stage>
 
-      <Stage id="implement" title="A simulator and a surrogate, in code." lead="The simulator is the engine you have used since lesson 01. The surrogate is twenty lines of least squares.">
+      <Stage id="implement" title="A simulator and a surrogate, in code." lead="The simulator is the engine you have used since Study 01. The surrogate is twenty lines of least squares.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.lstsq.ts} extra={[{ label: "Simulator: orbit", lang: "TypeScript", excerpt: excerpts.orbit.ts }]} />
           <p className="ct-body">The surrogate uses polynomial features of β scaled to [−1, 1] and solves the least-squares problem with Householder QR rather than the normal equations, whose condition number is the square of the feature matrix's. The fit refuses rank-deficient problems instead of returning numbers.</p>
@@ -298,7 +298,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
           </>
         ) : <p className="ct-small" role="status">The engine is computing 33 one-orbit runs…</p>}
         <div className="ct-grid-2">
-          <Launch href="/lesson/what-is-a-digital-twin" title="Lesson 01: what is a Digital Twin?" kind="lesson">The data link that turns a simulator into a shadow.</Launch>
+          <Launch href="/research/what-is-a-digital-twin" title="Study 01: what is a Digital Twin?" kind="lesson">The data link that turns a simulator into a shadow.</Launch>
           <Launch href={links.keynote + "#2"} title="Keynote · A Digital Twin is more than a simulation" kind="keynote">The five states, one build each.</Launch>
         </div>
       </Stage>
@@ -309,7 +309,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
             {(() => {
               const mean = curve.reduce((a, p) => a + Math.abs(p.y), 0) / curve.length;
               const rows: { name: string; chip: "Pass" | "Measured" | "Warning"; detail: string }[] = [
-                { name: "Simulator agrees with independent fixtures (nadir, β = 0°, 30°, 60°)", chip: "Pass", detail: "spec/fixtures/solar.json, rel 1e-5 (lesson 14 shows the live comparison)" },
+                { name: "Simulator agrees with independent fixtures (nadir, β = 0°, 30°, 60°)", chip: "Pass", detail: "spec/fixtures/solar.json, rel 1e-5 (Study 14 shows the live comparison)" },
                 { name: "Surrogate error inside its training data", chip: "Measured", detail: `RMS ${model.rmsIn.toFixed(3)} W, ${((100 * model.rmsIn) / mean).toFixed(1)} % of the mean power: acceptable or not depends on the use` },
                 range < 80
                   ? { name: "Surrogate outside its training data: do not trust it", chip: "Warning", detail: `RMS ${model.rmsOut.toFixed(3)} W, ${(model.rmsOut / Math.max(1e-9, model.rmsIn)).toFixed(0)}× the error inside` }
@@ -329,9 +329,9 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
 
       <Stage id="research" title="Choosing tools is an engineering decision." lead="Three directions that start here.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">Physics-informed surrogates</h3><p>Add the known eclipse threshold as a feature, or constrain the surrogate to the cosine law. How much training data do you then need?</p><span className="ct-chip data">Lessons 03 and 33</span></li>
-          <li><h3 className="ct-h3">Emulating the EPS interface</h3><p>Specify the EPS's I²C register map and timing well enough that flight software could not tell an emulator from the board.</p><span className="ct-chip warning">Needs an interface specification (lesson 35)</span></li>
-          <li><h3 className="ct-h3">Credibility per use</h3><p>For each question in Observe, which NASA-STD-7009B credibility factors would a reviewer ask about?</p><span className="ct-chip data">Lesson 34</span></li>
+          <li><h3 className="ct-h3">Physics-informed surrogates</h3><p>Add the known eclipse threshold as a feature, or constrain the surrogate to the cosine law. How much training data do you then need?</p><span className="ct-chip data">Studies 03 and 33</span></li>
+          <li><h3 className="ct-h3">Emulating the EPS interface</h3><p>Specify the EPS's I²C register map and timing well enough that flight software could not tell an emulator from the board.</p><span className="ct-chip warning">Needs an interface specification (Study 35)</span></li>
+          <li><h3 className="ct-h3">Credibility per use</h3><p>For each question in Observe, which NASA-STD-7009B credibility factors would a reviewer ask about?</p><span className="ct-chip data">Study 34</span></li>
         </ol>
       </Stage>
     </LessonShell>

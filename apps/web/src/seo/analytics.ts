@@ -14,7 +14,7 @@ import type { PageKind } from "./routes.ts";
 export const GA_ID_PATTERN = /^G-[A-Z0-9]{4,16}$/;
 
 const CONTENT_GROUP: Record<PageKind, string> = {
-  home: "home", app: "platform", learning: "learning", tutorial: "learning", "docs-hub": "documentation", doc: "documentation", about: "about",
+  home: "home", app: "platform", learning: "research", research: "research", "docs-hub": "documentation", doc: "documentation", about: "about", contact: "contact",
 };
 
 /** Hostname or utm_source fragments of AI assistants and answer engines. */

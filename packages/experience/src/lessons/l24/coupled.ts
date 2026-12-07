@@ -1,4 +1,4 @@
-// Lesson 24's runs: one day of the engine and the battery-split body network stepped together
+// Study 24's runs: one day of the engine and the battery-split body network stepped together
 // (thermal-coupled.ts), summarised to what the page draws, and run in Web Workers so the page never
 // waits on them (a day takes a few hundred milliseconds). The same functions run on the main thread
 // when workers are unavailable, and in the tests.
@@ -64,7 +64,7 @@ const intervals = (s: readonly Sample[], on: (x: Sample) => boolean): [number, n
 };
 const range = (v: readonly number[]) => ({ min: Math.min(...v), max: Math.max(...v), mean: v.reduce((x, y) => x + y, 0) / v.length });
 
-/** A coupled day, reduced to what the lesson draws and states. */
+/** A coupled day, reduced to what the study draws and states. */
 export function summarise(c: CoupledRun, key: string, loops: Loops, elapsedMs = 0): Summary {
   const s = c.run.samples, p = c.run.params;
   // the sample in force at each record time

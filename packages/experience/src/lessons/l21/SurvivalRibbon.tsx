@@ -1,5 +1,5 @@
 "use client";
-// Lesson 21's survival ribbon: fifty orbits of one engine run, drawn from its own samples.
+// Study 21's survival ribbon: fifty orbits of one engine run, drawn from its own samples.
 //  · state of charge against the mode thresholds (recovery, payload reserve, safe entry, floor) and
 //    the safe-mode survival bound derived from the parameters alone (survival.ts);
 //  · the same plan without the fault, as a faint line, so the fault's cost is visible;

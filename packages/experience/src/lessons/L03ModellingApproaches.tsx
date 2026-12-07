@@ -1,5 +1,5 @@
 "use client";
-// Lesson 03 · Digital Twin Science · "Physics-based, model-based, data-driven and hybrid twins"
+// Study 03 · Digital Twin Science · "Physics-based, model-based, data-driven and hybrid twins"
 //
 // One forecasting problem, four approaches, all computed:
 //   stand-in asset: an engine run with battery health and initial charge the approaches do not know,
@@ -150,7 +150,7 @@ function Spectrum({ focus, err, active }: { focus: Approach; err: Record<Approac
   );
 }
 
-/* ----------------------------------------------------------------- the lesson */
+/* ----------------------------------------------------------------- the study */
 export default function L03ModellingApproaches({ info, earth, links }: LessonModuleProps) {
   const webgl = useWebGL();
   const reduced = useReducedMotion();
@@ -247,7 +247,7 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
     >
       <Stage id="wonder" title="If you can measure the battery, why model it at all?" lead="Telemetry tells you the state of charge every minute. Why would a twin need equations?">
         <p className="ct-body">Look at the panel above: two orbits of measured state of charge, and two forecasts of the next four. Both match the past. Tomorrow the operations team switches the payload off. Which forecast would you still believe?</p>
-        <Note kind="insight" title="The question behind this lesson">A model is how a twin answers <em>what if</em>. Data alone can only answer <em>what was</em>, and <em>what next if nothing changes</em>.</Note>
+        <Note kind="insight" title="The question behind this study">A model is how a twin answers <em>what if</em>. Data alone can only answer <em>what was</em>, and <em>what next if nothing changes</em>.</Note>
       </Stage>
 
       <Stage id="observe" title="Four forecasts of the same spacecraft." lead="The stand-in asset is observed for two orbits; each approach forecasts the next four. Toggle them and compare with what really happened.">
@@ -285,7 +285,7 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
       <Stage id="derive" title="From structure to identified parameters." lead="The model-based approach turns calibration into a linear least-squares problem.">
         <AtLevel min="engineering">
           <Derivation steps={[
-            { tex: "E(t) = E(0) + \\int_0^t \\dot E\\,d\\tau,\\qquad \\mathrm{SOC}(t) = \\frac{E(t)}{E_{\\mathrm{nom}}\\,\\mathrm{SOH}}", say: <>The battery as an energy reservoir (lesson 16): state of charge is stored energy over the effective capacity E_nom·SOH.</> },
+            { tex: "E(t) = E(0) + \\int_0^t \\dot E\\,d\\tau,\\qquad \\mathrm{SOC}(t) = \\frac{E(t)}{E_{\\mathrm{nom}}\\,\\mathrm{SOH}}", say: <>The battery as an energy reservoir (Study 16): state of charge is stored energy over the effective capacity E_nom·SOH.</> },
             { tex: "\\mathrm{SOC}(t) = \\mathrm{SOC}_0 + \\frac{1}{\\mathrm{SOH}}\\cdot\\frac{\\Delta E(t)}{E_{\\mathrm{nom}}}", say: <>While no battery limit is reached, the energy change ΔE(t) depends on generation and loads, not on the battery's health; the engine computes it.</> },
             { tex: "\\begin{bmatrix}1 & \\Delta E(t_1)/E_{\\mathrm{nom}}\\\\ \\vdots & \\vdots\\\\ 1 & \\Delta E(t_n)/E_{\\mathrm{nom}}\\end{bmatrix}\\begin{bmatrix}c_0\\\\ c_1\\end{bmatrix} \\approx \\begin{bmatrix}y_1\\\\ \\vdots\\\\ y_n\\end{bmatrix}", say: <>Linear in the unknowns c₀ = SOC₀ and c₁ = 1/SOH: ordinary least squares identifies them from the measurements y.</> },
             { tex: "\\hat y_{\\mathrm{data}}(t) = a_0 + \\sum_{h=1}^{3}\\big(a_h\\cos h\\omega t + b_h \\sin h\\omega t\\big) + d\\,\\frac{t}{T}", say: <>Data-driven: harmonics of the orbital frequency ω = 2π/T and a trend. No battery, no loads, no operations: only the shape of the past.</> },
@@ -305,11 +305,11 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
           <p className="ct-body l14-concept-only">The physics says <b>how</b> charge rises and falls with sunlight and loads; the data say <b>how much</b>, for this particular battery. Combining them identifies what you could not measure directly: the battery's health.</p>
         </OnlyAt>
         <AtLevel min="research">
-          <Note kind="limitation">The linear identification uses only the observed window, where the battery stayed inside its state-of-charge window. If the asset had reached a limit or changed mode while observed, ΔE would depend on the capacity and the problem would be nonlinear: an iterative method (Gauss–Newton) or a filter that estimates the parameter (lesson 29) is then needed. The forecast avoids the issue by re-running the engine with the identified parameters.</Note>
+          <Note kind="limitation">The linear identification uses only the observed window, where the battery stayed inside its state-of-charge window. If the asset had reached a limit or changed mode while observed, ΔE would depend on the capacity and the problem would be nonlinear: an iterative method (Gauss–Newton) or a filter that estimates the parameter (Study 29) is then needed. The forecast avoids the issue by re-running the engine with the identified parameters.</Note>
         </AtLevel>
       </Stage>
 
-      <Stage id="implement" title="Three fits, one solver." lead="Every learned part in this lesson is a call to the same least-squares routine with different features.">
+      <Stage id="implement" title="Three fits, one solver." lead="Every learned part in this study is a call to the same least-squares routine with different features.">
         <AtLevel min="engineering">
           <CodeTabs ts={excerpts.lstsq.ts} extra={[{ label: "Synthetic sensor", lang: "TypeScript", excerpt: excerpts.synthetic.ts }]} />
           <pre className="l03-snippet"><code>{`// model-based: columns [1, ΔE(t)/E_nom]           → SOC₀, 1/SOH
@@ -319,7 +319,7 @@ leastSquares(meas.map(m => fourierFeatures(m.t, 2π/T, 3, T)), y)
 // hybrid: residual of the physics, offset + harmonic → 3 coefficients
 leastSquares(meas.map(m => [1, cos(ωt), sin(ωt)]), y - SOC_phys)
 // model-based forecast: the engine flown on with SOH = 1/c1 from the identified state`}</code></pre>
-          <p className="ct-small">The calls above are the lesson's own code (packages/experience/src/lessons/L03ModellingApproaches.tsx, function <span className="ct-mono">study</span>), tested in <span className="ct-mono">learn.test.ts</span>.</p>
+          <p className="ct-small">The calls above are the study's own code (packages/experience/src/lessons/L03ModellingApproaches.tsx, function <span className="ct-mono">study</span>), tested in <span className="ct-mono">learn.test.ts</span>.</p>
         </AtLevel>
         <OnlyAt level="concept">
           <p className="ct-body">All three learned parts use one routine that finds the numbers making a formula match the measurements as closely as possible. What changes is the formula: physics-shaped, free-form, or a small correction.</p>
@@ -348,7 +348,7 @@ leastSquares(meas.map(m => [1, cos(ωt), sin(ωt)]), y - SOC_phys)
         ) : <p className="ct-small" role="status">Running…</p>}
         <p className="ct-small">Errors are root-mean-square, in percentage points of state of charge, against the hidden asset (not against the noisy measurements). Try the operations change: the data-driven forecast keeps repeating the old pattern.</p>
         <div className="ct-grid-2">
-          <Launch href="/lesson/model-simulator-emulator-twin" title="Lesson 02: extrapolation" kind="lesson">The same lesson about data, seen through β.</Launch>
+          <Launch href="/research/model-simulator-emulator-twin" title="Study 02: extrapolation" kind="lesson">The same study about data, seen through β.</Launch>
           <Launch href={links.experiment} title="Eclipse-survival experiment">The physics-based model over 14 days and four plans.</Launch>
         </div>
       </Stage>
@@ -370,14 +370,14 @@ leastSquares(meas.map(m => [1, cos(ωt), sin(ωt)]), y - SOC_phys)
             ))}
           </div>
         )}
-        <Note kind="honest">The stand-in asset is the engine with hidden parameters, and its measurements are SYNTHETIC, so the physics-based approaches have an unfair advantage: their structure is exactly right. With a real battery the structure is also approximate, and the hybrid's learned residual earns its place. Lessons 30 and 33 return to this with model-form error.</Note>
+        <Note kind="honest">The stand-in asset is the engine with hidden parameters, and its measurements are SYNTHETIC, so the physics-based approaches have an unfair advantage: their structure is exactly right. With a real battery the structure is also approximate, and the hybrid's learned residual earns its place. Studies 30 and 33 return to this with model-form error.</Note>
       </Stage>
 
-      <Stage id="research" title="Where the approaches meet." lead="Open questions for the rest of the curriculum.">
+      <Stage id="research" title="Where the approaches meet." lead="Open questions for the rest of the Research Framework.">
         <ol className="l14-research">
-          <li><h3 className="ct-h3">Model-form error</h3><p>Give the asset a behaviour the engine does not have (a voltage-dependent load, a cell temperature effect) and repeat the comparison. Which approach degrades least?</p><span className="ct-chip data">Lessons 17, 24, 30</span></li>
-          <li><h3 className="ct-h3">How much data is enough?</h3><p>Shorten the training window to one orbit, then half an orbit. When does identification become unreliable, and how would you show it with confidence intervals?</p><span className="ct-chip data">Lesson 29</span></li>
-          <li><h3 className="ct-h3">Physics-constrained learning</h3><p>Constrain the data-driven model so its predictions conserve energy. Does it extrapolate better after an operations change?</p><span className="ct-chip data">Lesson 33</span></li>
+          <li><h3 className="ct-h3">Model-form error</h3><p>Give the asset a behaviour the engine does not have (a voltage-dependent load, a cell temperature effect) and repeat the comparison. Which approach degrades least?</p><span className="ct-chip data">Studies 17, 24, 30</span></li>
+          <li><h3 className="ct-h3">How much data is enough?</h3><p>Shorten the training window to one orbit, then half an orbit. When does identification become unreliable, and how would you show it with confidence intervals?</p><span className="ct-chip data">Study 29</span></li>
+          <li><h3 className="ct-h3">Physics-constrained learning</h3><p>Constrain the data-driven model so its predictions conserve energy. Does it extrapolate better after an operations change?</p><span className="ct-chip data">Study 33</span></li>
         </ol>
       </Stage>
     </LessonShell>

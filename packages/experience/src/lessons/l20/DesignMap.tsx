@@ -1,7 +1,7 @@
 "use client";
-// Lesson 20's design-space map: one engine day per cell, payload duty across, payload window phase
+// Study 20's design-space map: one engine day per cell, payload duty across, payload window phase
 // down; colour = the day's minimum state of charge, a ring = safe mode was entered. Selecting a cell
-// loads that plan into the lesson. Every cell is a full L1 mission run.
+// loads that plan into the study. Every cell is a full L1 mission run.
 export interface MapCell { duty: number; phase: number; minSoc: number; safeEntries: number }
 
 export default function DesignMap({ cells, duties, phases, reserve, selected, onSelect, eclipseNote }: { cells: MapCell[]; duties: number[]; phases: number[]; reserve: number; selected: { duty: number; phase: number }; onSelect: (d: number, p: number) => void; eclipseNote: string }) {

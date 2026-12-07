@@ -1,5 +1,5 @@
 "use client";
-// Lesson 12's Sun's-eye view: looking from the Sun, Earth is a disc and its cylindrical shadow is
+// Study 12's Sun's-eye view: looking from the Sun, Earth is a disc and its cylindrical shadow is
 // that same disc extended away from you. A circular orbit of radius r, tilted by β against the Sun
 // direction, projects to an ellipse with semi-axes r and r·sin β. The spacecraft is eclipsed on the
 // far half of the ellipse wherever it is inside the disc: the eclipse fraction of eclipse.ts, drawn.

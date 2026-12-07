@@ -1,5 +1,6 @@
 import { MATURITY_STATEMENT } from "@cubetwin/core";
 import { DOCS_PATH, ROUTES, type RouteMeta } from "../../seo/routes";
+import { AVAILABLE_LESSONS, LESSONS } from "../../../../../packages/experience/src/learn/curriculum";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
 import { Badge, Facts, Figure, Table } from "../ui";
@@ -44,11 +45,12 @@ export default function Hub({ meta }: { meta: RouteMeta }) {
           <Table head={["Capability", "Status", "Release"]} rows={[
             ["Orbit, Sun, eclipse, attitude, solar, battery, EPS and thermal models (L1)", <Badge kind="implemented" />, "R1"],
             ["3D CT-REF-3U model with exploded, x-ray, assembly, power-flow, face-normal and thermal views", <Badge kind="implemented" />, "R1"],
-            ["Keynote, lesson and eclipse-survival experiment", <Badge kind="implemented" />, "R1"],
+            ["Keynote, reference Research Study and eclipse-survival engineering experiment", <Badge kind="implemented" />, "R1"],
+            [`Research Framework: ${AVAILABLE_LESSONS.length} of ${LESSONS.length} Research Studies available, with study-level models (equivalent-circuit battery, numerical propagation, thermal networks, attitude dynamics)`, <Badge kind="implemented" />, "Studies"],
             ["Synthetic telemetry and SOC estimation (method demonstration)", <Badge kind="experimental" />, "R1"],
             ["Battery heater coupling (off in the reference mission)", <Badge kind="experimental" />, "R1"],
-            ["Equivalent-circuit battery, numerical orbit, lab packages in clean environments", <Badge kind="planned" />, "R2"],
-            ["Thermal network, attitude dynamics, link budget and ground-station visibility", <Badge kind="planned" />, "R3"],
+            ["Equivalent-circuit battery and numerical orbit in the L1 engine; lab packages in clean environments", <Badge kind="planned" />, "R2"],
+            ["Thermal network and attitude dynamics in the L1 engine; link budget and ground-station visibility", <Badge kind="planned" />, "R3"],
             ["Telemetry ingestion, calibration and a physical laboratory demonstrator", <Badge kind="planned" />, "R4"],
             ["Sweeps, sensitivity, Monte Carlo and fault injection", <Badge kind="planned" />, "R5"],
           ]} />
@@ -57,7 +59,7 @@ export default function Hub({ meta }: { meta: RouteMeta }) {
         <section className="dx-hub-group" aria-labelledby="hub-tools">
           <h2 id="hub-tools">Interactive tools</h2>
           <ul className="dx-cards">
-            {["/platform", "/keynote", "/lesson/orientation-energy-autonomy", "/experiment/eclipse-survival", "/tutorial"].map((p) => { const r = ROUTES.find((x) => x.path === p)!; return (
+            {["/research", "/platform", "/hardware", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival"].map((p) => { const r = ROUTES.find((x) => x.path === p)!; return (
               <li key={p}><a href={p} data-cta={`docs_hub_${r.label.split(/[:\s]/)[0]!.toLowerCase()}`}><strong>{r.label}</strong><span>{r.description}</span></a></li>
             ); })}
           </ul>

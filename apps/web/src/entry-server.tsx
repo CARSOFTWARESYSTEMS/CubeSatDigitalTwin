@@ -1,8 +1,8 @@
 // Build-time renderer (Vite SSR build → dist-ssr, driven by prerender.mjs). It turns the
 // information pages into HTML so their content is readable without JavaScript:
-//   hydrate: landing page and tutorial (React hydrates them in the browser)
-//   static:  documentation, about, 404 (no JavaScript at all)
-//   client:  3D platform, Keynote, lesson, experiment (browser-rendered; a <noscript> summary)
+//   hydrate: landing page and the Research page (React hydrates them in the browser)
+//   static:  documentation, about, contact, 404 (no JavaScript at all)
+//   client:  3D platform, Keynote, research studies, experiment (browser-rendered; a <noscript> summary)
 import { renderToString } from "react-dom/server";
 import { DocsPage } from "./docs/DocsPage";
 import { engineFigures, num } from "./docs/engine";
@@ -10,8 +10,9 @@ import { FAQ } from "./docs/faq";
 import { APP_SUMMARIES } from "./docs/pages/AppSummaries";
 import LandingPage from "./landing/LandingPage";
 import { Root } from "./root";
+import { WhatsAppFab } from "./contact/WhatsApp";
 import TutorialPage from "./TutorialPage";
-import { lessonBySlug } from "../../../packages/experience/src/learn/curriculum";
+import { AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, RESEARCH_HREF } from "../../../packages/experience/src/learn/curriculum";
 import { LessonNoscript } from "./docs/pages/AppSummaries";
 
 export { headTags, SEO_END, SEO_START } from "./seo/head";
@@ -24,16 +25,17 @@ export { FAQ };
 /** HTML for the #root element of a hydrate or static page. */
 export function renderPage(path: string): string {
   if (path === "/") return renderToString(<Root><LandingPage /></Root>);
-  if (path === "/tutorial") return renderToString(<Root><TutorialPage /></Root>);
-  return renderToString(<DocsPage path={path} />);
+  if (path === RESEARCH_HREF) return renderToString(<Root><TutorialPage /></Root>);
+  // Static pages are not wrapped in Root (no React on the client); the floating button is added here.
+  return renderToString(<><DocsPage path={path} /><WhatsAppFab /></>);
 }
 
 /** HTML for the <noscript> summary of a client-rendered page, or null. */
 export function renderNoscript(path: string): string | null {
   const Summary = APP_SUMMARIES[path];
   if (Summary) return renderToString(<Summary />);
-  // Every other available lesson: its place in the curriculum and its question, readable without JavaScript.
-  const l = path.startsWith("/lesson/") ? lessonBySlug(path.slice(8)) : null;
+  // Every other available Research Study: its module and research question, readable without JavaScript.
+  const l = path.startsWith(`${RESEARCH_HREF}/`) ? lessonBySlug(path.slice(RESEARCH_HREF.length + 1)) : null;
   return l ? renderToString(<LessonNoscript slug={l.slug} />) : null;
 }
 
@@ -46,7 +48,9 @@ export function llmsFacts() {
       `Reference spacecraft: CT-REF-3U, a fictional 3U CubeSat (100 × 100 × 340.5 mm) with ${f.componentCount} components in ${f.subsystemCount} subsystems.`,
       `Reference orbit: circular, ${num(f.altitudeKm, 0)} km, ${f.inclinationDeg}° inclination; period ${num(f.periodMin, 2)} min; eclipse ${num(f.eclipseMinBeta0, 2)} min per orbit at β = 0°.`,
       `Engine: ${f.modelCount} L1 models (orbit, Sun, eclipse, attitude, solar array, battery, EPS, one-node thermal, hybrid runtime), each with a written specification, implemented in TypeScript and Python, verified with independent fixtures.`,
-      "Not modelled yet: link budget, attitude dynamics, battery voltage, multi-node thermal, fault injection (planned releases R2–R5).",
+      `Research Framework: ${CHAPTERS.length} Research Modules and ${LESSONS.length} Research Studies; ${AVAILABLE_LESSONS.length} are available (simulation-based), ${LESSONS.length - AVAILABLE_LESSONS.length} are planned and not yet published.`,
+      "Beyond the registered L1 engine models, available Research Studies add study-level models (for example battery equivalent circuits, multi-node thermal networks and rigid-body attitude dynamics), each covered by automated tests. Not modelled yet: link budgets and fault injection.",
+      "Evidence status: simulation-based and numerically verified; no model is experimentally validated and no physical spacecraft is connected.",
       "Researcher: Sudarshana Karkala (EV.ENGINEER™ | Satellite & Space Systems | Digital Twins | Cybersecurity).",
     ],
   };

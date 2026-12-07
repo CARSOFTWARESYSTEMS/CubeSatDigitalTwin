@@ -30,7 +30,7 @@ const id = `L${m[1].padStart(2, "0")}`;
 const out = `${root}documentation/evidence/premium/lessons/${id}/`;
 mkdirSync(out, { recursive: true });
 const q = preview ? "?preview=1" : "";
-const url = (hash = "") => `${base}/lesson/${slug}${q}${hash}`;
+const url = (hash = "") => `${base}/research/${slug}${q}${hash}`;
 
 const VIEWPORTS = [
   ["laptop-1280", 1280, 800], ["laptop-1366", 1366, 768], ["desktop-1440", 1440, 900], ["desktop-1920", 1920, 1080],
@@ -181,7 +181,7 @@ for (const [vp, w, h] of quick ? VIEWPORTS.filter((v) => FULL.has(v[0])) : VIEWP
   }
   check(`full screen: ${fsOk}/${nFs} frames enter and leave`, nFs >= 1 && fsOk === nFs, { nFs, fsOk });
 
-  // Knowledge check: try options until each question shows the right answer, then complete.
+  // Self-assessment: try options until each question shows the right answer, then complete.
   await toStage(page, "check", 800);
   const qs = page.locator(".ct-quiz-q");
   const nQ = await qs.count();
@@ -196,7 +196,7 @@ for (const [vp, w, h] of quick ? VIEWPORTS.filter((v) => FULL.has(v[0])) : VIEWP
     }
   }
   check(`knowledge check: ${solved}/${nQ} questions answerable`, nQ >= 3 && solved === nQ, { nQ, solved });
-  const completeBtn = page.locator(".ct-complete button", { hasText: "Complete lesson" });
+  const completeBtn = page.locator(".ct-complete button", { hasText: "Mark study complete" });
   const enabled = await completeBtn.isEnabled().catch(() => false);
   check("completion: enabled only after all answers are correct", enabled);
   if (enabled) await completeBtn.click();
@@ -215,7 +215,7 @@ for (const [vp, w, h] of quick ? VIEWPORTS.filter((v) => FULL.has(v[0])) : VIEWP
     const r = await page.request.get(base + href).catch(() => null);
     check(`link ${href} resolves`, r && r.status() < 400, { status: r?.status() });
   }
-  check("previous/next navigation present", links.includes("/tutorial") && (await page.locator(".ct-prevnext-l").count()) >= 1, { links });
+  check("previous/next navigation present", links.includes("/research") && (await page.locator(".ct-prevnext-l").count()) >= 1, { links });
   await ctx.close();
 
   // Deep link to a stage.

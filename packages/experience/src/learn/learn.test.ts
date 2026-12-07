@@ -4,11 +4,11 @@
 import { beforeEach, describe, expect, test } from "vitest";
 import solarFx from "../../../../spec/fixtures/solar.json";
 import { simulate } from "@cubetwin/core";
-import { ACCEPTED_LESSONS, AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, neighbours, nextAvailable } from "./curriculum";
+import { ACCEPTED_LESSONS, AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonByNumber, lessonBySlug, lessonHref, moduleLabel, neighbours, nextAvailable, studyLabel } from "./curriculum";
 import { LESSON_LOADERS } from "./loaders";
 import { navKeyFor, SITE_LINKS } from "../design/nav";
 import { CURRICULUM } from "../curriculum";
-import { ROUTES, routeMeta } from "../../../../apps/web/src/seo/routes";
+import { legacyRedirect, ROUTES, routeMeta } from "../../../../apps/web/src/seo/routes";
 
 // The master brief's curriculum, verbatim (chapter names and lesson titles must not change).
 const BRIEF: [string, string[]][] = [
@@ -33,10 +33,13 @@ describe("curriculum registry", () => {
     expect(LESSONS.map((l) => l.n)).toEqual(Array.from({ length: 36 }, (_, i) => i + 1));
     expect(CURRICULUM.flatMap((c) => c.lessons).map((l) => l.title)).toEqual(BRIEF.flatMap((b) => b[1]));
   });
-  test("stable identifiers and unique slugs; the R1 lesson keeps its URL", () => {
+  test("stable identifiers and unique slugs; the R1 study keeps its slug under /research", () => {
     expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(36);
-    for (const l of LESSONS) { expect(l.id).toBe(`L${String(l.n).padStart(2, "0")}`); expect(l.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/); }
+    for (const l of LESSONS) { expect(l.id).toBe(`S${String(l.n).padStart(2, "0")}`); expect(l.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/); }
     expect(lessonBySlug("orientation-energy-autonomy")?.n).toBe(14);
+    expect(lessonHref({ slug: "orientation-energy-autonomy" })).toBe("/research/orientation-energy-autonomy");
+    expect(studyLabel(lessonByNumber(14)!)).toBe("Research Study 14");
+    expect(moduleLabel(5)).toBe("Research Module 05");
   });
   test("prerequisites point to earlier lessons", () => {
     for (const l of LESSONS) for (const p of l.prerequisites) expect(p).toBeLessThan(l.n);
@@ -49,13 +52,22 @@ describe("curriculum registry", () => {
     // A module may exist before acceptance (in development), never the other way round.
     for (const slug of Object.keys(LESSON_LOADERS)) expect(lessonBySlug(slug), slug).not.toBeNull();
   });
-  test("every available lesson has its own page metadata; planned lessons have none", () => {
+  test("every available study has its own page metadata at /research/<slug>; planned studies have none", () => {
     for (const l of LESSONS) {
-      const meta = routeMeta(`/lesson/${l.slug}`);
-      if (l.status === "available") { expect(meta?.path).toBe(`/lesson/${l.slug}`); expect(meta?.render).toBe("client"); }
+      const meta = routeMeta(`/research/${l.slug}`);
+      if (l.status === "available") { expect(meta?.path).toBe(`/research/${l.slug}`); expect(meta?.render).toBe("client"); }
       else expect(meta, l.slug).toBeUndefined();
     }
-    expect(ROUTES.filter((r) => r.path.startsWith("/lesson/")).length).toBe(AVAILABLE_LESSONS.length);
+    expect(ROUTES.filter((r) => r.path.startsWith("/research/")).length).toBe(AVAILABLE_LESSONS.length);
+    expect(ROUTES.some((r) => r.path === "/tutorial" || r.path.startsWith("/lesson/"))).toBe(false);
+  });
+  test("legacy tutorial and lesson addresses map to their research equivalents", () => {
+    expect(legacyRedirect("/tutorial")).toBe("/research");
+    expect(legacyRedirect("/tutorial/")).toBe("/research");
+    expect(legacyRedirect("/lesson")).toBe("/research");
+    for (const l of LESSONS) expect(legacyRedirect(`/lesson/${l.slug}`)).toBe(`/research/${l.slug}`);
+    expect(legacyRedirect("/lesson/a/b")).toBeNull();
+    for (const r of ROUTES) expect(legacyRedirect(r.path), r.path).toBeNull();
   });
   test("neighbours and next available lesson", () => {
     expect(neighbours(1).prev).toBeNull();
@@ -68,17 +80,21 @@ describe("curriculum registry", () => {
 });
 
 describe("shared navigation table", () => {
-  test("the four reported destinations exist with the expected URLs", () => {
+  test("the navigation is Platform | Hardware | Research | Experiments | Keynote | Docs | Contact Us", () => {
+    expect(SITE_LINKS.map((l) => l.label)).toEqual(["Platform", "Hardware", "Research", "Experiments", "Keynote", "Docs", "Contact Us"]);
     const by = Object.fromEntries(SITE_LINKS.map((l) => [l.label, l.href]));
+    expect(by.Research).toBe("/research");
+    expect(by.Experiments).toBe("/experiment/eclipse-survival");
     expect(by.Keynote).toBe("/keynote");
-    expect(by.Lesson).toBe("/lesson/orientation-energy-autonomy");
-    expect(by.Experiment).toBe("/experiment/eclipse-survival");
-    expect(by.Tutorial).toBe("/tutorial");
     expect(new Set(SITE_LINKS.map((l) => l.href)).size).toBe(SITE_LINKS.length);
+    // Course vocabulary is gone from the bar (the Keynote keeps its own chapters: it is a talk).
+    for (const l of SITE_LINKS.filter((x) => x.key !== "keynote")) expect(`${l.label} ${l.title}`).not.toMatch(/\b(tutorial|lessons?|chapters?|curriculum)\b/i);
   });
   test("every page maps to exactly one current destination", () => {
     expect(navKeyFor("/platform/")).toBe("platform");
-    expect(navKeyFor("/lesson/what-is-a-digital-twin")).toBe("lesson");
+    expect(navKeyFor("/research")).toBe("research");
+    expect(navKeyFor("/research/what-is-a-digital-twin")).toBe("research");
+    expect(navKeyFor("/lesson/what-is-a-digital-twin")).toBe("research");
     expect(navKeyFor("/experiment/eclipse-survival")).toBe("experiment");
     expect(navKeyFor("/docs/battery")).toBe("docs");
     expect(navKeyFor("/about")).toBe("docs");
@@ -681,4 +697,101 @@ describe("L24 coupled electrical and thermal — the lesson's claims", () => {
   test("the lesson module loads", async () => {
     expect((await LESSON_LOADERS["coupled-electrical-thermal"]!()).default).toBeTypeOf("function");
   });
+});
+
+describe("L25 attitude dynamics — the lesson's claims", () => {
+  const A = () => import("../lessons/l25/attitude");
+  const slewBase = { angleDeg: 90, axis: "x" as const, hMaxMnms: 1, tauMaxMnm: 0.2, knowledge: false, grade: "mems" as const };
+
+  test("Wonder: the deployer's tip-off is 10.8 °/s; the textbook B-dot gain stops it inside one orbit, in about 69 min", async () => {
+    const { TIPOFF_DEG, DETUMBLED_DEG, PERIOD_S, runDetumble } = await A();
+    expect(Math.hypot(...TIPOFF_DEG)).toBeCloseTo(10.77, 2);
+    const d = runDetumble({ gainMul: 1 });
+    expect(d.detumbledS).not.toBeNull();
+    expect(d.detumbledS!).toBeLessThan(PERIOD_S);
+    expect(d.detumbledS! / 60).toBeGreaterThan(60);
+    expect(d.detumbledS! / 60).toBeLessThan(78);
+    expect(d.finalRateDeg).toBeLessThan(DETUMBLED_DEG);
+    // the torquers take the spin's energy away: almost none is left
+    expect(d.energyJ.at(-1)! / d.energyJ[0]!).toBeLessThan(0.01);
+  }, 120_000);
+
+  test("Derive: three times the gain detumbles sooner and works the torquers harder; a third of it is slower; the order holds", async () => {
+    const { runDetumble } = await A();
+    const [d1, d3, d03] = [1, 3, 0.3].map((gainMul) => runDetumble({ gainMul }));
+    expect(d3!.detumbledS).not.toBeNull();
+    expect(d03!.detumbledS ?? Infinity).toBeGreaterThan(d1!.detumbledS!);
+    expect(d3!.detumbledS!).toBeLessThan(d1!.detumbledS!);
+    expect(d3!.meanUse).toBeGreaterThan(d1!.meanUse);
+  }, 180_000);
+
+  test("Observe: about the middle axis it turns over again and again; about the long axis it cones steadily; about the greatest axis a small wobble stays, a large one tumbles; energy and |H| are kept", async () => {
+    const { runFree } = await A();
+    const y = runFree({ spin: "y", rateDeg: 10, wobbleDeg: 2 });
+    expect(y.flips.length).toBeGreaterThanOrEqual(2);
+    expect(y.theory.growth).toBeGreaterThan(0);
+    const midOf = (r: typeof y) => Math.max(...r.hP.map((v) => Math.abs(v[1])));
+    // (flips counts sign changes of the middle-axis component; about the long axis that is only the wobble, so the page shows flips for the middle axis alone)
+    const z = runFree({ spin: "z", rateDeg: 10, wobbleDeg: 2 });
+    expect(Math.max(...z.coneDeg)).toBeLessThan(10);
+    expect(midOf(z)).toBeLessThan(0.2);
+    expect(midOf(runFree({ spin: "x", rateDeg: 10, wobbleDeg: 2 }))).toBeLessThan(0.5);
+    expect(midOf(runFree({ spin: "x", rateDeg: 10, wobbleDeg: 25 }))).toBeGreaterThanOrEqual(0.5);
+    for (const r of [y, z]) { expect(r.maxEnergyRel).toBeLessThan(1e-6); expect(r.maxHRel).toBeLessThan(1e-6); expect(r.normDrift).toBeLessThan(1e-9); }
+  }, 120_000);
+
+  test("Implement and the quiz: TRIAD in sunlight to about 1.7° RMS; through the eclipse the gyro's bias decides (tactical < calibrated MEMS ≈ 0.01 °/s × the eclipse ≈ 20° < raw MEMS)", async () => {
+    const { runKnow, GYRO_GRADES } = await A();
+    const [mems, tac, raw] = (["mems", "tactical", "mems-raw"] as const).map((grade) => runKnow({ grade }));
+    expect(mems!.rmsSunlitDeg).toBeGreaterThan(1);
+    expect(mems!.rmsSunlitDeg).toBeLessThan(2.5);
+    expect(mems!.maxSunlitDeg).toBeLessThan(10);
+    expect(tac!.eclipseEndDeg).toBeLessThan(5);
+    expect(mems!.eclipseEndDeg).toBeGreaterThan(12);
+    expect(mems!.eclipseEndDeg).toBeLessThan(26);
+    expect(raw!.eclipseEndDeg).toBeGreaterThan(90);
+    expect(tac!.eclipseEndDeg).toBeLessThan(mems!.eclipseEndDeg);
+    // the quiz's arithmetic: bias × eclipse ≈ 20°
+    const est = GYRO_GRADES.mems.biasDegS * mems!.eclipseS;
+    expect(est).toBeGreaterThan(15);
+    expect(est).toBeLessThan(25);
+  }, 120_000);
+
+  test("Experiment: 90° about X settles within 1° in about 41 s against a 33 s bound; about the long axis it is quicker; bigger wheels help until the torque limit decides; steering by its own estimate leaves an error it cannot remove", async () => {
+    const { runSlew, runTrade } = await A();
+    const x = runSlew(slewBase), z = runSlew({ ...slewBase, axis: "z" });
+    expect(x.settle1S).not.toBeNull();
+    expect(x.settle1S!).toBeGreaterThan(35);
+    expect(x.settle1S!).toBeLessThan(46);
+    expect(x.fastestS).toBeGreaterThan(30);
+    expect(x.fastestS).toBeLessThan(35);
+    expect(x.settle1S!).toBeGreaterThan(x.fastestS);
+    expect(x.peakHMnms).toBeLessThanOrEqual(1 + 1e-9);
+    expect(z.settle1S!).toBeLessThan(x.settle1S!);
+    const pts = runTrade(slewBase).points;
+    for (let i = 1; i < pts.length; i++) expect(pts[i]!.settle1S!).toBeLessThanOrEqual(pts[i - 1]!.settle1S! + 0.5);
+    for (const p of pts) expect(p.settle1S!).toBeGreaterThanOrEqual(p.fastestS);
+    const gainSmall = pts[0]!.settle1S! - pts[1]!.settle1S!, gainLarge = pts[3]!.settle1S! - pts[4]!.settle1S!;
+    expect(gainLarge).toBeLessThan(0.1 * gainSmall);
+    const own = runSlew({ ...slewBase, knowledge: true });
+    expect(own.finalErrDeg).toBeGreaterThan(0.1);
+    expect(own.finalErrDeg).toBeGreaterThan(10 * x.finalErrDeg);
+  }, 180_000);
+
+  test("Validate: the heavy checks the page runs hold against their closed forms", async () => {
+    const { runChecks } = await A();
+    const c = runChecks();
+    expect(Math.abs(c.growth.measured / c.growth.theory - 1)).toBeLessThan(0.01);
+    expect(Math.abs(c.nutation.measured / c.nutation.theory - 1)).toBeLessThan(0.01);
+    expect(Math.abs(c.libration.measuredS / c.libration.theoryS - 1)).toBeLessThan(0.01);
+    expect(c.halving.ratio).toBeGreaterThan(12);
+    expect(c.halving.ratio).toBeLessThan(20);
+    expect(c.wheels.hRel).toBeLessThan(1e-6);
+    expect(c.triadDeg).toBeLessThan(1e-9);
+    // the field at the pole against 2B₀ and at the equator against B₀
+    expect(Math.abs(c.dipole.pole - 1)).toBeLessThan(1e-9);
+    expect(Math.abs(c.dipole.equator - 1)).toBeLessThan(1e-9);
+    expect(c.dipole.divergenceRel).toBeLessThan(1e-6);
+    expect(c.free.energyRel).toBeLessThan(1e-6);
+  }, 180_000);
 });

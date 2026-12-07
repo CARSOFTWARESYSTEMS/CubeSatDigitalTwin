@@ -1,6 +1,8 @@
-// Curriculum registry: the single source for the 12 chapters and 36 lessons (titles and order
-// are the master brief's and are not changed). Pure data, no React: the tutorial page, the
-// lesson shell, the prerender step, the sitemap and the tests all read this table.
+// Research Framework registry: the single source for the 12 Research Modules and 36 Research Studies
+// (titles and order are the master brief's and are not changed). Pure data, no React: the /research
+// page, the study shell, the prerender step, the sitemap and the tests all read this table.
+// Internal names keep the original vocabulary (chapter, lesson); everything a reader sees says
+// Research Module and Research Study (studyLabel, moduleLabel below), and studies live at /research/<slug>.
 //
 // Status rules (enforced by learn/curriculum.test.ts):
 //  · "available"  the lesson module exists in learn/loaders.ts and has passed the lesson
@@ -11,11 +13,11 @@
 export type LessonStatus = "available" | "planned";
 
 export interface LessonInfo {
-  /** Stable identifier, e.g. "L14". */
+  /** Stable short code shown to readers, e.g. "S14" (Research Study 14). */
   id: string;
   n: number;
   chapter: number;
-  /** Stable URL slug: /lesson/<slug>. */
+  /** Stable URL slug: /research/<slug> (legacy /lesson/<slug> redirects there). */
   slug: string;
   title: string;
   /** The opening engineering question the lesson answers. */
@@ -153,12 +155,12 @@ const RAW: { n: number; title: string; short: string; promise: string; lessons: 
  * implemented, its calculations are verified, its layouts and links are checked and its screenshots
  * are inspected (documentation/PREMIUM-TRACEABILITY.md). Nothing else is ever linked.
  */
-export const ACCEPTED_LESSONS: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]);
+export const ACCEPTED_LESSONS: ReadonlySet<number> = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]);
 
 export const CHAPTERS: readonly ChapterInfo[] = RAW.map((c) => ({
   n: c.n, title: c.title, short: c.short, promise: c.promise,
   lessons: c.lessons.map(([n, slug, title, question, prerequisites]) => ({
-    id: `L${String(n).padStart(2, "0")}`, n, chapter: c.n, slug, title, question, prerequisites: prerequisites ?? [],
+    id: `S${String(n).padStart(2, "0")}`, n, chapter: c.n, slug, title, question, prerequisites: prerequisites ?? [],
     status: ACCEPTED_LESSONS.has(n) ? "available" : "planned",
   })),
 }));
@@ -168,7 +170,14 @@ export const lessonBySlug = (slug: string) => LESSONS.find((l) => l.slug === slu
 export const lessonByNumber = (n: number) => LESSONS.find((l) => l.n === n) ?? null;
 export const chapterOf = (l: LessonInfo) => CHAPTERS.find((c) => c.n === l.chapter)!;
 export const AVAILABLE_LESSONS = LESSONS.filter((l) => l.status === "available");
-export const lessonHref = (l: Pick<LessonInfo, "slug">) => `/lesson/${l.slug}`;
+/** The Research Framework page; every study lives under it. */
+export const RESEARCH_HREF = "/research";
+export const lessonHref = (l: Pick<LessonInfo, "slug">) => `${RESEARCH_HREF}/${l.slug}`;
+const pad2 = (n: number) => String(n).padStart(2, "0");
+/** "Research Study 14" (full) or "Study 14" (short, where the module context is already shown). */
+export const studyLabel = (l: Pick<LessonInfo, "n">, short = false) => `${short ? "Study" : "Research Study"} ${pad2(l.n)}`;
+/** "Research Module 05" (full) or "Module 05". */
+export const moduleLabel = (n: number, short = false) => `${short ? "Module" : "Research Module"} ${pad2(n)}`;
 
 /** Previous and next lesson in curriculum order (planned ones included: they are shown, not linked). */
 export function neighbours(n: number) {

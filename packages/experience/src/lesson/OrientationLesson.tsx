@@ -69,13 +69,13 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
   return (
     <div className="ctk-lesson">
       <header className="ctk-lesson-head">
-        <div className="ctk-eyebrow">Chapter 5 · Solar Energy Engineering · Lesson 14{tutorialHref && <> · <a href={tutorialHref}>All lessons</a></>}</div>
+        <div className="ctk-eyebrow">Research Module 05 · Solar Energy Engineering · Research Study 14{tutorialHref && <> · <a href={tutorialHref}>All Research Studies</a></>}</div>
         <h1>Why does spacecraft orientation determine energy autonomy?</h1>
         <p className="ctk-lede">A short answer first: a body-mounted solar panel only collects the part of sunlight that hits it head-on. Turn the spacecraft and the same Sun delivers less power. Over many orbits, that small loss decides whether the battery keeps up.</p>
         <div className="ctk-seg" role="radiogroup" aria-label="Depth">
           {(["concept", "engineering", "research"] as Level[]).map((l) => <button key={l} role="radio" aria-checked={level === l} className={level === l ? "on" : ""} onClick={() => setLevel(l)}>{l[0]!.toUpperCase() + l.slice(1)} level</button>)}
         </div>
-        <nav className="ctk-stages" aria-label="Lesson stages">{STAGES.map((st, i) => <a key={st} href={`#stage-${i + 1}`}><span>{i + 1}</span>{st}</a>)}</nav>
+        <nav className="ctk-stages" aria-label="Study stages">{STAGES.map((st, i) => <a key={st} href={`#stage-${i + 1}`}><span>{i + 1}</span>{st}</a>)}</nav>
       </header>
 
       <div className="ctk-lesson-body">
@@ -167,7 +167,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
           </section>
 
           <section id="stage-8"><h2><span>8</span>Research</h2>
-            <p>Three open questions that start where this lesson stops.</p>
+            <p>Three open questions that start where this study stops.</p>
             <ol className="ctk-research">
               <li><h3>Rolling about the pointing axis</h3><p>Which attitude maximises energy for a nadir-pointing imager that may roll about its pointing axis?</p></li>
               <li><h3>β over a year</h3><p>How does β vary over a year at 51.6° inclination, and what does that do to the energy margin?</p><small>Needs J2 nodal regression · L3</small></li>
@@ -184,7 +184,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
                 {experimentHref && <a className="primary" href={experimentHref}>Open the full experiment <i aria-hidden="true">→</i></a>}
                 {packageHref && <a href={packageHref}>Download the lab package</a>}
                 {keynoteHref && <a href={keynoteHref}>Keynote</a>}
-                {tutorialHref && <a href={tutorialHref}>All lessons</a>}
+                {tutorialHref && <a href={tutorialHref}>All Research Studies</a>}
                 {repositoryHref && <a href={repositoryHref} target="_blank" rel="noopener noreferrer">View repository</a>}
               </nav>
             )}

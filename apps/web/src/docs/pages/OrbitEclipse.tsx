@@ -97,7 +97,7 @@ export default function OrbitEclipse({ meta }: { meta: RouteMeta }) {
           id: "try", title: "Run it in CubeTwin",
           body: <TryIt links={[
             { href: "/platform", label: "3D platform, orbit view", note: "Switch the view to Orbit and scrub the mission time through sunlight and eclipse.", cta: "docs_orbit_platform" },
-            { href: "/lesson/orientation-energy-autonomy", label: "Lesson", note: "Change β and see the eclipse and the orbit-average power change.", cta: "docs_orbit_lesson" },
+            { href: "/research/orientation-energy-autonomy", label: "Research Study 14", note: "Change β and see the eclipse and the orbit-average power change.", cta: "docs_orbit_lesson" },
             { href: "/experiment/eclipse-survival", label: "Eclipse-survival experiment", note: "Eclipse after eclipse, from one orbit to 14 days.", cta: "docs_orbit_experiment" },
           ]} />,
         },

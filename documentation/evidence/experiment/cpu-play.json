@@ -1,0 +1,83 @@
+{
+ "windowS": 10,
+ "viewport": "1440x900",
+ "speed": "page default",
+ "before (orbit view)": [
+  {
+   "scriptS": 3.534,
+   "taskS": 4.788,
+   "layoutS": 0.283,
+   "styleS": 0,
+   "layouts": 600,
+   "styleRecalcs": 0
+  },
+  {
+   "scriptS": 3.193,
+   "taskS": 4.332,
+   "layoutS": 0.26,
+   "styleS": 0,
+   "layouts": 600,
+   "styleRecalcs": 0
+  },
+  {
+   "scriptS": 3.107,
+   "taskS": 4.211,
+   "layoutS": 0.254,
+   "styleS": 0,
+   "layouts": 600,
+   "styleRecalcs": 0
+  }
+ ],
+ "after (orbit view)": [
+  {
+   "scriptS": 3.123,
+   "taskS": 4.488,
+   "layoutS": 0.18,
+   "styleS": 0.148,
+   "layouts": 774,
+   "styleRecalcs": 774
+  },
+  {
+   "scriptS": 3.177,
+   "taskS": 4.607,
+   "layoutS": 0.195,
+   "styleS": 0.154,
+   "layouts": 875,
+   "styleRecalcs": 875
+  },
+  {
+   "scriptS": 3.213,
+   "taskS": 4.617,
+   "layoutS": 0.191,
+   "styleS": 0.153,
+   "layouts": 846,
+   "styleRecalcs": 846
+  }
+ ],
+ "after (spacecraft view)": [
+  {
+   "scriptS": 3.686,
+   "taskS": 5.278,
+   "layoutS": 0.208,
+   "styleS": 0.171,
+   "layouts": 775,
+   "styleRecalcs": 775
+  },
+  {
+   "scriptS": 3.683,
+   "taskS": 5.356,
+   "layoutS": 0.235,
+   "styleS": 0.181,
+   "layouts": 921,
+   "styleRecalcs": 921
+  },
+  {
+   "scriptS": 3.604,
+   "taskS": 5.163,
+   "layoutS": 0.208,
+   "styleS": 0.168,
+   "layouts": 796,
+   "styleRecalcs": 796
+  }
+ ]
+}

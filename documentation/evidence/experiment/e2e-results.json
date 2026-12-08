@@ -1,0 +1,263 @@
+{
+ "run": "2026-12-07T11:22:44.137Z",
+ "base": "http://127.0.0.1:4180",
+ "site": "standalone",
+ "browser": "Playwright Chromium 151.0.7922.34",
+ "passed": 18,
+ "failed": 2,
+ "results": [
+  {
+   "name": "keynote: keyboard navigation (arrows, space, digits, Home/End, PageUp/Down)",
+   "pass": true,
+   "seen": [
+    [
+     "ArrowRight",
+     "#1.2"
+    ],
+    [
+     " ",
+     "#1.3"
+    ],
+    [
+     "ArrowLeft",
+     "#1.2"
+    ],
+    [
+     "5",
+     "#5"
+    ],
+    [
+     "End",
+     "#10"
+    ],
+    [
+     "Home",
+     "#1"
+    ],
+    [
+     "ArrowDown",
+     "#1.2"
+    ],
+    [
+     "PageUp",
+     "#1"
+    ]
+   ],
+   "expect": [
+    [
+     "ArrowRight",
+     "#1.2"
+    ],
+    [
+     " ",
+     "#1.3"
+    ],
+    [
+     "ArrowLeft",
+     "#1.2"
+    ],
+    [
+     "5",
+     "#5"
+    ],
+    [
+     "End",
+     "#10"
+    ],
+    [
+     "Home",
+     "#1"
+    ],
+    [
+     "ArrowDown",
+     "#1.2"
+    ],
+    [
+     "PageUp",
+     "#1"
+    ]
+   ]
+  },
+  {
+   "name": "keynote: deep links #n and #n.s open the chapter and sub-slide",
+   "pass": true,
+   "out": [
+    {
+     "h": "#3",
+     "label": "Chapter 3 of 10: Physics. Mathematics. Data. Part 1 of 9.",
+     "ok": true
+    },
+    {
+     "h": "#8.3",
+     "label": "Chapter 8 of 10: Will it survive the next eclipse — and the next fifty? Part 3 of 12.",
+     "ok": true
+    },
+    {
+     "h": "#10.4",
+     "label": "Chapter 10 of 10: Build. Experiment. Reproduce. Part 4 of 5.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "keynote: overview, scientific details, transcript and help overlays open and close",
+   "pass": true,
+   "overview": true,
+   "overviewClosed": true,
+   "details": true,
+   "detailsMentionsModel": true,
+   "detailsClosed": true,
+   "transcript": true,
+   "transcriptHasAllTitles": true,
+   "transcriptClosed": true,
+   "help": true,
+   "helpClosed": true
+  },
+  {
+   "name": "keynote: captions toggle with C and show the sub-slide text",
+   "pass": true,
+   "on": true,
+   "text": "Can we understand a spacecraft without touching it?",
+   "off": true
+  },
+  {
+   "name": "keynote: narration speaks the caption through browser speech synthesis (stubbed)",
+   "pass": true,
+   "spoken": [
+    "Can we understand a spacecraft without touching it?"
+   ],
+   "caption": "Can we understand a spacecraft without touching it?"
+  },
+  {
+   "name": "keynote: autoplay (K) advances to the next sub-slide",
+   "pass": true,
+   "advancedAfterMs": 4814,
+   "hash": "#1.2"
+  },
+  {
+   "name": "keynote: a scientific interaction pauses autoplay",
+   "pass": true,
+   "before": "Pause",
+   "after": "Resume",
+   "hashAfter8s": "#3.3"
+  },
+  {
+   "name": "keynote: F enters and leaves full screen",
+   "pass": true,
+   "on": true,
+   "off": true
+  },
+  {
+   "name": "keynote: lab ZIP link returns 200, a ZIP file and the published SHA-256",
+   "pass": true,
+   "href": "/downloads/cubetwin-lab-01-orientation-energy.zip",
+   "status": 200,
+   "bytes": 6168397,
+   "sha256": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672",
+   "expected": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672"
+  },
+  {
+   "name": "keynote: GitHub links in the UI",
+   "pass": true,
+   "note": "decision D17: none allowed"
+  },
+  {
+   "name": "reduced motion: the keynote switches to its reduced-motion mode",
+   "pass": true
+  },
+  {
+   "name": "no WebGL: keynote, lesson and experiment fall back to schematics with engine values",
+   "pass": false,
+   "keynoteFallback": "3D is unavailable in this browser. The numbers and charts on this slide come fro",
+   "lessonFallback": "",
+   "orbitSchematic": 1,
+   "canvases": 0
+  },
+  {
+   "name": "flagship: downloads (configuration, run JSON, CSV) are labelled SIMULATED and consistent with the page",
+   "pass": true,
+   "files": [
+    "cubetwin-flagship-nominal-sun-face-1orbits.config.json",
+    "cubetwin-flagship-nominal-sun-face-1orbits.json",
+    "cubetwin-flagship-nominal-sun-face-1orbits.csv"
+   ],
+   "csvRows": 572
+  },
+  {
+   "name": "flagship: changing scenario and duration changes the computed outputs",
+   "pass": true,
+   "before": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.666045234662101,
+    "meanBusW": 3.840646466580723,
+    "meanServedW": 2.1500000000000004,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 20
+   },
+   "after": {
+    "firstEclipseDodPct": 14.881448462031669,
+    "meanOrbitBalanceWh": -0.0583843674076198,
+    "meanBusW": 2.3710300600898577,
+    "meanServedW": 2.408053934695471,
+    "minSocPct": 27.42072776470853,
+    "safeEntries": 4,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 12
+   }
+  },
+  {
+   "name": "flagship: the state-of-health slider changes effective capacity",
+   "pass": true,
+   "effectiveWh": 10
+  },
+  {
+   "name": "flagship: import rejects invalid JSON and out-of-range fields, and a valid file reproduces the run",
+   "pass": true,
+   "msg1": "broken.json is not valid JSON.",
+   "msg2": "Unknown field config.extra.\nconfig.soh must be a number from 0.3 to 1.",
+   "msg3": "Imported initial.config.json: the experiment now runs with that configuration."
+  },
+  {
+   "name": "flagship: 14-day run with a four-scenario comparison completes",
+   "pass": true,
+   "rows": 4,
+   "ms": 4215
+  },
+  {
+   "name": "flagship: 3D orbit view, per-face table and full-screen control are present",
+   "pass": true,
+   "canvas": 1,
+   "faces": 4,
+   "fsBtn": 1
+  },
+  {
+   "name": "lesson: 3D stage with face normals, thermal view labelled one-node, flagship inside",
+   "pass": false,
+   "canvas": 0,
+   "normalLabels": 4,
+   "legend": ""
+  },
+  {
+   "name": "console: no errors or page errors on any page",
+   "pass": true,
+   "consoleErrors": {
+    "keynote": [],
+    "reduced-motion": [],
+    "no-webgl": [],
+    "experiment": [],
+    "lesson": []
+   }
+  }
+ ],
+ "consoleErrors": {
+  "keynote": [],
+  "reduced-motion": [],
+  "no-webgl": [],
+  "experiment": [],
+  "lesson": []
+ }
+}

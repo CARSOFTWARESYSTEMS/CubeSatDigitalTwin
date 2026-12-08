@@ -278,7 +278,8 @@ const trace = { schema: "cubetwin.e2e-trace/1", base, site, cases: [] };
       await page.getByRole("button", { name: "Lowest SOC" }).click();
       const canvas = await page.locator(".ctk-orbit-frame canvas").count();
       const faces = await page.locator(".ctk-instant .ctk-faces tbody tr").count();
-      const fsBtn = await page.locator(".ctk-orbit-frame .ctk-fs-btn").count();
+      // The full-screen control: the frame's corner button, or (experiment page) the same control in the replay dock.
+      const fsBtn = await page.locator(".ctk-orbit-frame button[aria-label^='Full screen']").count();
       check("flagship: 3D orbit view, per-face table and full-screen control are present", canvas === 1 && faces === 4 && fsBtn === 1, { canvas, faces, fsBtn });
     });
   }

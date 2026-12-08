@@ -72,8 +72,8 @@ export function LessonSummary() {
 }
 
 export function ExperimentSummary() {
-  return <Summary path="/experiment/eclipse-survival" h1="Will the spacecraft survive its next eclipse — and the next fifty?"
-    intro="Surviving one eclipse is a question about the battery. Surviving fifty is a question about the energy budget. Run one orbit, then fifty, then two weeks, and compare attitudes and operating plans; every number is computed by the engine for the settings you choose."
+  return <Summary path="/experiment/eclipse-survival" h1="Eclipse Survival"
+    intro="Spacecraft energy autonomy research. Will the spacecraft survive its next eclipse — and the next fifty? Surviving one eclipse is a question about the battery. Surviving fifty is a question about the energy budget. Run one orbit, then fifty, then two weeks, and compare attitudes and operating plans; every number is computed by the engine for the settings you choose."
     items={[
       "Durations from one orbit to 14 days",
       "Attitude and scenario comparison, battery state of health and operating plan",

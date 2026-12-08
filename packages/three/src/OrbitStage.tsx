@@ -45,6 +45,8 @@ export interface OrbitStageProps {
   subjectOffset?: number;
   /** Hide the scale note (when the page states it elsewhere). */
   hideNote?: boolean;
+  /** Render loop: "never" pauses rendering (e.g. the view is scrolled out of sight). Default "always". */
+  frameloop?: "always" | "never";
 }
 
 interface Arc { points: Vector3[]; shadow: boolean }
@@ -180,13 +182,17 @@ function OrbitScene(p: OrbitStageProps) {
   useEffect(() => () => { sunArrow.line.geometry.dispose(); sunArrow.cone.geometry.dispose(); }, [sunArrow]);
   sunArrow.setDirection(sun);
   const scModel = SPACECRAFT_ENLARGEMENT * ORBIT_SCALE;
+  // The lights reach only the spacecraft model (Earth, orbit, stars and arrows are unlit materials). In the
+  // engine's eclipse (its shadow flag) the spacecraft receives no direct sunlight: the Sun light is off and
+  // the sky fill is dimmed, as in the close-up stage. The L1 shadow is cylindrical, so the change is immediate.
+  const lit = !s.shadow;
   return (
     <>
       <Framing normal={normal} sun={sun} fixed={p.cameraPosition} mode={p.framing ?? "plane"} />
       <ViewOffset fraction={p.subjectOffset ?? 0} />
       <ambientLight intensity={0.08} />
-      <hemisphereLight args={["#9cc4ff", "#0b1220", 0.55]} />
-      <directionalLight position={sun.clone().multiplyScalar(100)} intensity={2.6} color="#fff4e0" />
+      <hemisphereLight args={["#9cc4ff", "#0b1220", lit ? 0.55 : 0.22]} />
+      <directionalLight position={sun.clone().multiplyScalar(100)} intensity={lit ? 2.6 : 0} color="#fff4e0" />
       <Stars radius={900} count={p.quality === "low" ? 1500 : 4000} />
       <SunGlow direction={sun} distance={700} size={60} visible />
       <Earth radius={R_EARTH * ORBIT_SCALE} sunDir={sun} textures={p.earth} segments={p.quality === "low" ? 96 : 160} clouds={p.quality !== "low"} />
@@ -213,6 +219,7 @@ export default function OrbitStage(p: OrbitStageProps) {
   return (
     <div className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas
+        frameloop={p.frameloop ?? "always"}
         dpr={dpr}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         // near/far: the nearest geometry is > 1 unit (1000 km) from the camera (zoom limit 9 units, orbit radius

@@ -1,0 +1,39 @@
+{
+ "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE Metal)",
+ "results": [
+  {
+   "scene": "Experiment (orbit view + charts)",
+   "path": "/experiment/eclipse-survival",
+   "viewport": "1440x900",
+   "deviceScaleFactor": 1,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "frames": 361,
+   "seconds": 6.0056000000119205,
+   "fps": 60.11056347397154,
+   "meanFrameMs": 16.63601108036543,
+   "p95FrameMs": 18.700000000000728,
+   "drawCallsPerFrame": 323,
+   "trianglesPerFrame": 288326,
+   "jsHeapMB": 28.03802490234375,
+   "effectiveDpr": 1,
+   "canvases": 1
+  },
+  {
+   "scene": "Experiment, replay playing (default view)",
+   "path": "/experiment/eclipse-survival",
+   "viewport": "1440x900",
+   "deviceScaleFactor": 1,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "frames": 361,
+   "seconds": 6.0130000000059605,
+   "fps": 60.0365873939202,
+   "meanFrameMs": 16.65650969530737,
+   "p95FrameMs": 18.5,
+   "drawCallsPerFrame": 323,
+   "trianglesPerFrame": 288326,
+   "jsHeapMB": 45.20416259765625,
+   "effectiveDpr": 1,
+   "canvases": 1
+  }
+ ]
+}

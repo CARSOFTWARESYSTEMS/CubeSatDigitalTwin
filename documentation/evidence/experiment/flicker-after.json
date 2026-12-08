@@ -1,0 +1,105 @@
+{
+  "base": "http://127.0.0.1:4180",
+  "label": "after",
+  "date": "2026-12-07T11:05:41.920Z",
+  "viewport": "1440x900 @1x",
+  "thresholds": {
+    "reversal": 24,
+    "flash": 18
+  },
+  "results": [
+    {
+      "scene": "experiment-orbit-drag",
+      "motion": "drag",
+      "size": "1440x900",
+      "framesCompared": 467,
+      "reversalsPpm": 78,
+      "worstFrameReversalsPpm": 144,
+      "changedPct": 0.207,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1440x900"
+      ],
+      "meanFrameMs": 33.9,
+      "p95FrameMs": 50,
+      "heatMap": "after-experiment-orbit-drag-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-orbit-play",
+      "motion": "none (animation)",
+      "size": "1440x900",
+      "framesCompared": 152,
+      "reversalsPpm": 359,
+      "worstFrameReversalsPpm": 484,
+      "changedPct": 0.109,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1440x900"
+      ],
+      "meanFrameMs": 44.55,
+      "p95FrameMs": 52,
+      "heatMap": "after-experiment-orbit-play-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-craft-drag",
+      "motion": "drag",
+      "size": "1440x900",
+      "framesCompared": 472,
+      "reversalsPpm": 213,
+      "worstFrameReversalsPpm": 395,
+      "changedPct": 0.299,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1440x900"
+      ],
+      "meanFrameMs": 41.72,
+      "p95FrameMs": 52,
+      "heatMap": "after-experiment-craft-drag-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-craft-eclipse-entry-play",
+      "motion": "none (animation through eclipse entry)",
+      "size": "1440x900",
+      "framesCompared": 154,
+      "reversalsPpm": 0,
+      "worstFrameReversalsPpm": 0,
+      "changedPct": 0.02,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1440x900"
+      ],
+      "meanFrameMs": 42.69,
+      "p95FrameMs": 52.1,
+      "heatMap": "after-experiment-craft-eclipse-entry-play-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-craft-resize",
+      "motion": "resize",
+      "size": "1440x900",
+      "framesCompared": 73,
+      "reversalsPpm": 0,
+      "worstFrameReversalsPpm": 0,
+      "changedPct": 0,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "1180x820",
+        "1440x900",
+        "1280x760",
+        "1440x900"
+      ],
+      "meanFrameMs": 36.67,
+      "p95FrameMs": 83.3,
+      "heatMap": "after-experiment-craft-resize-heat.png",
+      "consoleErrors": 0
+    }
+  ]
+}

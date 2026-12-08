@@ -202,6 +202,15 @@
 /* Arc gauge (SOC, utilisation): SVG drawn by <Gauge> */
 .ct-gauge { display: block; width: 100%; height: auto; overflow: visible; }
 .ct-gauge-track { stroke: rgba(255, 255, 255, 0.08); }
+.ct-gauge-fig { margin: 0 auto; position: relative; width: min(230px, 100%); }
+.ct-gauge-fig figcaption { position: absolute; left: 0; right: 0; bottom: 4px; display: grid; justify-items: center; gap: 2px; }
+.ct-gauge-value { font: 400 34px/1 var(--ct-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ct-gauge-value small { font-size: 15px; color: var(--ct-ink-3); margin-left: 2px; }
+.ct-gauge-state { font: 600 11px var(--ct-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.ct-gauge-state.charge { color: var(--ct-charge); }
+.ct-gauge-state.discharge { color: var(--ct-discharge); }
+.ct-gauge-state.idle { color: var(--ct-ink-3); }
+.ct-orbit-tracker { width: 100%; height: auto; display: block; }
 
 /* Callout: a white card that points at a part of the spacecraft */
 .ct-callout {

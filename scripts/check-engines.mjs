@@ -80,6 +80,14 @@ for (const [name, launch] of engines) {
       rec.checks.expOverflowPx = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       await page.locator(".ctk-orbit-frame").first().screenshot({ path: `${out}${name}-experiment-orbit-${w}.jpg`, type: "jpeg", quality: 70 });
       rec.checks.expOrbitLitShare = await litShare(page, page.locator(".ctk-orbit-frame canvas").first());
+      // The workstation layout (after the redesign): the first screen, and the orbit view behind the view switch.
+      if (await page.locator(".xp-views").count()) {
+        await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(800);
+        await page.screenshot({ path: `${out}${name}-experiment-${w}.jpg`, type: "jpeg", quality: 70 });
+        await page.locator(".xp-views").getByRole("radio", { name: "Orbit", exact: true }).click(); await page.waitForTimeout(3000);
+        rec.checks.expOrbitViewLitShare = await litShare(page, page.locator(".ctk-orbit-frame canvas").first());
+        rec.checks.expViewNote = await page.locator(".xp-view-note").innerText().catch(() => null);
+      }
     } catch (e) { rec.error = String(e).split("\n")[0].slice(0, 240); }
     rec.consoleErrors = errors;
     results.push(rec);

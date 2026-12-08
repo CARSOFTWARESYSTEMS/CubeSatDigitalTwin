@@ -135,6 +135,20 @@ const drag = async (page, sel, px = 60, ms = 3000) => {
 };
 
 const HW = ".ctk-hw-canvas canvas";
+// The experiment page before and after the workstation redesign (documentation/19): the view switch and the
+// dock's Play button exist only after it; the older page had one orbit view with a Play button in its scrubber.
+const xpView = async (p, name) => { const r = p.locator(".xp-views").getByRole("radio", { name, exact: true }); if (await r.count()) { await r.click(); await p.waitForTimeout(1500); } };
+const xpPlay = async (p) => {
+  const dock = p.locator(".ctk-flagship .ct-dock").getByRole("button", { name: "Play", exact: true });
+  if (await dock.count()) await dock.click(); else await p.locator(".ctk-scrub button", { hasText: "Play" }).click();
+};
+/** Places the replay 15 simulated minutes before the first eclipse, then plays (the entry falls inside the probe window). */
+const xpBeforeEclipse = async (p) => {
+  await p.locator(".ctk-flagship").getByRole("button", { name: "First eclipse", exact: true }).click();
+  const r = p.locator(".ctk-flagship .ct-dock input[type=range]");
+  await r.fill(String(Math.max(0, Number(await r.inputValue()) - 900)));
+  await xpPlay(p);
+};
 const SCENES = [
   { name: "hardware-assembled-static", path: "/hardware", canvas: HW, motion: "none" },
   { name: "hardware-assembled-turntable", path: "/hardware", canvas: HW, setup: (p) => tb(p, "Turntable"), motion: "turntable" },
@@ -144,8 +158,11 @@ const SCENES = [
   { name: "hardware-cinematic-turntable", path: "/hardware", canvas: HW, setup: async (p) => { await tb(p, "Cinematic"); await p.waitForTimeout(2500); await tb(p, "Turntable"); }, motion: "turntable" },
   { name: "hardware-resize-during-render", path: "/hardware", canvas: HW, motion: "resize" },
   { name: "hardware-play-orbit-power-flow", path: "/hardware", canvas: HW, setup: async (p) => { await setRange(p, "Explode", 0.6); await p.getByRole("button", { name: "Play orbit" }).click(); }, motion: "none (animation)" },
-  { name: "experiment-orbit-drag", path: "/experiment/eclipse-survival", canvas: ".ctk-orbit-frame canvas", scroll: true, motion: "drag" },
-  { name: "experiment-orbit-play", path: "/experiment/eclipse-survival", canvas: ".ctk-orbit-frame canvas", scroll: true, setup: (p) => p.locator(".ctk-scrub button", { hasText: "Play" }).click(), motion: "none (animation)" },
+  { name: "experiment-orbit-drag", path: "/experiment/eclipse-survival", canvas: ".ctk-orbit-frame canvas", scroll: true, setup: (p) => xpView(p, "Orbit"), motion: "drag" },
+  { name: "experiment-orbit-play", path: "/experiment/eclipse-survival", canvas: ".ctk-orbit-frame canvas", scroll: true, setup: async (p) => { await xpView(p, "Orbit"); await xpPlay(p); }, motion: "none (animation)" },
+  { name: "experiment-craft-drag", path: "/experiment/eclipse-survival", canvas: ".xp-frame canvas", requires: ".xp-views", motion: "drag" },
+  { name: "experiment-craft-eclipse-entry-play", path: "/experiment/eclipse-survival", canvas: ".xp-frame canvas", requires: ".xp-views", setup: xpBeforeEclipse, motion: "none (animation through eclipse entry)" },
+  { name: "experiment-craft-resize", path: "/experiment/eclipse-survival", canvas: ".xp-frame canvas", requires: ".xp-views", motion: "resize" },
   { name: "platform-close-drag", path: "/platform", canvas: ".pf-stage canvas", motion: "drag" },
 ].filter((s) => !only || s.name.includes(only));
 
@@ -159,6 +176,11 @@ for (const sc of SCENES) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto(base + sc.path, { waitUntil: "load" });
+  if (sc.requires && !(await page.locator(sc.requires).first().waitFor({ state: "attached", timeout: 20000 }).then(() => true, () => false))) {
+    console.log(JSON.stringify({ scene: sc.name, skipped: `${sc.requires} not on this build` }));
+    await ctx.close();
+    continue;
+  }
   await page.locator(sc.canvas).first().waitFor({ state: "attached", timeout: 60000 });
   if (sc.scroll) await page.locator(sc.canvas).first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(4000);

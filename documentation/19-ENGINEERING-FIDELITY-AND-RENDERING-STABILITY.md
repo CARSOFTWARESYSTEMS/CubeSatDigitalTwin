@@ -6,6 +6,9 @@ Method: KEEP → OPTIMIZE → CONSOLIDATE → REMOVE. No feature, page or dashbo
 qualification claim was invented, and the engine (`packages/core`) is unchanged.
 Date: 7 Dec 2026. Evidence: [`evidence/stability/`](evidence/stability/). Nothing is committed.
 
+[Part B](#part-b--eclipse-survival-research-workstation) covers the later redesign of Eclipse Survival as a research
+workstation.
+
 | # | Deliverable | Section |
 | --- | --- | --- |
 | 1 | Product and architecture audit | §1 |
@@ -344,3 +347,452 @@ Two earlier full runs stopped on the test script, not on the app:
 - `@keyframes ctk-hw-glow` and its three uses.
 - The laminate top-lid triangles (generated geometry, not a file).
 - No file or page was removed.
+
+---
+
+## Part B · Eclipse Survival research workstation
+
+Scope: `/experiment/eclipse-survival` only. Brief: *Ultra-Premium Eclipse Survival Experiment UI Redesign*, with the
+"Satellite Control" reference image used for the premium theme.
+
+Method: optimize the existing experiment and add nothing. The engine (`packages/core`) is unchanged, and the scientific
+values are identical before and after (§B12). Nothing is committed.
+
+Baseline: the production build of HEAD `84055cc`, served beside the new build. Evidence:
+[`evidence/experiment/`](evidence/experiment/). Date: 7 Dec 2026.
+
+| # | Deliverable | Section |
+| --- | --- | --- |
+| 1 | Audit | §B1 |
+| 2 | Theme review | §B2 |
+| 3 | Flicker defects and root causes | §B3 |
+| 4 | Rendering fixes | §B4 |
+| 5 | Hardware realism | §B5 |
+| 6 | Redesigned UI | §B6 |
+| 7 | Functionality preservation | §B7 |
+| 8 | Before/after screenshots | §B8 |
+| 9 | Animation recordings | §B9 |
+| 10 | Desktop and mobile validation | §B10 |
+| 11 | Performance | §B11 |
+| 12 | Scientific regression | §B12 |
+| 13 | Limitations | §B13 |
+| 14 | Modified files | §B14 |
+
+### B1. Audit (before)
+
+Where the 3D view sat on the old page (production build, first screen at DPR 1):
+
+| Size | Page height | 3D view top, below the fold | 3D view share of one screen |
+| --- | --- | --- | --- |
+| 1440×900 | 3198 px | 750 px | 17 % (594×378) |
+| 1280×800 | 3207 px | 858 px | 19 % |
+| 1920×1080 | 3230 px | 572 px | 13 % |
+| 2560×1440 | 3230 px | 212 px | 7 % |
+| iPad Pro 1024×1366 | 3474 px | 500 px | 15 % |
+| iPad 820×1180 | 3519 px | 658 px | 17 % |
+| Phone 390×844 | 5845 px | 2377 px | 38 % |
+
+Findings:
+
+- **Layout.**
+  - The 3D view was the fourth block on the page. It followed a 320 px headline and lede, the control card, the
+    verdict and nine KPI tiles.
+  - No screen size showed it without scrolling.
+- **Spacecraft.** The spacecraft appeared only in the orbit view, enlarged 2 million times and a few pixels wide. The
+  true-scale spacecraft stage that the Spacecraft Lab uses was not offered on this page.
+- **Lighting defect.** In the orbit view the spacecraft stayed sunlit through eclipse. The scene lights ignored the
+  engine's shadow flag; the Earth shader did not.
+- **Playback cost.** The instant explorer stored the replay time in React state and set it on every animation frame.
+  The power chart, the mode strip, both tables and the 3D view therefore re-rendered at 60 Hz.
+- **Charts.**
+  - Colours were outside the design system (Tailwind-like hues such as `#22d3ee`).
+  - The four comparison lines differed by hue alone.
+  - Threshold labels were drawn in the threshold's colour and disappeared where a series crossed them.
+  - With one orbit, the per-orbit balance was a single bar as wide as the chart, with its axis labels on top of it.
+- **Noise.** Every value carried an "ENGINE" source badge.
+- **Healthy.** No horizontal overflow and no console errors at any of the seven sizes.
+
+### B2. Theme review
+
+- **Composition.** The reference's composition is already the product's language, and `/platform` implements it
+  with the `ct-` design system: a full-bleed spacecraft, glass columns at the sides, a playback dock at the bottom.
+- **What the workstation reuses.** It reuses that system as it is: tokens, glass panels, chips, segmented pills, the
+  SOC gauge, the orbit tracker and the timeline dock. It adds no colour token, font or component library.
+  `flagship/experiment.css` holds layout only, and every rule is scoped to `.xp`.
+- **Not taken from the reference:** its branding, its fictional telemetry, its spacecraft model and its navigation
+  options. Every number on the page is an engine output, either for the run or at the instant shown.
+- **Colour carries meaning only.**
+
+  | Colour | Meaning |
+  | --- | --- |
+  | Orange | Sunlight and array power |
+  | Yellow | Load |
+  | Green | Charging and nominal |
+  | Violet | Discharging |
+  | Red | Fault, safe mode and deficit |
+  | Grey | Eclipse |
+  | White | The selected control |
+
+  Status chips always carry a word as well as a colour.
+- **Comparison palette.** Comparisons use four categorical hues (`#338ced`, `#00a888`, `#9887ef`, `#e24d8b`),
+  validated on the dark chart surface:
+  - lightness band and chroma floor: pass;
+  - worst adjacent colour-blind ΔE: 15.1;
+  - worst adjacent normal-vision ΔE: 19.4;
+  - contrast: at least 3:1.
+
+  Each series also has its own dash pattern. Four overlapping lines cannot be separated by hue alone for every type of
+  colour vision, so the dash is the second encoding. The legend and the comparison table show the same line swatch.
+- **Text.** Threshold labels use text ink with a dark halo, not the series colour.
+- **Other pages unchanged.** The lessons and the Keynote embed the same `Flagship` component and keep their layout and
+  colours. The workstation is opt-in (`layout="workstation"`).
+
+### B3. Flicker defects and root causes
+
+Method: the probe of §5 (1440×900, DPR 1, Chromium with ANGLE/Metal, at least 150 frames per scene). Three scenes are
+new:
+
+- a drag in the spacecraft view;
+- playback through an eclipse entry;
+- four window resizes, as on entering and leaving full screen.
+
+The old page had no spacecraft view, so those three scenes have no "before".
+
+| Scene | Before: reversals ppm (worst frame) | After | Flashes / blank frames |
+| --- | --- | --- | --- |
+| Orbit view, drag | 378 (705), on a 592×376 canvas | **78 (144)**, on 1440×900 | 0 / 0 → 0 / 0 |
+| Orbit view, playing | 357 (1038) | 359 (484) | 0 / 0 → 0 / 0 |
+| Spacecraft view, drag | — | 213 (395) | 0 / 0 |
+| Spacecraft view, playing through eclipse entry | — | 0 (0) | 0 / 0 |
+| Spacecraft view, four window resizes | — | 0 (0); the buffer follows all 4 sizes | 0 / 0 |
+
+No flicker was found in the experiment, before or after: no flash, no blank frame and no surface fighting. The remaining
+reversals, read from the heat maps, have two sources:
+
+- stars and city lights moving across pixels in a drag or replay (real motion);
+- anti-aliased antenna edges in a drag.
+
+Data: `evidence/experiment/flicker-{before,after}.json` and `evidence/experiment/heat/`.
+
+Defects found and their root causes (fixes in §B4):
+
+| # | Defect | Root cause |
+| --- | --- | --- |
+| 1 | The spacecraft was lit in eclipse in the orbit view | The scene's Sun light and fill were constant; only the Earth shader read the shadow |
+| 2 | The whole explorer re-rendered at 60 Hz during playback | Replay time held in React state and set on every animation frame |
+| 3 | A full-screen view could show two exit controls | The dock's full-screen button and the frame's corner button would both be visible in full screen |
+| 4 | The 3D view kept rendering while scrolled away | No visibility gating on the experiment's stage |
+
+### B4. Rendering fixes
+
+- **Eclipse lighting** (`OrbitStage.tsx`).
+  - The Sun's directional light follows the engine's shadow flag (2.6 → 0).
+  - The hemisphere fill dims (0.55 → 0.22).
+  - The change happens on the sample where the engine enters shadow. L1's shadow is a cylinder, so the switch is
+    immediate (see §B13).
+  - This fixes every page that uses the orbit view, not only this one.
+- **Replay on a clock store.**
+  - Only the 3D view follows every frame.
+  - The panels and charts follow at 5–20 Hz, and only when the engine sample changes (`useSampleIndex`).
+  - Panels and charts that are off screen stop following and catch up when they return.
+  - The view's heads-up chips are rendered only where they are shown: phones, tablets and full screen.
+- **Visibility gating.** The stage renders only while it is on screen or in full screen
+  (`frameloop`, new on `OrbitStage`).
+- **Full screen.**
+  - The dock's icon button enters full screen.
+  - In full screen the frame's corner button (bottom right) is the only way out, as on every other stage.
+  - The timeline, the view switch and the state chips stay available inside full screen.
+- **Spacecraft framing.**
+  - The camera starts at 1.0 m (1.35 m on screens up to 700 px wide), so the whole spacecraft, its antennas and the
+    Sun vector sit in the clear centre between the glass columns.
+  - The camera then stays where the user puts it; nothing rotates on its own.
+- **Chart labels.** Threshold labels ("reserve", "safe-mode entry") are drawn after the series, so a crossing line no
+  longer hides them. This is in the shared `LineChart`, so every chart with thresholds benefits; on this page the
+  labels also get a dark halo.
+- **Scale disclosure.** The orbit view's corner note ("Earth and orbit to scale · spacecraft enlarged ≈2.0 million ×
+  · dark cylinder: L1 cylindrical shadow") has moved above the dock, because in the corner the glass columns could
+  cover it. Each view now states its scale in the same place.
+
+No hacks were used: no polygon offset, no depth-test change, no lowered quality.
+
+### B5. Hardware realism
+
+- **Default view.** The default view is now the CT-REF-3U model at true scale: the registry-driven hardware of the
+  Hardware Explorer, as on `/platform`. It is rendered by the existing `SpacecraftStage` and shows:
+  - the frame, the body-mounted cells and the deployed antennas;
+  - the Sun vector;
+  - the Earth at its true distance and size, whose horizon appears where the engine's nadir direction puts it.
+- **Attitude and lighting.** The attitude comes from the engine sample. Sunlight and eclipse lighting follow the
+  engine's shadow flag.
+- **Unchanged.** No geometry, material or registry record was changed in this work. No CAD was used, and no
+  manufacturer or flight claim was added.
+
+### B6. Redesigned UI
+
+**First screen (desktop, at least 1101 px wide).** The stage fills the window.
+
+- **Left, glass:**
+  - the compact header: "Eclipse Survival", "Spacecraft Energy Autonomy Research", and the research question on one
+    line;
+  - the experiment set-up:
+    - **Scenario:** exactly the four scenarios, with the selected scenario's question under them;
+    - **Duration:** a 3 + 2 matrix, 1 orbit to 14 days;
+    - **Attitude;**
+    - **Payload duty;**
+    - **Battery state of health;**
+    - **Advanced parameters** (collapsed): initial SOC, capacity, reserve and the artificial eclipse override, which is
+      marked "Artificial".
+- **Right, glass:**
+  - the verdict;
+  - **Energy at the shown instant:**
+    - an SOC gauge with the reserve and safe-mode-entry markers;
+    - array → bus, load, battery and stored energy;
+    - whether safe mode is active, and the number of entries in the run;
+  - **Orbit:** a tracker, orbit n of N, attitude, β, period and eclipse length.
+- **Top centre:** the view switch (Spacecraft · Orbit · Orbit plane).
+- **Bottom centre:**
+  - the scale note;
+  - the five jumps (first eclipse, eclipse exit, lowest SOC, first safe-mode entry, end);
+  - the timeline dock (play, step, reset, scrubber with eclipse bands, time, speed, full screen).
+- **Bottom:** "Simulated data · research software · not flight software · maturity M2". The full maturity statement
+  is in the tooltip and at the page foot.
+
+**Below the first screen, in order:**
+
+1. What this run shows: the four questions in one panel.
+2. Run metrics: the nine engine values, under one "Engine · simulated" label.
+3. Battery state of charge, with the comparison control (Off · Attitudes · Scenarios) and the comparison table.
+4. Energy balance per orbit.
+5. Inside one instant: the power through the orbit and the mode strip, beside the per-face and power tables.
+6. Battery capacity and Thermal state.
+7. Reproduce this run (CSV, JSON, configuration, import), and the energy ledger with provenance.
+8. Related pages and the maturity statement.
+
+**Tablets and phones (up to 1100 px wide).** The page is laid out again, not shrunk:
+
+1. title;
+2. the stage, at 64 % of the screen height (at least 420 px), with the view switch, state chips and dock inside it;
+3. the set-up;
+4. the verdict, energy and orbit panels (two columns on tablets, one on phones);
+5. the results.
+
+The dock stays clear of the floating contact button.
+
+The first screen, measured on the new build:
+
+| Size | Stage share of the first screen | Clear centre between the columns | Left / right column scrolls |
+| --- | --- | --- | --- |
+| 1440×900 | 100 % (the stage is the first screen) | 50 % | no / no |
+| 1280×800 | 100 % | 48 % | no / no |
+| 1920×1080 | 100 % | 60 % | no / no |
+| 2560×1440 | 100 % | 70 % | no / no |
+| iPad Pro 1024×1366 | 60 % (stage from 228 px) | full width | stacked |
+| iPad 820×1180 | 64 % | full width | stacked |
+| Phone 390×844 | 64 % (stage from 224 px) | full width | stacked |
+
+On desktop the stage is the whole first screen and the glass columns float over it. The clear centre is the stage's
+unobstructed width. The brief's 60–70 % target is met by the stage itself. The clear centre alone reaches 60 % at
+1920 px and 70 % at 2560 px. Before, the 3D view was off the first screen at every size (§B1); it is now on it at every
+size. Data: `evidence/experiment/layout-{before,after}.json`.
+
+### B7. Functionality preservation
+
+| Function | Where it is now | Verified by |
+| --- | --- | --- |
+| Durations from 1 orbit to 14 days (five options) | Set-up · Duration | regression cases 1–5; e2e 14-day run |
+| Exactly four scenarios | Set-up · Scenario | regression cases 6–8; e2e |
+| Attitude | Set-up · Attitude | regression (tumbling) |
+| Operating plan (payload duty) | Set-up · Payload duty | regression (60 %) |
+| Battery state of health | Set-up · slider; Battery capacity card | regression (50 %); e2e slider check |
+| Initial SOC, capacity, reserve, artificial eclipse override | Set-up · Advanced parameters | browser check (§B10); e2e import round trip |
+| Attitude and scenario comparison, with table | SOC card · Compare | regression (four attitudes, four scenarios: table identical); e2e |
+| SOC over the run, with reserve and safe-mode thresholds | SOC card | regression (minimum SOC values) |
+| Safe mode | verdict; Energy panel; mode chip; jump to first safe-mode entry; mode strip; run metrics | regression (`safeEntries`) |
+| Mode timeline | Inside one instant | visual |
+| Per-face power | Inside one instant · face table | e2e (4 rows) |
+| Orbit view and orbit-plane diagram | view switch | cross-engine check (orbit view rendered, 4 engines); e2e no-WebGL fallback |
+| Jumps (first eclipse, eclipse exit, lowest SOC, first safe-mode entry, end) | dock | e2e (Lowest SOC); recordings |
+| Play and scrub | dock (shared timeline) | recordings; flicker probe |
+| Full screen | dock icon; corner exit inside full screen | e2e; recordings |
+| CSV and JSON export, validated JSON import | Reproduce this run | e2e (SIMULATED labels, invalid JSON, out-of-range, unknown field, round trip) |
+| Energy ledger, assumptions, provenance | details card | regression (run-file hash) |
+| Four questions, nine run metrics, thermal state, capacity | results | regression (`data-metric` values) |
+| M2 maturity disclosure | page foot (unchanged text); first-screen line with the statement as its tooltip | visual |
+| Links to Research Study 14, Keynote, Spacecraft Lab | page foot | e2e navigation |
+
+Consolidation, stated plainly: the shared timeline dock (the one used on the Spacecraft Lab and in the lessons) replaces
+the explorer's own Play button and scrubber. It brings Step, Reset and a speed choice:
+
+- 60–600× for runs of up to 3 days;
+- 600–7200× for longer runs (default 1800×).
+
+Before, every run replayed at about 284×, so a 14-day run took about 71 minutes to replay. No calculation, export,
+control or link was removed. The page summary for search engines and no-JS readers now has the same headline,
+"Eclipse Survival", with the question in its intro.
+
+### B8. Before/after screenshots
+
+`evidence/experiment/before/` and `evidence/experiment/after/` hold the first screen at seven sizes (1440×900,
+1280×800, 1920×1080, 2560×1440, iPad Pro, iPad, phone). They also hold the full page at 1440×900 and on the phone.
+
+`evidence/experiment/states/` holds:
+
+- eclipse in the spacecraft view;
+- the orbit view in eclipse and in sunlight;
+- the orbit-plane diagram;
+- full screen;
+- a 14-day degraded-battery run;
+- the four-scenario comparison (14 days);
+- the four-attitude comparison (15 orbits);
+- the instant card.
+
+### B9. Animation recordings
+
+`evidence/experiment/recordings/` (Playwright video, 1440×900):
+
+| File | Shows |
+| --- | --- |
+| `after-spacecraft-eclipse-entry-exit-60x.webm` | the spacecraft view at 60×, through the first eclipse entry and then its exit |
+| `after-orbit-view-through-eclipse-300x.webm` | the orbit view at 300× through an eclipse |
+| `after-fullscreen-enter-exit.webm` | playing, entering full screen, leaving it |
+| `before-orbit-view-play-300x.webm` | the old page's orbit view playing |
+
+### B10. Desktop and mobile validation
+
+- **Sizes.** Seven sizes, first screen and full page: no horizontal overflow and no console errors (§B6, §B8).
+- **Browsers.** Four engines (`scripts/check-engines.mjs`, 1440×900 and 390×844), Chromium, Chrome, Firefox and WebKit:
+
+  | Engine | Version | 1440×900 / 390×844 |
+  | --- | --- | --- |
+  | Chromium (Playwright) | 151.0 | pass / pass |
+  | Google Chrome | 158.0 | pass / pass |
+  | Firefox (Playwright build) | 155.0 | pass / pass |
+  | WebKit (Playwright build, **not Safari**) | 26.5 | pass / pass |
+
+  In every engine:
+  - mean bus power 3.840646466580723 W, the same as in §9;
+  - no horizontal overflow;
+  - a non-blank stage in both views;
+  - 0 console errors.
+
+  Playwright WebKit is not Safari (§11).
+- **End-to-end** (`scripts/e2e.mjs`, Chromium).
+  - The flagship section passes 6 of 6: downloads labelled SIMULATED, parameter changes, the SOH slider, import
+    validation, the 14-day four-scenario run, and the 3D view with the per-face table and the full-screen control.
+  - The no-WebGL experiment fallback draws the orbit-plane diagram with no canvas.
+  - The two failing checks are both the lesson route's stale `.ctk-lesson-stage` selector. That selector also fails
+    on HEAD and is not touched here.
+- **Navigation** (`scripts/e2e-nav.mjs`, every page × desktop, tablet and phone): **1666/1666 passed** on the new
+  build (`evidence/experiment/e2e-nav.json`).
+- **Advanced parameters.** Each control behind "Advanced parameters" changes the run and the exported configuration
+  (browser check):
+  - initial SOC 50 %: minimum SOC 80 → 50 %;
+  - capacity 30 Wh: effective capacity 20 → 30 Wh;
+  - reserve 50 %: saved to the configuration;
+  - artificial eclipse override 40 min, then 50 min: mean bus power 3.841 → 3.564 → 2.911 W, with the "Artificial"
+    chip shown.
+- **Static checks.**
+  - `npm run typecheck`: clean.
+  - Vitest: 516 passed, 1 skipped (37 files passed, 1 skipped).
+  - `npm run build`: clean.
+
+### B11. Performance
+
+Production builds, Chromium with ANGLE/Metal, 1440×900 (`scripts/measure-performance.mjs`, `ONLY=Experiment`):
+
+| Scene | Before | After |
+| --- | --- | --- |
+| Orbit view + charts | 60.1 fps, p95 18.7 ms, 323 draws | 60.1 fps, p95 18.7 ms, 323 draws |
+| Replay playing (default view) | 60.0 fps, p95 18.5 ms | 60.1 fps, p95 18.7 ms (spacecraft view, 348 draws) |
+| Spacecraft view, first screen | — | 60.1 fps, p95 18.7 ms, 349 draws |
+| Spacecraft view, DPR 2 (adaptive: 1.5 effective) | — | 60.1 fps, p95 18.7 ms |
+| Spacecraft view playing, DPR 2 | — | 60.2 fps, p95 18.6 ms |
+
+**Main thread during 10 s of playback**, 3 runs each (`evidence/experiment/cpu-play.json`):
+
+| Build and view | Script time, mean of 3 |
+| --- | --- |
+| Before, orbit view | 3.28 s |
+| After, orbit view | 3.17 s |
+| After, spacecraft view | 3.66 s |
+
+- The new page draws a full-window canvas (5.8× the pixels of the old 592×376 view) and three live panels, and still
+  costs no more main-thread time in the same view.
+- The spacecraft view costs about 12 % more script time, because it draws more meshes.
+- Between sessions the totals on this machine varied by about ±20 %. An earlier set of runs, taken before the
+  off-screen gating of §B4 was added, measured 2.74 s, 2.55 s and 3.35 s.
+- Frame rate is vsync-capped at 60 fps in every scene.
+
+### B12. Scientific regression
+
+`scripts/experiment-regression.mjs` was run on the build before and after the redesign. It covers 13 configurations:
+
+- nominal at 1, 15 and 50 orbits, 7 days and 14 days;
+- the three other scenarios at 15 orbits;
+- tumbling;
+- SOH 50 %;
+- payload duty 60 %;
+- four attitudes;
+- four scenarios.
+
+For each it reads every engine value on the page (`data-metric`, unrounded), the comparison table, and a SHA-256 of the
+downloaded run file (configuration, parameters, metrics, ledger, per-orbit summary, events).
+
+Result: **13 cases, 117 values, 13 run files and 2 comparison tables compared: 0 differences**.
+Files: `evidence/experiment/regression-{before,after}.json`.
+
+### B13. Limitations
+
+- **Instant eclipse transitions.** The eclipse transition is immediate by design. L1's shadow is a cylinder with no
+  penumbra, so the Sun light switches on the sample where the engine sets the shadow flag. A fade would show a penumbra
+  the engine does not compute, so none was added. A real LEO penumbra lasts seconds, so even if it were modelled it
+  would span only a few frames at the default replay speed (300×).
+- **Stage share.** On desktop the stage is the whole first screen, but the glass columns cover its sides. The clear
+  centre is about half the width at 1280–1440 px.
+- **Scrolling columns.** On laptop-height screens (800 px or less) the set-up column scrolls once the multi-day note
+  or the advanced parameters are open.
+- **Linting.** No linter is configured in the repository (no ESLint, Stylelint, Biome or Prettier). The static checks
+  are the TypeScript project check and the Vitest suite.
+- **Validation coverage.** Validation is automated and headless on one Mac. Playwright WebKit stands in for Safari,
+  and real iPad and phone hardware were not used; the tablet and phone sizes are emulated.
+- **Search preview image.** The image (`/images/docs/cubetwin-eclipse-survival-experiment.webp`) still shows the old
+  layout. Regenerating it (`scripts/capture-seo-images.mjs`) changes a committed asset, so it was left for the owner.
+- **Heads-up chips.** On desktop the chips over the view are hidden, because the side panels show the same values.
+  They appear on tablets, phones and in full screen.
+
+### B14. Files
+
+#### Modified in Part B
+
+- `packages/experience/src/flagship/Flagship.tsx`:
+  - the opt-in workstation layout (`layout="workstation"`, `header`);
+  - the palette context (the default layout keeps its colours);
+  - `useSampleIndex`;
+  - shared `OrbitPowerChart` and `socLine`;
+  - the per-orbit balance chart (bar width, labels, tooltips);
+  - comparison line swatches;
+  - the ordinal in the comparison note.
+- `packages/three/src/OrbitStage.tsx`: Sun light and fill follow the shadow flag; `frameloop` prop.
+- `packages/experience/src/ui/primitives.tsx`: `LineChart` draws threshold labels after the series.
+- `packages/experience/src/learn/lab.tsx`: `ClockTimeline` passes an `after` slot (the dock's full-screen button).
+- `packages/experience/src/design/system.css`: the gauge and orbit-tracker widget styles, moved from `platform.css`
+  (same rules) so both pages use one copy.
+- `apps/web/src/platform.css`: those rules removed; `/platform` is unchanged.
+- `apps/web/src/ExperimentPage.tsx`: the workstation, compact header, page foot.
+- `apps/web/src/docs/pages/AppSummaries.tsx`: the page summary's headline.
+- Test tooling, now usable on both builds:
+  - `scripts/e2e.mjs`: the full-screen control check;
+  - `scripts/probe-flicker.mjs`: view switch, dock Play, and three spacecraft-view scenes;
+  - `scripts/measure-performance.mjs`: experiment scenes;
+  - `scripts/check-engines.mjs`: first screen and orbit view.
+
+#### Added in Part B
+
+- `packages/experience/src/flagship/experiment.css`: the workstation layout, scoped to `.xp`.
+- `scripts/experiment-regression.mjs`: the scientific regression check (§B12).
+- `documentation/evidence/experiment/`: captures, recordings, heat maps and measurements.
+- This Part B.
+
+#### Removed in Part B
+
+No file, page, control, calculation or link.

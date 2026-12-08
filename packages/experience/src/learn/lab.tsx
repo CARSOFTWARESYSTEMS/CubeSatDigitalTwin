@@ -174,9 +174,11 @@ export function usePlaybackClock(end: number, opts: { initial?: number; speed?: 
 }
 
 /** The timeline dock bound to a clock. */
-export function ClockTimeline({ pb, bands, step, label, reducedMotion, speeds, format }: {
+export function ClockTimeline({ pb, bands, step, label, reducedMotion, speeds, format, after }: {
   pb: ReturnType<typeof usePlaybackClock>; bands?: { from: number; to: number }[]; step?: number; label?: string; reducedMotion?: boolean; speeds?: readonly number[]; format?: (t: number) => string;
+  /** Extra controls at the end of the dock (e.g. the stage's full-screen button). */
+  after?: ReactNode;
 }) {
   const t = useClockTime(pb.clock);
-  return <Timeline t={Math.min(t, pb.end)} end={pb.end} setT={pb.clock.set} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={bands} step={step} label={label} reducedMotion={reducedMotion} speeds={speeds} format={format} />;
+  return <Timeline t={Math.min(t, pb.end)} end={pb.end} setT={pb.clock.set} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={bands} step={step} label={label} reducedMotion={reducedMotion} speeds={speeds} format={format} after={after} />;
 }

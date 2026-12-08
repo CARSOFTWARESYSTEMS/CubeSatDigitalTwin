@@ -1,0 +1,328 @@
+{
+ "base": "http://127.0.0.1:4180",
+ "date": "2026-12-07T11:47:20.891Z",
+ "rep": [
+  {
+   "size": "1440x900",
+   "name": "1440",
+   "scrollH": 3835,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 900
+   },
+   "left": {
+    "x": 32,
+    "y": 84,
+    "w": 332,
+    "h": 788
+   },
+   "right": {
+    "x": 1088,
+    "y": 84,
+    "w": 320,
+    "h": 730
+   },
+   "dock": {
+    "x": 378,
+    "y": 814,
+    "w": 684,
+    "h": 62
+   },
+   "results": {
+    "x": 40,
+    "y": 914,
+    "w": 1360,
+    "h": 2686
+   },
+   "stageShareOfFirstScreen": 1,
+   "clearCentreWidthShare": 0.503,
+   "controlsInFirstScreen": 27,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "44.64px"
+   },
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "name": "macbook",
+   "scrollH": 3743,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 800
+   },
+   "left": {
+    "x": 31,
+    "y": 84,
+    "w": 304,
+    "h": 688
+   },
+   "right": {
+    "x": 953,
+    "y": 84,
+    "w": 296,
+    "h": 630
+   },
+   "dock": {
+    "x": 351,
+    "y": 718,
+    "w": 579,
+    "h": 58
+   },
+   "results": {
+    "x": 0,
+    "y": 814,
+    "w": 1280,
+    "h": 2694
+   },
+   "stageShareOfFirstScreen": 1,
+   "clearCentreWidthShare": 0.483,
+   "controlsInFirstScreen": 25,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "38px"
+   },
+   "errors": []
+  },
+  {
+   "size": "1920x1080",
+   "name": "1920",
+   "scrollH": 4021,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 1920,
+    "h": 1080
+   },
+   "left": {
+    "x": 32,
+    "y": 84,
+    "w": 360,
+    "h": 968
+   },
+   "right": {
+    "x": 1536,
+    "y": 84,
+    "w": 352,
+    "h": 910
+   },
+   "dock": {
+    "x": 520,
+    "y": 994,
+    "w": 880,
+    "h": 62
+   },
+   "results": {
+    "x": 280,
+    "y": 1094,
+    "w": 1360,
+    "h": 2692
+   },
+   "stageShareOfFirstScreen": 1,
+   "clearCentreWidthShare": 0.596,
+   "controlsInFirstScreen": 29,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "52px"
+   },
+   "errors": []
+  },
+  {
+   "size": "2560x1440",
+   "name": "2560",
+   "scrollH": 4381,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 0,
+    "w": 2560,
+    "h": 1440
+   },
+   "left": {
+    "x": 32,
+    "y": 84,
+    "w": 360,
+    "h": 1328
+   },
+   "right": {
+    "x": 2176,
+    "y": 84,
+    "w": 352,
+    "h": 1270
+   },
+   "dock": {
+    "x": 840,
+    "y": 1354,
+    "w": 880,
+    "h": 62
+   },
+   "results": {
+    "x": 600,
+    "y": 1454,
+    "w": 1360,
+    "h": 2692
+   },
+   "stageShareOfFirstScreen": 1,
+   "clearCentreWidthShare": 0.697,
+   "controlsInFirstScreen": 29,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "52px"
+   },
+   "errors": []
+  },
+  {
+   "size": "1024x1366",
+   "name": "ipad-pro",
+   "scrollH": 5981,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 228,
+    "w": 1024,
+    "h": 820
+   },
+   "left": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "right": {
+    "x": 0,
+    "y": 1651,
+    "w": 1024,
+    "h": 431
+   },
+   "dock": {
+    "x": 12,
+    "y": 978,
+    "w": 932,
+    "h": 58
+   },
+   "results": {
+    "x": 0,
+    "y": 2130,
+    "w": 1024,
+    "h": 3616
+   },
+   "stageShareOfFirstScreen": 0.6,
+   "clearCentreWidthShare": 1,
+   "controlsInFirstScreen": 20,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "38px"
+   },
+   "errors": []
+  },
+  {
+   "size": "820x1180",
+   "name": "ipad",
+   "scrollH": 5983,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 228,
+    "w": 820,
+    "h": 755
+   },
+   "left": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "right": {
+    "x": 0,
+    "y": 1586,
+    "w": 820,
+    "h": 431
+   },
+   "dock": {
+    "x": 12,
+    "y": 913,
+    "w": 728,
+    "h": 58
+   },
+   "results": {
+    "x": 0,
+    "y": 2065,
+    "w": 820,
+    "h": 3682
+   },
+   "stageShareOfFirstScreen": 0.64,
+   "clearCentreWidthShare": 1,
+   "controlsInFirstScreen": 17,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "38px"
+   },
+   "errors": []
+  },
+  {
+   "size": "390x844",
+   "name": "phone",
+   "scrollH": 7496,
+   "overflowX": 0,
+   "stage": {
+    "x": 0,
+    "y": 224,
+    "w": 390,
+    "h": 540
+   },
+   "left": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "right": {
+    "x": 0,
+    "y": 1391,
+    "w": 390,
+    "h": 640
+   },
+   "dock": {
+    "x": 12,
+    "y": 700,
+    "w": 298,
+    "h": 52
+   },
+   "results": {
+    "x": 0,
+    "y": 2091,
+    "w": 390,
+    "h": 5059
+   },
+   "stageShareOfFirstScreen": 0.64,
+   "clearCentreWidthShare": 1,
+   "controlsInFirstScreen": 12,
+   "leftScrolls": false,
+   "rightScrolls": false,
+   "h1": {
+    "text": "Eclipse Survival",
+    "size": "34px"
+   },
+   "errors": []
+  }
+ ]
+}

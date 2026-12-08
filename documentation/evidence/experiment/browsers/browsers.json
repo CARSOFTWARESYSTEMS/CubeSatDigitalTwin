@@ -1,0 +1,243 @@
+{
+ "base": "http://127.0.0.1:4180",
+ "date": "2026-12-07T11:17:44.935Z",
+ "note": "Playwright Chromium, Firefox and WebKit builds and the installed Google Chrome. Playwright WebKit is not native Safari. Chromium and Chrome from one run; Firefox and WebKit from a second run with FIREFOX_PATH/WEBKIT_PATH set to the cached Playwright builds.",
+ "results": [
+  {
+   "engine": "chromium",
+   "version": "151.0.7922.34",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.65,
+    "expOrbitCanvas": {
+     "w": 1440,
+     "h": 900,
+     "bufW": 1440,
+     "bufH": 900
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.41,
+    "expOrbitViewLitShare": 0.448,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chromium",
+   "version": "151.0.7922.34",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.626,
+    "expOrbitCanvas": {
+     "w": 390,
+     "h": 540,
+     "bufW": 390,
+     "bufH": 540
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.199,
+    "expOrbitViewLitShare": 0.242,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chrome",
+   "version": "158.0.8127.108",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.65,
+    "expOrbitCanvas": {
+     "w": 1440,
+     "h": 900,
+     "bufW": 1440,
+     "bufH": 900
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.41,
+    "expOrbitViewLitShare": 0.448,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "chrome",
+   "version": "158.0.8127.108",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.626,
+    "expOrbitCanvas": {
+     "w": 390,
+     "h": 540,
+     "bufW": 390,
+     "bufH": 540
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.199,
+    "expOrbitViewLitShare": 0.242,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "firefox",
+   "version": "155.0",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 806,
+     "bufW": 700,
+     "bufH": 806
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.621,
+    "expOrbitCanvas": {
+     "w": 1440,
+     "h": 900,
+     "bufW": 1440,
+     "bufH": 900
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.39,
+    "expOrbitViewLitShare": 0.4,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "firefox",
+   "version": "155.0",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.62,
+    "expOrbitCanvas": {
+     "w": 390,
+     "h": 540,
+     "bufW": 390,
+     "bufH": 540
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.196,
+    "expOrbitViewLitShare": 0.238,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "webkit",
+   "version": "26.5",
+   "viewport": "1440x900",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 700,
+     "h": 807,
+     "bufW": 700,
+     "bufH": 807
+    },
+    "hwToolbarGroups": 4,
+    "hwXrayPressed": "true",
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.636,
+    "expOrbitCanvas": {
+     "w": 1440,
+     "h": 900,
+     "bufW": 1440,
+     "bufH": 900
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.391,
+    "expOrbitViewLitShare": 0.418,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  },
+  {
+   "engine": "webkit",
+   "version": "26.5",
+   "viewport": "390x844",
+   "checks": {
+    "hwWebgl": true,
+    "hwCanvas": {
+     "w": 390,
+     "h": 456,
+     "bufW": 390,
+     "bufH": 455
+    },
+    "hwToolbarGroups": 4,
+    "hwOverflowPx": 0,
+    "hwStageLitShare": 0.628,
+    "expOrbitCanvas": {
+     "w": 390,
+     "h": 540,
+     "bufW": 390,
+     "bufH": 540
+    },
+    "expMeanBusW": "3.840646466580723",
+    "expOverflowPx": 0,
+    "expOrbitLitShare": 0.2,
+    "expOrbitViewLitShare": 0.245,
+    "expViewNote": "Earth and orbit to scale · spacecraft enlarged ≈2.0 million × · dark cylinder: L1 cylindrical shadow"
+   },
+   "consoleErrors": []
+  }
+ ]
+}

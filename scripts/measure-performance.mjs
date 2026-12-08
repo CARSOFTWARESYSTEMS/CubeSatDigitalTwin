@@ -23,8 +23,19 @@ const SCENES_ALL = [
   { name: "Keynote slide 4 exploded + power flow", path: "/keynote#4.3", dpr: 1 },
   { name: "Keynote slide 5 assembly", path: "/keynote#5.2", dpr: 1 },
   { name: "Lesson (3D + charts)", path: "/research/orientation-energy-autonomy", dpr: 1 },
-  { name: "Experiment (orbit view + charts)", path: "/experiment/eclipse-survival", dpr: 1, setup: async (page) => { await page.locator(".ctk-orbit-frame canvas").scrollIntoViewIfNeeded(); } },
+  // The experiment page before and after its workstation redesign (documentation/19): the view switch and the dock's
+  // Play button exist only after it; before, the orbit view sat below the results with Play in its scrubber.
+  { name: "Experiment (orbit view + charts)", path: "/experiment/eclipse-survival", dpr: 1, setup: async (page) => { await xpView(page, "Orbit"); await page.locator(".ctk-orbit-frame canvas").scrollIntoViewIfNeeded(); } },
+  { name: "Experiment, replay playing (default view)", path: "/experiment/eclipse-survival", dpr: 1, setup: async (page) => { await page.locator(".ctk-orbit-frame canvas").scrollIntoViewIfNeeded(); await xpPlay(page); } },
+  { name: "Experiment, spacecraft view (first screen)", path: "/experiment/eclipse-survival", dpr: 1, requires: ".xp-views" },
+  { name: "Experiment, spacecraft view, DPR 2", path: "/experiment/eclipse-survival", dpr: 2, requires: ".xp-views" },
+  { name: "Experiment, spacecraft view playing, DPR 2", path: "/experiment/eclipse-survival", dpr: 2, requires: ".xp-views", setup: (page) => xpPlay(page) },
 ];
+async function xpView(page, name) { const r = page.locator(".xp-views").getByRole("radio", { name, exact: true }); if (await r.count()) await r.click(); }
+async function xpPlay(page) {
+  const dock = page.locator(".ctk-flagship .ct-dock").getByRole("button", { name: "Play", exact: true });
+  if (await dock.count()) await dock.click(); else await page.locator(".ctk-scrub button", { hasText: "Play" }).click();
+}
 const SCENES = ONLY ? SCENES_ALL.filter((s) => s.name.includes(ONLY)) : SCENES_ALL;
 const init = () => {
   const stats = { calls: 0, tris: 0 };
@@ -53,6 +64,7 @@ for (const sc of SCENES) {
   const page = await ctx.newPage();
   await page.goto(base + sc.path, { waitUntil: "load" });
   await page.waitForTimeout(Number(process.env.WARMUP_MS ?? 5000));
+  if (sc.requires && !(await page.locator(sc.requires).count())) { console.log(`${sc.name.padEnd(42)} skipped: ${sc.requires} not on this build`); await ctx.close(); continue; }
   if (sc.setup) { await sc.setup(page); await page.waitForTimeout(2500); }
   const r = await page.evaluate(async () => {
     const gl = document.querySelector("canvas")?.getContext("webgl2");

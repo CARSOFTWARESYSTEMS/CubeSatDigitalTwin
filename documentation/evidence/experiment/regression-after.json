@@ -1,0 +1,250 @@
+{
+ "base": "http://127.0.0.1:4180",
+ "date": "2026-12-07T11:53:25.882Z",
+ "cases": [
+  {
+   "label": "nominal · 1 orbit (page default)",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.666045234662101,
+    "meanBusW": 3.840646466580723,
+    "meanServedW": 2.1500000000000004,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "b65d59873ee73365e786e262817ec1cfed432882bf4c3d7bc07ee46b14aba58b",
+   "runFile": "cubetwin-flagship-nominal-sun-face-1orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.4882666195503416,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.2627360361065536,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 31.40078836725786,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "16dd38f6e8aa98abb0791d5b9cb6c15e73c2ad340e480e8bad7b193947dfed58",
+   "runFile": "cubetwin-flagship-nominal-sun-face-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 50 orbits",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.4927110639947845,
+    "meanBusW": 3.840645935594158,
+    "meanServedW": 2.2599176352038923,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 114.56124340138639,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "61d8f6dc2e83c96697418c040676e9a9941955857a78524ac1be3c5097266d77",
+   "runFile": "cubetwin-flagship-nominal-sun-face-50orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 7 days",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.490005322509985,
+    "meanBusW": 3.8393642076337264,
+    "meanServedW": 2.263034070830892,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 248.69335759750922,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "6dc00426cbc8724ae3ac617dd8195e22716f522b8d1df2bc5af5a55a9731af39",
+   "runFile": "cubetwin-flagship-nominal-sun-face-7d.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 14 days",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.490868655902624,
+    "meanBusW": 3.8414244853470465,
+    "meanServedW": 2.261399331587693,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 501.5575015388488,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "f43fa0cf17678ee16ab77dcb85e1706239370009bf1ffea41934008b98037f0b",
+   "runFile": "cubetwin-flagship-nominal-sun-face-14d.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "increased demand, nadir · 15 orbits",
+   "metrics": {
+    "firstEclipseDodPct": 8.928869077219002,
+    "meanOrbitBalanceWh": -0.18722470485322038,
+    "meanBusW": 2.2618048860522237,
+    "meanServedW": 2.3805315984130253,
+    "minSocPct": 30.000000000000078,
+    "safeEntries": 1,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "af71226d8687decef8e6c67119e1f125b82f4d50586e9b9da02e0b0e5f7a50c6",
+   "runFile": "cubetwin-flagship-nadir-science-nadir-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "degraded battery · 15 orbits",
+   "metrics": {
+    "firstEclipseDodPct": 14.881448462031669,
+    "meanOrbitBalanceWh": -0.0583843674076198,
+    "meanBusW": 2.3710300600898577,
+    "meanServedW": 2.408053934695471,
+    "minSocPct": 27.42072776470853,
+    "safeEntries": 4,
+    "unmetWh": 0,
+    "curtailedWh": 0,
+    "effectiveWh": 12
+   },
+   "compare": [],
+   "runHash": "43675b7a85820bac168a04a130bb1e45d2cb3d128c2b05df1e59447114c996ee",
+   "runFile": "cubetwin-flagship-degraded-battery-nadir-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "reduced power · 15 orbits",
+   "metrics": {
+    "firstEclipseDodPct": 4.390810603983933,
+    "meanOrbitBalanceWh": 0.9385916358898986,
+    "meanBusW": 2.1079347267171333,
+    "meanServedW": 1.5127360361065536,
+    "minSocPct": 79.86456884960727,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 8.121695283845078,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "f5f0af881c3392c94a3073a096ac347c269086413a8864ee1b5f4053055d6d2d",
+   "runFile": "cubetwin-flagship-reduced-load-nadir-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits · tumbling",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.4882666195503416,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.2627360361065536,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 31.40078836725786,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "44dac7ac3039a81e74e43744128f043ddda2ed43c79e098bca15034fcce8648d",
+   "runFile": "cubetwin-flagship-nominal-tumbling-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits · SOH 50 %",
+   "metrics": {
+    "firstEclipseDodPct": 10.663397181103841,
+    "meanOrbitBalanceWh": 2.4882666195503416,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.2627360361065536,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 33.50605152514944,
+    "effectiveWh": 10
+   },
+   "compare": [],
+   "runHash": "b59566ee9ad677b15972ed35615d4f9381fa5efeda5fceb1270d92f504b92f28",
+   "runFile": "cubetwin-flagship-nominal-sun-face-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits · payload duty 60 %",
+   "metrics": {
+    "firstEclipseDodPct": 8.928869077219002,
+    "meanOrbitBalanceWh": 1.7786443659845943,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.7127360361065533,
+    "minSocPct": 77.99930730973352,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 19.646970522414502,
+    "effectiveWh": 20
+   },
+   "compare": [],
+   "runHash": "57ec4099323f5c04494318d8d703896bd786fd5119b72562762c44f066bf9cbf",
+   "runFile": "cubetwin-flagship-nominal-sun-face-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits · four attitudes",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.4882666195503416,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.2627360361065536,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 31.40078836725786,
+    "effectiveWh": 20
+   },
+   "compare": [
+    "Sun-pointing face\t3.84 W\t2.488 Wh\t80.0 %\t100.0 %\t0\t0.00 Wh\t31.4 Wh",
+    "Sun-pointing edge\t5.43 W\t4.997 Wh\t80.0 %\t100.0 %\t0\t0.00 Wh\t69.1 Wh",
+    "Nadir-pointing\t2.11 W\t-0.244 Wh\t45.5 %\t49.9 %\t0\t0.00 Wh\t0.0 Wh",
+    "Tumbling (orientation average)\t3.84 W\t2.488 Wh\t80.0 %\t100.0 %\t0\t0.00 Wh\t31.4 Wh"
+   ],
+   "runHash": "9bb491ca3ac7e0114178b296c310c3b2004623c2bb3138dd7b4c84bf11b61e14",
+   "runFile": "cubetwin-flagship-nominal-sun-face-15orbits.json",
+   "consoleErrors": []
+  },
+  {
+   "label": "nominal · 15 orbits · four scenarios",
+   "metrics": {
+    "firstEclipseDodPct": 5.3316985905519205,
+    "meanOrbitBalanceWh": 2.4882666195503416,
+    "meanBusW": 3.8406459355933005,
+    "meanServedW": 2.2627360361065536,
+    "minSocPct": 80,
+    "safeEntries": 0,
+    "unmetWh": 0,
+    "curtailedWh": 31.40078836725786,
+    "effectiveWh": 20
+   },
+   "compare": [
+    "Nominal\t3.84 W\t2.488 Wh\t80.0 %\t100.0 %\t0\t0.00 Wh\t31.4 Wh\t100 %",
+    "Degraded battery\t2.37 W\t-0.058 Wh\t27.4 %\t47.3 %\t4\t0.00 Wh\t0.0 Wh\t60 %",
+    "Increased demand, nadir\t2.26 W\t-0.187 Wh\t30.0 %\t51.5 %\t1\t0.00 Wh\t0.0 Wh\t100 %",
+    "Reduced power\t2.11 W\t0.939 Wh\t79.9 %\t99.9 %\t0\t0.00 Wh\t8.1 Wh\t100 %"
+   ],
+   "runHash": "66ceef3d1bca9d72e79ea7a42c8e449c62694f0992fdbc1d9c25c6e01bfc6b97",
+   "runFile": "cubetwin-flagship-nominal-sun-face-15orbits.json",
+   "consoleErrors": []
+  }
+ ]
+}

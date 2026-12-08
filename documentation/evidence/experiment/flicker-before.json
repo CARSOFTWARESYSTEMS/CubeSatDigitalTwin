@@ -1,0 +1,48 @@
+{
+  "base": "http://127.0.0.1:4181",
+  "label": "before",
+  "date": "2026-12-07T11:03:48.803Z",
+  "viewport": "1440x900 @1x",
+  "thresholds": {
+    "reversal": 24,
+    "flash": 18
+  },
+  "results": [
+    {
+      "scene": "experiment-orbit-drag",
+      "motion": "drag",
+      "size": "592x376",
+      "framesCompared": 460,
+      "reversalsPpm": 378,
+      "worstFrameReversalsPpm": 705,
+      "changedPct": 0.647,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "592x376"
+      ],
+      "meanFrameMs": 16.71,
+      "p95FrameMs": 18.7,
+      "heatMap": "before-experiment-orbit-drag-heat.png",
+      "consoleErrors": 0
+    },
+    {
+      "scene": "experiment-orbit-play",
+      "motion": "none (animation)",
+      "size": "592x376",
+      "framesCompared": 159,
+      "reversalsPpm": 357,
+      "worstFrameReversalsPpm": 1038,
+      "changedPct": 0.076,
+      "flashes": 0,
+      "blankFrames": 0,
+      "bufferSizes": [
+        "592x376"
+      ],
+      "meanFrameMs": 17.1,
+      "p95FrameMs": 18.7,
+      "heatMap": "before-experiment-orbit-play-heat.png",
+      "consoleErrors": 0
+    }
+  ]
+}

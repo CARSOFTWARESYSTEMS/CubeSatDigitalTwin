@@ -143,18 +143,15 @@ export function LineChart({
           </g>
         ))}
         {ticks(x0, x1, 5).map((x) => <text key={x} x={sx(x)} y={H - 16} textAnchor="middle" className="ctk-axis">{fmtTick(x, x0, x1)}</text>)}
-        {(thresholds ?? []).map((t) => (
-          <g key={t.label}>
-            <line x1={L} x2={W - R} y1={sy(t.y)} y2={sy(t.y)} stroke={t.color} strokeDasharray="5 4" strokeWidth={1.2} />
-            <text x={L + 6} y={sy(t.y) - 4} className="ctk-axis ctk-thr" fill={t.color}>{t.label}</text>
-          </g>
-        ))}
+        {(thresholds ?? []).map((t) => <line key={t.label} x1={L} x2={W - R} y1={sy(t.y)} y2={sy(t.y)} stroke={t.color} strokeDasharray="5 4" strokeWidth={1.2} />)}
         {series.map((s) => s.band && (
           <path key={s.id + "band"} d={`${s.band.map((b, i) => `${i ? "L" : "M"}${sx(b.x)},${sy(b.hi)}`).join("")}${[...s.band].reverse().map((b) => `L${sx(b.x)},${sy(b.lo)}`).join("")}Z`} fill={s.color} opacity={0.16} />
         ))}
         {series.map((s) => s.markers
           ? <g key={s.id}>{s.points.map((p, i) => <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2.2} fill={s.color} opacity={0.85} />)}</g>
           : <path key={s.id} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={s.dash ?? (s.dashed ? "6 4" : undefined)} vectorEffect="non-scaling-stroke" />)}
+        {/* Threshold labels after the series, so a line crossing them never hides them */}
+        {(thresholds ?? []).map((t) => <text key={t.label} x={L + 6} y={sy(t.y) - 4} className="ctk-axis ctk-thr" fill={t.color}>{t.label}</text>)}
         {cursor !== undefined && <line x1={sx(cursor)} x2={sx(cursor)} y1={T} y2={H - B} stroke="#f8fafc" strokeWidth={1} opacity={0.6} />}
         {hx !== null && (
           <g pointerEvents="none">

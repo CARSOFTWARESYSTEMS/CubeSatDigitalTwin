@@ -1,0 +1,12 @@
+✓ iPhone SE [webkit] 320×568
+✓ iPhone 15 [webkit] 393×659
+✓ iPhone 15 landscape [webkit] 734×343
+✓ iPad Pro 11 [webkit] 834×1194
+✓ iPad Pro 11 landscape [webkit] 1194×834
+✓ Galaxy S9+ [chromium] 320×658
+✓ Pixel 7 [chromium] 412×839
+✓ Pixel 7 landscape [chromium] 863×360
+✓ Galaxy Tab S4 [chromium] 712×1138
+✓ Galaxy Tab S4 landscape [chromium] 1138×712
+✓ Desktop 1440 [chromium] 1440×900
+✓ Desktop 1440 (WebKit) [webkit] 1440×900

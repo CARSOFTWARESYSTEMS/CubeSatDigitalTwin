@@ -164,6 +164,9 @@ const SCENES = [
   { name: "experiment-craft-eclipse-entry-play", path: "/experiment/eclipse-survival", canvas: ".xp-frame canvas", requires: ".xp-views", setup: xpBeforeEclipse, motion: "none (animation through eclipse entry)" },
   { name: "experiment-craft-resize", path: "/experiment/eclipse-survival", canvas: ".xp-frame canvas", requires: ".xp-views", motion: "resize" },
   { name: "platform-close-drag", path: "/platform", canvas: ".pf-stage canvas", motion: "drag" },
+  // Battery Digital Twin (B1): the pack isolated in the twin's hardware workspace, static and orbit-dragged.
+  { name: "battery-twin-static", path: "/subsystems/battery#battery", canvas: ".bt-canvas canvas", motion: "none" },
+  { name: "battery-twin-drag", path: "/subsystems/battery#battery%3AB1", canvas: ".bt-canvas canvas", motion: "drag" },
 ].filter((s) => !only || s.name.includes(only));
 
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });

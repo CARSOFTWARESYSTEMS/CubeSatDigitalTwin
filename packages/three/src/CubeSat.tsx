@@ -74,6 +74,9 @@ export interface CubeSatProps {
   revealInternals?: boolean;
   /** Ghost every assembly that does not contain this R1 or registry ID. */
   isolate?: string | null;
+  /** How `isolate` treats the other assemblies: "ghost" (default, translucent) or "hide" (not drawn). Opt-in;
+   *  "hide" leaves no overlapping translucent layers, which shimmer while the camera moves (B1 flicker probe). */
+  isolateMode?: "ghost" | "hide";
   /** Ground configuration: RBF pin and streamer fitted, antenna elements stowed. */
   groundConfig?: boolean;
   quality?: "high" | "low";
@@ -218,7 +221,7 @@ export default function CubeSat({
   dimensions, explode = 0, xray = false, selected = null, hovered = null, onSelect, onHover,
   assemblyStep = null, showHarness = true, flows = null, reducedMotion = false, onAnchors, uniformColor = null,
   selectedPart = null, hoveredPart = null, onSelectPart, onHoverPart, localExplode = 0, cutaway = false, revealInternals = false,
-  isolate = null, groundConfig = false, quality = "high", shading = "full", explodeLayout, nodeColors = null, nodeXray = false,
+  isolate = null, isolateMode = "ghost", groundConfig = false, quality = "high", shading = "full", explodeLayout, nodeColors = null, nodeXray = false,
 }: CubeSatProps) {
   void dimensions;
   const mats = useMemo(() => createHardwareMaterials(), []);
@@ -286,11 +289,13 @@ export default function CubeSat({
           return (nodeXray && nodeColors.battery ? xrayMats : nodeMats)[thermalNodeOf(id)];
         }
         if (uniformColor) return uniformMat;
-        if (!isolate) return null;
+        if (!isolate || isolateMode === "hide") return null;
         if (meshIds(m).some((id) => matchesTarget(id, isolate))) return null;
         return Array.isArray(own) ? own.map(ghostOf) : ghostOf(own);
       },
-      assemblyStep === null ? () => true : (m) => {
+      (m) => {
+        if (isolate && isolateMode === "hide" && !meshIds(m).some((id) => matchesTarget(id, isolate))) return false;
+        if (assemblyStep === null) return true;
         const ids = meshIds(m);
         if (ids.length !== 1) return true;
         const a = assemblyOf(ids[0]!);

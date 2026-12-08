@@ -12,6 +12,7 @@ enum MainMenu {
         ("Research", "/research", "4"),
         ("Eclipse Survival Experiment", "/experiment/eclipse-survival", "5"),
         ("Documentation", "/docs", "6"),
+        ("Battery Digital Twin", "/subsystems/battery", "7"),
     ]
 
     static func build() -> NSMenu {

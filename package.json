@@ -24,6 +24,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test:py": "python/.venv/bin/python -m pytest python/tests -q",
+    "test:battery-service": "cd python && PYBAMM_DISABLE_TELEMETRY=true .venv-solvers/bin/python -m unittest discover -s battery_service/tests -t .",
+    "research:battery": "cd python && PYBAMM_DISABLE_TELEMETRY=true .venv-solvers/bin/python -m battery_service",
     "fixtures": "python3 -I scripts/generate_fixtures.py",
     "sync:autonomousev": "node scripts/sync-to-autonomousev.mjs"
   },

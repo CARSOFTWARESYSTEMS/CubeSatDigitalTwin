@@ -313,6 +313,35 @@ const trace = { schema: "cubetwin.e2e-trace/1", base, site, cases: [] };
   await page.context().close();
 }
 
+/* ---------------------------------------------------- Battery Digital Twin (B1) */
+if (site === "standalone") {
+  const page = await newPage("battery-twin");
+  // The Hardware Explorer's Battery Pack offers the twin, with the selected component carried over.
+  await page.goto(`${base}/hardware#battery`);
+  const cta = await page.getByRole("link", { name: "Launch Battery Digital Twin" }).first().getAttribute("href", { timeout: 30000 }).catch(() => null);
+  await page.goto(`${base}/subsystems/battery`);
+  await page.waitForSelector(".bt-readout", { timeout: 60000 });
+  await page.getByRole("radio", { name: "CC/CV charge" }).click();
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll(".bt-events li")].some((li) => /Charge terminated/.test(li.textContent ?? "")), null, { timeout: 30000 });
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export JSON" }).click()]);
+  const doc = JSON.parse(readFileSync(await dl.path(), "utf8"));
+  const residual = Math.abs(doc.ledgerResidualJ) / Math.max(1, Math.abs(doc.ledger.chemicalJ));
+  const charged = doc.samples.at(-1).soc.every((x) => x > 0.9) && doc.samples.some((x) => x.iA < 0);
+  const research = await page.locator(".bt-research").innerText();
+  await page.getByRole("radio", { name: "Hardware workspace" }).click();
+  await page.waitForSelector(".bt-stage canvas, .bt-stage .ctk-fallback", { timeout: 60000 });
+  // The CTA's deep link opens the Hardware workspace with the component selected.
+  await page.goto(`${base}/subsystems/battery#battery%3AU1`);
+  await page.waitForSelector(".bt-stage canvas, .bt-stage .ctk-fallback", { timeout: 60000 });
+  const deepLink = await page.locator(".bt-side .bt-state").first().innerText().catch(() => "");
+  check("battery twin: CTA from the Battery Pack, CC/CV run with BMS events, SIMULATED JSON export with a closed ledger, research service not contacted, hardware stage",
+    cta === "/subsystems/battery#battery" && doc.record.provenance === "SIMULATED" && doc.record.model.id === "battery.thevenin.l2" && residual < 1e-9 && charged
+      && /Connect to the local research service|not connected/.test(research) && (await page.locator(".bt-stage canvas").count()) >= 1 && /BMS mode/.test(deepLink),
+    { cta, provenance: doc.record.provenance, residual, charged, research: research.slice(0, 80), deepLink: deepLink.slice(0, 80) });
+  await page.context().close();
+}
+
 await browser.close();
 const errorsTotal = Object.values(consoleErrors).reduce((a, e) => a + e.length, 0);
 check("console: no errors or page errors on any page", errorsTotal === 0, { consoleErrors });

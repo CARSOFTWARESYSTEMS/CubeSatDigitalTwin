@@ -16,6 +16,8 @@ Each file is the single authoritative specification of one L1 model (or, from wo
 | [pv.md](pv.md) | `pv.single-diode.l2` (H2) | 1.0.0 | G2 verified (6 Dec 2026) | none |
 | [buck-mppt.md](buck-mppt.md) | `buck-mppt.l2` (H2) | 1.0.0 | G2 verified (6 Dec 2026) | none |
 | [battery-ecm.md](battery-ecm.md) | `battery.thevenin.l2` (H2) | 1.0.0 | G2 verified (6 Dec 2026) | none |
+| [battery-quantities.md](battery-quantities.md) | `battery.quantities` (workstream B, B1) | 1.0.0 | Tested (8 Dec 2026): canonical definitions, not a model | none |
+| [battery-subsystem.md](battery-subsystem.md) | `battery.subsystem` (workstream B, B1) | 1.0.0 | Tested (8 Dec 2026): interface contract v1 | none |
 | [distribution.md](distribution.md) | `eps.distribution.l2` (H2) | 1.0.0 | G2 verified (6 Dec 2026) | none |
 
 Status values come from test evidence recorded in `documentation/12-R1-IMPLEMENTATION-REPORT.md`. **Validation: none** for every model, because no measured data from an identified asset exists (M2, not M3).

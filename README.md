@@ -103,6 +103,16 @@ The configuration sets the name, identifier, version (default: `apps/web/package
 
 **Signing.** The Mac app is signed ad hoc for the Mac that built it. On another Mac, open it the first time with right-click → **Open**, or sign it with a Developer ID.
 
+## Battery Digital Twin (workstream B)
+
+`/subsystems/battery` turns the existing CT-REF-3U Battery Pack (two 18650-format cells in series and their BMS, as in the Hardware Explorer) into the first Digital Twin subsystem. Open it from the Hardware Explorer (**Launch Battery Digital Twin** on the Battery Pack or any of its parts) or, in the Mac app, **Go → Battery Digital Twin** (⌘7).
+
+- **Hardware**: the pack's registry geometry, hierarchy and Engineering Inspector, with each component's simulated operating state over time.
+- **Operate**: discharge, CC/CV charge and pulse-load experiments on one pack with the circuit and BMS model: per-cell voltage and state of charge, BMS state and events, the corrected pack circuit with its current path, an exact energy ledger, CSV and JSON export. All data is labelled SIMULATED; no physical battery is connected.
+- **PyBaMM reference cell** (optional): equivalent circuit, single particle, single particle with electrolyte and Doyle–Fuller–Newman experiments on a published reference cell, from a local research service: `npm run research:battery`, then *Connect* in Operate (locally served pages only; the hosted site never contacts your machine). Tests: `npm run test:battery-service`.
+
+Documents: [B0-SUMMARY](documentation/B0-SUMMARY.md) (audit), [B0.1-REMEDIATION-REPORT](documentation/B0.1-REMEDIATION-REPORT.md), [B1-IMPLEMENTATION-REPORT](documentation/B1-IMPLEMENTATION-REPORT.md) (what is implemented, verified and not), [B1-PYBAMM-RESEARCH-SERVICE](documentation/B1-PYBAMM-RESEARCH-SERVICE.md).
+
 ## Pages of the standalone app
 
 | Path | Content |

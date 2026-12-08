@@ -14,6 +14,7 @@ import HardwareTree from "../hardware/HardwareTree";
 import Inspector, { type Tab } from "../hardware/Inspector";
 import { useReducedMotion, useWebGL } from "../ui/capabilities";
 import { FullscreenFrame, LineChart } from "../ui/primitives";
+import { Gauge } from "../design/widgets";
 import { ClockTimeline, useClockTime, usePlaybackClock } from "../learn/lab";
 import CircuitView from "./CircuitView";
 import "./battery-twin.css";
@@ -137,10 +138,30 @@ function ResearchPanel() {
   );
 }
 
+function Stat({ label, value, unit, note, tone, small }: { label: string; value: string; unit: string; note?: string; tone?: "fault"; small?: boolean }) {
+  return (
+    <div className={`ct-stat sm bt-stat${tone ? ` ${tone}` : ""}${small ? " word" : ""}`}>
+      <span className="ct-stat-label">{label}</span>
+      <span className="ct-stat-value">{value}{unit && <small>{unit}</small>}</span>
+      {note && <span className="bt-stat-note">{note}</span>}
+    </div>
+  );
+}
+
+function ChartCard({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+  return <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">{title}</h3><span className="bt-card-note">{note}</span></div>{children}</section>;
+}
+
 export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
   const webgl = useWebGL();
   const reducedMotion = useReducedMotion();
-  const [ws, setWs] = useState<Workspace>("operate");
+  // A link from a component (the Explorer's "Launch Battery Digital Twin") opens the Hardware workspace with that
+  // component selected; ?ws= keeps the workspace across a reload.
+  const [ws, setWs] = useState<Workspace>(() => {
+    if (typeof window === "undefined") return "operate";
+    const q = new URLSearchParams(window.location.search).get("ws");
+    return q === "hardware" || q === "operate" ? q : window.location.hash.length > 1 ? "hardware" : "operate";
+  });
   const [selected, setSelected] = useState<string>(initialSelection);
   const [tab, setTab] = useState<Tab>("Overview");
   const [focusNonce, setFocusNonce] = useState(0);
@@ -156,19 +177,20 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
   const errors = validateConfig(config);
   const warnings = configWarnings(config);
   const [run, setRun] = useState<TwinRun | null>(null);
+  const [ranWith, setRanWith] = useState<string>("");
+  const stale = !!run && ranWith !== JSON.stringify(config);
   const end = run?.samples.at(-1)?.tS ?? 0;
   const pb = usePlaybackClock(end, { speed: 60 });
   const t = useClockTime(pb.clock);
   const s = run ? sampleAt(run.samples, t) : undefined;
   const sw: SwitchState = s ? { ...CLOSED, chargeFet: s.chargeFet, dischargeFet: s.dischargeFet, balance1: s.balancing[0]!, balance2: s.balancing[1]! } : CLOSED;
 
-  useEffect(() => { // the selected component is the URL hash, as in the Hardware Explorer
-    const want = `#${encodeURIComponent(selected)}`;
-    if (window.location.hash !== want) window.history.replaceState(null, "", `${window.location.pathname}${want}`);
-  }, [selected]);
-  useEffect(() => { setRun(runPackTwin(config)); pb.clock.set(0); /* first run with the defaults */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const go = () => { const r = runPackTwin(config); setRun(r); pb.clock.set(0); };
+  useEffect(() => { // the selected component is the URL hash, as in the Hardware Explorer; the workspace is ?ws=
+    const want = `${window.location.pathname}?ws=${ws}#${encodeURIComponent(selected)}`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== want) window.history.replaceState(null, "", want);
+  }, [selected, ws]);
+  const go = () => { const r = runPackTwin(config); setRun(r); setRanWith(JSON.stringify(config)); pb.clock.set(0); };
+  useEffect(() => { go(); /* first run with the defaults */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const series = (pick: (x: TwinSample) => number, id: string, label: string, color: string, dashed?: boolean) =>
     ({ id, label, color, dashed, points: (run?.samples ?? []).filter((_, i, a) => a.length < 1500 || i % Math.ceil(a.length / 1500) === 0).map((x) => ({ x: x.tS / 60, y: pick(x) })) });
   const L = run?.ledger;
@@ -179,19 +201,19 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
     <div className="bt" data-ws={ws}>
       {nav}
       <header className="bt-head">
-        <div>
-          <p className="ct-eyebrow">Subsystem 01 · CT-REF-3U battery pack</p>
+        <div className="bt-head-main">
+          <p className="ct-eyebrow">Subsystem 01 · CT-REF-3U battery pack · two cells in series, one BMS</p>
           <h1 className="bt-title">Battery Digital Twin</h1>
-          <p className="ct-small">Physics-Based Battery Engineering, Simulation &amp; Experimental Research</p>
+          <p className="bt-sub">Physics-Based Battery Engineering, Simulation &amp; Experimental Research</p>
+          <div className="bt-chips">
+            <span className="ct-chip data"><i />{CIRCUIT_BMS_MODEL.label}</span>
+            <span className="ct-chip"><i />Mode · Simulation</span>
+            <span className="ct-chip"><i />Physical battery · not connected</span>
+            <span className={`ct-chip ${stale ? "warning" : run?.record.status === "completed" ? "nominal" : ""}`}><i />{run ? (stale ? "Inputs changed · run to update" : `Run ${run.record.runId}`) : "No run yet"}</span>
+          </div>
         </div>
-        <div className="bt-chips">
-          <span className="ct-chip data"><i />{CIRCUIT_BMS_MODEL.label}</span>
-          <span className="ct-chip"><i />Mode: Simulation</span>
-          <span className="ct-chip"><i />Physical battery: not connected</span>
-          <span className={`ct-chip ${run?.record.status === "completed" ? "nominal" : ""}`}><i />{run ? `Run ${run.record.runId}` : "No run yet"}</span>
-        </div>
-        <div className="ct-seg" role="radiogroup" aria-label="Workspace">
-          {(["hardware", "operate"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={ws === w} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
+        <div className="ct-seg bt-ws" role="radiogroup" aria-label="Workspace">
+          {(["hardware", "operate"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
         </div>
       </header>
 
@@ -202,9 +224,10 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
             <FullscreenFrame label="battery pack model" className="bt-fs">
               {webgl ? (
                 <HardwareStage label={`CT-REF-3U battery pack, ${selectedName} selected.`} className="bt-canvas" focus={selected} focusNonce={focusNonce}
-                  isolate={isolate ? "battery" : null} revealInternals={reveal} reducedMotion={reducedMotion} selected={null} selectedPart={selected}
+                  isolate={isolate ? "battery" : null} isolateMode="hide" revealInternals={reveal} reducedMotion={reducedMotion} selected={null} selectedPart={selected}
                   onSelectPart={(id) => { if (id && inBattery(id)) setSelected(id); }} onHoverPart={() => {}} showHarness={false} />
               ) : <div className="ctk-fallback"><p>3D needs WebGL, which this browser has turned off. The hierarchy, state and inspector still work.</p></div>}
+              {run && run.samples.length > 0 && <div className="bt-dock"><ClockTimeline pb={pb} label="Simulation time" step={run.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} /></div>}
             </FullscreenFrame>
           </section>
           <aside className="bt-side" aria-label="Component state and engineering inspector">
@@ -217,8 +240,8 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
       ) : (
         <div className="bt-op">
           <section className="bt-config ct-glass" aria-label="Experiment configuration">
-            <h2 className="bt-h">Experiment · one pack (2 cells in series, 1 BMS)</h2>
-            <div className="ct-seg" role="radiogroup" aria-label="Protocol">
+            <h2 className="bt-h">Protocol</h2>
+            <div className="ct-seg bt-proto" role="radiogroup" aria-label="Protocol">
               {([["discharge", "Discharge"], ["cccv", "CC/CV charge"], ["pulse", "Pulses"]] as const).map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={preset === k} onClick={() => setPreset(k)}>{l}</button>)}
             </div>
             <div className="bt-fields">
@@ -234,47 +257,69 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
                 <label>Rest (s)<input type="number" min={5} step={5} value={form.pulseRestS} onChange={(e) => setForm({ ...form, pulseRestS: +e.target.value })} /></label>
                 <label>Pulses<input type="number" min={1} max={200} value={form.pulses} onChange={(e) => setForm({ ...form, pulses: +e.target.value })} /></label>
               </>}
+              <p className="bt-group">Initial conditions</p>
               <label>Initial SOC B1 (%)<input type="number" min={0} max={100} value={Math.round(soc[0] * 100)} onChange={(e) => setSoc([+e.target.value / 100, soc[1]])} /></label>
               <label>Initial SOC B2 (%)<input type="number" min={0} max={100} value={Math.round(soc[1] * 100)} onChange={(e) => setSoc([soc[0], +e.target.value / 100])} /></label>
               <label>Cell temperature (°C, input)<input type="number" min={-40} max={85} value={temperatureC} onChange={(e) => setTemperatureC(+e.target.value)} /></label>
+              <p className="bt-group">Model configuration</p>
               <label className="wide">Cells<select value={cells} onChange={(e) => setCells(e.target.value as PackTwinConfig["cells"])}><option value="reference">Reference spread (seeded)</option><option value="identical">Identical</option></select></label>
               <label className="wide">Balancing resistor<select value={balancingOhm} onChange={(e) => setBalancingOhm(+e.target.value)}>
                 <option value={BALANCING_OHM.model}>{BALANCING_OHM.model} Ω · circuit model (legacy)</option><option value={BALANCING_OHM.hardwareRecord}>{BALANCING_OHM.hardwareRecord} Ω · hardware record</option></select></label>
             </div>
             {errors.map((e) => <p key={e} className="ct-small bt-error" role="alert">{e}</p>)}
             {warnings.map((w) => <p key={w} className="ct-small bt-warn">{w}</p>)}
-            <button type="button" className="ct-btn primary small" disabled={errors.length > 0} onClick={go}>Run simulation</button>
+            <button type="button" className="ct-btn primary bt-runbtn" disabled={errors.length > 0} onClick={go}>{stale ? "Run simulation · inputs changed" : "Run simulation"}</button>
             <p className="ct-small">BMS thresholds are a research configuration (UV {REFERENCE_BMS.uvV} V, OV {REFERENCE_BMS.ovV} V per cell, OC {REFERENCE_BMS.ocDischargeA} A / {REFERENCE_BMS.ocChargeA} A, CC/CV {REFERENCE_BMS.chargeCurrentA} A to {REFERENCE_BMS.chargeVoltageV} V), not data of a BMS IC.</p>
           </section>
 
           <section className="bt-results" aria-label="Simulation results">
             {run && run.samples.length > 0 && s ? (
               <>
-                <div className="bt-now">
-                  <span className="ct-chip data"><i />SIMULATED</span>
-                  <span className="ct-mono">t {fmt(s.tS / 60, 1)} min</span>
-                  <span className="ct-mono">pack {fmt(s.packV)} V</span>
-                  <span className="ct-mono">I {fmt(s.iA)} A</span>
-                  <span className="ct-mono">P {fmt(s.packPowerW, 2)} W</span>
-                  <span className="ct-mono">SOC B1 {fmt(s.soc[0]! * 100, 1)} % · B2 {fmt(s.soc[1]! * 100, 1)} %</span>
-                  <span className={`ct-chip ${s.mode === "fault" ? "fault" : ""}`}><i />BMS {s.mode}</span>
+                {stale && <p className="bt-stale" role="status">These results are for the previous inputs. Run the simulation to update them.</p>}
+                <div className="bt-card bt-readout ct-glass">
+                  <Gauge value={s.socPack} tone={s.iA > 1e-9 ? "discharge" : s.iA < -1e-9 ? "charge" : "idle"} label="Pack state of charge (lowest cell, charge-based)"
+                    state={s.iA > 1e-9 ? `discharging ${fmt(s.iA, 2)} A` : s.iA < -1e-9 ? `charging ${fmt(-s.iA, 2)} A` : "at rest"} markers={[]} />
+                  <div className="bt-stats">
+                    <Stat label="Pack voltage" value={fmt(s.packV, 3)} unit="V" />
+                    <Stat label="Pack current" value={fmt(s.iA, 3)} unit="A" note="+ = discharge" />
+                    <Stat label="Pack power" value={fmt(s.packPowerW, 2)} unit="W" />
+                    <Stat label="Cell B1" value={fmt(s.cellV[0]!, 3)} unit="V" note={`SOC ${fmt(s.soc[0]! * 100, 1)} %${s.balancing[0] ? " · bleeding" : ""}`} />
+                    <Stat label="Cell B2" value={fmt(s.cellV[1]!, 3)} unit="V" note={`SOC ${fmt(s.soc[1]! * 100, 1)} %${s.balancing[1] ? " · bleeding" : ""}`} />
+                    <Stat label="BMS" value={s.mode.replace("charging-", "charging ")} unit="" small note={`CHG FET ${s.chargeFet ? "on" : "off"} · DSG FET ${s.dischargeFet ? "on" : "off"}`} tone={s.mode === "fault" ? "fault" : undefined} />
+                  </div>
+                  <p className="bt-readout-foot"><span className="ct-chip data"><i />SIMULATED</span><span className="ct-mono">t = {fmt(s.tS / 60, 1)} min of {fmt(end / 60, 1)} min</span></p>
                 </div>
-                <CircuitView state={sw} currentA={s.iA} selected={selected} onSelect={(id) => { setSelected(id); }} />
-                <ClockTimeline pb={pb} label="Simulation time" step={run.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} />
+                <div className="bt-card ct-glass">
+                  <div className="bt-card-head"><h3 className="bt-card-title">Pack circuit</h3>
+                    <p className="bt-legend"><i className="dis" />discharge <i className="chg" />charge <i className="bal" />balancing <i className="open" />open switch <i className="inf" />inferred connection</p></div>
+                  <CircuitView state={sw} currentA={s.iA} selected={selected} onSelect={(id) => { setSelected(id); }} />
+                  <ClockTimeline pb={pb} label="Simulation time" step={run.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} />
+                </div>
                 <div className="bt-charts">
-                  <LineChart title="Cell voltages" xLabel="time (min)" yLabel="V" yUnit="V" xUnit="min" fluid height={190} cursor={t / 60}
-                    thresholds={[{ y: REFERENCE_BMS.uvV, label: "UV trip", color: "var(--ct-fault)" }, { y: REFERENCE_BMS.chargeVoltageV, label: "CV 4.2 V", color: "var(--ct-warning)" }]}
-                    series={[series((x) => x.cellV[0]!, "c1", "B1", "var(--ct-data)"), series((x) => x.cellV[1]!, "c2", "B2", "var(--ct-discharge)", true)]} />
-                  <LineChart title="Pack current (positive in discharge)" xLabel="time (min)" yLabel="A" yUnit="A" xUnit="min" fluid height={190} cursor={t / 60}
-                    series={[series((x) => x.iA, "i", "pack current", "var(--ct-power)")]} />
-                  <LineChart title="State of charge (charge-based)" xLabel="time (min)" yLabel="%" yUnit="%" xUnit="min" fluid height={190} cursor={t / 60} yMin={0} yMax={100}
-                    series={[series((x) => x.soc[0]! * 100, "s1", "B1", "var(--ct-charge)"), series((x) => x.soc[1]! * 100, "s2", "B2", "var(--ct-discharge)", true)]} />
+                  <ChartCard title="Cell voltages" note="BMS thresholds: research configuration">
+                    <LineChart title="Cell voltages" xLabel="time (min)" yLabel="V" yUnit="V" xUnit="min" fluid height={200} cursor={t / 60}
+                      thresholds={[{ y: REFERENCE_BMS.uvV, label: "UV trip", color: "var(--ct-fault)" }, { y: REFERENCE_BMS.chargeVoltageV, label: "CV 4.2 V", color: "var(--ct-warning)" }]}
+                      series={[series((x) => x.cellV[0]!, "c1", "B1", "var(--ct-data)"), series((x) => x.cellV[1]!, "c2", "B2", "var(--ct-discharge)", true)]} />
+                  </ChartCard>
+                  <ChartCard title="Pack current" note="positive in discharge">
+                    <LineChart title="Pack current" xLabel="time (min)" yLabel="A" yUnit="A" xUnit="min" fluid height={200} cursor={t / 60}
+                      series={[series((x) => x.iA, "i", "pack current", "var(--ct-power)")]} />
+                  </ChartCard>
+                  <ChartCard title="State of charge" note="charge-based, per cell">
+                    <LineChart title="State of charge" xLabel="time (min)" yLabel="%" yUnit="%" xUnit="min" fluid height={200} cursor={t / 60} yMin={0} yMax={100}
+                      series={[series((x) => x.soc[0]! * 100, "s1", "B1", "var(--ct-charge)"), series((x) => x.soc[1]! * 100, "s2", "B2", "var(--ct-discharge)", true)]} />
+                  </ChartCard>
+                  <ChartCard title="Pack power" note="V × I at the terminals">
+                    <LineChart title="Pack power" xLabel="time (min)" yLabel="W" yUnit="W" xUnit="min" fluid height={200} cursor={t / 60}
+                      series={[series((x) => x.packPowerW, "p", "pack power", "var(--ct-solar)")]} />
+                  </ChartCard>
                 </div>
               </>
             ) : <p className="ct-small" role="status">{run?.record.status === "invalid" ? run.record.termination : "Computing…"}</p>}
           </section>
 
-          <aside className="bt-run ct-glass" aria-label="Run record, energy ledger and export">
+          <aside className="bt-run" aria-label="Run record, energy ledger and export">
+            <div className="bt-card ct-glass">
             <h2 className="bt-h">Run record</h2>
             {run && <dl className="bt-state">
               <div><dt>Model</dt><dd className="ct-mono">{run.record.model.id} {run.record.model.version}</dd></div>
@@ -297,16 +342,19 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
               <h3 className="bt-h">Events</h3>
               <ul className="bt-events">{run.events.map((e, i) => <li key={i}><button type="button" onClick={() => pb.clock.set(e.tS)} className="ct-mono">{fmt(e.tS / 60, 2)} min</button> {EVENT_LABEL[e.kind] ?? e.kind}</li>)}</ul>
             </>}
-            {run && run.samples.length > 0 && <div className="bt-row">
+            {run && run.samples.length > 0 && <div className="bt-row bt-export">
               <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.csv`, runToCsv(run), "text/csv")}>Export CSV</button>
               <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.json`, runToJson(run), "application/json")}>Export JSON</button>
             </div>}
-            <h2 className="bt-h">Reference electrochemical cell (PyBaMM)</h2>
+            </div>
+            <div className="bt-card ct-glass">
+            <h2 className="bt-h">Reference electrochemical cell · PyBaMM</h2>
             <ResearchPanel />
             <details className="bt-details"><summary>Canonical quantities and what is not specified</summary>
               <dl className="bt-state">{quantityDefinitions().filter((q) => q.value !== undefined).map((q) => <div key={q.id}><dt>{q.name}</dt><dd className="ct-mono">{fmt(q.value!, 3)} {q.unit}</dd></div>)}</dl>
               <ul className="ct-small">{UNSPECIFIED.map((u) => <li key={u}>{u}: not specified</li>)}</ul>
             </details>
+            </div>
           </aside>
         </div>
       )}

@@ -22,7 +22,7 @@ const shots = opt("shots");
 if (shots) mkdirSync(shots, { recursive: true });
 
 const PAGES = ["/", "/platform", "/hardware", "/keynote", "/research", "/research/orientation-energy-autonomy",
-  "/experiment/eclipse-survival", "/docs/battery", "/about", "/contact"];
+  "/experiment/eclipse-survival", "/docs/battery", "/about", "/contact", "/subsystems/battery"];
 const THREE_D = new Set(["/", "/platform", "/hardware", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival"]);
 
 const PROFILES = [

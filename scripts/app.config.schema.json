@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cubetwin.app/schemas/app.config.schema.json",
+  "title": "CubeTwin app packaging configuration",
+  "description": "Read by scripts/package.mjs, which builds the Mac app, the Windows app and the web (browser) package from one web build.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "id", "copyright", "brand", "icon", "startPath", "port", "window", "outDir", "targets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "description": "Product name: window title, menus, file names. Letters, digits, spaces, dots and dashes.", "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 .-]{0,39}$" },
+    "id": { "description": "Reverse-DNS identifier. The Mac bundle ID is <id>.mac; the Windows data folder is %LOCALAPPDATA%\\<id>. Changing it starts with empty saved progress.", "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+    "version": { "description": "Defaults to apps/web/package.json. Three numbers.", "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "maxLength": 200 },
+    "publisher": { "description": "Shown as the company in the Windows file properties.", "type": "string", "maxLength": 80 },
+    "copyright": { "description": "About panel (Mac) and file properties (Windows). \\n starts a new line.", "type": "string", "maxLength": 200 },
+    "brand": { "description": "The site navigation's default top-left logo for this build (cubetwin.gamyaa.in always shows Gamyaa).", "enum": ["evengineer", "gamyaa", "cubetwin"] },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["svg", "png"],
+      "properties": {
+        "svg": { "description": "Square SVG tile, rendered for the Mac icon (repository-relative).", "type": "string" },
+        "png": { "description": "Square PNG, at least 256 px, for the Windows icon (repository-relative).", "type": "string" }
+      }
+    },
+    "startPath": { "description": "The page a new window opens.", "type": "string", "pattern": "^/" },
+    "port": { "description": "Local port of the app's built-in site server (127.0.0.1 only). Keep it fixed: saved progress belongs to it. The next four ports, then any free port, are fallbacks.", "type": "integer", "minimum": 1024, "maximum": 65530 },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "minWidth", "minHeight", "background"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 7680 },
+        "height": { "type": "integer", "minimum": 320, "maximum": 4320 },
+        "minWidth": { "type": "integer", "minimum": 320, "maximum": 7680 },
+        "minHeight": { "type": "integer", "minimum": 320, "maximum": 4320 },
+        "background": { "description": "Window colour before the page paints.", "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    },
+    "devTools": { "description": "Allow right-click → Inspect (Web Inspector on Mac, DevTools on Windows).", "type": "boolean" },
+    "outDir": { "description": "Where packages are written (repository-relative).", "type": "string" },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mac": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "architectures", "minimumSystemVersion", "formats"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "architectures": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["arm64", "x86_64"] } },
+            "minimumSystemVersion": { "type": "string", "pattern": "^(1[3-9]|[2-9][0-9])\\.\\d+$" },
+            "category": { "type": "string", "pattern": "^public\\.app-category\\.[a-z-]+$" },
+            "formats": { "description": "app: the .app bundle; zip and dmg: for sending to others.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["app", "zip", "dmg"] } }
+          }
+        },
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "architectures", "formats"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "architectures": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["x64", "arm64"] } },
+            "formats": { "description": "exe: one portable executable per architecture, nothing to install.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["exe", "zip"] } }
+          }
+        },
+        "web": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "formats"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "formats": { "description": "folder: the static site; zip: the same, archived with vercel.json.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["folder", "zip"] } }
+          }
+        }
+      }
+    }
+  }
+}

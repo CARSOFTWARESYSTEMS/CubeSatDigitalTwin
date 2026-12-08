@@ -322,13 +322,15 @@ describe("L08 firmware and sensors — the measurement chain", () => {
 });
 
 describe("host co-brand", () => {
-  test("cubetwin.gamyaa.in shows Gamyaa, cubetwin.ev.engineer shows EV.ENGINEER, every other host CubeTwin", async () => {
-    const { brandForHost } = await import("../design/brand");
+  test("cubetwin.gamyaa.in shows Gamyaa; every other host shows EV.ENGINEER by default (D25)", async () => {
+    const { brandForHost, DEFAULT_BRAND } = await import("../design/brand");
+    expect(DEFAULT_BRAND).toBe("evengineer");
     expect(brandForHost("cubetwin.gamyaa.in")).toBe("gamyaa");
     expect(brandForHost("CubeTwin.Gamyaa.in.")).toBe("gamyaa");
-    expect(brandForHost("cubetwin.ev.engineer")).toBe("evengineer");
-    expect(brandForHost("CUBETWIN.EV.ENGINEER")).toBe("evengineer");
-    for (const h of ["ev.engineer", "autonomous.ev.engineer", "gamyaa.in", "www.cubetwin.gamyaa.in", "localhost", "127.0.0.1"]) expect(brandForHost(h), h).toBe("cubetwin");
+    // 127.0.0.1 is the Mac app (apps/mac); localhost the dev server and local previews.
+    for (const h of ["cubetwin.ev.engineer", "CUBETWIN.EV.ENGINEER", "ev.engineer", "autonomous.ev.engineer", "gamyaa.in", "www.cubetwin.gamyaa.in", "localhost", "127.0.0.1"]) {
+      expect(brandForHost(h), h).toBe("evengineer");
+    }
   });
 });
 

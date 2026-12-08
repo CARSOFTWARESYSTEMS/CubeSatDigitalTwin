@@ -1,0 +1,33 @@
+{
+  "$schema": "./scripts/app.config.schema.json",
+  "name": "CubeTwin",
+  "id": "app.cubetwin",
+  "description": "Interactive spacecraft engineering and Digital Twin research laboratory",
+  "publisher": "EV.ENGINEER™",
+  "copyright": "Copyright © 2026 EV.ENGINEER™.\nMIT License.",
+  "brand": "evengineer",
+  "icon": { "svg": "assets/favicon.svg", "png": "assets/icon-512.png" },
+  "startPath": "/",
+  "port": 47180,
+  "window": { "width": 1440, "height": 900, "minWidth": 640, "minHeight": 420, "background": "#03060b" },
+  "devTools": true,
+  "outDir": "release",
+  "targets": {
+    "mac": {
+      "enabled": true,
+      "architectures": ["arm64", "x86_64"],
+      "minimumSystemVersion": "13.0",
+      "category": "public.app-category.education",
+      "formats": ["app", "zip", "dmg"]
+    },
+    "windows": {
+      "enabled": true,
+      "architectures": ["x64", "arm64"],
+      "formats": ["exe"]
+    },
+    "web": {
+      "enabled": true,
+      "formats": ["folder", "zip"]
+    }
+  }
+}

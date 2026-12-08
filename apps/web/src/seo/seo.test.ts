@@ -73,6 +73,14 @@ describe("prerendered pages", () => {
       expect(html, path).not.toMatch(/\bNaN\b|undefined|\[object Object\]/);
     }
   });
+  it("show the EV.ENGINEER™ logo top left by default (decision D25), so static pages without JavaScript do too", () => {
+    for (const [path, html] of rendered) {
+      const brand = html.match(/<a class="ct-nav-brand[^"]*"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+      expect(brand, path).toContain(`class="ct-nav-brand evengineer"`);
+      expect(brand, path).toContain("EV.ENGINEER<sup>™</sup>");
+      expect(brand, path).toContain("CubeTwin");
+    }
+  });
   it("carries the requested homepage h1 and preserves the tagline and both CTAs", () => {
     const home = rendered.find(([p]) => p === "/")![1];
     expect(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]!.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ")).toBe("CubeSat Digital Twin & Satellite Engineering Platform");

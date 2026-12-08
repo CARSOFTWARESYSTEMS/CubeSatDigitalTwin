@@ -18,3 +18,8 @@ __pycache__/
 .hypothesis/
 /apps/web/dist-ssr/
 .venv-solvers/
+/release/
+/apps/windows/bundle/*
+!/apps/windows/bundle/.gitkeep
+/apps/windows/winres/
+/apps/windows/*.syso

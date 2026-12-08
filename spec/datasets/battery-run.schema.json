@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cubetwin.app/schemas/battery-run.schema.json",
+  "title": "CubeTwin Battery Digital Twin run result (cubetwin.battery-run/1)",
+  "description": "JSON export of one single-pack run (packages/core/src/battery-twin/export.ts). Simulated data, never a measurement. Current and power are positive in discharge.",
+  "type": "object",
+  "required": ["schema", "contract", "signConvention", "units", "record", "samples", "events", "ledger", "ledgerResidualJ"],
+  "properties": {
+    "schema": { "const": "cubetwin.battery-run/1" },
+    "contract": { "type": "string" },
+    "signConvention": { "type": "string" },
+    "units": { "type": "object", "required": ["time", "current", "voltage", "power", "energy", "soc"] },
+    "record": {
+      "type": "object",
+      "required": ["runId", "provenance", "model", "parameterSet", "parameters", "protocol", "initialConditions", "boundaryConditions", "solver", "termination", "status", "runtimeMs"],
+      "properties": {
+        "provenance": { "enum": ["SIMULATED", "EMULATED", "MEASURED", "ESTIMATED", "REPLAYED"] },
+        "model": { "type": "object", "required": ["id", "version", "class", "limitations"] },
+        "parameterSet": { "type": "object", "required": ["id", "source", "relationToHardware"] },
+        "status": { "enum": ["completed", "invalid"] }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": { "type": "object", "required": ["tS", "iA", "packV", "cellV", "soc", "v1V", "mode", "chargeFet", "dischargeFet", "balancing", "packPowerW", "socPack"] }
+    },
+    "events": { "type": "array", "items": { "type": "object", "required": ["tS", "kind"] } },
+    "ledger": { "type": "object", "required": ["chemicalJ", "terminalJ", "heatR0J", "heatR1J", "rcStoredJ", "balanceJ", "chargeC"] },
+    "ledgerResidualJ": { "type": "number" }
+  }
+}

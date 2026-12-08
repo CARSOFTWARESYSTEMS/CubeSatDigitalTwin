@@ -96,7 +96,20 @@ export function HardwareSummary() {
     related={[["/docs/cubesat-architecture", "CubeSat architecture"], ["/docs/electrical-power-system", "Electrical power system"], ["/platform", "Platform"]]} />;
 }
 
+export function BatteryTwinSummary() {
+  return <Summary path="/subsystems/battery" h1="CubeTwin Battery Digital Twin: the CT-REF-3U battery pack"
+    intro="The first Digital Twin subsystem of CubeTwin: the existing battery pack of the CT-REF-3U reference design (two 18650-format cells in series and their battery management electronics) operated by a numerically verified circuit and BMS model. Simulated data; no physical battery is connected and nothing is experimentally validated."
+    items={[
+      "Hardware: the pack's registry geometry, hierarchy and Engineering Inspector, with each component's simulated operating state",
+      "Operate: constant-current discharge, CC/CV charge and pulse-load experiments on one pack, with per-cell voltage and state of charge, BMS state, events, an exact energy ledger and CSV/JSON export",
+      "The corrected pack circuit (documented, inferred and unspecified connections); current is drawn only on conducting branches",
+      "PyBaMM reference-cell experiments (equivalent circuit, single particle, single particle with electrolyte, Doyle–Fuller–Newman) from a local research service, clearly marked as a published reference cell",
+    ]}
+    related={[["/hardware", "Hardware Explorer"], ["/docs/battery", "Battery model"], ["/experiment/eclipse-survival", "Eclipse Survival"]]} />;
+}
+
 export const APP_SUMMARIES: Record<string, () => ReactElement> = {
+  "/subsystems/battery": BatteryTwinSummary,
   "/platform": PlatformSummary,
   "/hardware": HardwareSummary,
   "/keynote": KeynoteSummary,

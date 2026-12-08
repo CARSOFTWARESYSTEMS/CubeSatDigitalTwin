@@ -1,0 +1,345 @@
+{
+ "id": "ct-ref-3u.battery-circuit",
+ "version": "1.0.0",
+ "hardwareRevision": "HW-A",
+ "generatedBy": "packages/core/src/battery-twin/circuit.ts",
+ "classes": {
+  "documented": "Stated by the reference design (registry nets, interfaces, names, roles).",
+  "inferred": "Deduced from the reference design; the evidence says how.",
+  "unspecified": "Not documented; never used for current flow."
+ },
+ "mainLoop": [
+  "battery:Q2",
+  "battery:Q1",
+  "battery:R1",
+  "battery/strip-2",
+  "battery:B1",
+  "battery/strip-1",
+  "battery:B2",
+  "battery/strip-3",
+  "battery:F1"
+ ],
+ "power": [
+  {
+   "part": "battery:B1",
+   "kind": "cell",
+   "a": "CELL1_N",
+   "b": "CELL1",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of B1 (CELL1 positive, CELL1_N negative)."
+  },
+  {
+   "part": "battery/strip-1",
+   "kind": "conductor",
+   "a": "CELL1",
+   "b": "CELL2_N",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Strip named 'Series link B1+ → B2−'."
+  },
+  {
+   "part": "battery:B2",
+   "kind": "cell",
+   "a": "CELL2_N",
+   "b": "CELL2",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of B2 (CELL2 positive, CELL2_N negative)."
+  },
+  {
+   "part": "battery/strip-3",
+   "kind": "conductor",
+   "a": "CELL2",
+   "b": "CELL2_P",
+   "dc": true,
+   "class": "inferred",
+   "evidence": "Strip named 'Pack positive strip (B2+)'; its board end lands on CELL2_P, the fuse input, the only other node named for cell 2's positive side."
+  },
+  {
+   "part": "battery:F1",
+   "kind": "fuse",
+   "a": "CELL2_P",
+   "b": "VBAT",
+   "dc": true,
+   "switch": "fuse",
+   "class": "documented",
+   "evidence": "Registry nets of F1; role 'Pack fuse'."
+  },
+  {
+   "part": "battery/strip-2",
+   "kind": "conductor",
+   "a": "BMS_SNS",
+   "b": "CELL1_N",
+   "dc": true,
+   "class": "inferred",
+   "evidence": "Strip named 'Pack negative strip (B1−)'; its board end lands on BMS_SNS, the cell side of the current shunt, the only node of the shunt with no other connection."
+  },
+  {
+   "part": "battery:R1",
+   "kind": "shunt",
+   "a": "PACK_N",
+   "b": "BMS_SNS",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of R1; role 'Pack current shunt'."
+  },
+  {
+   "part": "battery:Q1",
+   "kind": "switch",
+   "a": "Q_MID",
+   "b": "PACK_N",
+   "dc": true,
+   "switch": "chargeFet",
+   "class": "documented",
+   "evidence": "Registry nets of Q1; role 'Charge protection FET (back-to-back pair with Q2)'."
+  },
+  {
+   "part": "battery:Q2",
+   "kind": "switch",
+   "a": "GND",
+   "b": "Q_MID",
+   "dc": true,
+   "switch": "dischargeFet",
+   "class": "documented",
+   "evidence": "Registry nets of Q2; role 'Discharge protection FET'."
+  },
+  {
+   "part": "battery:J901",
+   "kind": "port",
+   "a": "GND",
+   "b": "VBAT",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Interface IF-PWR-005 'VBAT battery bus' to the EPS through stack header J901 (the load or charger)."
+  },
+  {
+   "part": "battery:R2",
+   "kind": "resistor",
+   "a": "CELL1",
+   "b": "BAL1",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of R2; role 'Balancing bleed resistor, cell 1'."
+  },
+  {
+   "part": "battery:Q3",
+   "kind": "switch",
+   "a": "BAL1",
+   "b": "CELL1_N",
+   "dc": true,
+   "switch": "balance1",
+   "class": "documented",
+   "evidence": "Registry nets of Q3; role 'Balancing switch, cell 1'."
+  },
+  {
+   "part": "battery:R3",
+   "kind": "resistor",
+   "a": "CELL2",
+   "b": "BAL2",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of R3; role 'Balancing bleed resistor, cell 2'."
+  },
+  {
+   "part": "battery:Q4",
+   "kind": "switch",
+   "a": "BAL2",
+   "b": "CELL2_N",
+   "dc": true,
+   "switch": "balance2",
+   "class": "documented",
+   "evidence": "Registry nets of Q4; role 'Balancing switch, cell 2'."
+  },
+  {
+   "part": "battery:C1",
+   "kind": "capacitor",
+   "a": "VBAT",
+   "b": "GND",
+   "dc": false,
+   "class": "documented",
+   "evidence": "Registry nets of C1; role 'BMS supply decoupling'."
+  },
+  {
+   "part": "battery:HTR1",
+   "kind": "heater",
+   "a": "LSW5",
+   "b": "GND",
+   "dc": true,
+   "class": "documented",
+   "evidence": "Registry nets of HTR1; interface IF-PWR-010 'LSW5: VBAT to the battery heater'."
+  }
+ ],
+ "signals": [
+  {
+   "layer": "sense",
+   "from": "CELL1",
+   "to": "battery:U1",
+   "net": "CELL1",
+   "class": "documented",
+   "evidence": "U1 carries net CELL1 (cell 1 positive, cell 2 negative)."
+  },
+  {
+   "layer": "sense",
+   "from": "CELL2",
+   "to": "battery:U1",
+   "net": "CELL2",
+   "class": "documented",
+   "evidence": "U1 carries net CELL2 (cell 2 positive)."
+  },
+  {
+   "layer": "sense",
+   "from": "PACK_N",
+   "to": "battery:U1",
+   "net": "PACK_N",
+   "class": "documented",
+   "evidence": "U1 carries net PACK_N (one side of the shunt)."
+  },
+  {
+   "layer": "sense",
+   "from": "BMS_SNS",
+   "to": "battery:U1",
+   "net": "BMS_SNS",
+   "class": "inferred",
+   "evidence": "Needed to measure cell 1 and the shunt voltage; the net is named 'BMS sense'. U1's registry nets do not list it."
+  },
+  {
+   "layer": "sense",
+   "from": "battery:C2",
+   "to": "CELL1",
+   "net": "CELL1",
+   "class": "documented",
+   "evidence": "Registry nets of C2 (CELL1, GND); role 'Cell-sense filter capacitor'."
+  },
+  {
+   "layer": "control",
+   "from": "battery:U1",
+   "to": "battery:Q1",
+   "net": "CHG_G",
+   "class": "inferred",
+   "evidence": "U1 carries CHG_G and its role names protection FET control; Q1 is the charge FET. Q1's gate terminal is not listed in the registry."
+  },
+  {
+   "layer": "control",
+   "from": "battery:U1",
+   "to": "battery:Q2",
+   "net": "DSG_G",
+   "class": "inferred",
+   "evidence": "U1 carries DSG_G; Q2 is the discharge FET. Q2's gate terminal is not listed."
+  },
+  {
+   "layer": "control",
+   "from": "battery:U1",
+   "to": "battery:Q3",
+   "net": null,
+   "class": "inferred",
+   "evidence": "U1's role includes balancing; no net is named for Q3's gate."
+  },
+  {
+   "layer": "control",
+   "from": "battery:U1",
+   "to": "battery:Q4",
+   "net": null,
+   "class": "inferred",
+   "evidence": "U1's role includes balancing; no net is named for Q4's gate."
+  },
+  {
+   "layer": "sense",
+   "from": "battery:U1",
+   "to": "battery:J902",
+   "net": "I2C_HK",
+   "class": "documented",
+   "evidence": "U1 and stack header J902 carry I2C_HK (housekeeping bus to the EPS MCU). No message set is documented."
+  },
+  {
+   "layer": "sense",
+   "from": "battery:RT1",
+   "to": "battery:J1",
+   "net": "RT1",
+   "class": "documented",
+   "evidence": "RT1 and ground-test connector J1 carry net RT1."
+  },
+  {
+   "layer": "sense",
+   "from": "battery:RT2",
+   "to": "battery:J1",
+   "net": "RT2",
+   "class": "documented",
+   "evidence": "RT2 and J1 carry net RT2."
+  }
+ ],
+ "thermal": [
+  {
+   "from": "battery:HTR1",
+   "to": "battery:B1",
+   "class": "documented",
+   "evidence": "Interface IF-THM-001 'Heater to cells (bonded film)'."
+  },
+  {
+   "from": "battery:HTR1",
+   "to": "battery:B2",
+   "class": "inferred",
+   "evidence": "HTR1 role 'bonded over both cells'; IF-THM-001 names B1 only."
+  },
+  {
+   "from": "battery:B1",
+   "to": "battery:RT1",
+   "class": "documented",
+   "evidence": "RT1 role 'NTC thermistor bonded to cell B1'."
+  },
+  {
+   "from": "battery:B2",
+   "to": "battery:RT2",
+   "class": "documented",
+   "evidence": "RT2 role 'NTC thermistor bonded to cell B2'."
+  }
+ ],
+ "mechanical": [
+  {
+   "part": "battery/holder-1",
+   "holds": "battery:B1",
+   "class": "documented",
+   "evidence": "Role 'cradle holding both cells'."
+  },
+  {
+   "part": "battery/holder-1",
+   "holds": "battery:B2",
+   "class": "documented",
+   "evidence": "Role 'cradle holding both cells'."
+  },
+  {
+   "part": "battery/holder-2",
+   "holds": "battery:B1",
+   "class": "documented",
+   "evidence": "Role 'cradle holding both cells'."
+  },
+  {
+   "part": "battery/holder-2",
+   "holds": "battery:B2",
+   "class": "documented",
+   "evidence": "Role 'cradle holding both cells'."
+  },
+  {
+   "part": "battery/strip-1",
+   "holds": "battery:B1",
+   "class": "documented",
+   "evidence": "Spot-welded to B1+ (name 'Series link B1+ → B2−')."
+  },
+  {
+   "part": "battery/strip-1",
+   "holds": "battery:B2",
+   "class": "documented",
+   "evidence": "Spot-welded to B2− (name 'Series link B1+ → B2−')."
+  }
+ ],
+ "unspecified": [
+  "U1 part number and pin assignment",
+  "Q1/Q2 drain-source and gate ratings, on-resistance and body-diode behaviour",
+  "Gate nets of the balancing switches Q3 and Q4",
+  "Flight sensing path of RT1 and RT2 (they reach only ground-test connector J1; neither U1 nor the stack header carries RT1/RT2)",
+  "Second terminal (reference node) of RT1 and RT2",
+  "Resistance of the nickel strips and spot welds",
+  "Fuse F1 characteristics beyond its 5 A rating",
+  "Which FET the charge path and the discharge path each block when one is open (body diodes are not modelled)"
+ ]
+}

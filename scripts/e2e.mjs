@@ -24,6 +24,16 @@ mkdirSync(OUT, { recursive: true });
 const R = site === "autonomousev"
   ? { keynote: "/space/cubesat/keynote", lesson: "/space/cubesat/research/orientation-energy-autonomy", experiment: "/space/cubesat/research/orientation-energy-autonomy" }
   : { keynote: "/keynote", lesson: "/research/orientation-energy-autonomy", experiment: "/experiment/eclipse-survival" };
+// The research study page. The standalone site renders it with the research-study shell (stages
+// wonder … research, decision D24); the host's vendored snapshot still renders the earlier lesson
+// page. Both carry the same capabilities: a 3D stage with face normals and a no-WebGL fallback, the
+// one-node thermal view, and the flagship experiment inside the page.
+const LESSON = site === "autonomousev"
+  ? { stage: ".ctk-lesson-stage", fallback: ".ctk-lesson-stage .ctk-fallback", flagship: "#stage-6",
+      thermal: (page) => page.locator(".ctk-lesson-stage label", { hasText: "Thermal view" }).locator("input").check() }
+  : { stage: ".l14-visual", fallback: ".l14-visual .l14-fallback", flagship: "#experiment",
+      // Thermal view is on while the research stage is the one in view (LessonShell IntersectionObserver).
+      thermal: (page) => page.locator("#research").scrollIntoViewIfNeeded() };
 // Approved slide titles (R1 authorization §11): the transcript must contain all ten.
 const TITLES = [
   "Can we understand a spacecraft without touching it?", "A Digital Twin is more than a simulation.", "Physics. Mathematics. Data.", "Inside a CubeSat.",
@@ -192,8 +202,8 @@ const speechInit = () => {
   await page.waitForSelector(".ctk-slide[data-ready]", { timeout: 60000 });
   const keynoteFallback = await page.locator(".ctk-fallback").first().innerText().catch(() => "");
   await page.goto(`${base}${R.lesson}`);
-  await page.waitForSelector(".ctk-lesson-stage", { timeout: 60000 });
-  const lessonFallback = await page.locator(".ctk-lesson-stage .ctk-fallback").innerText().catch(() => "");
+  await page.waitForSelector(LESSON.stage, { timeout: 60000 });
+  const lessonFallback = await page.locator(LESSON.fallback).innerText().catch(() => "");
   let schematic = 0;
   if (site === "standalone") {
     await page.goto(`${base}${R.experiment}`);
@@ -290,10 +300,13 @@ const trace = { schema: "cubetwin.e2e-trace/1", base, site, cases: [] };
 {
   const page = await newPage("lesson");
   await page.goto(`${base}${R.lesson}`);
-  await waitFlagshipIdle(page, "#stage-6");
-  const canvas = await page.locator(".ctk-lesson-stage canvas").count();
+  await waitFlagshipIdle(page, LESSON.flagship);
+  await page.locator(LESSON.stage).scrollIntoViewIfNeeded();
+  await page.waitForSelector(`${LESSON.stage} canvas`, { timeout: 60000 });
+  const canvas = await page.locator(`${LESSON.stage} canvas`).count();
   const labels = await page.locator(".ctk-normal-label").count();
-  await page.locator(".ctk-lesson-stage label", { hasText: "Thermal view" }).locator("input").check();
+  await LESSON.thermal(page);
+  await page.waitForSelector(".ctk-thermal-legend", { timeout: 15000 }).catch(() => {});
   await sleep(500);
   const legend = await page.locator(".ctk-thermal-legend").innerText().catch(() => "");
   check("lesson: 3D stage with face normals, thermal view labelled one-node, flagship inside", canvas >= 1 && labels === 4 && /one-node/i.test(legend), { canvas, normalLabels: labels, legend: legend.slice(0, 80) });

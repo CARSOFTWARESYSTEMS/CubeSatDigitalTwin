@@ -73,7 +73,7 @@ export const COMPONENTS: readonly ComponentSpec[] = [
     id: "battery", name: "Battery pack (2S Li-ion)", subsystem: "power", assemblyStep: 5,
     purpose: "Stores energy for eclipse and peak loads.",
     principles: ["Electrochemical energy storage", "Charge and discharge efficiency", "State of charge and state of health"],
-    models: ["battery.energy.l1"], parameters: ["battery.nominalEnergy", "battery.socMin", "battery.socMax", "initial.soh"],
+    models: ["battery.energy.l1", "battery.thevenin.l2"], parameters: ["battery.nominalEnergy", "battery.socMin", "battery.socMax", "initial.soh"],
     telemetry: ["battery.soc", "battery.energy"],
     interfaces: [{ to: "eps", kind: "power", label: "battery bus" }, { to: "bms", kind: "data", label: "cell monitoring" }, { to: "thermal-heater-battery", kind: "thermal", label: "heater film" }],
     failureModes: ["Capacity fade", "Internal resistance rise", "Cell imbalance", "Charging below 0 °C"],
@@ -82,7 +82,7 @@ export const COMPONENTS: readonly ComponentSpec[] = [
   {
     id: "bms", name: "Battery management electronics", subsystem: "power", assemblyStep: 6,
     purpose: "Monitors cell voltages and temperature, protects against over- and under-voltage.",
-    principles: ["Cell monitoring and protection thresholds"], models: ["battery.energy.l1"],
+    principles: ["Cell monitoring and protection thresholds"], models: ["battery.energy.l1", "battery.thevenin.l2"],
     parameters: ["battery.socMin", "battery.socMax"], telemetry: ["battery.soc"],
     interfaces: [{ to: "battery", kind: "data", label: "cell sense lines" }, { to: "obc", kind: "data", label: "I²C" }],
     failureModes: ["Sense-line fault", "Protection trip"], envelopeMm: [40, 20, 3], representation: "Protection IC area on the battery board. " + generic,

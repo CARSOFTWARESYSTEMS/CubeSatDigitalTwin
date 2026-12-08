@@ -94,6 +94,14 @@ function count(r: HardwareRecord, tab: Tab): number | null {
   }
 }
 
+/** The Battery Pack and its parts open in the Battery Digital Twin with the same component selected (B1). */
+function TwinLaunch({ id }: { id: string }) {
+  let inPack = false;
+  for (let x = hardwareById(id), k = 0; x && k < 8; x = hardwareById(x.parent ?? ""), k++) if (x.id === "battery") inPack = true;
+  if (!inPack || (typeof window !== "undefined" && window.location.pathname.startsWith("/subsystems/battery"))) return null;
+  return <p className="ctk-hw-twin"><a className="ct-btn small" href={`/subsystems/battery#${encodeURIComponent(id)}`}>Launch Battery Digital Twin</a></p>;
+}
+
 export default function Inspector({ id, tab, onTab, onSelect, onHover, result, params, t, actions }: Props) {
   const r = hardwareById(id ?? ROOT_ID) ?? hardwareById(ROOT_ID)!;
   const phys = useMemo(() => physicalPath(r.id), [r.id]);
@@ -110,6 +118,7 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
       body = (
         <>
           <p className="ctk-hw-lede">{r.role}</p>
+          <TwinLaunch id={r.id} />
           <Fidelity r={r} />
           <Dl rows={[
             ["Kind", kindLabel(r.kind)], ["Level", `L${r.level} · ${levelName(r.level)}`], ["Value", r.value],

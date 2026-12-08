@@ -497,6 +497,23 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
   .ctk-honest { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
   .ctk-deck .ctk-nav { bottom: 22px; padding: 0; background: none; }
 }
+/* Keynote with the site navigation (standalone site), phones and portrait tablets (B0.1, PF-03 and PF-05).
+   The presentation toolbar takes the row below the navigation instead of sharing its corner, so the menu
+   and every toolbar control keep their own touch targets; the scale note moves below the toolbar; the
+   slide navigation stays clear of the floating WhatsApp button's corner, which never moves (owner's
+   decision, 7 Dec 2026). */
+@media (max-width: 900px) {
+  .ctk-keynote.ctk-has-sitenav .ctk-tools { top: calc(var(--ct-nav-h, 72px) + env(safe-area-inset-top, 0px)); }
+  .ctk-keynote.ctk-has-sitenav .ctk-vnote { top: calc(var(--ct-nav-h, 72px) + 46px + env(safe-area-inset-top, 0px)); }
+  .ctk-keynote.ctk-has-sitenav .ctk-nav { right: calc(max(18px, calc(env(safe-area-inset-right, 0px) + 12px)) + 64px); }
+}
+@media (max-width: 420px) {
+  .ctk-keynote.ctk-has-sitenav .ctk-nav { gap: 8px; }
+  .ctk-keynote.ctk-has-sitenav .ctk-progress { gap: 3px; }
+}
+@media (max-width: 360px) {
+  .ctk-keynote.ctk-has-sitenav .ctk-progress span, .ctk-keynote.ctk-has-sitenav .ctk-progress span.now { width: 11px; }
+}
 @media (min-width: 641px) and (max-width: 900px) {
   .ctk-w-caption p, .ctk-w-term p, .ctk-hero-line { font-size: 34px; }
   .ctk-w-term h2 { font-size: 72px; }

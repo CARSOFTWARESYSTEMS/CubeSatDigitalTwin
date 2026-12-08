@@ -142,7 +142,7 @@ const r1 = (id: string) => COMPONENTS.find((c) => c.id === id)!;
 
 const R1_VB: Record<string, [string, string, string, string, "H1" | "H2" | "H3" | "H4"]> = {
   structure: ["V2", "B0", "V2", "B2", "H1"], "solar-px": ["V2", "B2", "V3", "B4", "H2"], "solar-mx": ["V2", "B2", "V3", "B4", "H2"], "solar-py": ["V2", "B2", "V3", "B4", "H2"], "solar-my": ["V2", "B2", "V3", "B4", "H2"],
-  eps: ["V3", "B2", "V3", "B4", "H2"], battery: ["V2", "B2", "V2", "B4", "H2"], bms: ["V3", "B1", "V3", "B2", "H2"], obc: ["V3", "B2", "V3", "B3", "H3"],
+  eps: ["V3", "B2", "V3", "B4", "H2"], battery: ["V2", "B3", "V2", "B4", "H2"], bms: ["V3", "B2", "V3", "B2", "H2"], obc: ["V3", "B2", "V3", "B3", "H3"],
   "radio-uhf": ["V3", "B2", "V3", "B3", "H4"], "antenna-uhf": ["V2", "B0", "V2", "B2", "H4"], "adcs-reaction-wheels": ["V2", "B0", "V2", "B4", "H3"],
   "adcs-magnetorquers": ["V2", "B0", "V2", "B3", "H3"], "adcs-sun-sensors": ["V2", "B0", "V2", "B2", "H3"], "payload-hm": ["V3", "B2", "V3", "B2", "H4"],
   "thermal-heater-battery": ["V2", "B2", "V2", "B3", "H4"], "thermal-sensors": ["V2", "B1", "V2", "B2", "H4"], harness: ["V2", "B1", "V2", "B2", "H2"],
@@ -346,7 +346,7 @@ function buildRegistry(): HardwareRegistry {
       role: `Cell ${i + 1} of the 2S1P pack: 18 × 65 mm format, 2.8 Ah rated, 3.6 V nominal (assumption, no part number).`, value: "2.8 Ah, 3.6 V", ...fromTemplate("li-ion-cell", 2),
       geometry: { source: "parametric", package: "18650", dimensionsMm: [bc.length, bc.diameter, bc.diameter], positionMm: [0, y, bc.axisZ], rotationDeg: 0, side: "top", asset: `${SRC_GEO}/Assemblies.tsx` },
       mass: { valueG: 46, basis: "estimate", note: "≈10.1 Wh at ≈220 Wh/kg (SOA-POWER range 150–270 Wh/kg)" },
-      models: ["battery.energy.l1"], parameters: ["battery.nominalEnergy", "battery.nominalVoltage", "battery.socMin", "battery.socMax"],
+      models: ["battery.energy.l1", "battery.thevenin.l2"], parameters: ["battery.nominalEnergy", "battery.nominalVoltage", "battery.socMin", "battery.socMax"],
       telemetry: [{ id: "battery.soc", origin: "ENGINE" }, { id: "battery.energy", origin: "ENGINE" }],
       referenceSources: [{ key: "SOA-POWER", use: "18650 format and specific-energy range" }], nets: i === 0 ? ["CELL1", "CELL1_N"] : ["CELL2", "CELL2_N"],
       sourceFiles: [SRC_REG, SRC_LAYOUT, `${SRC_GEO}/Assemblies.tsx`, "packages/core/src/battery.ts"],
@@ -367,7 +367,12 @@ function buildRegistry(): HardwareRegistry {
     mass: { valueG: 3, basis: "estimate" },
   })));
   for (const [k, name, x] of [[1, "Series link B1+ → B2− (nickel strip)", 33.6], [2, "Pack negative strip (B1−)", -33.6], [3, "Pack positive strip (B2+)", -33.6]] as const) add(base({
-    id: `battery/strip-${k}`, name, level: 3, kind: "strip", parent: "battery", subsystem: "sys:power", group: "battery", role: "Spot-welded nickel strip 0.15 × 8 mm.", ...fromTemplate("cable", 2),
+    id: `battery/strip-${k}`, name, level: 3, kind: "strip", parent: "battery", subsystem: "sys:power", group: "battery",
+    // Nets (B0.1 correction C-01): strip 1 joins B1+ (CELL1) and B2− (CELL2_N), as its name documents; the board
+    // ends of strips 2 and 3 (BMS_SNS, CELL2_P) are inferred from the reference design (battery circuit v1).
+    role: k === 1 ? "Spot-welded nickel strip 0.15 × 8 mm." : "Spot-welded nickel strip 0.15 × 8 mm. Its board-end connection is inferred from the reference design (battery circuit v1).",
+    ...fromTemplate("cable", 2),
+    nets: k === 1 ? ["CELL1", "CELL2_N"] : k === 2 ? ["CELL1_N", "BMS_SNS"] : ["CELL2", "CELL2_P"],
     geometry: { source: "parametric", package: null, dimensionsMm: [0.15, k === 1 ? 30 : 12, 8], positionMm: [x, k === 1 ? 0 : k === 2 ? 11 : -11, bc.axisZ], rotationDeg: 0, side: "top", asset: `${SRC_GEO}/Assemblies.tsx` },
     mass: { valueG: 0.4, basis: "estimate" },
   }));

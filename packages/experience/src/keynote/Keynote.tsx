@@ -206,7 +206,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
   const steps = STEPS[pos.ch]!;
 
   return (
-    <div ref={rootRef} className={`ctk-keynote ctk-deck${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+    <div ref={rootRef} className={`ctk-keynote ctk-deck${siteNav ? " ctk-has-sitenav" : ""}${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
       aria-roledescription="presentation">
       <a className="ctk-skip" href="#ctk-transcript-anchor" onClick={(e) => { e.preventDefault(); setOverlay("transcript"); }}>Skip to the text transcript</a>
       <section key={pos.ch} className="ctk-slide" aria-roledescription="slide" data-kind={scene.kind} data-scene={scene.id} data-steps={steps.length} data-ready={facts ? "" : undefined}

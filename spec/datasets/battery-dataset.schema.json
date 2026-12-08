@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cubetwin.app/schemas/battery-dataset.schema.json",
+  "title": "CubeTwin battery dataset v1 (contract for B4 import, replay and validation)",
+  "description": "A battery time series with its provenance. Imported measurements are preserved as received; every transformation is recorded; missing values are never fabricated. SI units; current positive in discharge.",
+  "type": "object",
+  "required": ["schema", "datasetId", "source", "provenance", "signConvention", "units", "subject", "columns", "rows", "transformations"],
+  "properties": {
+    "schema": { "const": "cubetwin.battery-dataset/1" },
+    "datasetId": { "type": "string" },
+    "experimentId": { "type": ["string", "null"] },
+    "source": { "type": "string", "description": "Who or what produced the data (instrument, test bench, model run)." },
+    "provenance": { "enum": ["MEASURED", "SIMULATED", "EMULATED", "ESTIMATED", "REPLAYED", "SYNTHETIC-FIXTURE"] },
+    "signConvention": { "const": "Current and power at the pack terminals are positive in discharge." },
+    "units": { "type": "object", "additionalProperties": { "type": "string" } },
+    "subject": {
+      "type": "object", "required": ["batteryId"],
+      "properties": { "batteryId": { "type": "string" }, "cellId": { "type": ["string", "null"] }, "parameterSetId": { "type": ["string", "null"] }, "modelId": { "type": ["string", "null"] } }
+    },
+    "columns": { "type": "array", "items": { "enum": ["timestamp", "time_s", "voltage_V", "current_A", "temperature_C", "soc", "soh", "capacity_Ah", "operating_mode", "quality_flag"] }, "contains": { "const": "voltage_V" } },
+    "rows": { "type": "array", "items": { "type": "array" } },
+    "transformations": { "type": "array", "items": { "type": "object", "required": ["step", "description"] } }
+  }
+}

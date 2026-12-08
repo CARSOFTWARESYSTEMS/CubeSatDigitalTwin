@@ -12,6 +12,7 @@ export { default as OrientationLesson, type LessonProps } from "./lesson/Orienta
 export { default as CurriculumMap } from "./lesson/CurriculumMap";
 export { CURRICULUM } from "./curriculum";
 export { default as HardwareExplorer, type HardwareExplorerProps } from "./hardware/HardwareExplorer";
+export { default as BatteryTwin } from "./battery-twin/BatteryTwin";
 export { hardwareSelection, useHardwareSelection } from "./hardware/model";
 // Design system (shared site navigation, icons) and the learning engine registry.
 export { default as SiteNav, NavProvider, useNavSlot, type SiteNavProps } from "./design/SiteNav";

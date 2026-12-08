@@ -178,6 +178,9 @@ Thermal runaway, radiation damage and mechanical abuse models; structural simula
 
 ## 11. Decisions for the product owner
 
+**Status after the owner's directive of 8 December 2026 (decision D28):** BD-01, BD-03, BD-06, BD-07, BD-08, BD-10, BD-11 authorized as recommended; BD-02 and BD-04 resolved differently from the recommendation (no value is chosen: canonical definitions for BD-02; both resistor values kept as separate assumptions for BD-04); **BD-05 and BD-09 remain open**. A remediation stage B0.1 (CI, e2e, telemetry wording, Keynote layout) precedes B1.
+
+
 | ID | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
 | BD-01 | Where PyBaMM runs | A local research service · B hosted service · C fixtures only | **A** first (no hosting change; data stays local); B later with security review |

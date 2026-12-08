@@ -1,0 +1,70 @@
+/* Battery Digital Twin workspace. Existing design tokens only (--ct-*); the 3D stage gets the largest area. */
+.bt { min-height: 100vh; background: var(--ct-bg); color: var(--ct-ink); font-family: var(--ct-text); padding-top: var(--ct-nav-h); }
+.bt-head { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: end; padding: 18px var(--ct-pad, 24px) 12px; border-bottom: 1px solid var(--ct-hair); }
+.bt-title { font: 500 clamp(24px, 2.4vw, 34px)/1.15 var(--ct-display); letter-spacing: -0.02em; margin: 4px 0 2px; }
+.bt-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.bt-head .ct-seg { grid-column: 1 / -1; justify-self: start; }
+.bt-h { font: 500 13px/1.3 var(--ct-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ct-ink-3); margin: 16px 0 8px; }
+.bt-h:first-child { margin-top: 0; }
+
+/* Hardware workspace: tree · stage · state + inspector */
+.bt-hw { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(300px, 400px); height: calc(100vh - var(--ct-nav-h) - 120px); min-height: 520px; }
+.bt-tree, .bt-side { overflow: auto; padding: 12px; border-right: 1px solid var(--ct-hair); }
+.bt-side { border-right: 0; border-left: 1px solid var(--ct-hair); }
+.bt-stage { position: relative; min-width: 0; }
+.bt-fs, .bt-canvas { position: absolute; inset: 0; }
+
+/* Operate workspace: configuration · results · run record */
+.bt-op { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(280px, 360px); gap: 14px; padding: 14px var(--ct-pad, 24px) 40px; align-items: start; }
+.bt-config, .bt-run { padding: 16px; border-radius: var(--ct-r-lg, 16px); }
+.bt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.bt-fields label.wide { grid-column: 1 / -1; }
+.bt-fields label, .bt-row label { display: grid; gap: 4px; font-size: var(--ct-fs-small); color: var(--ct-ink-3); }
+.bt input, .bt select { min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ct-hair-2); background: var(--ct-bg-2); color: var(--ct-ink); font: inherit; font-size: 14px; }
+.bt-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 10px 0; }
+.bt-error { color: var(--ct-fault); }
+.bt-warn { color: var(--ct-warning); }
+.bt-now { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+.bt-charts { display: grid; gap: 12px; margin-top: 12px; }
+.bt-state { display: grid; gap: 6px; margin: 0 0 12px; }
+.bt-state > div { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; gap: 8px; font-size: 13.5px; }
+.bt-state dt { color: var(--ct-ink-3); }
+.bt-state dd { margin: 0; color: var(--ct-ink); overflow-wrap: anywhere; }
+.bt-state .bt-state-head { display: flex; gap: 10px; align-items: center; }
+.bt-events { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; font-size: 13.5px; }
+.bt-events button { background: none; border: 0; color: var(--ct-data); cursor: pointer; padding: 0; font: inherit; }
+.bt-disclose { border-left: 2px solid var(--ct-warning); padding-left: 10px; }
+.bt-details summary { cursor: pointer; color: var(--ct-ink-2); margin: 12px 0 8px; }
+
+/* Circuit */
+.bt-circuit { width: 100%; height: auto; display: block; background: var(--ct-bg-2); border: 1px solid var(--ct-hair); border-radius: var(--ct-r-md, 12px); }
+.bt-circuit .bt-br line, .bt-circuit .bt-br polyline { stroke: var(--ct-ink-4); stroke-width: 2; fill: none; }
+.bt-circuit .bt-br .sym { stroke: var(--ct-ink-3); fill: var(--ct-bg-2); stroke-width: 2; }
+.bt-circuit .bt-br text { fill: var(--ct-ink-2); font: 12px var(--ct-mono); }
+.bt-circuit .bt-br text.role { fill: var(--ct-ink-4); font-size: 10px; }
+.bt-circuit .bt-br { cursor: pointer; }
+.bt-circuit .bt-br.inferred > line:first-child { stroke-dasharray: 5 4; }
+.bt-circuit .bt-br.on.discharge line, .bt-circuit .bt-br.on.discharge polyline { stroke: var(--ct-discharge); }
+.bt-circuit .bt-br.on.charge line, .bt-circuit .bt-br.on.charge polyline { stroke: var(--ct-charge); }
+.bt-circuit .bt-br.on.balance polyline { stroke: var(--ct-warning); }
+.bt-circuit .bt-br .flow { stroke-width: 1.5; }
+.bt-circuit .bt-br.open .sym, .bt-circuit .bt-br.open line { stroke: var(--ct-fault); }
+.bt-circuit .bt-br.sel text { fill: var(--ct-ink); }
+.bt-circuit .bt-arrowhead.discharge { fill: var(--ct-discharge); }
+.bt-circuit .bt-arrowhead.charge { fill: var(--ct-charge); }
+.bt-circuit .bt-node { fill: var(--ct-ink-3); }
+.bt-circuit .bt-br:focus-visible { outline: 2px solid var(--ct-data); }
+
+@media (max-width: 1100px) {
+  .bt-hw { grid-template-columns: 1fr; height: auto; }
+  .bt-stage { height: 58vh; min-height: 340px; }
+  .bt-tree { max-height: 36vh; border-right: 0; border-bottom: 1px solid var(--ct-hair); order: 2; }
+  .bt-side { border-left: 0; order: 3; }
+  .bt-op { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .bt-head { grid-template-columns: 1fr; }
+  .bt-chips { justify-content: flex-start; }
+  .bt-fields { grid-template-columns: 1fr 1fr; }
+  .bt-op { padding: 10px 12px 96px; }
+}

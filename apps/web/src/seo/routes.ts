@@ -58,6 +58,11 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Every modelled part of the CT-REF-3U reference CubeSat in 3D: boards, panels, battery, wheels and harness, with interfaces, equations and engine telemetry.",
   },
   {
+    path: "/subsystems/battery", kind: "app", render: "client", label: "Battery Digital Twin", image: "exploded", images: ["subsystems"], updated: D,
+    title: "Battery Digital Twin: CubeSat Battery Pack | CubeTwin",
+    description: "The CT-REF-3U battery pack (two cells in series, one BMS) as a Digital Twin subsystem: circuit and BMS simulation, energy ledger, export and PyBaMM experiments.",
+  },
+  {
     path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", updated: D,
     title: "Digital Twin Keynote: Orbit, Eclipse & Energy | CubeTwin",
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",

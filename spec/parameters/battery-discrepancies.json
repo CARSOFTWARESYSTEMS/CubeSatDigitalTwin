@@ -1,0 +1,52 @@
+{
+  "id": "ct-ref-3u.battery-discrepancies",
+  "version": "1.0.0",
+  "purpose": "Battery values that differ between sources of the CT-REF-3U reference design. None is resolved by choosing a value without an authoritative specification (decision D28). Checked by packages/core/src/battery-twin/battery-twin.test.ts.",
+  "entries": [
+    {
+      "id": "BP-01",
+      "quantity": "Passive balancing bleed resistance",
+      "values": [
+        { "value": 39, "unit": "ohm", "where": "spec/hardware/ct-ref-3u.hardware.json → battery:R2, battery:R3 (part value)", "class": "assumption (reference design)" },
+        { "value": 47, "unit": "ohm", "where": "spec/parameters/eps-l2.json → pack.balancingResistance", "class": "assumption (circuit model)" }
+      ],
+      "authoritative": null,
+      "treatment": "No verified component specification exists. Both are kept as separate reference-model assumptions; the circuit model keeps 47 Ω by default so lessons and fixtures are unchanged; the Battery Digital Twin exposes the value as a configuration with 39 Ω (hardware record) as an option. Neither represents verified hardware.",
+      "decision": "D28 (BD-04)"
+    },
+    {
+      "id": "BP-02",
+      "quantity": "Full-battery energy",
+      "values": [
+        { "value": 20, "unit": "Wh", "where": "spec/parameters/reference-3u.json → battery.nominalEnergy (mission nominal energy, decision D5)", "class": "assumption" },
+        { "value": 20.16, "unit": "Wh", "where": "nameplate: 2 × 3.6 V × 2.8 Ah (spec/parameters/eps-l2.json)", "class": "derived" },
+        { "value": 20.844, "unit": "Wh", "where": "open-circuit energy content: 2 × 2.8 Ah × ∫OCV dSOC (spec/parameters/ocv-lgm50-chen2020.json)", "class": "derived" }
+      ],
+      "authoritative": null,
+      "treatment": "Different quantities, not competing values: canonical definitions in spec/models/battery-quantities.md. The mission engine keeps 20 Wh; the circuit model's energies follow from its cells.",
+      "decision": "D28 (BD-02)"
+    },
+    {
+      "id": "BP-03",
+      "quantity": "State of charge",
+      "values": [
+        { "value": "energy-based", "unit": "-", "where": "battery.energy.l1 (stored energy / effective capacity)", "class": "model definition" },
+        { "value": "charge-based", "unit": "-", "where": "battery.thevenin.l2 (remaining charge / capacity, per cell)", "class": "model definition" }
+      ],
+      "authoritative": null,
+      "treatment": "Both kept and named; conversion through the OCV table (energySocFromChargeSoc). A series pack reports its lowest cell.",
+      "decision": "D28 (BD-02)"
+    },
+    {
+      "id": "BP-04",
+      "quantity": "Cell diameter",
+      "values": [
+        { "value": 18, "unit": "mm", "where": "registry role text '18 × 65 mm format' (format designation)", "class": "format name" },
+        { "value": 18.4, "unit": "mm", "where": "spec/hardware/ct-ref-3u.hardware.json → battery:B1 geometry (drawn outline)", "class": "typical outline" }
+      ],
+      "authoritative": null,
+      "treatment": "The format name rounds the diameter; the drawn outline uses a typical value. No change; documented so the two are not mistaken for a conflict.",
+      "decision": null
+    }
+  ]
+}

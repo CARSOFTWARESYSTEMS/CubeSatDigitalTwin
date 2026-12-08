@@ -20,3 +20,4 @@ export * from "./synthetic";
 export * from "./estimation";
 export * from "./hardware";
 export * from "./eps";
+export * from "./battery-twin";

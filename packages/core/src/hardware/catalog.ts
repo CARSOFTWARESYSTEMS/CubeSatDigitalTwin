@@ -251,15 +251,15 @@ export const CLASS_TEMPLATES: Record<string, ClassTemplate> = {
   "bms-ic": T({
     principles: ["Monitors each cell voltage and pack current", "Opens the protection FETs outside safe limits", "Passive balancing bleeds the higher cell"],
     equations: [{ label: "Protection", tex: "V_\\mathrm{cell} \\notin [V_\\mathrm{UV}, V_\\mathrm{OV}] \\Rightarrow \\text{open FETs}" }],
-    failureModes: ["Sense-line open → unprotected cell", "False trip → bus dropout"], operating: { temperature: tempIndustrial }, b: [1, 2], phase: "H2",
-    behaviour: "L1: SOC limits only (battery.socMin/socMax). Planned (H2): protection state machine.",
+    failureModes: ["Sense-line open → unprotected cell", "False trip → bus dropout"], operating: { temperature: tempIndustrial }, b: [2, 2], phase: "H2",
+    behaviour: "Mission engine (L1): SOC window only (battery.socMin/socMax). Circuit and BMS model (battery.thevenin.l2): protection state machine with CC/CV charging, over- and under-voltage, over-current (latched), over-temperature and cold-charge faults with hysteresis; thresholds are a research configuration, not this IC's data. Implemented and numerically verified; not experimentally compared.",
   }),
   "li-ion-cell": T({
     principles: ["Lithium ions shuttle between graphite anode and metal-oxide cathode", "Terminal voltage = open-circuit voltage − polarisation", "Capacity fades with cycling and temperature"],
     equations: [{ label: "Energy (L1)", tex: "\\frac{dE}{dt} = \\eta_c P_\\mathrm{chg} - P_\\mathrm{dis}/\\eta_d" }, { label: "ECM (H2)", tex: "V = \\mathrm{OCV}(\\mathrm{SOC},T) - I R_0 - V_{RC}" }, { label: "Coulomb counting", tex: "\\mathrm{SOC}(t) = \\mathrm{SOC}_0 - \\frac{1}{Q}\\int I\\,dt" }],
     failureModes: ["Over-discharge → copper dissolution", "Over-charge → lithium plating, thermal runaway", "Cold charging → plating"],
     operating: { temperature: { value: "0 to +45 °C charge; −20 to +60 °C discharge", provenance: "assumption", note: "Generic Li-ion limits" }, voltage: { value: "3.0–4.2 V per cell", provenance: "assumption" } },
-    b: [2, 3], v: [2, 2], phase: "H2", behaviour: "L1: energy reservoir (battery.energy.l1). Planned (H2): Thevenin ECM with OCV from PyBaMM Chen2020 (representative).",
+    b: [3, 3], v: [2, 2], phase: "H2", behaviour: "Mission engine (L1): energy reservoir (battery.energy.l1). Circuit and BMS model (battery.thevenin.l2): Thevenin cell with one RC pair and a representative OCV (published electrode potentials of another cell, PyBaMM Chen2020). Implemented and numerically verified; not experimentally compared.",
     construction: "Spirally wound jelly roll (cathode, separator, anode, current collectors) in a nickel-plated steel can with a safety vent cap (generic; layer details conceptual).",
   }),
   heater: T({

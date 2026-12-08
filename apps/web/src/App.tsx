@@ -142,7 +142,7 @@ export default function App() {
               </div>
               <h2 className="ct-h3">{comp.name}</h2>
               <p className="pf-purpose">{comp.purpose}</p>
-              {s && st && result && <p className="pf-live"><span className="ct-chip data"><i />Live</span> {liveDetail(comp, s, st.soc, result)}</p>}
+              {s && st && result && <p className="pf-live"><span className="ct-chip data" title="From the engine's simulation run at the current time. No physical spacecraft is connected."><i />Simulated</span> {liveDetail(comp, s, st.soc, result)}</p>}
               <h3 className="pf-h">Physics</h3><ul>{comp.principles.map((x) => <li key={x}>{x}</li>)}</ul>
               <h3 className="pf-h">Models</h3><ul>{comp.models.length ? comp.models.map((x) => <li key={x} className="ct-mono">{x}</li>) : <li>Not modelled in L1</li>}</ul>
               <h3 className="pf-h">Interfaces</h3><ul>{comp.interfaces.map((x) => <li key={x.to + x.label}><span className="pf-kind">{x.kind}</span> {x.label} → <button type="button" className="pf-link" onClick={() => sel(x.to)}>{componentById(x.to)?.name ?? x.to}</button></li>)}</ul>

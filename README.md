@@ -78,17 +78,17 @@ uv run pytest -q
 
 ## Apps and packaging
 
-One web build runs in three ways, all packaged by one command from one configuration file, [`app.config.json`](app.config.json):
+One web build runs as a Mac app and in the browser, both packaged by one command from one configuration file, [`app.config.json`](app.config.json). A Windows app is written but **deferred**: it is disabled in the configuration and has not been built or tested.
 
 | Target | What you get | Runs on | Built with |
 | --- | --- | --- | --- |
 | **Mac** (`apps/mac`) | `CubeTwin.app`, `.dmg` and `.zip`, Apple silicon and Intel | macOS 13 or later | Swift + WebKit (the engine Safari uses); needs macOS with the Xcode command line tools |
-| **Windows** (`apps/windows`) | one portable `.exe` per architecture (x64, arm64), nothing to install | Windows 10 and 11 | Go + WebView2 (the Microsoft Edge engine built into Windows); needs Go 1.24 or later, on any OS |
+| **Windows** (`apps/windows`), *deferred* | one portable `.exe` per architecture (x64, arm64) | Windows 10 and 11 | Go + WebView2. Disabled (`targets.windows.enabled: false`); not yet compiled or tested. Enable it once Go 1.24 or later is installed |
 | **Web** | the static site (`release/web`) and a `.zip` of it | current Chrome, Edge, Safari and Firefox on Mac and Windows; Safari and other browsers on iPhone and iPad; Chrome and other browsers on Android phones and tablets | `npm run build` |
 
 ```bash
-npm run package                 # every target the configuration enables → release/
-npm run package:mac             # one target: package:mac, package:windows, package:web
+npm run package                 # every target the configuration enables (Mac and web) → release/
+npm run package:mac             # one target: package:mac, package:web
 npm run package -- mac --open   # …and launch the Mac app (--install copies it to ~/Applications)
 node scripts/package.mjs web --config my.config.json   # another configuration, e.g. another brand
 ```
@@ -99,9 +99,9 @@ The configuration sets the name, identifier, version (default: `apps/web/package
 
 **Browsers, phones and tablets.** The site is responsive and installable as an app: **Add to Home Screen** on iPhone, iPad and Android, **Install** in Chrome and Edge. It then opens in its own window, without the browser's toolbar. Publish `release/web` on any static host that applies the routing rules in its `vercel.json` (Vercel does: `vercel deploy release/web`), or use the regular Vercel deployment below.
 
-**Checks.** With a build served (`node scripts/serve-dist.mjs release/web 4180`), `node scripts/check-browsers.mjs http://127.0.0.1:4180` loads the main pages on iPhone, iPad, Android phone and tablet, and desktop Chrome/Edge, Safari and Firefox engines, and reports whether the site is installable. `node scripts/check-app-server.mjs <app URL> <site folder>` checks that an app's built-in server answers like `scripts/serve-dist.mjs`. `cd apps/windows && go test ./...` tests the Windows server.
+**Checks.** With a build served (`node scripts/serve-dist.mjs release/web 4180`), `node scripts/check-browsers.mjs http://127.0.0.1:4180` loads the main pages on iPhone, iPad, Android phone and tablet, and desktop Chrome/Edge, Safari and Firefox engines, and reports whether the site is installable. `node scripts/check-app-server.mjs <app URL> <site folder>` checks that an app's built-in server answers like `scripts/serve-dist.mjs`.
 
-**Signing.** The Mac app is signed ad hoc for the Mac that built it. On another Mac, open it the first time with right-click → **Open**, or sign it with a Developer ID. The Windows `.exe` is unsigned, so Windows SmartScreen asks once (**More info** → **Run anyway**) until it is signed with a code-signing certificate.
+**Signing.** The Mac app is signed ad hoc for the Mac that built it. On another Mac, open it the first time with right-click → **Open**, or sign it with a Developer ID.
 
 ## Pages of the standalone app
 
@@ -164,8 +164,8 @@ packages/three       rendering only: reads engine state, computes no physics
 packages/experience  Keynote, Research Studies, flagship experiment, shared UI
 apps/web             standalone Vite app
 apps/mac             native macOS app around the standalone build (Swift, WebKit)
-apps/windows         native Windows app around the standalone build (Go, WebView2)
-app.config.json      packaging configuration for scripts/package.mjs (Mac, Windows, web)
+apps/windows         native Windows app around the standalone build (Go, WebView2); deferred, not yet built
+app.config.json      packaging configuration for scripts/package.mjs (Mac and web; Windows disabled)
 python/              Python reference implementation and tests
 spec/                model specifications, parameters + schema, fixtures
 labs/                lab package sources

@@ -21,7 +21,7 @@
       "formats": ["app", "zip", "dmg"]
     },
     "windows": {
-      "enabled": true,
+      "enabled": false,
       "architectures": ["x64", "arm64"],
       "formats": ["exe"]
     },

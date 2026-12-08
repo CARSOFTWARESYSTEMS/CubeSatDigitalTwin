@@ -1,0 +1,591 @@
+{
+ "probe": "documentation/b0/pybamm_capability_probe.py",
+ "python": "3.12.12",
+ "platform": "Darwin 25.6.0 arm64",
+ "versions": {
+  "pybamm": "26.11.0.1",
+  "pybammsolvers": "0.13.0",
+  "casadi": "3.8.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "liionpack": null,
+  "bpx": null,
+  "jax": null
+ },
+ "solvers": [
+  "IDAKLUSolver",
+  "CasadiSolver",
+  "ScipySolver",
+  "JaxSolver"
+ ],
+ "lithiumIonModels": [
+  "BaseModel",
+  "Basic3DThermalSPM",
+  "BasicDFN",
+  "BasicDFN2D",
+  "BasicDFNComposite",
+  "BasicDFNHalfCell",
+  "BasicDFNUnstructured",
+  "BasicSPM",
+  "DFN",
+  "ElectrodeSOHComposite",
+  "ElectrodeSOHHalfCell",
+  "ElectrodeSOHSolver",
+  "MPM",
+  "MSMR",
+  "NewmanTobias",
+  "SPM",
+  "SPMe",
+  "SplitOCVR",
+  "Yang2017"
+ ],
+ "parameterSets": [
+  {
+   "name": "Ai2020",
+   "nominalCapacityAh": 2.28,
+   "lowerCutoffV": 3.0,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Bonkile2024",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Chayambuka2022",
+   "nominalCapacityAh": 0.003,
+   "lowerCutoffV": 2.0,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Chen2020",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Chen2020_composite",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "ECM_Example",
+   "nominalCapacityAh": 100.0,
+   "lowerCutoffV": 3.2,
+   "upperCutoffV": 4.2,
+   "cellCapacityAh": 100.0
+  },
+  {
+   "name": "Ecker2015",
+   "nominalCapacityAh": 0.15625,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Ecker2015_graphite_halfcell",
+   "nominalCapacityAh": 0.15625,
+   "lowerCutoffV": 0.0,
+   "upperCutoffV": 1.5
+  },
+  {
+   "name": "MSMR_Example",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.8,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Marquis2019",
+   "nominalCapacityAh": 0.680616,
+   "lowerCutoffV": 3.105,
+   "upperCutoffV": 4.1
+  },
+  {
+   "name": "Mohtat2020",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.8,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "NCA_Kim2011",
+   "nominalCapacityAh": 0.43,
+   "lowerCutoffV": 2.7,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "OKane2022",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "OKane2022_graphite_SiOx_halfcell",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 0.005,
+   "upperCutoffV": 1.5
+  },
+  {
+   "name": "ORegan2022",
+   "nominalCapacityAh": 5.0,
+   "lowerCutoffV": 2.5,
+   "upperCutoffV": 4.4
+  },
+  {
+   "name": "Prada2013",
+   "nominalCapacityAh": 2.3,
+   "lowerCutoffV": 2.0,
+   "upperCutoffV": 3.6
+  },
+  {
+   "name": "Ramadass2004",
+   "nominalCapacityAh": 1.0,
+   "lowerCutoffV": 2.8,
+   "upperCutoffV": 4.2
+  },
+  {
+   "name": "Sulzer2019",
+   "nominalCapacityAh": 17.0,
+   "lowerCutoffV": 1.75,
+   "upperCutoffV": 2.42
+  },
+  {
+   "name": "Xu2019",
+   "nominalCapacityAh": 0.0024,
+   "lowerCutoffV": 3.5,
+   "upperCutoffV": 4.2
+  }
+ ],
+ "cases": [
+  {
+   "case": "L1 equivalent circuit (Thevenin, one RC)",
+   "parameterSet": "ECM_Example",
+   "experiment": [
+    "Discharge at 1C until 3.2 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Thevenin Equivalent Circuit Model",
+   "options": {
+    "operating mode": "current",
+    "number of rc elements": "1"
+   },
+   "wallSeconds": 0.826,
+   "status": "solved",
+   "points": 91,
+   "simulatedSeconds": 1746.1,
+   "voltageStartV": 3.6561,
+   "voltageEndV": 3.2,
+   "currentRangeA": [
+    100.0,
+    100.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 3.2 [V] [experiment]"
+   ]
+  },
+  {
+   "case": "L2 single particle model",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both",
+    "x-average side reactions": "true"
+   },
+   "wallSeconds": 0.045,
+   "status": "solved",
+   "points": 65,
+   "simulatedSeconds": 3567.9,
+   "voltageStartV": 4.0634,
+   "voltageEndV": 2.5,
+   "currentRangeA": [
+    5.0,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]"
+   ],
+   "dischargeCapacityAh": 4.955361,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L3 single particle model with electrolyte",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model with electrolyte",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both"
+   },
+   "wallSeconds": 0.09,
+   "status": "solved",
+   "points": 99,
+   "simulatedSeconds": 3555.9,
+   "voltageStartV": 4.0363,
+   "voltageEndV": 2.5,
+   "currentRangeA": [
+    5.0,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]"
+   ],
+   "dischargeCapacityAh": 4.93873,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L4 Doyle-Fuller-Newman",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Doyle-Fuller-Newman model",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both"
+   },
+   "wallSeconds": 0.147,
+   "status": "solved",
+   "points": 170,
+   "simulatedSeconds": 3555.5,
+   "voltageStartV": 4.0379,
+   "voltageEndV": 2.5,
+   "currentRangeA": [
+    5.0,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]"
+   ],
+   "dischargeCapacityAh": 4.938189,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L3 SPMe, lumped thermal",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model with electrolyte",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "lumped",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both"
+   },
+   "wallSeconds": 0.151,
+   "status": "solved",
+   "points": 99,
+   "simulatedSeconds": 3562.4,
+   "voltageStartV": 4.0363,
+   "voltageEndV": 2.5,
+   "currentRangeA": [
+    5.0,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]"
+   ],
+   "dischargeCapacityAh": 4.947754,
+   "endCellTemperatureK": 311.635663,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L4 DFN, lumped thermal",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Doyle-Fuller-Newman model",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "lumped",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both"
+   },
+   "wallSeconds": 0.204,
+   "status": "solved",
+   "points": 151,
+   "simulatedSeconds": 3562.2,
+   "voltageStartV": 4.0379,
+   "voltageEndV": 2.5,
+   "currentRangeA": [
+    5.0,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]"
+   ],
+   "dischargeCapacityAh": 4.947437,
+   "endCellTemperatureK": 311.944342,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L3 SPMe, CC-CV charge",
+   "parameterSet": "Chen2020",
+   "experiment": [
+    "Discharge at 1C until 2.5 V",
+    "Rest for 30 minutes",
+    "Charge at 0.5C until 4.2 V",
+    "Hold at 4.2 V until C/20"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model with electrolyte",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both"
+   },
+   "wallSeconds": 0.406,
+   "status": "solved",
+   "points": 305,
+   "simulatedSeconds": 13914.3,
+   "voltageStartV": 4.0363,
+   "voltageEndV": 4.2,
+   "currentRangeA": [
+    -2.5,
+    5.0
+   ],
+   "terminationReasons": [
+    "final time",
+    "event: Voltage > 4.2 [V] [experiment]",
+    "event: C-rate cut-off [experiment]"
+   ],
+   "dischargeCapacityAh": 0.022498,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": -0.0,
+   "totalLithiumLostMol": -0.0
+  },
+  {
+   "case": "L2 SPM, SEI growth, 3 cycles",
+   "parameterSet": "OKane2022",
+   "experiment": [
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20",
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20",
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "SEI": "solvent-diffusion limited",
+    "SEI film resistance": "distributed",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "total interfacial current density as a state": "true",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both",
+    "x-average side reactions": "true"
+   },
+   "wallSeconds": 0.15,
+   "status": "solved",
+   "points": 649,
+   "simulatedSeconds": 48368.6,
+   "voltageStartV": 4.0689,
+   "voltageEndV": 4.2,
+   "currentRangeA": [
+    -1.5,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]",
+    "event: Voltage > 4.2 [V] [experiment]",
+    "event: C-rate cut-off [experiment]"
+   ],
+   "dischargeCapacityAh": 0.02951,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": 0.007119,
+   "totalLithiumLostMol": 2e-05
+  },
+  {
+   "case": "L2 SPM, SEI + lithium plating, 3 cycles",
+   "parameterSet": "OKane2022",
+   "experiment": [
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20",
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20",
+    "Discharge at 1C until 2.5 V",
+    "Charge at 0.3C until 4.2 V",
+    "Hold at 4.2 V until C/20"
+   ],
+   "solver": "IDAKLUSolver",
+   "model": "Single Particle Model",
+   "options": {
+    "cell geometry": "arbitrary",
+    "current collector": "uniform",
+    "diffusivity": "single",
+    "dimensionality": "0",
+    "electrolyte conductivity": "default",
+    "exchange-current density": "single",
+    "intercalation kinetics": "symmetric Butler-Volmer",
+    "interface utilisation": "full",
+    "lithium plating": "partially reversible",
+    "open-circuit potential": "single",
+    "operating mode": "current",
+    "particle": "Fickian diffusion",
+    "particle phases": "1",
+    "particle shape": "spherical",
+    "particle size": "single",
+    "SEI": "solvent-diffusion limited",
+    "SEI film resistance": "distributed",
+    "surface temperature": "ambient",
+    "thermal": "isothermal",
+    "total interfacial current density as a state": "true",
+    "transport efficiency": "Bruggeman",
+    "working electrode": "both",
+    "x-average side reactions": "true"
+   },
+   "wallSeconds": 0.212,
+   "status": "solved",
+   "points": 1739,
+   "simulatedSeconds": 48382.0,
+   "voltageStartV": 4.0689,
+   "voltageEndV": 4.2,
+   "currentRangeA": [
+    -1.5,
+    5.0
+   ],
+   "terminationReasons": [
+    "event: Voltage < 2.5 [V] [experiment]",
+    "event: Voltage > 4.2 [V] [experiment]",
+    "event: C-rate cut-off [experiment]"
+   ],
+   "dischargeCapacityAh": 0.027702,
+   "endCellTemperatureK": 298.15,
+   "lossOfLithiumInventoryPct": 0.242446,
+   "totalLithiumLostMol": 0.000688
+  }
+ ],
+ "note": "Capability only: published parameter sets of other cells, not the CT-REF-3U cells. No validation against measurements."
+}

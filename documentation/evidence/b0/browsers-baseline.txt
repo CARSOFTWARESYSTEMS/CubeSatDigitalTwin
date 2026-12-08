@@ -1,0 +1,11 @@
+✓ iPhone 15 (iOS) [webkit 26.5]: 10/10 pages clean
+✓ iPad Pro 11 portrait (iPadOS) [webkit 26.5]: 10/10 pages clean
+✓ iPad Pro 11 landscape (iPadOS) [webkit 26.5]: 10/10 pages clean
+✗ Pixel 7 (Android) [chromium 151.0.7922.34]: 9/10 pages clean; installable: yes
+    /keynote: locator.tap: Timeout 30000ms exceeded.
+✗ Galaxy Tab S4 (Android tablet) [chromium 151.0.7922.34]: 9/10 pages clean
+    /keynote: locator.tap: Timeout 30000ms exceeded.
+✓ Desktop Chrome / Edge [chromium 151.0.7922.34]: 10/10 pages clean; installable: yes
+✓ Desktop Safari [webkit 26.5]: 10/10 pages clean
+✓ Desktop Firefox [firefox 155.0]: 10/10 pages clean
+Logos seen: EV.ENGINEER™CubeTwin

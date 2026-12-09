@@ -96,8 +96,9 @@ rmSync(webTmp, { recursive: true, force: true });
 run("npx", ["vite", "build", "--outDir", webTmp, "--emptyOutDir"], { cwd: join(root, "apps/web"), env: { ...process.env, VITE_CUBETWIN_PACKAGE: "1" } });
 // The landing page's images (researcher portrait, EV.ENGINEER project visuals) are not MIT and stay out of the package;
 // the social share image (og/) serves only the hosted site, so it stays out too;
-// inside the package "/" opens the platform.
-cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !/\/og(\/|$)/.test(s) });
+// inside the package "/" opens the platform. The build manifest (.vite/) is read only by prerender.mjs at build time,
+// and Vite does not write its entries in a fixed order, so it stays out of the package to keep the ZIP byte-identical.
+cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !/\/og(\/|$)/.test(s) && !/\/\.vite(\/|$)/.test(s) });
 for (const r of ["platform", "research/orientation-energy-autonomy", "keynote", "research", "experiment/eclipse-survival"]) {
   mkdirSync(join(out, "web", r), { recursive: true });
   cpSync(join(out, "web/index.html"), join(out, "web", r, "index.html"));

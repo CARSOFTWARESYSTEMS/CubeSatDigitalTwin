@@ -69,10 +69,10 @@ export function Derivation({ steps, label = "Derivation" }: { steps: DerivationS
       </ol>
       <div className="ct-row">
         {shown < steps.length
-          ? <button type="button" className="ct-btn small" onClick={() => setShown((n) => n + 1)}>Next step <span className="ct-micro">{shown}/{steps.length}</span></button>
+          ? <button data-analytics-id="kit-button-1" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => setShown((n) => n + 1)}>Next step <span className="ct-micro">{shown}/{steps.length}</span></button>
           : <span className="ct-micro">All {steps.length} steps shown</span>}
-        {shown < steps.length && <button type="button" className="ct-btn small" onClick={() => setShown(steps.length)}>Show all</button>}
-        {shown > 1 && <button type="button" className="ct-btn small" onClick={() => setShown(1)}>Start again</button>}
+        {shown < steps.length && <button data-analytics-id="kit-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => setShown(steps.length)}>Show all</button>}
+        {shown > 1 && <button data-analytics-id="kit-button-3" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => setShown(1)}>Start again</button>}
       </div>
     </div>
   );
@@ -106,7 +106,7 @@ export function CodeTabs({ ts, py, extra }: { ts: Excerpt; py?: Excerpt; extra?:
   return (
     <div className="ct-code">
       <div className="ct-seg" role="tablist" aria-label="Implementation language">
-        {tabs.map((x, k) => <button key={x.label} type="button" role="tab" aria-selected={k === i} aria-checked={k === i} onClick={() => setI(k)}>{x.label}</button>)}
+        {tabs.map((x, k) => <button data-analytics-id="kit-button-4" data-analytics-event="tab_select" key={x.label} type="button" role="tab" aria-selected={k === i} aria-checked={k === i} onClick={() => setI(k)}>{x.label}</button>)}
       </div>
       <div role="tabpanel"><Code code={t.excerpt.code} path={t.excerpt.path} firstLine={t.excerpt.firstLine} lang={t.lang} /></div>
     </div>
@@ -143,7 +143,7 @@ export function Slider({ label, value, min, max, step, onChange, format, hint }:
   return (
     <label className="ct-field">
       <span className="ct-field-head">{label}<output>{format ? format(value) : value}</output></span>
-      <input className="ct-range" type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} style={{ ["--ct-fill" as string]: fill }} aria-describedby={hint ? undefined : undefined} />
+      <input data-analytics-id="kit-input-1" data-analytics-event="parameter_change" className="ct-range" type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} style={{ ["--ct-fill" as string]: fill }} aria-describedby={hint ? undefined : undefined} />
       {hint && <span className="ct-small">{hint}</span>}
     </label>
   );
@@ -156,7 +156,7 @@ export function Ideas({ items }: { items: { key: string; title: string; body: Re
     <div className="ct-ideas">
       <div className="ct-ideas-list" role="tablist" aria-label="Ideas">
         {items.map((it, i) => (
-          <button key={it.key} type="button" role="tab" aria-selected={open === it.key} onClick={() => setOpen(it.key)}>
+          <button data-analytics-id="kit-button-5" data-analytics-event="tab_select" key={it.key} type="button" role="tab" aria-selected={open === it.key} onClick={() => setOpen(it.key)}>
             <span>{i + 1}</span>{it.title}
           </button>
         ))}

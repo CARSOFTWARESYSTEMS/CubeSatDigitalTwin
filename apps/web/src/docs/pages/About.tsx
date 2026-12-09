@@ -21,13 +21,13 @@ export default function About({ meta }: { meta: RouteMeta }) {
           <div className="dx-lead"><p>{INTRODUCTION[0].replace(/^CubeSat Digital Twin/, "CubeTwin (CubeSat Digital Twin)")}</p></div>
         </header>
         <div className="dx-prose dx-prose-wide">
-          <section aria-labelledby="about-what">
+          <section data-analytics-section="about-section-1" aria-labelledby="about-what">
             <h2 id="about-what">What CubeTwin offers today</h2>
             <p>{INTRODUCTION[1]} {INTRODUCTION[2]}</p>
             <ul>{FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
             <p>Start with the <a href="/platform" data-cta="about_platform">3D platform</a>, the <a href="/keynote" data-cta="about_keynote">Keynote</a> or the <a href="/docs">technical documentation</a>.</p>
           </section>
-          <section aria-labelledby="about-not">
+          <section data-analytics-section="about-section-2" aria-labelledby="about-not">
             <h2 id="about-not">What CubeTwin is not</h2>
             <ul>
               <li>Not flight software, and not flight-qualified. All data are simulated.</li>
@@ -36,7 +36,7 @@ export default function About({ meta }: { meta: RouteMeta }) {
               <li>Nothing here implies affiliation with or endorsement by any space agency or company.</li>
             </ul>
           </section>
-          <section id="researcher" aria-labelledby="about-researcher" className="dx-person">
+          <section data-analytics-section="about-section-3" id="researcher" aria-labelledby="about-researcher" className="dx-person">
             <h2 id="about-researcher">The researcher</h2>
             <div className="dx-person-grid">
               <img src={portrait.path} alt={portrait.alt} width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
@@ -52,15 +52,15 @@ export default function About({ meta }: { meta: RouteMeta }) {
               </div>
             </div>
           </section>
-          <section aria-labelledby="about-checked">
+          <section data-analytics-section="about-section-4" aria-labelledby="about-checked">
             <h2 id="about-checked">How the work is checked</h2>
             <p>Each model has a written specification with equations, units, assumptions and verification cases. Independent fixtures, convergence tests and energy-closure checks run against both the TypeScript and the Python implementation, and every number shown in the browser can be traced to an engine run. The full evidence and its limits are on the <a href="/docs/verification-and-validation">verification and validation</a> page; the sources are on the <a href="/docs/references">references</a> page.</p>
           </section>
-          <section aria-labelledby="about-eco">
+          <section data-analytics-section="about-section-5" aria-labelledby="about-eco">
             <h2 id="about-eco">Ecosystem</h2>
             <p>The landing page lists the organisations on the <Ext href={RESEARCH_LINKS.partners}>EV.ENGINEER™ partners page</Ext> with the relationships stated there. A listing describes a relationship with the EV.ENGINEER™ engineering ecosystem; it does not make an organisation a partner of CubeTwin.</p>
           </section>
-          <section aria-labelledby="about-faq" className="dx-faq">
+          <section data-analytics-section="about-section-6" aria-labelledby="about-faq" className="dx-faq">
             <h2 id="about-faq">Frequently asked questions</h2>
             {FAQ.map((f) => (
               <div key={f.q}>

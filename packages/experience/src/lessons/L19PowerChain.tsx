@@ -150,12 +150,12 @@ export default function L19PowerChain({ info, links }: LessonModuleProps) {
       questions={questions}
     >
       <Stage id="wonder" title="From photon to packet." lead="Of the sunlight that lands on CT-REF-3U's cells in a day, how much ends up running the spacecraft?">
-        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["Almost all", "About half", "About a fifth", "Under 5 %"].map((x, i) => <button key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
+        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["Almost all", "About half", "About a fifth", "Under 5 %"].map((x, i) => <button data-analytics-id="l19power-chain-button-1" data-analytics-event="feature_use" key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
         {guess !== null && d && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} {d.served.toFixed(1)} Wh of {d.sun.toFixed(0)} Wh ({((100 * d.served) / d.sun).toFixed(0)} %). Most is lost in the cells; the rest of the gap is conversion, battery losses and surplus the full battery could not take.</p>}
       </Stage>
 
       <Stage id="observe" title="Watch a day of power." lead="Play the timeline: in sunlight the arrays feed the bus and charge the battery; in eclipse the battery takes over; during passes the radio's band widens.">
-        <div className="ct-seg" role="radiogroup" aria-label="Attitude">{(["sun-face", "nadir"] as AttitudeMode[]).map((a) => <button key={a} type="button" role="radio" aria-checked={att === a} onClick={() => setAtt(a)}>{ATTITUDE_LABEL[a]}</button>)}</div>
+        <div className="ct-seg" role="radiogroup" aria-label="Attitude">{(["sun-face", "nadir"] as AttitudeMode[]).map((a) => <button data-analytics-id="l19power-chain-button-2" data-analytics-event="feature_use" key={a} type="button" role="radio" aria-checked={att === a} onClick={() => setAtt(a)}>{ATTITUDE_LABEL[a]}</button>)}</div>
         {d && (
           <div className="l14-readouts">
             <Readout label="Cell electricity" value={d.pv} unit="Wh/day" d={1} tone="solar" m="l19-pv" />

@@ -96,7 +96,7 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
       <div className="ct-nav-end">
         {cta}
         <details className="ct-nav-menu" ref={menu}>
-          <summary aria-label="Menu"><Icon.Menu /></summary>
+          <summary data-analytics-id="site-nav-summary-1" data-analytics-event="feature_open" aria-label="Menu"><Icon.Menu /></summary>
           <nav className="ct-nav-sheet" aria-label="Main (menu)">
             {links.map((l) => (
               <a key={l.key} href={l.href} data-cta={l.cta} aria-current={current === l.key ? "page" : undefined} onClick={() => { if (menu.current) menu.current.open = false; }}>

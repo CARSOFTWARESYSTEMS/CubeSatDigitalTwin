@@ -43,7 +43,7 @@ function Row({ node, depth, open, toggle, selected, hovered, onSelect, onHover, 
   const isSel = !!r && r.id === selected;
   return (
     <div className="ctk-hw-row-wrap" role="none">
-      <button
+      <button data-analytics-id="hardware-tree-button-1" data-analytics-event="feature_use"
         ref={rowRef}
         type="button"
         role="treeitem"
@@ -114,18 +114,18 @@ export default function HardwareTree(p: Props) {
     <div className="ctk-hw-tree-inner">
       <div className="ctk-hw-seg" role="radiogroup" aria-label="Hierarchy">
         {(["physical", "functional"] as const).map((v) => (
-          <button key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? "on" : ""} onClick={() => setView(v)}>{v === "physical" ? "Physical" : "Functional"}</button>
+          <button data-analytics-id="hardware-tree-button-2" data-analytics-event="view_mode_change" key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? "on" : ""} onClick={() => setView(v)}>{v === "physical" ? "Physical" : "Functional"}</button>
         ))}
       </div>
       <label className="ctk-hw-search">
         <span className="ctk-visually-hidden">Search parts</span>
-        <input type="search" placeholder="Search 500+ parts, e.g. MPPT, U801, thermistor" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input data-analytics-id="hardware-tree-input-1" data-analytics-event="search" type="search" placeholder="Search 500+ parts, e.g. MPPT, U801, thermistor" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
       {query.trim() ? (
         <div className="ctk-hw-results" role="listbox" aria-label="Search results">
           {results.length === 0 && <p className="ctk-muted ctk-small">No part matches “{query}”.</p>}
           {results.map((r) => (
-            <button key={r.id} type="button" role="option" aria-selected={r.id === p.selected} className={`ctk-hw-row${r.id === p.selected ? " sel" : ""}`}
+            <button data-analytics-id="hardware-tree-button-3" data-analytics-event="feature_use" key={r.id} type="button" role="option" aria-selected={r.id === p.selected} className={`ctk-hw-row${r.id === p.selected ? " sel" : ""}`}
               onClick={() => p.onSelect(r.id)} onPointerEnter={() => p.onHover(r.id)} onPointerLeave={() => p.onHover(null)}>
               <span className="ctk-hw-row-name">{r.name}<span className="ctk-hw-row-id">{r.id}</span></span>
             </button>

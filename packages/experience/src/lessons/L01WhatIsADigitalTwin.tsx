@@ -210,7 +210,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Signal /> Same spacecraft, three relationships</p>
           <div className="ct-seg" role="radiogroup" aria-label="Relationship">
-            {(["model", "shadow", "twin"] as Link[]).map((l) => <button key={l} type="button" role="radio" aria-checked={heroLink === l} onClick={() => setHeroLink(l)}>{LINK_LABEL[l].replace("Digital ", "")}</button>)}
+            {(["model", "shadow", "twin"] as Link[]).map((l) => <button data-analytics-id="l01what-is-adigital-twin-button-1" data-analytics-event="feature_use" key={l} type="button" role="radio" aria-checked={heroLink === l} onClick={() => setHeroLink(l)}>{LINK_LABEL[l].replace("Digital ", "")}</button>)}
           </div>
           <svg viewBox="0 0 320 96" className="l01-mini" role="img" aria-label={LINK_DEF[heroLink]}>
             <rect x="6" y="22" width="92" height="52" rx="14" className="l01-box" /><text x="52" y="53" textAnchor="middle" className="l01-s">Physical</text>
@@ -241,7 +241,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
         <p className="ct-body">Imagine the most detailed digital copy of CT-REF-3U you could build: every bolt, every board, every equation. It runs on your laptop while the spacecraft flies 500 km overhead. Is that a digital twin?</p>
         <div className="l14-predict" role="radiogroup" aria-label="Your answer">
           {["Yes: it is complete", "Not yet: it is not connected to the spacecraft", "Only if it uses AI", "Only if it runs in real time"].map((o, i) => (
-            <button key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => setGuess(i)}>{o}</button>
+            <button data-analytics-id="l01what-is-adigital-twin-button-2" data-analytics-event="feature_use" key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => setGuess(i)}>{o}</button>
           ))}
         </div>
         {guess !== null && (
@@ -253,7 +253,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
 
       <Stage id="observe" title="Switch the data link and watch the digital side." lead="Same spacecraft, same model. Change only the relationship between them.">
         <div className="ct-seg wrap" role="radiogroup" aria-label="Relationship">
-          {(["model", "shadow", "twin"] as Link[]).map((l) => <button key={l} type="button" role="radio" aria-checked={link === l} onClick={() => setLink(l)}>{LINK_LABEL[l]}</button>)}
+          {(["model", "shadow", "twin"] as Link[]).map((l) => <button data-analytics-id="l01what-is-adigital-twin-button-3" data-analytics-event="feature_use" key={l} type="button" role="radio" aria-checked={link === l} onClick={() => setLink(l)}>{LINK_LABEL[l]}</button>)}
         </div>
         <p className="ct-body">The stand-in asset's battery is older than the model believes ({(soh * 100).toFixed(0)} % health) and started at {(soc0 * 100).toFixed(0)} % charge. The diagram shows both sides at the time you choose; the chart shows three orbits.</p>
         {study && stats ? (
@@ -328,7 +328,7 @@ export default function L01WhatIsADigitalTwin({ info, earth, links }: LessonModu
           <Slider label="Asset initial charge (hidden)" value={soc0} min={0.5} max={1} step={0.05} onChange={setSoc0} format={(v) => `${(v * 100).toFixed(0)} %`} />
           <Slider label="Sensor noise σ" value={sigma} min={0.005} max={0.06} step={0.005} onChange={setSigma} format={(v) => v.toFixed(3)} />
           <Slider label="Sample period" value={period} min={30} max={600} step={30} onChange={setPeriod} format={(v) => `${v} s`} />
-          <label className="ct-check"><input type="checkbox" checked={gap} onChange={(e) => setGap(e.target.checked)} /> Data-link outage during the second orbit</label>
+          <label className="ct-check"><input data-analytics-id="l01what-is-adigital-twin-input-1" data-analytics-event="parameter_change" type="checkbox" checked={gap} onChange={(e) => setGap(e.target.checked)} /> Data-link outage during the second orbit</label>
           <AtLevel min="research"><Slider label="Process noise q (filter tuning)" value={qExp} min={-8} max={-6} step={0.25} onChange={setQExp} format={(v) => `10^${v}`} /></AtLevel>
         </div>
         {stats && (

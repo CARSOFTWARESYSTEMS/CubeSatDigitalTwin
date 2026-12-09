@@ -168,7 +168,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Orbit /> Pick an orbit</p>
           <div className="ct-seg wrap" role="radiogroup" aria-label="Orbit regime">
-            {REGIMES.map((r) => <button key={r.id} type="button" role="radio" aria-checked={focus === r.id} onClick={() => setFocus(r.id)}>{r.id.toUpperCase()}</button>)}
+            {REGIMES.map((r) => <button data-analytics-id="l04what-is-asatellite-button-1" data-analytics-event="feature_use" key={r.id} type="button" role="radio" aria-checked={focus === r.id} onClick={() => setFocus(r.id)}>{r.id.toUpperCase()}</button>)}
           </div>
           <div className="l14-hero-readouts">
             <Readout label="Period" value={F.T / 60} unit="min" d={F.T > 7200 ? 0 : 1} tone="data" />
@@ -185,8 +185,8 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
             {active === "understand" ? archVisual : <div className="l01-visual-in"><OrbitAtlas focus={focus} minEl={minEl} animate={!reduced} compact /></div>}
             <div className="l01-scrub ct-glass strong l02-tools" role="radiogroup" aria-label={active === "understand" ? "Subsystem" : "Orbit regime"}>
               {active === "understand"
-                ? ARCH.map((a) => <button key={a.id} type="button" role="radio" aria-checked={part === a.id} onClick={() => setPart(a.id)}>{a.name.split(" ")[0]}</button>)
-                : REGIMES.map((r) => <button key={r.id} type="button" role="radio" aria-checked={focus === r.id} onClick={() => setFocus(r.id)}>{r.id.toUpperCase()}</button>)}
+                ? ARCH.map((a) => <button data-analytics-id="l04what-is-asatellite-button-2" data-analytics-event="feature_use" key={a.id} type="button" role="radio" aria-checked={part === a.id} onClick={() => setPart(a.id)}>{a.name.split(" ")[0]}</button>)
+                : REGIMES.map((r) => <button data-analytics-id="l04what-is-asatellite-button-3" data-analytics-event="feature_use" key={r.id} type="button" role="radio" aria-checked={focus === r.id} onClick={() => setFocus(r.id)}>{r.id.toUpperCase()}</button>)}
             </div>
           </FullscreenFrame>
         </div>
@@ -207,7 +207,7 @@ export default function L04WhatIsASatellite({ info, links }: LessonModuleProps) 
             <li key={m.name}>
               <p>{m.name}</p>
               <div className="ct-seg wrap" role="radiogroup" aria-label={`Orbit for mission ${i + 1}`}>
-                {REGIMES.map((r) => <button key={r.id} type="button" role="radio" aria-checked={mission === i * 10 + REGIMES.indexOf(r)} onClick={() => { setMission(i * 10 + REGIMES.indexOf(r)); setFocus(r.id); }}>{r.id.toUpperCase()}</button>)}
+                {REGIMES.map((r) => <button data-analytics-id="l04what-is-asatellite-button-4" data-analytics-event="feature_use" key={r.id} type="button" role="radio" aria-checked={mission === i * 10 + REGIMES.indexOf(r)} onClick={() => { setMission(i * 10 + REGIMES.indexOf(r)); setFocus(r.id); }}>{r.id.toUpperCase()}</button>)}
               </div>
               {mission !== null && Math.floor(mission / 10) === i && (() => { const pick = REGIMES[mission % 10]!.id; return <p className={`l02-fb ${pick === m.answer ? "right" : "wrong"}`} role="status"><b>{pick === m.answer ? "Yes." : `Better: ${m.answer.toUpperCase()}.`}</b> {m.why}</p>; })()}
             </li>

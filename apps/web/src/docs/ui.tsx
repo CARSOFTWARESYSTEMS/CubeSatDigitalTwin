@@ -9,7 +9,7 @@ import { referenceByKey } from "./references";
 /** LaTeX rendered with KaTeX (HTML for display, MathML for assistive technology and crawlers). */
 export function Tex({ tex, block = false }: { tex: string; block?: boolean }) {
   const html = katex.renderToString(tex, { displayMode: block, throwOnError: false, output: "htmlAndMathml" });
-  return block ? <div className="dx-eq" dangerouslySetInnerHTML={{ __html: html }} /> : <span className="dx-tex" dangerouslySetInnerHTML={{ __html: html }} />;
+  return block ? <div data-analytics-id="equation" data-analytics-view="equation_view" className="dx-eq" dangerouslySetInnerHTML={{ __html: html }} /> : <span className="dx-tex" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 export type Capability = "implemented" | "experimental" | "planned";
@@ -26,7 +26,7 @@ export function StatusPanel({ implemented, experimental = [], planned = [] }: { 
     </div>
   ) : null;
   return (
-    <section className="dx-status" aria-label="Capability status in CubeTwin R1">
+    <section data-analytics-section="ui-section-1" className="dx-status" aria-label="Capability status in CubeTwin R1">
       {col("implemented", implemented)}{col("experimental", experimental)}{col("planned", planned)}
     </section>
   );

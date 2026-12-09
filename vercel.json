@@ -11,6 +11,7 @@
     { "source": "/lesson/:slug", "destination": "/research/:slug", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/platform", "destination": "/platform/index.html" },
     { "source": "/hardware", "destination": "/hardware/index.html" },
     { "source": "/subsystems/battery", "destination": "/subsystems/battery/index.html" },

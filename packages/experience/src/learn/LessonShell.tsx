@@ -82,7 +82,7 @@ export function OnlyAt({ level, children }: { level: Level; children: ReactNode 
 export function Stage({ id, title, lead, children }: { id: StageId; title: string; lead?: ReactNode; children: ReactNode }) {
   const n = STAGE_IDS.indexOf(id) + 1;
   return (
-    <section id={id} className="ct-st" data-stage={id} aria-labelledby={`${id}-title`}>
+    <section data-analytics-section="lesson-shell-section-1" id={id} className="ct-st" data-stage={id} aria-labelledby={`${id}-title`}>
       <header className="ct-st-head">
         <p className="ct-st-kicker"><span>{String(n).padStart(2, "0")}</span>{STAGE_NAME[id]}</p>
         <h2 id={`${id}-title`} className="ct-h2">{title}</h2>
@@ -119,7 +119,7 @@ function KnowledgeCheck({ slug, questions }: { slug: string; questions: Question
               {q.options.map((o, oi) => {
                 const state = !done ? "" : oi === q.answer ? (oi === chosen ? " right" : " key") : oi === chosen ? " wrong" : "";
                 return (
-                  <button key={oi} type="button" role="radio" aria-checked={chosen === oi} className={`ct-quiz-opt${state}`} onClick={() => progress.answer(slug, q.id, oi)}>
+                  <button data-analytics-id="lesson-shell-button-1" data-analytics-event="feature_use" key={oi} type="button" role="radio" aria-checked={chosen === oi} className={`ct-quiz-opt${state}`} onClick={() => progress.answer(slug, q.id, oi)}>
                     <i aria-hidden="true">{String.fromCharCode(65 + oi)}</i><span>{o}</span>
                     {state === " right" && <em>Correct</em>}{state === " wrong" && <em>Not quite</em>}{state === " key" && <em>Answer</em>}
                   </button>
@@ -142,7 +142,7 @@ function ModelCards({ ids }: { ids: string[] }) {
     <div className="ct-models">
       {cards.map((m) => (
         <details key={m.id} className="ct-model">
-          <summary>
+          <summary data-analytics-id="lesson-shell-summary-1" data-analytics-event="feature_open">
             <span className="ct-mono">{m.id}</span><b>{m.name}</b>
             <span className="ct-chip data">v{m.version}</span><span className="ct-chip nominal"><i />{m.verification}</span><span className="ct-chip">validation: none</span>
           </summary>
@@ -267,7 +267,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
     <Ctx.Provider value={ctx}>
       <article className="ct-lesson" data-level={level} aria-labelledby="ct-lesson-title">
         {/* ---------------- opening */}
-        <section className="ct-lesson-hero" aria-label="Opening">
+        <section data-analytics-section="lesson-shell-section-2" className="ct-lesson-hero" aria-label="Opening">
           {/* The scrim sits inside the stage so the stage's own controls (full screen) stay above it. */}
           <div className="ct-lesson-hero-stage ct-stage">{hero}<div className="ct-lesson-hero-scrim" aria-hidden="true" /></div>
           <div className="ct-lesson-hero-copy">
@@ -275,7 +275,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
             <h1 id="ct-lesson-title" className="ct-hero-title">{info.question}</h1>
             <p className="ct-lede">{summary}</p>
             <div className="ct-row ct-hero-actions">
-              <button type="button" className="ct-btn primary" onClick={() => go("wonder")}>Begin the study <Icon.Arrow /></button>
+              <button data-analytics-id="lesson-shell-button-2" data-analytics-event="feature_use" type="button" className="ct-btn primary" onClick={() => go("wonder")}>Begin the study <Icon.Arrow /></button>
               <span className="ct-micro">{duration} · 8 stages · 3 depth levels</span>
             </div>
           </div>
@@ -283,7 +283,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
         </section>
 
         {/* ---------------- research objectives and evidence status */}
-        <section className="ct-lesson-brief ct-wrap" aria-label="Research objectives and evidence status">
+        <section data-analytics-section="lesson-shell-section-3" className="ct-lesson-brief ct-wrap" aria-label="Research objectives and evidence status">
           <div>
             <h2 className="ct-eyebrow">Research objectives</h2>
             <ol className="ct-objectives">{objectives.map((o) => <li key={o}>{o}</li>)}</ol>
@@ -299,7 +299,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
             <div><h2 className="ct-eyebrow">Choose your depth</h2>
               <div className="ct-levels" role="radiogroup" aria-label="Depth level">
                 {LEVELS.map((l) => (
-                  <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>
+                  <button data-analytics-id="lesson-shell-button-3" data-analytics-event="feature_use" key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>
                     <b>{LEVEL_LABEL[l]}</b><span>{LEVEL_HINT[l]}</span>
                   </button>
                 ))}
@@ -324,7 +324,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
               })}
             </nav>
             <div className="ct-seg ct-lesson-level" role="radiogroup" aria-label="Depth level">
-              {LEVELS.map((l) => <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>{LEVEL_LABEL[l]}</button>)}
+              {LEVELS.map((l) => <button data-analytics-id="lesson-shell-button-4" data-analytics-event="feature_use" key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}>{LEVEL_LABEL[l]}</button>)}
             </div>
           </div>
         </div>
@@ -336,7 +336,7 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
         </div>
 
         {/* ---------------- check, completion, models, references, next */}
-        <section id="check" className="ct-lesson-end ct-wrap" aria-labelledby="check-title">
+        <section data-analytics-section="lesson-shell-section-4" id="check" className="ct-lesson-end ct-wrap" aria-labelledby="check-title">
           <div className="ct-end-grid">
             <div>
               <p className="ct-st-kicker"><span>✓</span>Self-assessment</p>
@@ -347,12 +347,12 @@ export default function LessonShell({ info, objectives, summary, hero, heroPanel
                 {complete ? (
                   <>
                     <p><Icon.Check /> <b>Study complete.</b> Completed {new Date(lp!.completedAt!).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>
-                    <button type="button" className="ct-btn small" onClick={() => progress.reopen(info.slug)}>Mark as not complete</button>
+                    <button data-analytics-id="lesson-shell-button-5" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => progress.reopen(info.slug)}>Mark as not complete</button>
                   </>
                 ) : (
                   <>
                     <p>{answered ? "All answers are correct. Record the study as complete." : "Complete the study once every answer is correct."}</p>
-                    <button type="button" className="ct-btn primary" disabled={!answered} aria-disabled={!answered} onClick={() => answered && progress.complete(info.slug)}>Mark study complete</button>
+                    <button data-analytics-id="lesson-shell-button-6" data-analytics-event="study_complete" type="button" className="ct-btn primary" disabled={!answered} aria-disabled={!answered} onClick={() => answered && progress.complete(info.slug)}>Mark study complete</button>
                   </>
                 )}
               </div>

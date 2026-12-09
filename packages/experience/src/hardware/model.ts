@@ -1,3 +1,4 @@
+import { trackEvent } from "../../../analytics/src";
 // Hardware Explorer data helpers: a selection bus shared by the tree, the 3D stage and the
 // inspector; registry lookups (trees, nets, interfaces); fidelity scales; telemetry mapping
 // from registry channels to the L1 engine sample. No physics is computed here.
@@ -14,7 +15,7 @@ const emit = () => subs.forEach((f) => f());
 
 export const hardwareSelection = {
   get: () => state,
-  select(id: string | null) { if (id !== state.selected) { state = { ...state, selected: id }; emit(); } },
+  select(id: string | null) { if (id !== state.selected) { state = { ...state, selected: id }; emit(); const r = id ? hardwareById(id) : null; if (r) trackEvent(r.level === 1 ? "subsystem_select" : r.level >= 3 ? "subcomponent_select" : "component_select", { component_name: r.id, subsystem_name: r.subsystem ?? undefined }); } },
   hover(id: string | null) { if (id !== state.hovered) { state = { ...state, hovered: id }; emit(); } },
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
 };

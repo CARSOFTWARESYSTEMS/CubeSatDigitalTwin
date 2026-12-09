@@ -73,7 +73,7 @@ export function PackComparison({ s, run, selected, onSelect }: { s: NetworkSampl
         {s.packs.map((p, k) => {
           const setup = run.record.packs[k]!;
           return (
-            <button key={p.id} type="button" className={`bt-pack${p.id === selected ? " sel" : ""}${p.connected ? "" : " iso"}`} aria-pressed={p.id === selected} onClick={() => onSelect(p.id)}
+            <button data-analytics-id="bench-views-button-1" data-analytics-event="feature_use" key={p.id} type="button" className={`bt-pack${p.id === selected ? " sel" : ""}${p.connected ? "" : " iso"}`} aria-pressed={p.id === selected} onClick={() => onSelect(p.id)}
               aria-label={`${p.id}, ${packRole(p.id)}, ${p.connected ? "connected" : "isolated"}, branch current ${fmt(p.iA, 2)} A`}>
               <span className="bt-pack-head"><i style={{ background: PACK_COLORS[k] }} /><b>{p.id}</b><span>{packRole(p.id)}</span></span>
               <span className={`ct-chip ${p.connected ? "nominal" : "fault"}`}><i />{p.connected ? "connected" : `isolated${p.faults.length ? ` · ${p.faults.map((f) => FAULT_LABEL[f] ?? f).join(", ")}` : ""}`}</span>
@@ -158,19 +158,19 @@ export function BenchCharts({ run, t, selected }: { run: NetworkRun; t: number; 
   const ids = run.packs.map((p) => p.id);
   return (
     <div className="bt-charts">
-      <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Branch currents</h3><span className="bt-card-note">KCL: their sum is the bus current</span></div>
+      <section data-analytics-section="bench-views-section-1" className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Branch currents</h3><span className="bt-card-note">KCL: their sum is the bus current</span></div>
         <LineChart title="Branch currents" xLabel="time (min)" yLabel="A" yUnit="A" xUnit="min" fluid height={200} cursor={t / 60}
           series={[...ids.map((id, j) => series(run, (x) => x.packs[j]!.iA, id, id, PACK_COLORS[j]!)), series(run, (x) => x.busA, "bus", "bus", "var(--ct-ink-3)", true)]} />
       </section>
-      <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Bus voltage</h3><span className="bt-card-note">KVL: every connected pack's terminal voltage</span></div>
+      <section data-analytics-section="bench-views-section-2" className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Bus voltage</h3><span className="bt-card-note">KVL: every connected pack's terminal voltage</span></div>
         <LineChart title="Bus voltage" xLabel="time (min)" yLabel="V" yUnit="V" xUnit="min" fluid height={200} cursor={t / 60}
           series={[series(run, (x) => x.busV, "v", "bus voltage", "var(--ct-power)")]} />
       </section>
-      <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Pack SOC</h3><span className="bt-card-note">lowest cell per pack · bench SOC dashed</span></div>
+      <section data-analytics-section="bench-views-section-3" className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Pack SOC</h3><span className="bt-card-note">lowest cell per pack · bench SOC dashed</span></div>
         <LineChart title="Pack state of charge" xLabel="time (min)" yLabel="%" yUnit="%" xUnit="min" fluid height={200} cursor={t / 60} yMin={0} yMax={100}
           series={[...ids.map((id, j) => series(run, (x) => x.packs[j]!.socLimiting * 100, `s${id}`, id, PACK_COLORS[j]!)), series(run, (x) => x.socBench * 100, "bench", "bench", "var(--ct-ink-3)", true)]} />
       </section>
-      <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Cell voltages · {selected}</h3><span className="bt-card-note">BMS thresholds: research configuration</span></div>
+      <section data-analytics-section="bench-views-section-4" className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">Cell voltages · {selected}</h3><span className="bt-card-note">BMS thresholds: research configuration</span></div>
         <LineChart title={`Cell voltages of ${selected}`} xLabel="time (min)" yLabel="V" yUnit="V" xUnit="min" fluid height={200} cursor={t / 60}
           thresholds={[{ y: REFERENCE_BMS.uvV, label: "UV trip", color: "var(--ct-fault)" }, { y: REFERENCE_BMS.chargeVoltageV, label: "CV 4.2 V", color: "var(--ct-warning)" }]}
           series={[series(run, (x) => x.packs[k]!.cellV[0]!, "c1", `${selected} B1`, PACK_COLORS[k]!), series(run, (x) => x.packs[k]!.cellV[1]!, "c2", `${selected} B2`, PACK_COLORS[k]!, true)]} />
@@ -207,7 +207,7 @@ export function BenchLedger({ run, selected }: { run: NetworkRun; selected: stri
 
 export function BenchDefinitions() {
   return (
-    <details className="bt-details"><summary>Bench quantities and assumptions</summary>
+    <details className="bt-details"><summary data-analytics-id="bench-views-summary-1" data-analytics-event="feature_open">Bench quantities and assumptions</summary>
       <dl className="bt-state">{NETWORK_QUANTITIES.map((q) => <div key={q.id}><dt>{q.label} ({q.unit})</dt><dd>{q.meaning}</dd></div>)}</dl>
       <ol className="ct-small bt-assume">{BENCH_ASSUMPTIONS.map((a) => <li key={a}>{a}</li>)}</ol>
     </details>
@@ -230,11 +230,11 @@ export function OverridesEditor({ packCount, overrides, onChange, defaults }: {
   const field = (cell: string, key: keyof CellOverride, label: string, scale: number, step: number, digits: number) => {
     const v = overrides[cell]?.[key];
     const d = defaults(cell)[key];
-    return <input type="number" step={step} aria-label={`${cell} ${label}`} placeholder={(d * scale).toFixed(digits)} value={v === undefined ? "" : +(v * scale).toFixed(6)} onChange={(e) => set(cell, key, e.target.value, scale)} />;
+    return <input data-analytics-id="bench-views-input-1" data-analytics-event="parameter_change" type="number" step={step} aria-label={`${cell} ${label}`} placeholder={(d * scale).toFixed(digits)} value={v === undefined ? "" : +(v * scale).toFixed(6)} onChange={(e) => set(cell, key, e.target.value, scale)} />;
   };
   return (
     <details className="bt-overrides" open={count > 0}>
-      <summary>Per-cell research inputs{count ? ` · ${count} cell${count > 1 ? "s" : ""}` : ""}</summary>
+      <summary data-analytics-id="bench-views-summary-2" data-analytics-event="feature_open">Per-cell research inputs{count ? ` · ${count} cell${count > 1 ? "s" : ""}` : ""}</summary>
       <p className="ct-small">Empty fields keep the common setting or the seeded reference value (shown greyed). Values entered here are user-defined research inputs, not measurements.</p>
       <div className="bt-ovr" role="group" aria-label="Per-cell research inputs">
         <span /><span>SOC %</span><span>Q Ah</span><span>R0 mΩ</span><span>T °C</span>
@@ -248,7 +248,7 @@ export function OverridesEditor({ packCount, overrides, onChange, defaults }: {
           </div>
         ))}
       </div>
-      {count > 0 && <button type="button" className="ct-btn small" onClick={() => onChange({})}>Clear research inputs</button>}
+      {count > 0 && <button data-analytics-id="bench-views-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => onChange({})}>Clear research inputs</button>}
     </details>
   );
 }

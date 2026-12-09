@@ -152,12 +152,12 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
   const heroVisible = useInView(heroRef, "0px");
   const finishChips = (ids: readonly string[], label: string) => (
     <div className="l21-chips" role="radiogroup" aria-label={label}>
-      {ids.map((id) => <button key={id} type="button" role="radio" aria-checked={finishId === id} className="l21-chip" onClick={() => setFinishId(id)}>{SHORT[id]}</button>)}
+      {ids.map((id) => <button data-analytics-id="l22radiation-optics-button-1" data-analytics-event="feature_use" key={id} type="button" role="radio" aria-checked={finishId === id} className="l21-chip" onClick={() => setFinishId(id)}>{SHORT[id]}</button>)}
     </div>
   );
   const attSeg = (
     <div className="ct-seg wrap" role="radiogroup" aria-label="Attitude to the Sun">
-      {ATTITUDES.map((a) => <button key={a.id} type="button" role="radio" aria-checked={attitude === a.id} onClick={() => setAttitude(a.id)}>{a.short}</button>)}
+      {ATTITUDES.map((a) => <button data-analytics-id="l22radiation-optics-button-2" data-analytics-event="feature_use" key={a.id} type="button" role="radio" aria-checked={attitude === a.id} onClick={() => setAttitude(a.id)}>{a.short}</button>)}
     </div>
   );
   const tWhite = sunOnly(white), tCells = sunOnly(cells), tGold = sunOnly(gold), tOsr = sunOnly(osr);
@@ -250,7 +250,7 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
         {attSeg}
         <div className="l01-controls">
           <Slider label="Heat from stored energy (battery)" value={stored} min={0} max={5} step={0.1} onChange={setStored} format={(x) => `${x.toFixed(1)} W`} />
-          <label className="ct-check"><input type="checkbox" checked={earth} onChange={(e) => setEarth(e.target.checked)} /> Earth below: its infrared, {Q_IR} W/m², view factor {F_EARTH.toFixed(3)} at {(BASE.orbit.altitude / 1000).toFixed(0)} km</label>
+          <label className="ct-check"><input data-analytics-id="l22radiation-optics-input-1" data-analytics-event="parameter_change" type="checkbox" checked={earth} onChange={(e) => setEarth(e.target.checked)} /> Earth below: its infrared, {Q_IR} W/m², view factor {F_EARTH.toFixed(3)} at {(BASE.orbit.altitude / 1000).toFixed(0)} km</label>
         </div>
         <p className="l21-verdict-line" style={{ ["--v" as string]: v.color }} data-metric="l22-verdict" data-value={v.word}><i aria-hidden="true" />{finish.label}: {c(terms.tK, 1)} · {v.word}<span>{att.label}; the Sun sees {(areas.sunAreaM2 * 1e4).toFixed(0)} cm² of the {(areas.totalAreaM2 * 1e4).toFixed(0)} cm² that radiate ({areas.note})</span></p>
         <div className="l14-readouts">
@@ -267,7 +267,7 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
             <thead><tr><th scope="col">Finish</th>{ATTITUDES.map((a) => <th key={a.id} scope="col">{a.short}</th>)}</tr></thead>
             <tbody>
               {matrix.map((r) => <tr key={r.f.id} className={r.f.id === finishId ? "on" : ""}>
-                <th scope="row"><button type="button" className="l22-rowbtn" onClick={() => setFinishId(r.f.id)} aria-pressed={r.f.id === finishId}>{SHORT[r.f.id]}</button></th>
+                <th scope="row"><button data-analytics-id="l22radiation-optics-button-3" data-analytics-event="feature_use" type="button" className="l22-rowbtn" onClick={() => setFinishId(r.f.id)} aria-pressed={r.f.id === finishId}>{SHORT[r.f.id]}</button></th>
                 {r.T.map((t, i) => <td key={i} className={`num${ATTITUDES[i]!.id === attitude && r.f.id === finishId ? " sel" : ""}`} style={{ ["--tc" as string]: temperatureInk(t - K, 0.12) }}><i aria-hidden="true" />{c(t).replace(/\s°C$/, "")}</td>)}
               </tr>)}
             </tbody>
@@ -327,13 +327,13 @@ export default function L22RadiationOptics({ info, links }: LessonModuleProps) {
       <Stage id="experiment" title="A panel in the Sun." lead="A 10 × 10 cm panel, sunlit on its front, radiating from both faces, conducting through its thickness. Steady state and two orbits.">
         <div className="l01-controls">
           <label className="ct-field"><span className="ct-field-head">Front (sunlit)</span>
-            <select className="ct-select" value={frontId} onChange={(e) => setFrontId(e.target.value)}>{FINISHES.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
+            <select data-analytics-id="l22radiation-optics-select-1" data-analytics-event="parameter_change" className="ct-select" value={frontId} onChange={(e) => setFrontId(e.target.value)}>{FINISHES.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
           </label>
           <label className="ct-field"><span className="ct-field-head">Back (to space)</span>
-            <select className="ct-select" value={backId} onChange={(e) => setBackId(e.target.value)}>{BACKS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
+            <select data-analytics-id="l22radiation-optics-select-2" data-analytics-event="parameter_change" className="ct-select" value={backId} onChange={(e) => setBackId(e.target.value)}>{BACKS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
           </label>
           <label className="ct-field"><span className="ct-field-head">Material</span>
-            <select className="ct-select" value={materialId} onChange={(e) => setMaterialId(e.target.value)}>{MATERIALS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select>
+            <select data-analytics-id="l22radiation-optics-select-3" data-analytics-event="parameter_change" className="ct-select" value={materialId} onChange={(e) => setMaterialId(e.target.value)}>{MATERIALS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select>
           </label>
           <Slider label="Thickness" value={thicknessMm} min={0.5} max={10} step={0.1} onChange={setThicknessMm} format={(x) => `${x.toFixed(1)} mm`} />
           <Slider label="Sun incidence" value={incidence} min={0} max={85} step={1} onChange={setIncidence} format={(x) => `${x}°`} />

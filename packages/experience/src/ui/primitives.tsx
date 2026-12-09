@@ -1,4 +1,5 @@
 "use client";
+import { useAnalyticsToggle } from "../../../analytics/src/react";
 // Small presentational primitives shared by the Keynote and the lessons.
 import katex from "katex";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent, type ReactNode } from "react";
@@ -32,7 +33,7 @@ export function V({ v, unit, d = 2, src, big, m }: { v: number; unit?: string; d
 
 export function Tex({ children, block }: { children: string; block?: boolean }) {
   const html = useMemo(() => katex.renderToString(children, { displayMode: !!block, throwOnError: false, output: "html", strict: "ignore" }), [children, block]);
-  return block ? <div className="ctk-tex" dangerouslySetInnerHTML={{ __html: html }} /> : <span className="ctk-tex" dangerouslySetInnerHTML={{ __html: html }} />;
+  return block ? <div data-analytics-view="equation_view" data-analytics-id="equation" className="ctk-tex" dangerouslySetInnerHTML={{ __html: html }} /> : <span className="ctk-tex" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 export function Badge({ children, tone = "cyan" }: { children: ReactNode; tone?: "cyan" | "gold" | "muted" | "green" }) {
@@ -131,10 +132,10 @@ export function LineChart({
   const tipLeft = hx === null ? 0 : (sx(hx) / W) * 100;
   const rows = table ? (() => { const n = ref0.length, k = Math.max(1, Math.ceil(n / 30)); return ref0.filter((_, i) => i % k === 0 || i === n - 1).map((p) => p.x); })() : [];
   return (
-    <figure className="ctk-chart" ref={box} style={{ position: "relative" }}>
+    <figure data-analytics-view="experiment_result_view" data-analytics-id="chart" className="ctk-chart" ref={box} style={{ position: "relative" }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} preserveAspectRatio="none"
         tabIndex={hover ? 0 : undefined} onKeyDown={hover ? onKey : undefined} onBlur={hover ? () => setHx(null) : undefined}
-        onPointerMove={hover ? onMove : undefined} onPointerLeave={hover ? () => setHx(null) : undefined}>
+        data-analytics-id="chart" data-analytics-event="chart_interact" onPointerMove={hover ? onMove : undefined} onPointerLeave={hover ? () => setHx(null) : undefined}>
         {(bands ?? []).map((b, i) => <rect key={i} x={sx(b.from)} y={T} width={Math.max(0.5, sx(b.to) - sx(b.from))} height={H - T - B} fill="rgba(30,41,59,0.55)" />)}
         {ticks(y0, y1, 4).map((y) => (
           <g key={y}>
@@ -171,7 +172,7 @@ export function LineChart({
       <figcaption className="ctk-legend">{series.length > 1 && series.map((s) => <span key={s.id}><svg width="18" height="6" aria-hidden="true"><line x1="1" x2="17" y1="3" y2="3" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={s.dash ?? (s.dashed ? "5 3" : undefined)} /></svg>{s.label}</span>)}</figcaption>
       {table && (
         <details className="ctk-chart-table">
-          <summary>Data table</summary>
+          <summary data-analytics-id="primitives-summary-1" data-analytics-event="feature_open">Data table</summary>
           <div className="ct-table-wrap">
             <table className="ct-table">
               <caption className="ct-sr">{title}</caption>
@@ -202,6 +203,7 @@ export function useFullscreen() {
   const ref = useRef<HTMLDivElement>(null);
   const [native, setNative] = useState(false);
   const [pinned, setPinned] = useState(false);
+  useAnalyticsToggle(pinned, "fullscreen_enter", "fullscreen_exit");
   useEffect(() => {
     const onChange = () => setNative(!!ref.current && document.fullscreenElement === ref.current);
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setPinned(false); };
@@ -225,7 +227,7 @@ export type FullscreenControl = ReturnType<typeof useFullscreen>;
 export function FullscreenButton({ control, label, className = "ctk-fs-btn" }: { control: FullscreenControl; label: string; className?: string }) {
   const { on, toggle } = control;
   return (
-    <button type="button" className={className} aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`} title={on ? "Exit full screen (Esc)" : "Full screen"}>
+    <button data-analytics-id="primitives-button-1" data-analytics-event="feature_use" type="button" className={className} aria-pressed={on} onClick={toggle} aria-label={on ? `Exit full screen: ${label}` : `Full screen: ${label}`} title={on ? "Exit full screen (Esc)" : "Full screen"}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
         {on ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
       </svg>

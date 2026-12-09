@@ -169,6 +169,7 @@ export const ROUTES: readonly RouteMeta[] = [
     title: "Contact Us: Satellite Digital Twin Consultation | CubeTwin",
     description: "Discuss Satellite Digital Twin consultation, CubeSat systems engineering, simulation and research collaboration with researcher Sudarshana Karkala.",
   },
+  { path: "/privacy", title: "Privacy and cookies | CubeTwin", description: "CubeTwin privacy and cookies: how optional analytics measures research tool usage, what data it excludes and how to change your consent preference.", label: "Privacy", kind: "about", render: "static", image: "cover", updated: D },
 ];
 
 /**

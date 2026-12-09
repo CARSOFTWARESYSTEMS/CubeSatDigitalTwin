@@ -20,7 +20,7 @@ export default function FaultMatrix({ plans, faults, cells, selected, onSelect, 
               const c = cells.find((x) => x.plan === p.id && x.fault === f.id);
               const sel = selected.plan === p.id && selected.fault === f.id;
               return (
-                <button key={p.id} type="button" role="gridcell" aria-selected={sel} className={`l21-mcell${sel ? " sel" : ""}`} style={c ? { ["--v" as string]: VERDICT_COLOR[c.verdict] } : undefined} onClick={() => onSelect(p.id, f.id)}
+                <button data-analytics-id="fault-matrix-button-1" data-analytics-event="feature_use" key={p.id} type="button" role="gridcell" aria-selected={sel} className={`l21-mcell${sel ? " sel" : ""}`} style={c ? { ["--v" as string]: VERDICT_COLOR[c.verdict] } : undefined} onClick={() => onSelect(p.id, f.id)}
                   aria-label={c ? `${f.label}, ${p.label}: ${VERDICT_LABEL[c.verdict]}, lowest SOC ${(c.minSoc * 100).toFixed(0)} %, ${c.safeEntries} safe entries${c.unmetWh > 1e-9 ? `, ${c.unmetWh.toFixed(1)} Wh unmet` : ""}` : "running"}>
                   {c ? <><i aria-hidden="true">{GLYPH[c.verdict]}</i><b>{(c.minSoc * 100).toFixed(0)}<small>%</small></b><span>{c.unmetWh > 1e-9 ? `${c.unmetWh.toFixed(0)} Wh unmet` : c.safeEntries ? `${c.safeEntries}× safe` : "no safe"}</span></> : <span>…</span>}
                 </button>

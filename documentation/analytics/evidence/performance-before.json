@@ -1,0 +1,22 @@
+{
+ "browser": "Chromium 151.0.7922.34 (Playwright, headless, ANGLE Metal)",
+ "results": [
+  {
+   "scene": "Lab view, assembled (/platform)",
+   "path": "/platform",
+   "viewport": "1440x900",
+   "deviceScaleFactor": 1,
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "frames": 361,
+   "seconds": 6.01209999999404,
+   "fps": 60.045574757631755,
+   "meanFrameMs": 16.654016620482103,
+   "p95FrameMs": 17.5,
+   "drawCallsPerFrame": 349,
+   "trianglesPerFrame": 349506,
+   "jsHeapMB": 51.021575927734375,
+   "effectiveDpr": 1,
+   "canvases": 1
+  }
+ ]
+}

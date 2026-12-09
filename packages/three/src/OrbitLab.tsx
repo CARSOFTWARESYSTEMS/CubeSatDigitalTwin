@@ -1,8 +1,9 @@
+import { TrackedOrbitControls } from "./TrackedOrbitControls";
 // A general orbit laboratory scene (chapter 4 lessons): Earth (optionally rotated by an Earth
 // rotation angle), any number of trajectories, points, arrows, angle arcs, reference-frame triads
 // and planes, all given in ECI metres by the caller. Rendering only: every position comes from the
 // engine (packages/core); this component computes no physics. ECI → scene through frames.ts.
-import { Line, OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { Line, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { ACESFilmicToneMapping, CircleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, MeshBasicMaterial, Quaternion, Vector3 } from "three";
@@ -213,7 +214,7 @@ export default function OrbitLab(p: OrbitLabProps) {
         onCreated={({ gl, scene }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
         <Scene {...p} labels={labels} els={els} />
-        <OrbitControls makeDefault enablePan={false} minDistance={8} maxDistance={far} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />
+        <TrackedOrbitControls modelName="orbit" makeDefault enablePan={false} minDistance={8} maxDistance={far} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />
       </Canvas>
       <div className="ctk-lab-labels" aria-hidden="true">
         {labels.map((l) => <span key={l.id} ref={(e) => { if (e) els.current.set(l.id, e); else els.current.delete(l.id); }} className="ctk-lab-label" style={{ borderColor: l.color, opacity: 0 }}>{l.text}</span>)}

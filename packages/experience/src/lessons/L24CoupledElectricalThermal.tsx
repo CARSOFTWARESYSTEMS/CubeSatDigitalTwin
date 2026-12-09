@@ -153,7 +153,7 @@ export default function L24CoupledElectricalThermal({ info, links }: LessonModul
 
   const attChips = (
     <div className="l21-chips" role="radiogroup" aria-label="Attitude">
-      {ATTITUDES.map((x) => <button key={x.id} type="button" role="radio" aria-checked={attitude === x.id} className="l21-chip" onClick={() => { setAttitude(x.id); setCursor(null); }}>{x.short}</button>)}
+      {ATTITUDES.map((x) => <button data-analytics-id="l24coupled-electrical-thermal-button-1" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={attitude === x.id} className="l21-chip" onClick={() => { setAttitude(x.id); setCursor(null); }}>{x.short}</button>)}
     </div>
   );
 
@@ -279,7 +279,7 @@ function Body(p: BodyProps) {
 
   const loopCards = (
     <div className="l24-loops" role="group" aria-label="Couplings">
-      {LOOPS.map((l) => <button key={l.id} type="button" role="switch" aria-checked={loops[l.id]} className="l24-loop" onClick={() => { setLoops((x) => ({ ...x, [l.id]: !x[l.id] })); }}>
+      {LOOPS.map((l) => <button data-analytics-id="l24coupled-electrical-thermal-button-2" data-analytics-event="feature_use" key={l.id} type="button" role="switch" aria-checked={loops[l.id]} className="l24-loop" onClick={() => { setLoops((x) => ({ ...x, [l.id]: !x[l.id] })); }}>
         <span className="l24-loop-tag">{l.tag}</span>
         <span className="l24-loop-name">{l.name}</span>
         <span className="l24-loop-state">{loops[l.id] ? "closed" : "open"}</span>
@@ -495,7 +495,7 @@ function Body(p: BodyProps) {
           return <p className="ct-body">At a {cc(0)} set point: on the battery, {bat.heaterKJ.toFixed(1)} kJ buys a coldest {cc(bat.minC, 1)}; on the engine&apos;s node, {node.heaterKJ.toFixed(1)} kJ buys {cc(node.minC, 1)}{node.safeH > bat.safeH + 0.05 ? `, with ${node.safeH.toFixed(1)} h in safe mode against ${bat.safeH.toFixed(1)} h` : ""}. {eq !== null ? <>Compared at the same coldest battery temperature the two curves are close ({eq.toFixed(1)} kJ on the node&apos;s curve): the sensor does not change what warmth costs; it changes which point a set point buys, and whether the set point means what it says. </> : null}Raise the set point and the curves stop climbing where the heater&apos;s authority runs out: {gTxt(setup.heaterW)} W holds the battery at most {g.authority.toFixed(1)} K above an inside that falls to {c(a.inside.min)}.</p>;
         })()}
         <details className="ctk-chart-table">
-          <summary>The set points as a table</summary>
+          <summary data-analytics-id="l24coupled-electrical-thermal-summary-1" data-analytics-event="feature_open">The set points as a table</summary>
           <div className="ct-table-wrap">
             <table className="ct-table l24-trade">
               <caption className="ct-sr">Heater energy, the battery&apos;s coldest temperature and time in safe mode for each set point and thermostat location</caption>

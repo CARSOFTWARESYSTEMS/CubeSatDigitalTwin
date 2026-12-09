@@ -189,7 +189,7 @@ function Body(p: BodyProps) {
 
   const spinChips = (
     <div className="l21-chips" role="radiogroup" aria-label="Spin">
-      {SPINS.map((x) => <button key={x.id} type="button" role="radio" aria-checked={spin === x.id} className="l21-chip" onClick={() => setSpin(x.id)}>{x.short}</button>)}
+      {SPINS.map((x) => <button data-analytics-id="l25attitude-dynamics-button-1" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={spin === x.id} className="l21-chip" onClick={() => setSpin(x.id)}>{x.short}</button>)}
     </div>
   );
 
@@ -378,7 +378,7 @@ function Body(p: BodyProps) {
 
       <Stage id="experiment" title="Turn it: wheels, limits and knowledge." lead="A rest-to-rest slew on the reaction wheels. Change the wheels and see the time; let it steer by its own estimate and see the error it cannot remove.">
         <div className="l21-chips" role="radiogroup" aria-label="Slew axis">
-          {AXES.map((x) => <button key={x.id} type="button" role="radio" aria-checked={axis === x.id} className="l21-chip" onClick={() => setAxis(x.id)}>{x.short}</button>)}
+          {AXES.map((x) => <button data-analytics-id="l25attitude-dynamics-button-2" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={axis === x.id} className="l21-chip" onClick={() => setAxis(x.id)}>{x.short}</button>)}
         </div>
         <div className="l01-controls">
           <Slider label="Slew angle" value={angle} min={15} max={180} step={15} onChange={setAngle} format={(x) => `${x}°`} />
@@ -386,11 +386,11 @@ function Body(p: BodyProps) {
           <Slider label="Wheel torque limit" value={tau} min={0.05} max={1} step={0.05} onChange={setTau} format={(x) => `${x.toFixed(2)} mN·m`} />
         </div>
         <div className="l21-chips" role="radiogroup" aria-label="What the controller steers by">
-          <button type="button" role="radio" aria-checked={!know} className="l21-chip" onClick={() => setKnow(false)}>Perfect knowledge</button>
-          <button type="button" role="radio" aria-checked={know} className="l21-chip" onClick={() => setKnow(true)}>Its own estimate</button>
+          <button data-analytics-id="l25attitude-dynamics-button-3" data-analytics-event="feature_use" type="button" role="radio" aria-checked={!know} className="l21-chip" onClick={() => setKnow(false)}>Perfect knowledge</button>
+          <button data-analytics-id="l25attitude-dynamics-button-4" data-analytics-event="feature_use" type="button" role="radio" aria-checked={know} className="l21-chip" onClick={() => setKnow(true)}>Its own estimate</button>
         </div>
         {know && <div className="l21-chips" role="radiogroup" aria-label="Gyro">
-          {GRADE_IDS.map((g) => <button key={g} type="button" role="radio" aria-checked={grade === g} className="l21-chip" onClick={() => setGrade(g)}>{GYRO_GRADES[g].short}</button>)}
+          {GRADE_IDS.map((g) => <button data-analytics-id="l25attitude-dynamics-button-5" data-analytics-event="feature_use" key={g} type="button" role="radio" aria-checked={grade === g} className="l21-chip" onClick={() => setGrade(g)}>{GYRO_GRADES[g].short}</button>)}
         </div>}
         <div className="l14-readouts">
           <Readout label="Within 1°" value={s.settle1S ?? -1} unit={s.settle1S === null ? "not settled" : "s"} d={1} tone="data" m="l25-settle" />
@@ -400,7 +400,7 @@ function Body(p: BodyProps) {
         </div>
         <p className="ct-body">{angle}° about {axis.toUpperCase()} (I = {fmtI(Iax)} kg·m²){sPending ? " · updating…" : ""}: within 1° after {s.settle1S ? `${s.settle1S.toFixed(1)} s` : "more than the run"}, against {s.fastestS.toFixed(1)} s for the fastest these limits allow (accelerate at {tau} mN·m, coast at 80 % of {slew.hMaxMnms} mN·m·s, brake); the controller&apos;s exponential approach costs the difference. {s.peakHMnms > 0.78 * slew.hMaxMnms ? `The wheel reaches ${(s.peakHMnms / slew.hMaxMnms * 100).toFixed(0)} % of its limit: the momentum limit sets the speed. ` : `The wheel uses ${(s.peakHMnms / slew.hMaxMnms * 100).toFixed(0)} % of its limit: the torque, not the momentum, sets the speed. `}{know ? `Steering by its own estimate, it ends ${s.finalErrDeg.toFixed(2)}° from the target: the controller makes its belief right, and the belief is ${s.knowErrDeg ? s.knowErrDeg.at(-1)!.toFixed(2) : "…"}° wrong.` : `With perfect knowledge it ends ${s.finalErrDeg.toFixed(3)}° off.`}</p>
         <details className="ctk-chart-table">
-          <summary>Wheel size against time, as a table</summary>
+          <summary data-analytics-id="l25attitude-dynamics-summary-1" data-analytics-event="feature_open">Wheel size against time, as a table</summary>
           <div className="ct-table-wrap">
             <table className="ct-table l24-trade">
               <caption className="ct-sr">Time to within 1° and the fastest possible slew for each wheel size</caption>

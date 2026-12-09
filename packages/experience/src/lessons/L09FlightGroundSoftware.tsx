@@ -121,20 +121,20 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
   const consoleUi = (compact: boolean) => (
     <div className={`l09-console${compact ? " compact" : ""}`}>
       <label className="ct-field"><span className="ct-field-head">Command</span>
-        <select className="ct-select" value={cmdName} onChange={(e) => chooseCommand(e.target.value)}>{COMMANDS.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}</select>
+        <select data-analytics-id="l09flight-ground-software-select-1" data-analytics-event="parameter_change" className="ct-select" value={cmdName} onChange={(e) => chooseCommand(e.target.value)}>{COMMANDS.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}</select>
       </label>
       {def.args.map((a, i) => a.labels ? (
         <label key={a.name} className="ct-field"><span className="ct-field-head">{a.name}</span>
-          <select className="ct-select" value={args[i]} onChange={(e) => setArgs(args.map((x, k) => (k === i ? +e.target.value : x)))}>{a.labels.map((l, k) => <option key={l} value={a.min + k}>{l}</option>)}</select>
+          <select data-analytics-id="l09flight-ground-software-select-2" data-analytics-event="parameter_change" className="ct-select" value={args[i]} onChange={(e) => setArgs(args.map((x, k) => (k === i ? +e.target.value : x)))}>{a.labels.map((l, k) => <option key={l} value={a.min + k}>{l}</option>)}</select>
         </label>
       ) : <Slider key={a.name} label={`${a.name}${a.unit ? ` (${a.unit})` : ""}`} value={args[i]!} min={a.min} max={a.max} step={1} onChange={(v) => setArgs(args.map((x, k) => (k === i ? v : x)))} />)}
       {!compact && <PacketBytes bytes={sent} />}
       <div className="ct-row">
-        <button type="button" className="ct-btn primary small" onClick={send}>Send <Icon.Arrow /></button>
-        <label className="l09-toggle"><input type="checkbox" checked={corrupt} onChange={(e) => setCorrupt(e.target.checked)} /> flip one bit in transit</label>
+        <button data-analytics-id="l09flight-ground-software-button-1" data-analytics-event="feature_use" type="button" className="ct-btn primary small" onClick={send}>Send <Icon.Arrow /></button>
+        <label className="l09-toggle"><input data-analytics-id="l09flight-ground-software-input-1" data-analytics-event="parameter_change" type="checkbox" checked={corrupt} onChange={(e) => setCorrupt(e.target.checked)} /> flip one bit in transit</label>
       </div>
       {last && <p className={`l09-verdict ${last.v.accepted ? "pass" : "fail"}`} role="status"><b>{last.v.accepted ? "Executed" : `Rejected · ${last.v.stage}`}</b> {last.v.reason}</p>}
-      <p className="ct-small">Ground sends sequence {groundSeq}; spacecraft expects {onboard.expectedSequence}.{groundSeq !== onboard.expectedSequence && <> <button type="button" className="ct-btn small" onClick={resync}>Resynchronise</button></>}</p>
+      <p className="ct-small">Ground sends sequence {groundSeq}; spacecraft expects {onboard.expectedSequence}.{groundSeq !== onboard.expectedSequence && <> <button data-analytics-id="l09flight-ground-software-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={resync}>Resynchronise</button></>}</p>
     </div>
   );
 
@@ -187,7 +187,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
       <Stage id="wonder" title="Send. Then what?" lead="The operator presses Send and, a little later, telemetry shows the payload switch closed. Where does the time go?">
         <p className="ct-body">Make a guess before you look at the numbers.</p>
         <div className="l14-predict" role="radiogroup" aria-label="Your prediction">
-          {predictions.map((p, i) => <button key={p} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{p}</button>)}
+          {predictions.map((p, i) => <button data-analytics-id="l09flight-ground-software-button-3" data-analytics-event="feature_use" key={p} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{p}</button>)}
         </div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} With the defaults, waiting on board is {(100 * (share("dispatch") + share("hk"))).toFixed(0)} % of the expected {fmtS(lat.expectedS)} round trip; light travel is {(100 * (share("prop-up") + share("prop-down"))).toFixed(3)} %. Software timing, not physics, sets how fast a spacecraft answers.</p>}
       </Stage>
@@ -199,7 +199,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
           <div><span>Payload duty</span><b>{onboard.payloadDutyPct} %</b></div>
           {onboard.switches.map((on, i) => { const id = (["LSW1", "LSW2", "LSW3", "LSW4", "LSW5", "LSW6"] as const)[i]!; return <div key={id} className={on ? "on" : "off"}><span>{id} · {LOAD_SWITCHES[id].load}</span><b>{on ? "on" : "off"}</b></div>; })}
         </div>
-        <div className="ct-row"><button type="button" className="ct-btn small" onClick={reset}>Reset the spacecraft and ground</button></div>
+        <div className="ct-row"><button data-analytics-id="l09flight-ground-software-button-4" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={reset}>Reset the spacecraft and ground</button></div>
       </Stage>
 
       <Stage id="understand" title="Two segments, one software system." lead="The ground and the spacecraft are designed and verified together.">
@@ -244,7 +244,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
       <Stage id="experiment" title="Time the round trip, then check the command with the twin." lead="First see where the seconds go. Then ask the engine whether a payload-duty command is safe before it is ever sent.">
         <div className="l01-controls">
           <label className="ct-field"><span className="ct-field-head">Link rate<output>{(uplink / 1000).toFixed(1)} kbit/s</output></span>
-            <select className="ct-select" value={uplink} onChange={(e) => setUplink(+e.target.value)}>{[1200, 9600, 19200].map((r) => <option key={r} value={r}>{(r / 1000).toFixed(1)} kbit/s</option>)}</select>
+            <select data-analytics-id="l09flight-ground-software-select-3" data-analytics-event="parameter_change" className="ct-select" value={uplink} onChange={(e) => setUplink(+e.target.value)}>{[1200, 9600, 19200].map((r) => <option key={r} value={r}>{(r / 1000).toFixed(1)} kbit/s</option>)}</select>
           </label>
           <Slider label="Elevation of the spacecraft" value={elev} min={5} max={89} step={1} onChange={setElev} format={(v) => `${v}° · ${(coverage(ALT_M, v).slantRangeM / 1000).toFixed(0)} km`} />
           <Slider label="Dispatcher period" value={tick} min={0.1} max={2} step={0.1} onChange={setTick} format={(v) => `${v.toFixed(1)} s`} />
@@ -268,7 +268,7 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
         <div className="l01-controls">
           <Slider label="Commanded payload duty" value={duty} min={0} max={80} step={5} onChange={setDuty} format={(v) => `${v} % of each orbit`} />
           <label className="ct-field"><span className="ct-field-head">Attitude during the plan</span>
-            <select className="ct-select" value={att} onChange={(e) => setAtt(e.target.value as AttitudeMode)}>{(["sun-face", "nadir", "inertial"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
+            <select data-analytics-id="l09flight-ground-software-select-4" data-analytics-event="parameter_change" className="ct-select" value={att} onChange={(e) => setAtt(e.target.value as AttitudeMode)}>{(["sun-face", "nadir", "inertial"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
           </label>
         </div>
         {twinRun ? (
@@ -291,8 +291,8 @@ export default function L09FlightGroundSoftware({ info, links }: LessonModulePro
 
       <Stage id="validate" title="Test the handler, then test the tests." lead="Eleven cases, run now in your browser against the handler. Then a broken handler: do the tests notice?">
         <div className="ct-row">
-          <button type="button" className="ct-btn primary small" onClick={() => runTests(false)}>Run the campaign</button>
-          <button type="button" className="ct-btn small" onClick={() => runTests(true)}>Run it against a broken handler</button>
+          <button data-analytics-id="l09flight-ground-software-button-5" data-analytics-event="feature_use" type="button" className="ct-btn primary small" onClick={() => runTests(false)}>Run the campaign</button>
+          <button data-analytics-id="l09flight-ground-software-button-6" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => runTests(true)}>Run it against a broken handler</button>
         </div>
         {ran && (
           <>

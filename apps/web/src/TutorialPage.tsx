@@ -67,7 +67,7 @@ export default function TutorialPage() {
     <PageShell path={RESEARCH_HREF} variant="auto">
       <main id="main" className="tu">
         {/* ---------------- hero */}
-        <section className="tu-hero" aria-labelledby="tu-title">
+        <section data-analytics-section="tutorial-page-section-1" className="tu-hero" aria-labelledby="tu-title">
           <div className="tu-hero-stage ct-stage">
             {hydrated && <Suspense fallback={null}><TutorialHero reducedMotion={reduced} onChapter={go} /></Suspense>}
             <div className="tu-hero-scrim" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function TutorialPage() {
         </section>
 
         {/* ---------------- the journey */}
-        <section id="journey" className="tu-journey ct-wrap" aria-labelledby="tu-journey-title">
+        <section data-analytics-section="tutorial-page-section-2" id="journey" className="tu-journey ct-wrap" aria-labelledby="tu-journey-title">
           <header className="tu-journey-head">
             <div>
               <p className="ct-eyebrow">Research Roadmap</p>
@@ -117,7 +117,7 @@ export default function TutorialPage() {
               const isOpen = hydrated && openChapter === c.n;
               return (
                 <li key={c.n} data-chapter={c.n} className={`${isOpen ? "open" : ""}${avail ? " has-available" : ""}${c.n === current.chapter ? " current" : ""}`}>
-                  <button type="button" aria-expanded={isOpen} aria-controls={`tu-ch-${c.n}`} onClick={() => setOpen(c.n)}>
+                  <button data-analytics-id="tutorial-page-button-1" data-analytics-event="feature_use" type="button" aria-expanded={isOpen} aria-controls={`tu-ch-${c.n}`} onClick={() => setOpen(c.n)}>
                     <span className="tu-stop-n">{String(c.n).padStart(2, "0")}</span>
                     <span className="tu-stop-name">{c.short}</span>
                     <span className="tu-stop-meta">{comp ? `${comp}/3 done` : avail ? `${avail} available` : "planned"}</span>
@@ -134,7 +134,7 @@ export default function TutorialPage() {
         </section>
 
         {/* ---------------- evidence ladder */}
-        <section className="tu-evidence ct-wrap" aria-labelledby="tu-evidence-title">
+        <section data-analytics-section="tutorial-page-section-3" className="tu-evidence ct-wrap" aria-labelledby="tu-evidence-title">
           <header className="tu-journey-head">
             <div>
               <p className="ct-eyebrow">Implementation status</p>
@@ -155,7 +155,7 @@ export default function TutorialPage() {
         </section>
 
         {/* ---------------- research instruments */}
-        <section className="tu-labs ct-wrap" aria-labelledby="tu-labs-title">
+        <section data-analytics-section="tutorial-page-section-4" className="tu-labs ct-wrap" aria-labelledby="tu-labs-title">
           <p className="ct-eyebrow">Research instruments</p>
           <h2 id="tu-labs-title" className="ct-h2">Open the instruments the studies use.</h2>
           <div className="tu-labs-grid">
@@ -170,7 +170,7 @@ export default function TutorialPage() {
           </div>
         </section>
 
-        <section className="tu-foot ct-wrap" aria-label="How studies are published, and your research progress">
+        <section data-analytics-section="tutorial-page-section-5" className="tu-foot ct-wrap" aria-label="How studies are published, and your research progress">
           <div>
             <h2 className="ct-h3">How Research Studies are published</h2>
             <p className="ct-body">A study opens only after it passes the completion gate: complete content, a working interactive experience, verified calculations, responsive layouts, tested links and progress, and inspected screenshots. Until then it is listed here as planned, and nothing links to it.</p>
@@ -178,7 +178,7 @@ export default function TutorialPage() {
           <div>
             <h2 className="ct-h3">Your research progress stays on this device</h2>
             <p className="ct-body">CubeTwin stores which studies you opened, the stage you reached, your self-assessment answers and your completions in this browser only. No account, no server.</p>
-            <button type="button" className="ct-btn small" disabled={!hydrated || Object.keys(live.lessons).length === 0}
+            <button data-analytics-id="tutorial-page-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" disabled={!hydrated || Object.keys(live.lessons).length === 0}
               onClick={() => { if (window.confirm("Reset all research progress on this device? This cannot be undone.")) progress.reset(); }}>Reset progress</button>
           </div>
         </section>
@@ -191,7 +191,7 @@ function Chapter({ c, hidden, state, live }: { c: ChapterInfo; hidden: boolean; 
   const f = FACT[c.n]!;
   const FactIcon = Icon[f.icon];
   return (
-    <section id={`tu-ch-${c.n}`} className="tu-chapter ct-fade-in" hidden={hidden} aria-labelledby={`tu-ch-${c.n}-t`}>
+    <section data-analytics-section="tutorial-page-section-6" id={`tu-ch-${c.n}`} className="tu-chapter ct-fade-in" hidden={hidden} aria-labelledby={`tu-ch-${c.n}-t`}>
       <div className="tu-chapter-intro">
         <p className="ct-eyebrow">{moduleLabel(c.n)}</p>
         <h3 id={`tu-ch-${c.n}-t`} className="ct-h2">{c.title}</h3>

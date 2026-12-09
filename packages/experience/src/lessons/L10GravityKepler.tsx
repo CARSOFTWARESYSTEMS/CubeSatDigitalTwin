@@ -165,7 +165,7 @@ export default function L10GravityKepler({ info, earth, links }: LessonModulePro
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Orbit /> One lap of Earth</p>
           <div className="ct-seg l10-presets" role="radiogroup" aria-label="Altitude preset">
-            {PRESETS.map((p) => <button key={p.k} type="button" role="radio" aria-checked={heroH === p.h} onClick={() => setHeroH(p.h)}>{p.k}</button>)}
+            {PRESETS.map((p) => <button data-analytics-id="l10gravity-kepler-button-1" data-analytics-event="feature_use" key={p.k} type="button" role="radio" aria-checked={heroH === p.h} onClick={() => setHeroH(p.h)}>{p.k}</button>)}
           </div>
           <Slider label="Altitude" value={heroH} min={200} max={2000} step={10} onChange={setHeroH} format={(v) => `${v.toLocaleString("en-GB")} km`} />
           <div className="l10-hero-readouts">
@@ -201,7 +201,7 @@ export default function L10GravityKepler({ info, earth, links }: LessonModulePro
     >
       <Stage id="wonder" title="How long is one lap?" lead="Earth's circumference is about 40 000 km. A spacecraft 500 km up goes round. Guess the time.">
         <div className="l14-predict" role="radiogroup" aria-label="Your guess">
-          {guesses.map((g, i) => <button key={g} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{g >= 1440 ? "a day" : `${g} min`}</button>)}
+          {guesses.map((g, i) => <button data-analytics-id="l10gravity-kepler-button-2" data-analytics-event="feature_use" key={g} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{g >= 1440 ? "a day" : `${g} min`}</button>)}
         </div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 1 ? "Right." : "Not quite."} About {fmtMin(keplerPeriod(R_EARTH + 500e3))}: {((2 * Math.PI * (R_EARTH + 500e3)) / 1000).toFixed(0)} km at {(circularVelocity(R_EARTH + 500e3) / 1000).toFixed(2)} km/s, more than 20 times faster than a rifle bullet. Nothing pushes it: it is falling, and the ground curves away as fast as it falls.</p>}
         <p className="ct-body">Use the presets above: the higher the orbit, the slower the spacecraft and the longer the lap. At 35 786 km one lap takes a sidereal day, so the spacecraft hangs over one longitude.</p>

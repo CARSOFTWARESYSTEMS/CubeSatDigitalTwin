@@ -183,7 +183,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Search /> Ask the spacecraft a question</p>
           <label className="ct-field"><span className="ct-sr">Question</span>
-            <select className="ct-select" value={heroQ} onChange={(e) => setHeroQ(+e.target.value)} aria-label="Engineering question">
+            <select data-analytics-id="l02tools-compared-select-1" data-analytics-event="parameter_change" className="ct-select" value={heroQ} onChange={(e) => setHeroQ(+e.target.value)} aria-label="Engineering question">
               {QUESTIONS.map((q, i) => <option key={q.q} value={i}>{q.q}</option>)}
             </select>
           </label>
@@ -201,7 +201,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
           <FullscreenFrame label="capability map" className="l01-fs">
             <div className="l01-visual-in l02-visual-in"><CapabilityMap focus={focus} active={active} /></div>
             <div className="l01-scrub ct-glass strong l02-tools" role="radiogroup" aria-label="Tool">
-              {TOOLS.map((t) => <button key={t} type="button" role="radio" aria-checked={focus === t} onClick={() => setFocus(t)}>{TOOL[t].short}</button>)}
+              {TOOLS.map((t) => <button data-analytics-id="l02tools-compared-button-1" data-analytics-event="feature_use" key={t} type="button" role="radio" aria-checked={focus === t} onClick={() => setFocus(t)}>{TOOL[t].short}</button>)}
             </div>
           </FullscreenFrame>
         </div>
@@ -223,7 +223,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
               <li key={q.q}>
                 <p>{q.q}</p>
                 <div className="ct-seg wrap" role="radiogroup" aria-label={`Tool for question ${i + 1}`}>
-                  {TOOLS.map((t) => <button key={t} type="button" role="radio" aria-checked={a === t} onClick={() => setAnswers((x) => ({ ...x, [i]: t }))}>{TOOL[t].short}</button>)}
+                  {TOOLS.map((t) => <button data-analytics-id="l02tools-compared-button-2" data-analytics-event="feature_use" key={t} type="button" role="radio" aria-checked={a === t} onClick={() => setAnswers((x) => ({ ...x, [i]: t }))}>{TOOL[t].short}</button>)}
                 </div>
                 {a && <p className={`l02-fb ${a === q.best ? "right" : q.also.includes(a) ? "partly" : "wrong"}`} role="status"><b>{a === q.best ? "Best choice." : q.also.includes(a) ? `${TOOL[a].short} can answer it, but ${TOOL[q.best].short.toLowerCase()} is the better tool.` : `${TOOL[a].short} cannot answer this.`}</b> {q.why}</p>}
               </li>
@@ -275,7 +275,7 @@ export default function L02ToolsCompared({ info, earth, links }: LessonModulePro
       <Stage id="experiment" title="Train an AI on the engine, then test it everywhere." lead="The engine computes the orbit-average power at 33 values of β. You decide which ones the surrogate may learn from.">
         <div className="l01-controls">
           <label className="ct-field"><span className="ct-field-head">Attitude</span>
-            <select className="ct-select" value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode)}>{ATTITUDE_MODES.filter((a) => a !== "inertial").map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
+            <select data-analytics-id="l02tools-compared-select-2" data-analytics-event="parameter_change" className="ct-select" value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode)}>{ATTITUDE_MODES.filter((a) => a !== "inertial").map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
           </label>
           <Slider label="Training data: |β| up to" value={range} min={15} max={80} step={5} onChange={setRange} format={(v) => `${v}°`} />
           <Slider label="Polynomial degree" value={degree} min={1} max={6} step={1} onChange={setDegree} />

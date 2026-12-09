@@ -289,7 +289,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
   const att = ATTITUDES.find((a) => a.id === attitude)!;
   const attChips = (
     <div className="l21-chips" role="radiogroup" aria-label="Attitude">
-      {ATTITUDES.map((a) => <button key={a.id} type="button" role="radio" aria-checked={attitude === a.id} className="l21-chip" onClick={() => { setAttitude(a.id); setPhaseIdx(null); }}>{a.short}</button>)}
+      {ATTITUDES.map((a) => <button data-analytics-id="l23lumped-networks-button-1" data-analytics-event="feature_use" key={a.id} type="button" role="radio" aria-checked={attitude === a.id} className="l21-chip" onClick={() => { setAttitude(a.id); setPhaseIdx(null); }}>{a.short}</button>)}
     </div>
   );
   const jointTxt = `${gTxt(spec.jointWPerK)} W/K`;
@@ -396,8 +396,8 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
           <Slider label="Moment in the last orbit" value={iNow} min={0} max={orbit.t.length - 1} step={1} onChange={(x) => setPhaseIdx(x)} format={(x) => `${((orbit.t[Math.round(x)]! - orbit.t[0]!) / 60).toFixed(0)} min`} />
         </div>
         <div className="l21-chips" role="radiogroup" aria-label="How the faces see Earth">
-          <button type="button" role="radio" className="l21-chip" aria-checked={earth === "faces"} onClick={() => setEarth("faces")}>Earth face by face</button>
-          <button type="button" role="radio" className="l21-chip" aria-checked={earth === "sphere"} onClick={() => setEarth("sphere")}>Earth as the engine sees it</button>
+          <button data-analytics-id="l23lumped-networks-button-2" data-analytics-event="feature_use" type="button" role="radio" className="l21-chip" aria-checked={earth === "faces"} onClick={() => setEarth("faces")}>Earth face by face</button>
+          <button data-analytics-id="l23lumped-networks-button-3" data-analytics-event="feature_use" type="button" role="radio" className="l21-chip" aria-checked={earth === "sphere"} onClick={() => setEarth("sphere")}>Earth as the engine sees it</button>
         </div>
         <p className="l21-verdict-line" style={{ ["--v" as string]: v.color }} data-metric="l23-verdict" data-value={v.word}><i aria-hidden="true" />{v.word}: {stats.spreadMax.toFixed(1)} K between nodes<span>against the one node&apos;s own swing of {stats.swing.toFixed(1)} K over the orbit (ratio {stats.ratio.toFixed(2)}; under 0.1 enough, over 0.5 misleading: a teaching criterion)</span></p>
         <div className="l14-readouts">
@@ -483,11 +483,11 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
         <div className="l01-controls">
           <Slider label="Face-to-frame joints" value={lgJoint} min={-2} max={3} step={0.1} onChange={setLgJoint} format={(x) => `${gTxt(10 ** x)} W/K each`} />
           <label className="ct-field"><span className="ct-field-head">End plates (±Z) finish</span>
-            <select className="ct-select" value={ends} onChange={(e) => setEnds(e.target.value as Ends)}>{ENDS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
+            <select data-analytics-id="l23lumped-networks-select-1" data-analytics-event="parameter_change" className="ct-select" value={ends} onChange={(e) => setEnds(e.target.value as Ends)}>{ENDS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
           </label>
         </div>
         <div className="l21-chips" role="group" aria-label="Joint presets">
-          {[{ g: 0.1, t: "Loose (0.1 W/K)" }, { g: 1, t: "Bolted (1 W/K)" }, { g: 10, t: "With filler (10 W/K)" }, { g: 1000, t: "Nearly rigid (1000 W/K)" }].map((p) => <button key={p.g} type="button" className="l21-chip" aria-pressed={Math.abs(spec.jointWPerK - p.g) < 1e-9} onClick={() => setLgJoint(Math.log10(p.g))}>{p.t}</button>)}
+          {[{ g: 0.1, t: "Loose (0.1 W/K)" }, { g: 1, t: "Bolted (1 W/K)" }, { g: 10, t: "With filler (10 W/K)" }, { g: 1000, t: "Nearly rigid (1000 W/K)" }].map((p) => <button data-analytics-id="l23lumped-networks-button-4" data-analytics-event="feature_use" key={p.g} type="button" className="l21-chip" aria-pressed={Math.abs(spec.jointWPerK - p.g) < 1e-9} onClick={() => setLgJoint(Math.log10(p.g))}>{p.t}</button>)}
         </div>
         <p className="l21-verdict-line" style={{ ["--v" as string]: v.color }}><i aria-hidden="true" />{v.word}: {stats.spreadMax.toFixed(1)} K<span>{`joints ${jointTxt}; ends ${ENDS.find((e) => e.id === ends)!.short.toLowerCase()}; +Z ${c(stats.per["+Z"].min)} to ${c(stats.per["+Z"].max)}`}</span></p>
         {sweep.set.length > 0 && <p className="ct-body">{(() => {
@@ -497,7 +497,7 @@ export default function L23LumpedNetworks({ info, links }: LessonModuleProps) {
             : null;
         })()}</p>}
         <details className="ctk-chart-table">
-          <summary>The sweep as a table</summary>
+          <summary data-analytics-id="l23lumped-networks-summary-1" data-analytics-event="feature_open">The sweep as a table</summary>
           <div className="ct-table-wrap">
             <table className="ct-table l23-sweep">
               <caption className="ct-sr">Largest node-to-node difference over the last orbit for each joint conductance</caption>

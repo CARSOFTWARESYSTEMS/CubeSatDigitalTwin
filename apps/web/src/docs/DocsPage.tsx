@@ -2,6 +2,7 @@
 // static HTML (entry-server.tsx); during development main.tsx renders them in the browser.
 import type { ComponentType } from "react";
 import { DOCS_PATH, routeMeta, type RouteMeta } from "../seo/routes";
+import Privacy from "./pages/Privacy";
 import About from "./pages/About";
 import Architecture from "./pages/Architecture";
 import Attitude from "./pages/Attitude";
@@ -20,6 +21,7 @@ import Thermal from "./pages/Thermal";
 import Verification from "./pages/Verification";
 
 export const DOC_PAGES: Record<string, ComponentType<{ meta: RouteMeta }>> = {
+  "/privacy": Privacy,
   [DOCS_PATH]: Hub,
   [`${DOCS_PATH}/cubesat-architecture`]: Architecture,
   [`${DOCS_PATH}/orbit-and-eclipse`]: OrbitEclipse,

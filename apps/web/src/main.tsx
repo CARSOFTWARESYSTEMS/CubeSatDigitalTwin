@@ -44,7 +44,7 @@ const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/research" ? TutorialPage
   : path.startsWith("/research/") ? LessonPage
   : path === "/experiment/eclipse-survival" ? ExperimentPage
-  : DocsPage && (path === "/docs" || path.startsWith("/docs/") || path === "/about" || path === "/contact") ? DocsPage
+  : DocsPage && (path === "/docs" || path.startsWith("/docs/") || path === "/about" || path === "/contact" || path === "/privacy") ? DocsPage
   : App;
 
 // Titles come from the same table as the build-time search and social metadata (seo/routes.ts).

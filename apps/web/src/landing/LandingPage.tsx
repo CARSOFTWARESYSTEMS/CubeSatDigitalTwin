@@ -107,7 +107,7 @@ function Hero() {
     return () => mq.removeEventListener("change", on);
   }, []);
   return (
-    <section ref={ref} id="top" className="lp-hero" aria-labelledby="lp-title">
+    <section data-analytics-section="landing-page-section-1" ref={ref} id="top" className="lp-hero" aria-labelledby="lp-title">
       <div className="lp-stage">
         {/* The poster is the static picture of the spacecraft (no JavaScript or WebGL needed); once the live render is ready it fades out and the canvas's label takes over. */}
         <img className={`lp-poster${ready ? " hidden" : ""}`} src={IMAGES.heroPoster.path} alt={ready ? "" : IMAGES.heroPoster.alt} aria-hidden={ready || undefined}
@@ -136,7 +136,7 @@ function Hero() {
 
 function Introduction() {
   return (
-    <section id="lp-intro" className="lp-section lp-intro" aria-label="Project introduction">
+    <section data-analytics-section="landing-page-section-2" id="lp-intro" className="lp-section lp-intro" aria-label="Project introduction">
       <div className="lp-wrap">
         <Reveal className="lp-intro-grid">
           <p className="lp-index">01 <span>Project</span></p>
@@ -163,7 +163,7 @@ function Introduction() {
 
 function Researcher() {
   return (
-    <section id="researcher" className="lp-section lp-researcher" aria-labelledby="lp-researcher-title">
+    <section data-analytics-section="landing-page-section-3" id="researcher" className="lp-section lp-researcher" aria-labelledby="lp-researcher-title">
       <div className="lp-wrap lp-researcher-grid">
         <Reveal className="lp-portrait">
           <img src={RESEARCHER.photo} alt={`Portrait of ${RESEARCHER.name}`} width={960} height={1200} loading="lazy" decoding="async" />
@@ -228,7 +228,7 @@ function ProjectMedia({ project, index = 0 }: { project: ResearchProject; index?
 function Projects() {
   const [featured, ...rest] = PROJECTS;
   return (
-    <section id="projects" className="lp-section lp-projects" aria-labelledby="lp-projects-title">
+    <section data-analytics-section="landing-page-section-4" id="projects" className="lp-section lp-projects" aria-labelledby="lp-projects-title">
       <div className="lp-wrap">
         <Reveal className="lp-section-head">
           <p className="lp-index">02 <span>Research</span></p>
@@ -275,7 +275,7 @@ function Projects() {
 
 function Ecosystem() {
   return (
-    <section id="partners" className="lp-section lp-ecosystem" aria-labelledby="lp-ecosystem-title">
+    <section data-analytics-section="landing-page-section-5" id="partners" className="lp-section lp-ecosystem" aria-labelledby="lp-ecosystem-title">
       <div className="lp-wrap">
         <Reveal className="lp-section-head">
           <p className="lp-index">03 <span>Ecosystem</span></p>

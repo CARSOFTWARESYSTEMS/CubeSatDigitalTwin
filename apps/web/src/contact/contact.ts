@@ -10,9 +10,9 @@ export const WHATSAPP = { e164: "919108206147", display: "+91 91082 06147" } as 
 
 /** Pre-filled first messages, one per place the conversation starts from; each also asks for CubeTwin demo access. */
 export const WHATSAPP_MESSAGES = {
-  researcher: "Hello Sudarshana, I visited the CubeTwin website and would like to discuss Satellite Digital Twin consultation and collaboration opportunities. I would also like to request CubeTwin demo access.",
-  floating: "Hello Sudarshana, I found you through the CubeTwin website and would like to discuss a Satellite Digital Twin consultation. I would also like to request CubeTwin demo access.",
-  project: "Hello Sudarshana, I visited the CubeTwin Contact page and would like to discuss my Satellite Digital Twin project and possible collaboration. I would also like to request CubeTwin demo access.",
+  researcher: "Hello EV.ENGINEER team, I visited the CubeTwin website and would like to discuss Satellite Digital Twin consultation and collaboration opportunities. I would also like to request CubeTwin demo access.",
+  floating: "Hello EV.ENGINEER team, I found you through the CubeTwin website and would like to discuss a Satellite Digital Twin consultation. I would also like to request CubeTwin demo access.",
+  project: "Hello EV.ENGINEER team, I visited the CubeTwin Contact page and would like to discuss my Satellite Digital Twin project and possible collaboration. I would also like to request CubeTwin demo access.",
 } as const;
 
 /** A wa.me link that opens a chat with the researcher, the message already typed. */

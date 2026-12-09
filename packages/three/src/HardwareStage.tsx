@@ -1,7 +1,8 @@
+import { TrackedOrbitControls } from "./TrackedOrbitControls";
 // Studio stage for the Hardware Explorer: the CT-REF-3U hardware model standing on its
 // long axis, studio lighting from a room environment, orbit controls, and an animated
 // camera that frames the selected assembly or part. Rendering only; no physics.
-import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { ACESFilmicToneMapping, Box3, Group, Vector3, type PerspectiveCamera } from "three";
@@ -181,7 +182,7 @@ export default function HardwareStage({ focus = null, focusNonce = 0, label, cla
         <group ref={group} rotation={[-Math.PI / 2, 0, 0]}>
           <CubeSat {...model} shading={model.shading ?? q.shading} />
         </group>
-        <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={0.03} maxDistance={look === "cinematic" ? 3.2 : 2.2} screenSpacePanning autoRotate={autoRotate && !reduced} autoRotateSpeed={0.4} />
+        <TrackedOrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={0.03} maxDistance={look === "cinematic" ? 3.2 : 2.2} screenSpacePanning autoRotate={autoRotate && !reduced} autoRotateSpeed={0.4} />
         <FocusRig model={group} focus={focus} nonce={focusNonce} reducedMotion={reduced} homeDistance={homeDistance} homeDirection={homeDir} />
         <ClipPlanes />
         {insets && <ViewInset top={insets.top} bottom={insets.bottom} />}

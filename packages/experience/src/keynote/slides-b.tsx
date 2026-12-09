@@ -117,13 +117,13 @@ export function Ch6Visual({ scene, nominal, ctx }: ChapterVisualProps) {
       </Panel>
       {card && ex && (
         <aside className="ctk-model-card" aria-live="polite" data-interactive>
-          <button className="ctk-x" onClick={() => setSel(null)} aria-label="Close model card">×</button>
+          <button data-analytics-id="slides-b-button-1" data-analytics-event="feature_use" className="ctk-x" onClick={() => setSel(null)} aria-label="Close model card">×</button>
           <div className="ctk-eyebrow">{card.id} · v{card.version} · {card.verification} · validation: {card.validation}</div>
           <h3>{card.name}</h3>
           {card.equations.map((q) => <Tex key={q} block>{q}</Tex>)}
           <div className="ctk-tabs" role="tablist">
-            <button role="tab" aria-selected={lang === "ts"} className={lang === "ts" ? "on" : ""} onClick={() => setLang("ts")}>TypeScript</button>
-            <button role="tab" aria-selected={lang === "py"} className={lang === "py" ? "on" : ""} onClick={() => setLang("py")}>Python</button>
+            <button data-analytics-id="slides-b-button-2" data-analytics-event="tab_select" role="tab" aria-selected={lang === "ts"} className={lang === "ts" ? "on" : ""} onClick={() => setLang("ts")}>TypeScript</button>
+            <button data-analytics-id="slides-b-button-3" data-analytics-event="tab_select" role="tab" aria-selected={lang === "py"} className={lang === "py" ? "on" : ""} onClick={() => setLang("py")}>Python</button>
           </div>
           {ex[lang] && <Code code={ex[lang]!.code} path={ex[lang]!.path} firstLine={ex[lang]!.firstLine} lang={lang === "ts" ? "TypeScript" : "Python"} />}
           <p className="ctk-muted ctk-small">Limitations: {card.limitations.join("; ")}.</p>
@@ -217,10 +217,10 @@ export function Ch9Visual({ scene, nominal, ctx }: ChapterVisualProps) {
 
   if (v === "checks") return (
     <>
-      <button className="ctk-checks-btn" aria-expanded={open} aria-controls="ctk-checks-sheet" onClick={() => { setOpen(true); ctx.onInteract(); }}>Show the checks</button>
+      <button data-analytics-id="slides-b-button-4" data-analytics-event="feature_use" className="ctk-checks-btn" aria-expanded={open} aria-controls="ctk-checks-sheet" onClick={() => { setOpen(true); ctx.onInteract(); }}>Show the checks</button>
       {open && (
         <div id="ctk-checks-sheet" className="ctk-sheet" role="dialog" aria-label="Live verification checks" data-interactive onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } }}>
-          <button ref={closeRef} className="ctk-x" onClick={() => setOpen(false)} aria-label="Close the checks">×</button>
+          <button data-analytics-id="slides-b-button-5" data-analytics-event="feature_use" ref={closeRef} className="ctk-x" onClick={() => setOpen(false)} aria-label="Close the checks">×</button>
           <div className="ctk-checks" role="table" aria-label="Live verification checks">
             {checks.map((c) => {
               const pass = checkPasses(c);

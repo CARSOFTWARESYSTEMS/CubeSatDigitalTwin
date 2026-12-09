@@ -1,3 +1,4 @@
+import { trackOperation } from "../../../../analytics/src";
 // Study 24's runs: one day of the engine and the battery-split body network stepped together
 // (thermal-coupled.ts), summarised to what the page draws, and run in Web Workers so the page never
 // waits on them (a day takes a few hundred milliseconds). The same functions run on the main thread
@@ -198,7 +199,7 @@ export function submit<T extends Summary | IdentityResult | HalvingResult>(job: 
   const local = () => new Promise<unknown>((resolve, reject) => setTimeout(() => { try { resolve(runJob(job)); } catch (err) { reject(err); } }, 0));
   const live = getPool()?.filter((x) => !x.dead) ?? [];
   const slot = live.length ? live.reduce((a, b) => (b.jobs < a.jobs ? b : a)) : null;
-  const p = slot
+  const p = trackOperation(() => slot
     ? new Promise<unknown>((resolve, reject) => {
         const id = ++seq;
         const fallback = () => { local().then(resolve, reject); };
@@ -207,7 +208,7 @@ export function submit<T extends Summary | IdentityResult | HalvingResult>(job: 
         slot.w.postMessage({ id, job });
         setTimeout(() => { if (pending.has(id)) { pending.delete(id); slot.jobs--; fallback(); } }, 30_000);
       })
-    : local();
+    : local(), "coupled-thermal");
   cache.set(key, p);
   p.catch(() => cache.delete(key));
   while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);

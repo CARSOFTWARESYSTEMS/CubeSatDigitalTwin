@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest";
 import { engineFigures } from "../docs/engine";
 import { FAQ } from "../docs/faq";
 import { llmsFacts, renderNoscript, renderPage } from "../entry-server";
-import { analyticsSnippet } from "./analytics";
 import { headContextFromEnv, siteUrlFromEnv } from "./env";
 import { AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS, llmsTxt, robotsTxt, SEARCH_CRAWLERS, sitemapXml } from "./files";
 import { headTags } from "./head";
@@ -174,14 +173,10 @@ describe("head tags", () => {
     expect(headTags(ROUTES[1]!, c)).not.toMatch(/site-verification|msvalidate/);
     expect(headTags(ROUTES[0]!, ctx)).not.toMatch(/site-verification|msvalidate/);
   });
-  it("adds analytics only with a valid GA4 ID, once per page", () => {
-    expect(headTags(ROUTES[0]!, ctx)).not.toContain("googletagmanager");
+  it("never injects legacy direct GA tags, even when a measurement ID is configured", () => {
     const html = headTags(ROUTES[0]!, headContextFromEnv({ SITE_URL: ORIGIN, GA_MEASUREMENT_ID: "G-TEST12345" }));
-    expect(html.match(/gtag\/js\?id=G-TEST12345/g)?.length).toBe(1);
-    expect(html.match(/gtag\("config"/g)?.length).toBe(1);
-    expect(html).toContain("__cubetwinGa");
+    expect(html).not.toMatch(/googletagmanager|gtag\(/);
     expect(() => headContextFromEnv({ GA_MEASUREMENT_ID: "UA-1234-1" })).toThrow();
-    expect(() => analyticsSnippet("G-<script>", "home")).toThrow();
   });
   it("keeps lab packages free of hosted-site tags", () => {
     const html = headTags(ROUTES[1]!, headContextFromEnv({ VITE_CUBETWIN_PACKAGE: "1", SITE_URL: ORIGIN }));

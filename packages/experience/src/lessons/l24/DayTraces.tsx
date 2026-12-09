@@ -68,7 +68,7 @@ export default function DayTraces({ a, b, same, setC, offC, cursorS, onScrub, wi
   return (
     <div ref={ref} className="l19-box l24-dtbox">
       <div className="l24-win" role="radiogroup" aria-label="Time window">
-        {(["day", "orbit"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={win === w} className="l21-chip" onClick={() => onWin(w)}>{w === "day" ? "Whole day" : "Last orbit"}</button>)}
+        {(["day", "orbit"] as const).map((w) => <button data-analytics-id="day-traces-button-1" data-analytics-event="feature_use" key={w} type="button" role="radio" aria-checked={win === w} className="l21-chip" onClick={() => onWin(w)}>{w === "day" ? "Whole day" : "Last orbit"}</button>)}
       </div>
       <svg ref={svg} className={`l24-dt ${layout}${zoom}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
         <title id={`${uid}-t`}>The battery through the day: temperature, heater, charge</title>

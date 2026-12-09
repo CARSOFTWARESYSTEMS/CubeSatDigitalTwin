@@ -31,7 +31,7 @@ export default function Hub({ meta }: { meta: RouteMeta }) {
           ["Maturity", "M2, integrated simulation; no physical spacecraft connected"],
         ]} />
         {GROUPS.map((g) => (
-          <section key={g.title} className="dx-hub-group" aria-labelledby={`hub-${g.title.replace(/\W+/g, "-")}`}>
+          <section data-analytics-section="hub-section-1" key={g.title} className="dx-hub-group" aria-labelledby={`hub-${g.title.replace(/\W+/g, "-")}`}>
             <h2 id={`hub-${g.title.replace(/\W+/g, "-")}`}>{g.title}</h2>
             <ul className="dx-cards">
               {g.paths.map((slug) => { const r = route(slug); return (
@@ -40,7 +40,7 @@ export default function Hub({ meta }: { meta: RouteMeta }) {
             </ul>
           </section>
         ))}
-        <section className="dx-hub-group" aria-labelledby="hub-status">
+        <section data-analytics-section="hub-section-2" className="dx-hub-group" aria-labelledby="hub-status">
           <h2 id="hub-status">Capability status</h2>
           <Table head={["Capability", "Status", "Release"]} rows={[
             ["Orbit, Sun, eclipse, attitude, solar, battery, EPS and thermal models (L1)", <Badge kind="implemented" />, "R1"],
@@ -56,7 +56,7 @@ export default function Hub({ meta }: { meta: RouteMeta }) {
           ]} />
           <p className="dx-note">{MATURITY_STATEMENT}</p>
         </section>
-        <section className="dx-hub-group" aria-labelledby="hub-tools">
+        <section data-analytics-section="hub-section-3" className="dx-hub-group" aria-labelledby="hub-tools">
           <h2 id="hub-tools">Interactive tools</h2>
           <ul className="dx-cards">
             {["/research", "/platform", "/hardware", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival"].map((p) => { const r = ROUTES.find((x) => x.path === p)!; return (

@@ -1,3 +1,5 @@
+import { useAnalyticsEvent } from "../../../analytics/src/react";
+import { trackEvent, trackOperation } from "../../../analytics/src";
 // CubeTwin — Battery Digital Twin, B1 workspace: the existing CT-REF-3U Battery Pack (registry geometry, tree and
 // Engineering Inspector, reused unchanged) operated by the CubeTwin circuit and BMS model, with an optional PyBaMM
 // reference-cell experiment from a local research service. One run is the single authoritative state: the 3D
@@ -49,6 +51,8 @@ function stepsFor(p: Preset, f: { currentA: number; minutes: number; restMin: nu
 }
 
 function download(name: string, text: string, type: string) {
+  trackEvent("experiment_export", { experiment_name: "battery-twin", file_type: type === "text/csv" ? "csv" : "json" });
+  trackEvent("file_download", { feature_name: "battery-twin", file_type: type === "text/csv" ? "csv" : "json" });
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");
   a.href = url; a.download = name; a.click();
@@ -95,14 +99,14 @@ function ResearchPanel() {
   if (status.state === "idle") return (
     <div className="bt-research">
       <p className="ct-small">PyBaMM reference-cell experiments run in a local research service (<span className="ct-mono">python -m battery_service</span>).</p>
-      <button type="button" className="ct-btn small" onClick={check}>Connect to the local research service</button>
+      <button data-analytics-id="battery-twin-button-1" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={check}>Connect to the local research service</button>
     </div>
   );
   if (status.state !== "connected") {
     return (
       <div className="bt-research off">
         <p><span className="ct-chip"><i />Research service not connected</span></p>
-        <p className="ct-small">{status.reason} {url && <button type="button" className="ct-btn small" onClick={check}>Try again</button>} PyBaMM electrochemical experiments (equivalent circuit, single particle, single particle with electrolyte, Doyle–Fuller–Newman) run on a published reference cell in a local service: start <span className="ct-mono">python -m battery_service</span> next to a locally served CubeTwin (the Mac app or <span className="ct-mono">npm run dev</span>). No result is shown without it.</p>
+        <p className="ct-small">{status.reason} {url && <button data-analytics-id="battery-twin-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={check}>Try again</button>} PyBaMM electrochemical experiments (equivalent circuit, single particle, single particle with electrolyte, Doyle–Fuller–Newman) run on a published reference cell in a local service: start <span className="ct-mono">python -m battery_service</span> next to a locally served CubeTwin (the Mac app or <span className="ct-mono">npm run dev</span>). No result is shown without it.</p>
       </div>
     );
   }
@@ -121,9 +125,9 @@ function ResearchPanel() {
     <div className="bt-research">
       <p><span className="ct-chip nominal"><i />Research service connected</span> <span className="ct-small ct-mono">PyBaMM {caps.versions.pybamm} · Python {caps.versions.python}</span></p>
       <div className="bt-row">
-        <label>Model<select value={model} onChange={(e) => setModel(e.target.value as typeof model)}>{caps.models.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></label>
-        <label>Discharge rate (C)<input type="number" min={0.1} max={5} step={0.1} value={cRate} onChange={(e) => setCRate(+e.target.value)} /></label>
-        <button type="button" className="ct-btn small" disabled={busy} onClick={() => void run()}>{busy ? "Solving…" : "Run reference cell"}</button>
+        <label>Model<select data-analytics-id="battery-twin-select-1" data-analytics-event="parameter_change" value={model} onChange={(e) => setModel(e.target.value as typeof model)}>{caps.models.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></label>
+        <label>Discharge rate (C)<input data-analytics-id="battery-twin-input-1" data-analytics-event="parameter_change" type="number" min={0.1} max={5} step={0.1} value={cRate} onChange={(e) => setCRate(+e.target.value)} /></label>
+        <button data-analytics-id="battery-twin-button-3" data-analytics-event="feature_use" type="button" className="ct-btn small" disabled={busy} onClick={() => void run()}>{busy ? "Solving…" : "Run reference cell"}</button>
       </div>
       <p className="bt-disclose ct-small"><b>Reference electrochemical cell, not the CubeTwin battery.</b> Parameter set <span className="ct-mono">{set?.id}</span> ({set?.nominalCapacityAh} Ah nominal, {set?.lowerCutoffV}–{set?.upperCutoffV} V): {set?.relationToHardware}</p>
       {out?.error && <p className="ct-small bt-error" role="alert">{out.error}. No result is shown.</p>}
@@ -149,7 +153,7 @@ function Stat({ label, value, unit, note, tone, small }: { label: string; value:
 }
 
 function ChartCard({ title, note, children }: { title: string; note: string; children: ReactNode }) {
-  return <section className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">{title}</h3><span className="bt-card-note">{note}</span></div>{children}</section>;
+  return <section data-analytics-section="battery-twin-section-1" className="bt-card ct-glass bt-chart"><div className="bt-card-head"><h3 className="bt-card-title">{title}</h3><span className="bt-card-note">{note}</span></div>{children}</section>;
 }
 
 export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
@@ -164,6 +168,7 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
   });
   const [selected, setSelected] = useState<string>(initialSelection);
   const [tab, setTab] = useState<Tab>("Overview");
+  useAnalyticsEvent("component_select", { component_name: selected });
   const [focusNonce, setFocusNonce] = useState(0);
   const [isolate, setIsolate] = useState(true);
   const [reveal, setReveal] = useState(false);
@@ -189,7 +194,7 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
     const want = `${window.location.pathname}?ws=${ws}#${encodeURIComponent(selected)}`;
     if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== want) window.history.replaceState(null, "", want);
   }, [selected, ws]);
-  const go = () => { const r = runPackTwin(config); setRun(r); setRanWith(JSON.stringify(config)); pb.clock.set(0); };
+  const go = () => { trackEvent("experiment_start", { experiment_name: "battery-twin" }); const r = trackOperation(() => runPackTwin(config), "battery-twin"); trackEvent("experiment_complete", { experiment_name: "battery-twin", completion_status: "completed" }); setRun(r); setRanWith(JSON.stringify(config)); pb.clock.set(0); };
   useEffect(() => { go(); /* first run with the defaults */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const series = (pick: (x: TwinSample) => number, id: string, label: string, color: string, dashed?: boolean) =>
     ({ id, label, color, dashed, points: (run?.samples ?? []).filter((_, i, a) => a.length < 1500 || i % Math.ceil(a.length / 1500) === 0).map((x) => ({ x: x.tS / 60, y: pick(x) })) });
@@ -213,14 +218,14 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
           </div>
         </div>
         <div className="ct-seg bt-ws" role="radiogroup" aria-label="Workspace">
-          {(["hardware", "operate"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
+          {(["hardware", "operate"] as const).map((w) => <button data-analytics-id="battery-twin-button-4" data-analytics-event="view_mode_change" key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
         </div>
       </header>
 
       {ws === "hardware" ? (
         <div className="bt-hw">
           <aside className="bt-tree" aria-label="Hardware hierarchy"><HardwareTree selected={selected} hovered={null} onSelect={setSelected} onHover={() => {}} /></aside>
-          <section className="bt-stage" aria-label="3D battery pack">
+          <section data-analytics-section="battery-twin-section-2" className="bt-stage" aria-label="3D battery pack">
             <FullscreenFrame label="battery pack model" className="bt-fs">
               {webgl ? (
                 <HardwareStage label={`CT-REF-3U battery pack, ${selectedName} selected.`} className="bt-canvas" focus={selected} focusNonce={focusNonce}
@@ -239,40 +244,40 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
         </div>
       ) : (
         <div className="bt-op">
-          <section className="bt-config ct-glass" aria-label="Experiment configuration">
+          <section data-analytics-section="battery-twin-section-3" className="bt-config ct-glass" aria-label="Experiment configuration">
             <h2 className="bt-h">Protocol</h2>
             <div className="ct-seg bt-proto" role="radiogroup" aria-label="Protocol">
-              {([["discharge", "Discharge"], ["cccv", "CC/CV charge"], ["pulse", "Pulses"]] as const).map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={preset === k} onClick={() => setPreset(k)}>{l}</button>)}
+              {([["discharge", "Discharge"], ["cccv", "CC/CV charge"], ["pulse", "Pulses"]] as const).map(([k, l]) => <button data-analytics-id="battery-twin-button-5" data-analytics-event="feature_use" key={k} type="button" role="radio" aria-checked={preset === k} onClick={() => setPreset(k)}>{l}</button>)}
             </div>
             <div className="bt-fields">
               {preset === "discharge" && <>
-                <label>Current (A)<input type="number" min={0.1} max={6} step={0.1} value={form.currentA} onChange={(e) => setForm({ ...form, currentA: +e.target.value })} /></label>
-                <label>Duration (min)<input type="number" min={1} max={1440} value={form.minutes} onChange={(e) => setForm({ ...form, minutes: +e.target.value })} /></label>
-                <label>Rest after (min)<input type="number" min={0} max={600} value={form.restMin} onChange={(e) => setForm({ ...form, restMin: +e.target.value })} /></label>
+                <label>Current (A)<input data-analytics-id="battery-twin-input-2" data-analytics-event="parameter_change" type="number" min={0.1} max={6} step={0.1} value={form.currentA} onChange={(e) => setForm({ ...form, currentA: +e.target.value })} /></label>
+                <label>Duration (min)<input data-analytics-id="battery-twin-input-3" data-analytics-event="parameter_change" type="number" min={1} max={1440} value={form.minutes} onChange={(e) => setForm({ ...form, minutes: +e.target.value })} /></label>
+                <label>Rest after (min)<input data-analytics-id="battery-twin-input-4" data-analytics-event="parameter_change" type="number" min={0} max={600} value={form.restMin} onChange={(e) => setForm({ ...form, restMin: +e.target.value })} /></label>
               </>}
-              {preset === "cccv" && <label>Duration (h)<input type="number" min={0.25} max={12} step={0.25} value={form.hours} onChange={(e) => setForm({ ...form, hours: +e.target.value })} /></label>}
+              {preset === "cccv" && <label>Duration (h)<input data-analytics-id="battery-twin-input-5" data-analytics-event="parameter_change" type="number" min={0.25} max={12} step={0.25} value={form.hours} onChange={(e) => setForm({ ...form, hours: +e.target.value })} /></label>}
               {preset === "pulse" && <>
-                <label>Pulse current (A)<input type="number" min={0.1} max={6} step={0.1} value={form.pulseA} onChange={(e) => setForm({ ...form, pulseA: +e.target.value })} /></label>
-                <label>Pulse (s)<input type="number" min={5} step={5} value={form.pulseS} onChange={(e) => setForm({ ...form, pulseS: +e.target.value })} /></label>
-                <label>Rest (s)<input type="number" min={5} step={5} value={form.pulseRestS} onChange={(e) => setForm({ ...form, pulseRestS: +e.target.value })} /></label>
-                <label>Pulses<input type="number" min={1} max={200} value={form.pulses} onChange={(e) => setForm({ ...form, pulses: +e.target.value })} /></label>
+                <label>Pulse current (A)<input data-analytics-id="battery-twin-input-6" data-analytics-event="parameter_change" type="number" min={0.1} max={6} step={0.1} value={form.pulseA} onChange={(e) => setForm({ ...form, pulseA: +e.target.value })} /></label>
+                <label>Pulse (s)<input data-analytics-id="battery-twin-input-7" data-analytics-event="parameter_change" type="number" min={5} step={5} value={form.pulseS} onChange={(e) => setForm({ ...form, pulseS: +e.target.value })} /></label>
+                <label>Rest (s)<input data-analytics-id="battery-twin-input-8" data-analytics-event="parameter_change" type="number" min={5} step={5} value={form.pulseRestS} onChange={(e) => setForm({ ...form, pulseRestS: +e.target.value })} /></label>
+                <label>Pulses<input data-analytics-id="battery-twin-input-9" data-analytics-event="parameter_change" type="number" min={1} max={200} value={form.pulses} onChange={(e) => setForm({ ...form, pulses: +e.target.value })} /></label>
               </>}
               <p className="bt-group">Initial conditions</p>
-              <label>Initial SOC B1 (%)<input type="number" min={0} max={100} value={Math.round(soc[0] * 100)} onChange={(e) => setSoc([+e.target.value / 100, soc[1]])} /></label>
-              <label>Initial SOC B2 (%)<input type="number" min={0} max={100} value={Math.round(soc[1] * 100)} onChange={(e) => setSoc([soc[0], +e.target.value / 100])} /></label>
-              <label>Cell temperature (°C, input)<input type="number" min={-40} max={85} value={temperatureC} onChange={(e) => setTemperatureC(+e.target.value)} /></label>
+              <label>Initial SOC B1 (%)<input data-analytics-id="battery-twin-input-10" data-analytics-event="parameter_change" type="number" min={0} max={100} value={Math.round(soc[0] * 100)} onChange={(e) => setSoc([+e.target.value / 100, soc[1]])} /></label>
+              <label>Initial SOC B2 (%)<input data-analytics-id="battery-twin-input-11" data-analytics-event="parameter_change" type="number" min={0} max={100} value={Math.round(soc[1] * 100)} onChange={(e) => setSoc([soc[0], +e.target.value / 100])} /></label>
+              <label>Cell temperature (°C, input)<input data-analytics-id="battery-twin-input-12" data-analytics-event="parameter_change" type="number" min={-40} max={85} value={temperatureC} onChange={(e) => setTemperatureC(+e.target.value)} /></label>
               <p className="bt-group">Model configuration</p>
-              <label className="wide">Cells<select value={cells} onChange={(e) => setCells(e.target.value as PackTwinConfig["cells"])}><option value="reference">Reference spread (seeded)</option><option value="identical">Identical</option></select></label>
-              <label className="wide">Balancing resistor<select value={balancingOhm} onChange={(e) => setBalancingOhm(+e.target.value)}>
+              <label className="wide">Cells<select data-analytics-id="battery-twin-select-2" data-analytics-event="parameter_change" value={cells} onChange={(e) => setCells(e.target.value as PackTwinConfig["cells"])}><option value="reference">Reference spread (seeded)</option><option value="identical">Identical</option></select></label>
+              <label className="wide">Balancing resistor<select data-analytics-id="battery-twin-select-3" data-analytics-event="parameter_change" value={balancingOhm} onChange={(e) => setBalancingOhm(+e.target.value)}>
                 <option value={BALANCING_OHM.model}>{BALANCING_OHM.model} Ω · circuit model (legacy)</option><option value={BALANCING_OHM.hardwareRecord}>{BALANCING_OHM.hardwareRecord} Ω · hardware record</option></select></label>
             </div>
             {errors.map((e) => <p key={e} className="ct-small bt-error" role="alert">{e}</p>)}
             {warnings.map((w) => <p key={w} className="ct-small bt-warn">{w}</p>)}
-            <button type="button" className="ct-btn primary bt-runbtn" disabled={errors.length > 0} onClick={go}>{stale ? "Run simulation · inputs changed" : "Run simulation"}</button>
+            <button data-analytics-id="battery-twin-button-6" data-analytics-event="feature_use" type="button" className="ct-btn primary bt-runbtn" disabled={errors.length > 0} onClick={go}>{stale ? "Run simulation · inputs changed" : "Run simulation"}</button>
             <p className="ct-small">BMS thresholds are a research configuration (UV {REFERENCE_BMS.uvV} V, OV {REFERENCE_BMS.ovV} V per cell, OC {REFERENCE_BMS.ocDischargeA} A / {REFERENCE_BMS.ocChargeA} A, CC/CV {REFERENCE_BMS.chargeCurrentA} A to {REFERENCE_BMS.chargeVoltageV} V), not data of a BMS IC.</p>
           </section>
 
-          <section className="bt-results" aria-label="Simulation results">
+          <section data-analytics-section="battery-twin-section-4" className="bt-results" aria-label="Simulation results">
             {run && run.samples.length > 0 && s ? (
               <>
                 {stale && <p className="bt-stale" role="status">These results are for the previous inputs. Run the simulation to update them.</p>}
@@ -340,17 +345,17 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
             </>}
             {run && run.events.length > 0 && <>
               <h3 className="bt-h">Events</h3>
-              <ul className="bt-events">{run.events.map((e, i) => <li key={i}><button type="button" onClick={() => pb.clock.set(e.tS)} className="ct-mono">{fmt(e.tS / 60, 2)} min</button> {EVENT_LABEL[e.kind] ?? e.kind}</li>)}</ul>
+              <ul className="bt-events">{run.events.map((e, i) => <li key={i}><button data-analytics-id="battery-twin-button-7" data-analytics-event="feature_use" type="button" onClick={() => pb.clock.set(e.tS)} className="ct-mono">{fmt(e.tS / 60, 2)} min</button> {EVENT_LABEL[e.kind] ?? e.kind}</li>)}</ul>
             </>}
             {run && run.samples.length > 0 && <div className="bt-row bt-export">
-              <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.csv`, runToCsv(run), "text/csv")}>Export CSV</button>
-              <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.json`, runToJson(run), "application/json")}>Export JSON</button>
+              <button data-analytics-id="battery-twin-button-8" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.csv`, runToCsv(run), "text/csv")}>Export CSV</button>
+              <button data-analytics-id="battery-twin-button-9" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.json`, runToJson(run), "application/json")}>Export JSON</button>
             </div>}
             </div>
             <div className="bt-card ct-glass">
             <h2 className="bt-h">Reference electrochemical cell · PyBaMM</h2>
             <ResearchPanel />
-            <details className="bt-details"><summary>Canonical quantities and what is not specified</summary>
+            <details className="bt-details"><summary data-analytics-id="battery-twin-summary-1" data-analytics-event="feature_open">Canonical quantities and what is not specified</summary>
               <dl className="bt-state">{quantityDefinitions().filter((q) => q.value !== undefined).map((q) => <div key={q.id}><dt>{q.name}</dt><dd className="ct-mono">{fmt(q.value!, 3)} {q.unit}</dd></div>)}</dl>
               <ul className="ct-small">{UNSPECIFIED.map((u) => <li key={u}>{u}: not specified</li>)}</ul>
             </details>

@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "../../../analytics/src";
 // Interactive-laboratory controls shared by every lesson (master brief §13):
 // play, pause, reset, step forward, timeline scrubbing and simulation speed.
 //
@@ -68,22 +69,22 @@ export function Timeline({ t, end, setT, playing, setPlaying, speed, setSpeed, b
   const fill = `${(t / (end || 1)) * 100}%`;
   return (
     <div className="ct-dock ct-glass strong" role="group" aria-label={`${label} controls`}>
-      <button type="button" className="ct-icon-btn" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause" : "Play"} aria-pressed={playing} title={reducedMotion ? "Reduced motion: playback starts only on request" : undefined}>
+      <button data-analytics-id="lab-button-1" data-analytics-event="feature_use" type="button" className="ct-icon-btn" onClick={() => { trackEvent(playing ? "simulation_pause" : "simulation_resume", { simulation_type: "playback" }); setPlaying(!playing); }} aria-label={playing ? "Pause" : "Play"} aria-pressed={playing} title={reducedMotion ? "Reduced motion: playback starts only on request" : undefined}>
         {playing ? <Icon.Pause /> : <Icon.Play />}
       </button>
-      <button type="button" className="ct-icon-btn" onClick={() => { setPlaying(false); setT(Math.min(end, t + step)); }} aria-label={`Step forward ${step} s`}><Icon.Step /></button>
-      <button type="button" className="ct-icon-btn" onClick={() => { setPlaying(false); setT(0); }} aria-label="Reset to the start"><Icon.Reset /></button>
+      <button data-analytics-id="lab-button-2" data-analytics-event="feature_use" type="button" className="ct-icon-btn" onClick={() => { setPlaying(false); setT(Math.min(end, t + step)); }} aria-label={`Step forward ${step} s`}><Icon.Step /></button>
+      <button data-analytics-id="lab-button-3" data-analytics-event="feature_use" type="button" className="ct-icon-btn" onClick={() => { trackEvent("simulation_reset", { simulation_type: "playback" }); setPlaying(false); setT(0); }} aria-label="Reset to the start"><Icon.Reset /></button>
       <div className="ct-scrub">
         <div className="ct-scrub-bands" aria-hidden="true">
           {(bands ?? []).map((b, i) => <span key={i} style={{ left: `${(b.from / end) * 100}%`, width: `${Math.max(0.4, ((b.to - b.from) / end) * 100)}%` }} />)}
         </div>
-        <input className="ct-range" type="range" min={0} max={end} step={1} value={t} aria-label={label} aria-valuetext={`T plus ${(t / 60).toFixed(1)} minutes`}
+        <input data-analytics-id="lab-input-1" data-analytics-event="parameter_change" className="ct-range" type="range" min={0} max={end} step={1} value={t} aria-label={label} aria-valuetext={`T plus ${(t / 60).toFixed(1)} minutes`}
           onChange={(e) => { setPlaying(false); setT(+e.target.value); }} style={{ ["--ct-fill" as string]: fill }} />
       </div>
       <span className="ct-time" aria-live="off">{format ? format(t) : `T+${(t / 60).toFixed(1)} min`}</span>
       <label className="ct-speed">
         <span className="ct-sr">Playback speed (simulated seconds per second)</span>
-        <select className="ct-select" value={speed} onChange={(e) => setSpeed(+e.target.value)}>
+        <select data-analytics-id="lab-select-1" data-analytics-event="parameter_change" className="ct-select" value={speed} onChange={(e) => setSpeed(+e.target.value)}>
           {speeds.map((s) => <option key={s} value={s}>{s}×</option>)}
         </select>
       </label>

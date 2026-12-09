@@ -224,8 +224,8 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Battery /> Two orbits of data. What comes next?</p>
           <div className="ct-seg" role="radiogroup" aria-label="Forecast with">
-            <button type="button" role="radio" aria-checked={heroMode === "data"} onClick={() => setHeroMode("data")}>Data only</button>
-            <button type="button" role="radio" aria-checked={heroMode === "both"} onClick={() => setHeroMode("both")}>Physics + data</button>
+            <button data-analytics-id="l03modelling-approaches-button-1" data-analytics-event="feature_use" type="button" role="radio" aria-checked={heroMode === "data"} onClick={() => setHeroMode("data")}>Data only</button>
+            <button data-analytics-id="l03modelling-approaches-button-2" data-analytics-event="feature_use" type="button" role="radio" aria-checked={heroMode === "both"} onClick={() => setHeroMode("both")}>Physics + data</button>
           </div>
           <div className="l03-hero-chart">{heroChart ?? <p className="ct-small" role="status">Running the engine…</p>}</div>
           <p className="l01-def">Shaded: the observed history. Both forecasts agree with the past; only one of them knows why the battery behaves as it does.</p>
@@ -236,7 +236,7 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
           <FullscreenFrame label="approach map" className="l01-fs">
             <div className="l01-visual-in l02-visual-in"><Spectrum focus={focus} err={active === "experiment" || active === "validate" || active === "research" ? S?.err ?? null : null} active={active} /></div>
             <div className="l01-scrub ct-glass strong l02-tools" role="radiogroup" aria-label="Approach">
-              {APPROACHES.map((a) => <button key={a} type="button" role="radio" aria-checked={focus === a} onClick={() => setFocus(a)}>{A[a].name.split(" ")[0]}</button>)}
+              {APPROACHES.map((a) => <button data-analytics-id="l03modelling-approaches-button-3" data-analytics-event="feature_use" key={a} type="button" role="radio" aria-checked={focus === a} onClick={() => setFocus(a)}>{A[a].name.split(" ")[0]}</button>)}
             </div>
           </FullscreenFrame>
         </div>
@@ -253,10 +253,10 @@ export default function L03ModellingApproaches({ info, earth, links }: LessonMod
       <Stage id="observe" title="Four forecasts of the same spacecraft." lead="The stand-in asset is observed for two orbits; each approach forecasts the next four. Toggle them and compare with what really happened.">
         <div className="ct-row l03-toggles" role="group" aria-label="Approaches shown">
           {APPROACHES.map((a) => (
-            <label key={a} className="ct-check"><input type="checkbox" checked={show[a]} onChange={(e) => setShow((x) => ({ ...x, [a]: e.target.checked }))} /> <svg width="18" height="6" aria-hidden="true"><line x1="1" x2="17" y1="3" y2="3" stroke={A[a].color} strokeWidth="2.4" strokeDasharray={A[a].dash} /></svg> {A[a].name}</label>
+            <label key={a} className="ct-check"><input data-analytics-id="l03modelling-approaches-input-1" data-analytics-event="parameter_change" type="checkbox" checked={show[a]} onChange={(e) => setShow((x) => ({ ...x, [a]: e.target.checked }))} /> <svg width="18" height="6" aria-hidden="true"><line x1="1" x2="17" y1="3" y2="3" stroke={A[a].color} strokeWidth="2.4" strokeDasharray={A[a].dash} /></svg> {A[a].name}</label>
           ))}
         </div>
-        <label className="ct-check"><input type="checkbox" checked={change} onChange={(e) => setChange(e.target.checked)} /> Operations change at the forecast start: payload off, reduced pointing power</label>
+        <label className="ct-check"><input data-analytics-id="l03modelling-approaches-input-2" data-analytics-event="parameter_change" type="checkbox" checked={change} onChange={(e) => setChange(e.target.checked)} /> Operations change at the forecast start: payload off, reduced pointing power</label>
         {S ? (
           <LineChart title="State of charge: stand-in asset, measurements and four forecasts" xLabel="orbits" yLabel="state of charge" xUnit="orbits" yDigits={3} fluid table
             bands={[{ from: 0, to: TRAIN_ORBITS }]}
@@ -331,7 +331,7 @@ leastSquares(meas.map(m => [1, cos(ωt), sin(ωt)]), y - SOC_phys)
           <Slider label="Hidden battery health" value={soh} min={0.6} max={1} step={0.05} onChange={setSoh} format={(v) => `${(v * 100).toFixed(0)} %`} />
           <Slider label="Hidden initial charge" value={soc0} min={0.5} max={0.9} step={0.05} onChange={setSoc0} format={(v) => `${(v * 100).toFixed(0)} %`} />
           <Slider label="Sensor noise σ" value={sigma} min={0.002} max={0.04} step={0.002} onChange={setSigma} format={(v) => v.toFixed(3)} />
-          <label className="ct-check"><input type="checkbox" checked={change} onChange={(e) => setChange(e.target.checked)} /> Payload off at the forecast start</label>
+          <label className="ct-check"><input data-analytics-id="l03modelling-approaches-input-3" data-analytics-event="parameter_change" type="checkbox" checked={change} onChange={(e) => setChange(e.target.checked)} /> Payload off at the forecast start</label>
         </div>
         {S ? (
           <div className="ct-table-wrap">

@@ -1,3 +1,4 @@
+import { useAnalyticsEvent, useAnalyticsFeature } from "../../../analytics/src/react";
 // Component Engineering Inspector: everything the registry knows about one record, in 15 tabs.
 // Values carry their provenance; nothing here is computed except live ENGINE telemetry,
 // which is read from the L1 engine run the page already holds.
@@ -42,7 +43,7 @@ const fmtMm = (v: readonly number[] | null) => (v ? v.map((x) => (Math.abs(x) < 
 function Link({ id, onSelect, onHover, children }: { id: string; onSelect: (id: string) => void; onHover: (id: string | null) => void; children?: ReactNode }) {
   const r = hardwareById(id);
   return (
-    <button type="button" className="ctk-hw-link" onClick={() => onSelect(id)} onPointerEnter={() => onHover(id)} onPointerLeave={() => onHover(null)}>
+    <button data-analytics-id="inspector-button-1" data-analytics-event="feature_use" type="button" className="ctk-hw-link" onClick={() => onSelect(id)} onPointerEnter={() => onHover(id)} onPointerLeave={() => onHover(null)}>
       {children ?? r?.name ?? id}
     </button>
   );
@@ -103,6 +104,10 @@ function TwinLaunch({ id }: { id: string }) {
 }
 
 export default function Inspector({ id, tab, onTab, onSelect, onHover, result, params, t, actions }: Props) {
+  useAnalyticsEvent("tab_select", { feature_name: tab }, !!id);
+  useAnalyticsEvent("component_inspect", { component_name: id ?? undefined }, !!id);
+  useAnalyticsFeature(id ?? "hardware", !!id);
+  useAnalyticsEvent(tab === "Telemetry" ? "telemetry_view" : "technical_spec_view", { component_name: id ?? undefined }, !!id && (tab === "Telemetry" || tab === "Specifications"));
   const r = hardwareById(id ?? ROOT_ID) ?? hardwareById(ROOT_ID)!;
   const phys = useMemo(() => physicalPath(r.id), [r.id]);
   const func = useMemo(() => functionalPath(r.id), [r.id]);
@@ -145,8 +150,8 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
             </div>
           )}
           <div className="ctk-hw-actions">
-            <button type="button" onClick={actions.focus}>Focus in 3D</button>
-            <button type="button" aria-pressed={actions.isolated} onClick={actions.isolate}>{actions.isolated ? "Show all" : "Isolate"}</button>
+            <button data-analytics-id="inspector-button-2" data-analytics-event="feature_use" type="button" onClick={actions.focus}>Focus in 3D</button>
+            <button data-analytics-id="inspector-button-3" data-analytics-event="feature_use" type="button" aria-pressed={actions.isolated} onClick={actions.isolate}>{actions.isolated ? "Show all" : "Isolate"}</button>
           </div>
         </>
       );
@@ -177,8 +182,8 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
           {r.construction ? <p>{r.construction}</p> : <Empty>No internal construction recorded for this part.</Empty>}
           {features.length > 0 && <ul className="ctk-hw-list">{features.map((f) => <li key={f.id}>{L(f.id, f.name)} <span className="ctk-muted">— {f.role}</span></li>)}</ul>}
           <div className="ctk-hw-actions">
-            <button type="button" aria-pressed={actions.revealed} onClick={actions.reveal}>{actions.revealed ? "Hide internals" : "Show internals"}</button>
-            <button type="button" aria-pressed={actions.cut} onClick={actions.cutaway}>{actions.cut ? "Close cutaway" : "Cut away the shell"}</button>
+            <button data-analytics-id="inspector-button-4" data-analytics-event="feature_use" type="button" aria-pressed={actions.revealed} onClick={actions.reveal}>{actions.revealed ? "Hide internals" : "Show internals"}</button>
+            <button data-analytics-id="inspector-button-5" data-analytics-event="feature_use" type="button" aria-pressed={actions.cut} onClick={actions.cutaway}>{actions.cut ? "Close cutaway" : "Cut away the shell"}</button>
           </div>
         </>
       );
@@ -296,7 +301,7 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
         <>
           <ul className="ctk-hw-list ctk-mono ctk-small">{r.sourceFiles.map((f) => <li key={f}>{f}</li>)}</ul>
           <Dl rows={[["3D asset", r.geometry.asset ? <code>{r.geometry.asset}</code> : null], ["Licence", r.license]]} />
-          <details className="ctk-hw-raw"><summary>Registry record (JSON)</summary><pre>{JSON.stringify(r, null, 2)}</pre></details>
+          <details className="ctk-hw-raw"><summary data-analytics-id="inspector-summary-1" data-analytics-event="feature_open">Registry record (JSON)</summary><pre>{JSON.stringify(r, null, 2)}</pre></details>
         </>
       );
       break;
@@ -327,7 +332,7 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
       </header>
       <div className="ctk-hw-seg ctk-hw-groups" role="radiogroup" aria-label="Inspector section family">
         {TAB_GROUPS.map((g) => (
-          <button key={g.label} type="button" role="radio" aria-checked={g.tabs.includes(tab)} className={g.tabs.includes(tab) ? "on" : ""}
+          <button data-analytics-id="inspector-button-6" data-analytics-event="feature_use" key={g.label} type="button" role="radio" aria-checked={g.tabs.includes(tab)} className={g.tabs.includes(tab) ? "on" : ""}
             onClick={() => { if (!g.tabs.includes(tab)) onTab(g.tabs[0]!); }}>{g.label}</button>
         ))}
       </div>
@@ -335,7 +340,7 @@ export default function Inspector({ id, tab, onTab, onSelect, onHover, result, p
         {(TAB_GROUPS.find((g) => g.tabs.includes(tab)) ?? TAB_GROUPS[0]!).tabs.map((x) => {
           const n = count(r, x);
           return (
-            <button key={x} type="button" role="tab" id={`ctk-hw-tab-${x}`} aria-selected={tab === x} aria-controls="ctk-hw-tabpanel" className={tab === x ? "on" : ""} onClick={() => onTab(x)}>
+            <button data-analytics-id="inspector-button-7" data-analytics-event="tab_select" key={x} type="button" role="tab" id={`ctk-hw-tab-${x}`} aria-selected={tab === x} aria-controls="ctk-hw-tabpanel" className={tab === x ? "on" : ""} onClick={() => onTab(x)}>
               {x}{n ? <span className="ctk-hw-count">{n}</span> : null}
             </button>
           );

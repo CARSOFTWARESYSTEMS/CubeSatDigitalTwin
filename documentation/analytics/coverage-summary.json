@@ -1,0 +1,20 @@
+{
+  "existingPublishedRoutes": 47,
+  "privacyRoutesAdded": 1,
+  "publishedRoutesInstrumented": 48,
+  "notFoundFallback": 1,
+  "redirectPatterns": 3,
+  "routePatterns": [
+    "/research/:slug",
+    "/docs/:slug"
+  ],
+  "authenticatedRoutes": 0,
+  "availableStudies": 25,
+  "plannedStudies": 11,
+  "hardwareRecords": 518,
+  "sourceControlAndSectionDefinitions": 344,
+  "annotatedDefinitions": 344,
+  "sourceFiles": 53,
+  "featureFamiliesIdentified": 18,
+  "featureFamiliesInstrumented": 18
+}

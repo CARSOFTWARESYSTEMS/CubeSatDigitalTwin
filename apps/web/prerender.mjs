@@ -15,6 +15,10 @@ const env = process.env;
 if (env.VITE_CUBETWIN_PACKAGE === "1") throw new Error("prerender.mjs is for the hosted site; lab packages are built by scripts/build-labs.mjs.");
 const ctx = ssr.headContextFromEnv(env);
 const siteUrl = ctx.siteUrl;
+const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
+const analytics = manifest["src/analytics-entry.ts"];
+if (!analytics) throw new Error("Missing analytics entry in build manifest");
+const analyticsTags = [...(analytics.css ?? []).map(f => `<link rel="stylesheet" href="/${f}" />`), `<script type="module" src="/${analytics.file}"></script>`].join("\n");
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const block = new RegExp(`${ssr.SEO_START}[\\s\\S]*?${ssr.SEO_END}`);
 if (!block.test(template)) throw new Error("dist/index.html has no seo block; was it built by vite.config.ts?");
@@ -38,7 +42,7 @@ function page(meta, { noindex = false } = {}) {
     const summary = ssr.renderNoscript(meta.path);
     if (summary) html = html.replace('<div id="root"></div>', `<noscript>${summary}</noscript>\n    <div id="root"></div>`);
   }
-  return html;
+  return html.replace("</head>", `${analyticsTags}\n</head>`);
 }
 
 const write = (rel, text) => { const f = join(dist, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); return rel; };
@@ -51,6 +55,7 @@ if (siteUrl) written.push(write("sitemap.xml", ssr.sitemapXml(siteUrl)));
 const indexNow = ssr.indexNowKeyFromEnv(env);
 if (indexNow) written.push(write(`${indexNow}.txt`, indexNow));
 
+rmSync(join(dist, ".vite"), { recursive: true, force: true });
 rmSync(ssrDir, { recursive: true, force: true });
 console.log(`prerender: ${written.length} files${siteUrl ? ` for ${siteUrl}` : " (no SITE_URL: relative URLs, no canonical, no sitemap)"}`);
 for (const w of written) console.log(`  ${w}`);

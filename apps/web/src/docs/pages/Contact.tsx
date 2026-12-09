@@ -66,7 +66,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
     <Shell meta={meta}>
       <article className="cx">
         {/* ---------------------------------------------------------------- hero */}
-        <section className="cx-hero" aria-labelledby="cx-title">
+        <section data-analytics-section="contact-section-1" className="cx-hero" aria-labelledby="cx-title">
           <div className="cx-hero-copy">
             <p className="cx-eyebrow">Contact Us</p>
             <h1 id="cx-title">Let&apos;s Discuss Your <span className="cx-grad">Satellite Digital Twin</span></h1>
@@ -78,7 +78,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
           </div>
           <div className="cx-hero-visual">
             <Orbits />
-            <section className="cx-console" aria-labelledby="cx-console-name">
+            <section data-analytics-section="contact-section-2" className="cx-console" aria-labelledby="cx-console-name">
               <p className="cx-console-kind"><span className="cx-wa-dot" aria-hidden="true"><WhatsAppIcon /></span>Direct line to the researcher</p>
               <div className="cx-console-person">
                 <img src={portrait.path} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />
@@ -97,7 +97,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
         </section>
 
         {/* ---------------------------------------------------------------- consultation areas */}
-        <section id="cx-areas" className="cx-sec" aria-labelledby="cx-areas-h">
+        <section data-analytics-section="contact-section-3" id="cx-areas" className="cx-sec" aria-labelledby="cx-areas-h">
           <header className="cx-sec-head">
             <p className="cx-kicker">01 <span>Consultation</span></p>
             <h2 id="cx-areas-h">Where we can help</h2>
@@ -115,7 +115,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
         </section>
 
         {/* ---------------------------------------------------------------- process */}
-        <section className="cx-sec" aria-labelledby="cx-how-h">
+        <section data-analytics-section="contact-section-4" className="cx-sec" aria-labelledby="cx-how-h">
           <header className="cx-sec-head">
             <p className="cx-kicker">02 <span>Process</span></p>
             <h2 id="cx-how-h">How a conversation starts</h2>
@@ -143,14 +143,14 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
         </section>
 
         {/* ---------------------------------------------------------------- researcher and company */}
-        <section className="cx-sec" aria-labelledby="cx-who-h">
+        <section data-analytics-section="contact-section-5" className="cx-sec" aria-labelledby="cx-who-h">
           <header className="cx-sec-head">
             <p className="cx-kicker">03 <span>Contact</span></p>
             <h2 id="cx-who-h">Researcher and company</h2>
             <p>Two channels, kept apart: talk to the researcher directly on WhatsApp; reach the company through its website, email or phone.</p>
           </header>
           <div className="cx-duo">
-            <section className="cx-panel researcher" aria-labelledby="cx-researcher">
+            <section data-analytics-section="contact-section-6" className="cx-panel researcher" aria-labelledby="cx-researcher">
               <p className="cx-panel-kind">Researcher <span>Direct consultation channel</span></p>
               <div className="cx-panel-person">
                 <img src={portrait.path} alt={portrait.alt} width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
@@ -169,7 +169,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
                 <a className="cx-btn ghost" href={CONTACT_RESEARCHER.profileUrl} target="_blank" rel="noopener" data-cta="contact_profile">View Researcher Profile{NEW_TAB}</a>
               </div>
             </section>
-            <section className="cx-panel company" aria-labelledby="cx-company">
+            <section data-analytics-section="contact-section-7" className="cx-panel company" aria-labelledby="cx-company">
               <p className="cx-panel-kind">Company <span>Official contact channel</span></p>
               <div className="cx-panel-person">
                 <span className="cx-panel-badge" aria-hidden="true"><img src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" aria-hidden="true" width={58} height={48} decoding="async" /></span>
@@ -193,7 +193,7 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
         </section>
 
         {/* ---------------------------------------------------------------- closing */}
-        <section className="cx-final" aria-labelledby="cx-final-h">
+        <section data-analytics-section="contact-section-8" className="cx-final" aria-labelledby="cx-final-h">
           <div>
             <h2 id="cx-final-h">Start the conversation</h2>
             <p>One message is enough to begin. WhatsApp opens in the app on a phone, or in WhatsApp Web on a computer, with the first message already typed; nothing is sent until you send it. CubeTwin itself collects no contact details.</p>

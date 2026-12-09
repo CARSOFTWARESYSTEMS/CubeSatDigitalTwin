@@ -1,0 +1,3098 @@
+[
+  {
+    "id": "app-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/App.tsx",
+    "line": 82,
+    "tag": "section",
+    "label": "Spacecraft stage",
+    "annotated": true
+  },
+  {
+    "id": "app-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/App.tsx",
+    "line": 111,
+    "tag": "section",
+    "label": "Mission",
+    "annotated": true
+  },
+  {
+    "id": "app-select-1",
+    "event": "fault_scenario_select",
+    "file": "apps/web/src/App.tsx",
+    "line": 113,
+    "tag": "select",
+    "label": "Scenario",
+    "annotated": true
+  },
+  {
+    "id": "app-select-2",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 119,
+    "tag": "select",
+    "label": "Attitude",
+    "annotated": true
+  },
+  {
+    "id": "app-button-1",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 127,
+    "tag": "button",
+    "label": "Close-up",
+    "annotated": true
+  },
+  {
+    "id": "app-button-2",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 128,
+    "tag": "button",
+    "label": "Orbit",
+    "annotated": true
+  },
+  {
+    "id": "app-button-3",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 131,
+    "tag": "button",
+    "label": "Toggle exploded view",
+    "annotated": true
+  },
+  {
+    "id": "app-button-4",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 132,
+    "tag": "button",
+    "label": "Toggle x-ray",
+    "annotated": true
+  },
+  {
+    "id": "app-button-5",
+    "event": "feature_use",
+    "file": "apps/web/src/App.tsx",
+    "line": 133,
+    "tag": "button",
+    "label": "Toggle power flow",
+    "annotated": true
+  },
+  {
+    "id": "app-button-6",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 134,
+    "tag": "button",
+    "label": "Toggle face normals",
+    "annotated": true
+  },
+  {
+    "id": "app-button-7",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 135,
+    "tag": "button",
+    "label": "Toggle thermal view",
+    "annotated": true
+  },
+  {
+    "id": "app-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/App.tsx",
+    "line": 142,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-button-8",
+    "event": "feature_use",
+    "file": "apps/web/src/App.tsx",
+    "line": 145,
+    "tag": "button",
+    "label": "Close the inspector",
+    "annotated": true
+  },
+  {
+    "id": "app-button-9",
+    "event": "feature_use",
+    "file": "apps/web/src/App.tsx",
+    "line": 152,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/App.tsx",
+    "line": 159,
+    "tag": "section",
+    "label": "Energy",
+    "annotated": true
+  },
+  {
+    "id": "app-section-5",
+    "event": "section_view",
+    "file": "apps/web/src/App.tsx",
+    "line": 174,
+    "tag": "section",
+    "label": "Orbit",
+    "annotated": true
+  },
+  {
+    "id": "app-summary-1",
+    "event": "feature_open",
+    "file": "apps/web/src/App.tsx",
+    "line": 190,
+    "tag": "summary",
+    "label": "Run summary",
+    "annotated": true
+  },
+  {
+    "id": "app-summary-2",
+    "event": "feature_open",
+    "file": "apps/web/src/App.tsx",
+    "line": 204,
+    "tag": "summary",
+    "label": "Components",
+    "annotated": true
+  },
+  {
+    "id": "app-button-10",
+    "event": "feature_use",
+    "file": "apps/web/src/App.tsx",
+    "line": 205,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-summary-3",
+    "event": "feature_open",
+    "file": "apps/web/src/App.tsx",
+    "line": 216,
+    "tag": "summary",
+    "label": "Model",
+    "annotated": true
+  },
+  {
+    "id": "app-button-11",
+    "event": "view_mode_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 220,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-1",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 225,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-2",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 227,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-3",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 229,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-4",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 230,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-5",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 231,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "app-input-6",
+    "event": "parameter_change",
+    "file": "apps/web/src/App.tsx",
+    "line": 232,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 70,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 97,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-button-1",
+    "event": "feature_use",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 120,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 137,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 158,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-5",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 173,
+    "tag": "section",
+    "label": "How studies are published, and your research progress",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-button-2",
+    "event": "feature_use",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 181,
+    "tag": "button",
+    "label": "Reset progress",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-page-section-6",
+    "event": "section_view",
+    "file": "apps/web/src/TutorialPage.tsx",
+    "line": 194,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "layout-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/Layout.tsx",
+    "line": 100,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 24,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 30,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 39,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 55,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-5",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 59,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "about-section-6",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/About.tsx",
+    "line": 63,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 69,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 81,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 100,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 118,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-5",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 146,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-6",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 153,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-7",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 172,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "contact-section-8",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Contact.tsx",
+    "line": 196,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hub-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Hub.tsx",
+    "line": 34,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hub-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Hub.tsx",
+    "line": 43,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hub-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/Hub.tsx",
+    "line": 59,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "references-page-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/ReferencesPage.tsx",
+    "line": 18,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "references-page-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/ReferencesPage.tsx",
+    "line": 19,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "references-page-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/ReferencesPage.tsx",
+    "line": 20,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "references-page-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/docs/pages/ReferencesPage.tsx",
+    "line": 24,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "ui-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/docs/ui.tsx",
+    "line": 29,
+    "tag": "section",
+    "label": "Capability status in CubeTwin R1",
+    "annotated": true
+  },
+  {
+    "id": "landing-page-section-1",
+    "event": "section_view",
+    "file": "apps/web/src/landing/LandingPage.tsx",
+    "line": 110,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "landing-page-section-2",
+    "event": "section_view",
+    "file": "apps/web/src/landing/LandingPage.tsx",
+    "line": 139,
+    "tag": "section",
+    "label": "Project introduction",
+    "annotated": true
+  },
+  {
+    "id": "landing-page-section-3",
+    "event": "section_view",
+    "file": "apps/web/src/landing/LandingPage.tsx",
+    "line": 166,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "landing-page-section-4",
+    "event": "section_view",
+    "file": "apps/web/src/landing/LandingPage.tsx",
+    "line": 231,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "landing-page-section-5",
+    "event": "section_view",
+    "file": "apps/web/src/landing/LandingPage.tsx",
+    "line": 278,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-hero-button-1",
+    "event": "feature_use",
+    "file": "apps/web/src/tutorial/TutorialHero.tsx",
+    "line": 58,
+    "tag": "button",
+    "label": "Open Module",
+    "annotated": true
+  },
+  {
+    "id": "tutorial-hero-button-2",
+    "event": "feature_use",
+    "file": "apps/web/src/tutorial/TutorialHero.tsx",
+    "line": 62,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 102,
+    "tag": "button",
+    "label": "Connect to the local research service",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 109,
+    "tag": "button",
+    "label": "Try again",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 128,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 129,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 130,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 156,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-4",
+    "event": "view_mode_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 221,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 228,
+    "tag": "section",
+    "label": "3D battery pack",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 247,
+    "tag": "section",
+    "label": "Experiment configuration",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 250,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 254,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 255,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-4",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 256,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-5",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 258,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-6",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 260,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-7",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 261,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-8",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 262,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-9",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 263,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-10",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 266,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-11",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 267,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-12",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 268,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 270,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-select-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 271,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 276,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 280,
+    "tag": "section",
+    "label": "Simulation results",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-7",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 348,
+    "tag": "button",
+    "label": "min",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-8",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 351,
+    "tag": "button",
+    "label": "Export CSV",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-9",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 352,
+    "tag": "button",
+    "label": "Export JSON",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "line": 358,
+    "tag": "summary",
+    "label": "Canonical quantities and what is not specified",
+    "annotated": true
+  },
+  {
+    "id": "callout3d-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/design/Callout3D.tsx",
+    "line": 54,
+    "tag": "button",
+    "label": "×",
+    "annotated": true
+  },
+  {
+    "id": "site-nav-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/design/SiteNav.tsx",
+    "line": 99,
+    "tag": "summary",
+    "label": "Menu",
+    "annotated": true
+  },
+  {
+    "id": "flagship-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 199,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 203,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 215,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 221,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 225,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 229,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 230,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-4",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 232,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-5",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 233,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-6",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 234,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-7",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 235,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-8",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 236,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-9",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 239,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 243,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 272,
+    "tag": "summary",
+    "label": "Energy ledger, assumptions and provenance",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 328,
+    "tag": "section",
+    "label": "Four questions this run answers",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 429,
+    "tag": "section",
+    "label": "Inside one instant of the run",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 432,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-10",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 434,
+    "tag": "input",
+    "label": "Time in run",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 437,
+    "tag": "button",
+    "label": "First eclipse",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 438,
+    "tag": "button",
+    "label": "Eclipse exit",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-7",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 439,
+    "tag": "button",
+    "label": "Lowest SOC",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-8",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 440,
+    "tag": "button",
+    "label": "First safe-mode entry",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-9",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 441,
+    "tag": "button",
+    "label": "End",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-10",
+    "event": "view_mode_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 448,
+    "tag": "button",
+    "label": "3D orbit",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-11",
+    "event": "view_mode_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 449,
+    "tag": "button",
+    "label": "Orbit-plane diagram",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 610,
+    "tag": "section",
+    "label": "Battery capacity",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 624,
+    "tag": "section",
+    "label": "Thermal state",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-5",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 662,
+    "tag": "section",
+    "label": "Export and import",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-12",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 665,
+    "tag": "button",
+    "label": "Download samples (CSV)",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-13",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 666,
+    "tag": "button",
+    "label": "Download run (JSON)",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-14",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 667,
+    "tag": "button",
+    "label": "Download configuration",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-11",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 668,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-6",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 805,
+    "tag": "section",
+    "label": "Spacecraft and orbit view",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-15",
+    "event": "view_mode_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 816,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-16",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 825,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-7",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 839,
+    "tag": "section",
+    "label": "Verdict",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-12",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 862,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-8",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 866,
+    "tag": "section",
+    "label": "Experiment parameters",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-17",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 875,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-18",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 884,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-select-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 889,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-summary-2",
+    "event": "feature_open",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 896,
+    "tag": "summary",
+    "label": "Advanced parameters",
+    "annotated": true
+  },
+  {
+    "id": "flagship-input-13",
+    "event": "parameter_change",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 901,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-9",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 958,
+    "tag": "section",
+    "label": "Energy at the shown instant (engine)",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-10",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 987,
+    "tag": "section",
+    "label": "Orbit at the shown instant (engine)",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-11",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1017,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-12",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1029,
+    "tag": "section",
+    "label": "Run metrics (engine)",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-13",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1046,
+    "tag": "section",
+    "label": "Energy balance of each orbit",
+    "annotated": true
+  },
+  {
+    "id": "flagship-summary-3",
+    "event": "feature_open",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1060,
+    "tag": "summary",
+    "label": "Energy ledger, assumptions and provenance",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-14",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1101,
+    "tag": "section",
+    "label": "Battery state of charge over the run",
+    "annotated": true
+  },
+  {
+    "id": "flagship-button-19",
+    "event": "feature_use",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1108,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "flagship-section-15",
+    "event": "section_view",
+    "file": "packages/experience/src/flagship/Flagship.tsx",
+    "line": 1140,
+    "tag": "section",
+    "label": "Inside one instant of the run",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 29,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 179,
+    "tag": "section",
+    "label": "3D hardware model",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 224,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 225,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 226,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 251,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 256,
+    "tag": "button",
+    "label": "Reset",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-5",
+    "event": "tab_select",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 262,
+    "tag": "button",
+    "label": "Parts",
+    "annotated": true
+  },
+  {
+    "id": "hardware-explorer-button-6",
+    "event": "tab_select",
+    "file": "packages/experience/src/hardware/HardwareExplorer.tsx",
+    "line": 263,
+    "tag": "button",
+    "label": "Inspector",
+    "annotated": true
+  },
+  {
+    "id": "hardware-tree-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareTree.tsx",
+    "line": 46,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-tree-button-2",
+    "event": "view_mode_change",
+    "file": "packages/experience/src/hardware/HardwareTree.tsx",
+    "line": 117,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-tree-input-1",
+    "event": "search",
+    "file": "packages/experience/src/hardware/HardwareTree.tsx",
+    "line": 122,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "hardware-tree-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/HardwareTree.tsx",
+    "line": 128,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 46,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 153,
+    "tag": "button",
+    "label": "Focus in 3D",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 154,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 185,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 186,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 304,
+    "tag": "summary",
+    "label": "Registry record (JSON)",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 335,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "inspector-button-7",
+    "event": "tab_select",
+    "file": "packages/experience/src/hardware/Inspector.tsx",
+    "line": 343,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 214,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 229,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 230,
+    "tag": "button",
+    "label": "Captions",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 231,
+    "tag": "button",
+    "label": "Overview",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 233,
+    "tag": "button",
+    "label": "More",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 236,
+    "tag": "button",
+    "label": "Replay chapter",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 237,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-7",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 238,
+    "tag": "button",
+    "label": "Transcript",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-8",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 239,
+    "tag": "button",
+    "label": "Scientific details",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-9",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 240,
+    "tag": "button",
+    "label": "Presenter view",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-10",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 241,
+    "tag": "button",
+    "label": "Keyboard shortcuts",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-11",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 245,
+    "tag": "button",
+    "label": "Full screen",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-12",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 250,
+    "tag": "button",
+    "label": "Previous",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-13",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 258,
+    "tag": "button",
+    "label": "Next",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-14",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 266,
+    "tag": "button",
+    "label": "Close",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-15",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 270,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 367,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 385,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 395,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-16",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 446,
+    "tag": "button",
+    "label": "Previous",
+    "annotated": true
+  },
+  {
+    "id": "keynote-button-17",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/Keynote.tsx",
+    "line": 446,
+    "tag": "button",
+    "label": "Next",
+    "annotated": true
+  },
+  {
+    "id": "slides-a-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/keynote/slides-a.tsx",
+    "line": 156,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "slides-a-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-a.tsx",
+    "line": 208,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "slides-a-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-a.tsx",
+    "line": 211,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "slides-a-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-a.tsx",
+    "line": 218,
+    "tag": "button",
+    "label": "Close inspector",
+    "annotated": true
+  },
+  {
+    "id": "slides-a-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/keynote/slides-a.tsx",
+    "line": 223,
+    "tag": "summary",
+    "label": "Engineering detail",
+    "annotated": true
+  },
+  {
+    "id": "slides-b-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-b.tsx",
+    "line": 120,
+    "tag": "button",
+    "label": "Close model card",
+    "annotated": true
+  },
+  {
+    "id": "slides-b-button-2",
+    "event": "tab_select",
+    "file": "packages/experience/src/keynote/slides-b.tsx",
+    "line": 125,
+    "tag": "button",
+    "label": "TypeScript",
+    "annotated": true
+  },
+  {
+    "id": "slides-b-button-3",
+    "event": "tab_select",
+    "file": "packages/experience/src/keynote/slides-b.tsx",
+    "line": 126,
+    "tag": "button",
+    "label": "Python",
+    "annotated": true
+  },
+  {
+    "id": "slides-b-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-b.tsx",
+    "line": 220,
+    "tag": "button",
+    "label": "Show the checks",
+    "annotated": true
+  },
+  {
+    "id": "slides-b-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/keynote/slides-b.tsx",
+    "line": 223,
+    "tag": "button",
+    "label": "Close the checks",
+    "annotated": true
+  },
+  {
+    "id": "lesson-error-boundary-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonErrorBoundary.tsx",
+    "line": 21,
+    "tag": "button",
+    "label": "Reload the study",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 85,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 122,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 145,
+    "tag": "summary",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 270,
+    "tag": "section",
+    "label": "Opening",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 278,
+    "tag": "button",
+    "label": "Begin the study",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 286,
+    "tag": "section",
+    "label": "Research objectives and evidence status",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 302,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 327,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 339,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 350,
+    "tag": "button",
+    "label": "Mark as not complete",
+    "annotated": true
+  },
+  {
+    "id": "lesson-shell-button-6",
+    "event": "study_complete",
+    "file": "packages/experience/src/learn/LessonShell.tsx",
+    "line": 355,
+    "tag": "button",
+    "label": "Mark study complete",
+    "annotated": true
+  },
+  {
+    "id": "kit-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 72,
+    "tag": "button",
+    "label": "Next step",
+    "annotated": true
+  },
+  {
+    "id": "kit-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 74,
+    "tag": "button",
+    "label": "Show all",
+    "annotated": true
+  },
+  {
+    "id": "kit-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 75,
+    "tag": "button",
+    "label": "Start again",
+    "annotated": true
+  },
+  {
+    "id": "kit-button-4",
+    "event": "tab_select",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 109,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "kit-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 146,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "kit-button-5",
+    "event": "tab_select",
+    "file": "packages/experience/src/learn/kit.tsx",
+    "line": 159,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lab-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/lab.tsx",
+    "line": 72,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lab-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/lab.tsx",
+    "line": 75,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lab-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/learn/lab.tsx",
+    "line": 76,
+    "tag": "button",
+    "label": "Reset to the start",
+    "annotated": true
+  },
+  {
+    "id": "lab-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/learn/lab.tsx",
+    "line": 81,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "lab-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/learn/lab.tsx",
+    "line": 87,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 76,
+    "tag": "button",
+    "label": "level",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 90,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 91,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 92,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-input-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 93,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 109,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 113,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 121,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 128,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 133,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-5",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 150,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-6",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 159,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-7",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 164,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "orientation-lesson-section-8",
+    "event": "section_view",
+    "file": "packages/experience/src/lesson/OrientationLesson.tsx",
+    "line": 169,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l01what-is-adigital-twin-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L01WhatIsADigitalTwin.tsx",
+    "line": 213,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l01what-is-adigital-twin-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L01WhatIsADigitalTwin.tsx",
+    "line": 244,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l01what-is-adigital-twin-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L01WhatIsADigitalTwin.tsx",
+    "line": 256,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l01what-is-adigital-twin-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L01WhatIsADigitalTwin.tsx",
+    "line": 331,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l02tools-compared-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L02ToolsCompared.tsx",
+    "line": 186,
+    "tag": "select",
+    "label": "Engineering question",
+    "annotated": true
+  },
+  {
+    "id": "l02tools-compared-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L02ToolsCompared.tsx",
+    "line": 204,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l02tools-compared-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L02ToolsCompared.tsx",
+    "line": 226,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l02tools-compared-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L02ToolsCompared.tsx",
+    "line": 278,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 227,
+    "tag": "button",
+    "label": "Data only",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 228,
+    "tag": "button",
+    "label": "Physics + data",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 239,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 256,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 259,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l03modelling-approaches-input-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L03ModellingApproaches.tsx",
+    "line": 334,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l04what-is-asatellite-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L04WhatIsASatellite.tsx",
+    "line": 171,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l04what-is-asatellite-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L04WhatIsASatellite.tsx",
+    "line": 188,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l04what-is-asatellite-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L04WhatIsASatellite.tsx",
+    "line": 189,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l04what-is-asatellite-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L04WhatIsASatellite.tsx",
+    "line": 210,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 40,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 48,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 138,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 213,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 217,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l05anatomy-interfaces-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L05AnatomyInterfaces.tsx",
+    "line": 219,
+    "tag": "button",
+    "label": "Restore everything",
+    "annotated": true
+  },
+  {
+    "id": "l06requirements-budgets-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L06RequirementsBudgets.tsx",
+    "line": 166,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l06requirements-budgets-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L06RequirementsBudgets.tsx",
+    "line": 193,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l06requirements-budgets-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L06RequirementsBudgets.tsx",
+    "line": 203,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l06requirements-budgets-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L06RequirementsBudgets.tsx",
+    "line": 228,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 143,
+    "tag": "button",
+    "label": "Previous step",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 144,
+    "tag": "input",
+    "label": "Assembly step",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 145,
+    "tag": "button",
+    "label": "Next step",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 162,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 206,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l07structure-bom-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L07StructureBom.tsx",
+    "line": 208,
+    "tag": "button",
+    "label": "Export BOM (CSV)",
+    "annotated": true
+  },
+  {
+    "id": "l08firmware-sensors-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L08FirmwareSensors.tsx",
+    "line": 123,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l08firmware-sensors-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L08FirmwareSensors.tsx",
+    "line": 147,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 124,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 128,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 133,
+    "tag": "button",
+    "label": "Send",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 134,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 137,
+    "tag": "button",
+    "label": "Resynchronise",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 190,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 202,
+    "tag": "button",
+    "label": "Reset the spacecraft and ground",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-select-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 247,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-select-4",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 271,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 294,
+    "tag": "button",
+    "label": "Run the campaign",
+    "annotated": true
+  },
+  {
+    "id": "l09flight-ground-software-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L09FlightGroundSoftware.tsx",
+    "line": 295,
+    "tag": "button",
+    "label": "Run it against a broken handler",
+    "annotated": true
+  },
+  {
+    "id": "l10gravity-kepler-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L10GravityKepler.tsx",
+    "line": 168,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l10gravity-kepler-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L10GravityKepler.tsx",
+    "line": 204,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l11frames-propagation-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L11FramesPropagation.tsx",
+    "line": 94,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l11frames-propagation-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L11FramesPropagation.tsx",
+    "line": 220,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l11frames-propagation-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L11FramesPropagation.tsx",
+    "line": 266,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l11frames-propagation-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L11FramesPropagation.tsx",
+    "line": 270,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l12sunlight-eclipse-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L12SunlightEclipse.tsx",
+    "line": 215,
+    "tag": "button",
+    "label": "On: the plane turns",
+    "annotated": true
+  },
+  {
+    "id": "l12sunlight-eclipse-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L12SunlightEclipse.tsx",
+    "line": 215,
+    "tag": "button",
+    "label": "Off: fixed plane",
+    "annotated": true
+  },
+  {
+    "id": "l12sunlight-eclipse-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L12SunlightEclipse.tsx",
+    "line": 224,
+    "tag": "button",
+    "label": "Make it sun-synchronous ( °)",
+    "annotated": true
+  },
+  {
+    "id": "l12sunlight-eclipse-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L12SunlightEclipse.tsx",
+    "line": 271,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l13solar-photovoltaics-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L13SolarPhotovoltaics.tsx",
+    "line": 127,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l13solar-photovoltaics-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L13SolarPhotovoltaics.tsx",
+    "line": 145,
+    "tag": "button",
+    "label": "%",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 228,
+    "tag": "button",
+    "label": "Face the Sun",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 229,
+    "tag": "button",
+    "label": "Face the Earth",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 264,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 283,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 535,
+    "tag": "button",
+    "label": "Reference inputs",
+    "annotated": true
+  },
+  {
+    "id": "l14orientation-energy-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L14OrientationEnergy.tsx",
+    "line": 631,
+    "tag": "button",
+    "label": "Run the β sweep (68 one-orbit simulations)",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 159,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 165,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 167,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 217,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 218,
+    "tag": "button",
+    "label": "Reset",
+    "annotated": true
+  },
+  {
+    "id": "l15mppt-array-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L15MpptArray.tsx",
+    "line": 222,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l16battery-energy-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L16BatteryEnergy.tsx",
+    "line": 127,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l16battery-energy-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L16BatteryEnergy.tsx",
+    "line": 185,
+    "tag": "button",
+    "label": "C",
+    "annotated": true
+  },
+  {
+    "id": "l17ecm-estimation-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L17EcmEstimation.tsx",
+    "line": 171,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l19power-chain-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L19PowerChain.tsx",
+    "line": 153,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l19power-chain-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L19PowerChain.tsx",
+    "line": 158,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l20modes-budgets-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L20ModesBudgets.tsx",
+    "line": 186,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l21eclipse-survival-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L21EclipseSurvival.tsx",
+    "line": 157,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l21eclipse-survival-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L21EclipseSurvival.tsx",
+    "line": 162,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 155,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 160,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 253,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 270,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 330,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-select-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 333,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l22radiation-optics-select-3",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L22RadiationOptics.tsx",
+    "line": 336,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 292,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 399,
+    "tag": "button",
+    "label": "Earth face by face",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 400,
+    "tag": "button",
+    "label": "Earth as the engine sees it",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 486,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 490,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l23lumped-networks-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/lessons/L23LumpedNetworks.tsx",
+    "line": 500,
+    "tag": "summary",
+    "label": "The sweep as a table",
+    "annotated": true
+  },
+  {
+    "id": "l24coupled-electrical-thermal-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L24CoupledElectricalThermal.tsx",
+    "line": 156,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l24coupled-electrical-thermal-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L24CoupledElectricalThermal.tsx",
+    "line": 282,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l24coupled-electrical-thermal-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/lessons/L24CoupledElectricalThermal.tsx",
+    "line": 498,
+    "tag": "summary",
+    "label": "The set points as a table",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 192,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 381,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 389,
+    "tag": "button",
+    "label": "Perfect knowledge",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 390,
+    "tag": "button",
+    "label": "Its own estimate",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 393,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "l25attitude-dynamics-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/lessons/L25AttitudeDynamics.tsx",
+    "line": 403,
+    "tag": "summary",
+    "label": "Wheel size against time, as a table",
+    "annotated": true
+  },
+  {
+    "id": "design-map-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/l20/DesignMap.tsx",
+    "line": 22,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "fault-matrix-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/l21/FaultMatrix.tsx",
+    "line": 23,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "day-traces-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/lessons/l24/DayTraces.tsx",
+    "line": 71,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "primitives-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/ui/primitives.tsx",
+    "line": 175,
+    "tag": "summary",
+    "label": "Data table",
+    "annotated": true
+  },
+  {
+    "id": "primitives-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/ui/primitives.tsx",
+    "line": 230,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  }
+]

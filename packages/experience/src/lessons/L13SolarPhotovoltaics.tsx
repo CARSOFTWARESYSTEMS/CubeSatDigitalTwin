@@ -124,7 +124,7 @@ export default function L13SolarPhotovoltaics({ info, links }: LessonModuleProps
               {webgl ? <HardwareStage label={{ craft: "CT-REF-3U with its four body-mounted panels.", panel: "The +X panel: six cells in series.", cell: "Cell 3 of the +X panel, with its coverglass and interconnects." }[part]} className="ct-stage-fill" look="cinematic" focus={partId} selectedPart={partId} explode={0} reducedMotion={reduced} insets={{ top: 0, bottom: 90 }} /> : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the spectrum and I–V views carry the physics.</p></div>}
               <div className="l05-hud"><b>{{ craft: "Four body-mounted faces", panel: "+X panel · 6S1P string", cell: "Azur 3G30 · 30.18 cm²" }[part]}</b><span>{{ craft: "solar-px, -mx, -py, -my", panel: "solar-px · six cells, one string", cell: "solar-px/cell-3 · coverglass, 3 junctions, bypass diode" }[part]}</span></div>
               <div className="l01-scrub ct-glass strong l02-tools" role="radiogroup" aria-label="View">
-                {(["craft", "panel", "cell"] as const).map((k) => <button key={k} type="button" role="radio" aria-checked={part === k} onClick={() => setPart(k)}>{{ craft: "Spacecraft", panel: "Panel", cell: "One cell" }[k]}</button>)}
+                {(["craft", "panel", "cell"] as const).map((k) => <button data-analytics-id="l13solar-photovoltaics-button-1" data-analytics-event="feature_use" key={k} type="button" role="radio" aria-checked={part === k} onClick={() => setPart(k)}>{{ craft: "Spacecraft", panel: "Panel", cell: "One cell" }[k]}</button>)}
               </div>
             </FullscreenFrame>
           </div>
@@ -142,7 +142,7 @@ export default function L13SolarPhotovoltaics({ info, links }: LessonModuleProps
     >
       <Stage id="wonder" title="Where does 70 % of the sunlight go?" lead="A square metre of sunlight above the atmosphere carries 1361 W. Guess how much a space solar cell delivers.">
         <div className="l14-predict" role="radiogroup" aria-label="Your guess">
-          {[5, 15, 30, 60].map((x, i) => <button key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x} %</button>)}
+          {[5, 15, 30, 60].map((x, i) => <button data-analytics-id="l13solar-photovoltaics-button-2" data-analytics-event="feature_use" key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x} %</button>)}
         </div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} The Azur 3G30 cells on CT-REF-3U reach {(efficiency(cellMpp(cellAt(cell, DS.gRefWm2, DS.tRefC)).pW, DS.gRefWm2) * 100).toFixed(1)} % at 28 °C: three stacked junctions, each harvesting its own slice of the spectrum. The rest is reflected, passes through, or turns into heat.</p>}
         <p className="ct-body">Use the chips on the 3D view. Each 4 × 8 cm cell is a stack of three junctions under a thin coverglass that shields it from radiation; each has its own bypass diode (Study 15), and six cells in series make one face's string.</p>

@@ -1,10 +1,11 @@
+import { TrackedOrbitControls } from "./TrackedOrbitControls";
 // Orbit view: Earth, the engine's orbit path for the current orbit (sunlit and
 // eclipse arcs from the engine's shadow flag), the Sun direction, the engine's
 // cylindrical shadow, and CT-REF-3U at time t with the engine's attitude.
 // Scene unit: 1 = 1000 km. Earth and the orbit are to scale; the spacecraft is
 // enlarged (a 34 cm spacecraft would be invisible), and the scene says so.
 // Everything comes from the stored trajectory; this file computes no physics.
-import { Line, OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { Line, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping, ArrowHelper, CanvasTexture, CylinderGeometry, MeshBasicMaterial, Quaternion, SpriteMaterial, Vector3 } from "three";
@@ -230,7 +231,7 @@ export default function OrbitStage(p: OrbitStageProps) {
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
         <OrbitScene {...p} />
-        <OrbitControls makeDefault enablePan={false} minDistance={9} maxDistance={70} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.3} enableDamping />
+        <TrackedOrbitControls modelName="orbit" makeDefault enablePan={false} minDistance={9} maxDistance={70} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.3} enableDamping />
       </Canvas>
       {!p.hideNote && <div aria-hidden="true" style={{ position: "absolute", right: 10, bottom: 8, pointerEvents: "none", font: "11px/1.3 system-ui, sans-serif", color: "#94a3b8", textAlign: "right" }}>
         Earth and orbit to scale · spacecraft enlarged ≈{(SPACECRAFT_ENLARGEMENT / 1e6).toFixed(1)} million × · dark cylinder: L1 cylindrical shadow

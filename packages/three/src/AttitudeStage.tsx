@@ -1,9 +1,10 @@
+import { TrackedOrbitControls } from "./TrackedOrbitControls";
 // A close-up attitude scene (lesson 25): CT-REF-3U at the centre of an inertial frame, turning as an
 // engine run says (its quaternions at the record times, interpolated), with vectors from the same run:
 // the angular momentum H (fixed in inertial space while no torque acts), the rate ω, and the trail of
 // the long axis's tip. The stars are fixed in the same frame. Rendering only: every orientation and
 // vector comes from the engine (packages/core); this component computes no physics.
-import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { ACESFilmicToneMapping, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, Group, Line as ThreeLine, LineBasicMaterial, MeshBasicMaterial, Quaternion, Vector3 } from "three";
@@ -221,7 +222,7 @@ export default function AttitudeStage(p: AttitudeStageProps) {
         onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
         <Scene p={p} els={els} root={root} />
-        <OrbitControls makeDefault enablePan={false} enableDamping dampingFactor={0.12} minDistance={0.45} maxDistance={3} />
+        <TrackedOrbitControls modelName="attitude" makeDefault enablePan={false} enableDamping dampingFactor={0.12} minDistance={0.45} maxDistance={3} />
       </Canvas>
       <div className="ctk-lab-labels" aria-hidden="true">
         {labels.map((l) => <span key={l.id} ref={(e) => { if (e) els.current.set(l.id, e); else els.current.delete(l.id); }} className="ctk-lab-label" style={{ borderColor: l.color, opacity: 0 }}>{l.text}</span>)}

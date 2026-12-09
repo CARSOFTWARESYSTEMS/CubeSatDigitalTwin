@@ -153,7 +153,7 @@ export function Ch3Visual({ scene, nominal, ctx }: ChapterVisualProps) {
         <div className="ctk-readout">
           <V v={out.busW} unit="W" src="ENGINE" big />
           <label className="ctk-slider">Sun angle θ <b>{theta}°</b>
-            <input type="range" min={0} max={120} value={theta} onChange={(e) => { setTheta(+e.target.value); ctx.onInteract(); }} aria-valuetext={`${theta} degrees`} />
+            <input data-analytics-id="slides-a-input-1" data-analytics-event="parameter_change" type="range" min={0} max={120} value={theta} onChange={(e) => { setTheta(+e.target.value); ctx.onInteract(); }} aria-valuetext={`${theta} degrees`} />
           </label>
         </div>
       </div>
@@ -205,22 +205,22 @@ export function Ch4Visual({ scene, nominal, ctx }: ChapterVisualProps) {
       </StageOrFallback>
       {selecting && (
         <div className="ctk-parts" data-interactive>
-          <button className="ctk-parts-toggle" aria-expanded={browse} aria-controls="ctk-parts-list" onClick={() => setBrowse((b) => !b)}>{browse ? "Hide parts" : "Browse parts"}</button>
+          <button data-analytics-id="slides-a-button-1" data-analytics-event="feature_use" className="ctk-parts-toggle" aria-expanded={browse} aria-controls="ctk-parts-list" onClick={() => setBrowse((b) => !b)}>{browse ? "Hide parts" : "Browse parts"}</button>
           {browse && (
             <div id="ctk-parts-list" className="ctk-parts-list" role="group" aria-label="Components">
-              {COMPONENTS.map((c) => <button key={c.id} className={selected === c.id ? "on" : ""} aria-pressed={selected === c.id} onClick={() => pick(c.id)}>{c.name}</button>)}
+              {COMPONENTS.map((c) => <button data-analytics-id="slides-a-button-2" data-analytics-event="feature_use" key={c.id} className={selected === c.id ? "on" : ""} aria-pressed={selected === c.id} onClick={() => pick(c.id)}>{c.name}</button>)}
             </div>
           )}
         </div>
       )}
       {comp && (
         <aside className="ctk-inspector" aria-live="polite" data-interactive>
-          <button className="ctk-x" onClick={() => setSelected(null)} aria-label="Close inspector">×</button>
+          <button data-analytics-id="slides-a-button-3" data-analytics-event="feature_use" className="ctk-x" onClick={() => setSelected(null)} aria-label="Close inspector">×</button>
           <div className="ctk-eyebrow">{comp.subsystem}</div>
           <h3>{comp.name}</h3>
           <p>{comp.purpose}</p>
           <details>
-            <summary>Engineering detail</summary>
+            <summary data-analytics-id="slides-a-summary-1" data-analytics-event="feature_open">Engineering detail</summary>
             <dl>
               <dt>Physics</dt><dd>{comp.principles.join(" · ")}</dd>
               <dt>Models</dt><dd className="ctk-mono">{comp.models.join(", ") || "Not modelled in L1"}</dd>

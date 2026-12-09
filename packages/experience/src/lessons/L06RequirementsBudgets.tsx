@@ -163,7 +163,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
         <div className="l01-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Flask /> Can CT-REF-3U afford its payload?</p>
           <div className="ct-seg" role="radiogroup" aria-label="Attitude">
-            {(["sun-face", "nadir"] as const).map((a) => <button key={a} type="button" role="radio" aria-checked={p.attitude === a} onClick={() => set("attitude", a)}>{ATTITUDE_LABEL[a]}</button>)}
+            {(["sun-face", "nadir"] as const).map((a) => <button data-analytics-id="l06requirements-budgets-button-1" data-analytics-event="feature_use" key={a} type="button" role="radio" aria-checked={p.attitude === a} onClick={() => set("attitude", a)}>{ATTITUDE_LABEL[a]}</button>)}
           </div>
           <Slider label="Payload on, share of each orbit" value={p.duty} min={0} max={0.8} step={0.1} onChange={(v) => set("duty", Math.round(v * 10) / 10)} format={(v) => `${(v * 100).toFixed(0)} %`} />
           <div className="l14-hero-readouts">
@@ -190,7 +190,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
       <Stage id="wonder" title="Can a 3U CubeSat afford its own payload?" lead="The science team asks for the payload on 30 % of every orbit, pointing at Earth. Before the engine answers: will the energy budget close?">
         <div className="l14-predict" role="radiogroup" aria-label="Your prediction">
           {["Easily", "Just about", "No: it drains the battery", "It depends only on the battery size"].map((o, i) => (
-            <button key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => { setGuess(i); setP({ ...DEFAULT }); }}>{o}</button>
+            <button data-analytics-id="l06requirements-budgets-button-2" data-analytics-event="feature_use" key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => { setGuess(i); setP({ ...DEFAULT }); }}>{o}</button>
           ))}
         </div>
         {guess !== null && run && p.attitude === "nadir" && p.duty === 0.3 && (
@@ -200,7 +200,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
 
       <Stage id="observe" title="State the mission; watch the budgets answer." lead="Change the mission inputs. Each requirement is verified live by the method in its row.">
         <div className="l01-controls">
-          <label className="ct-field"><span className="ct-field-head">Attitude</span><select className="ct-select" value={p.attitude} onChange={(e) => set("attitude", e.target.value as AttitudeMode)}>{(["sun-face", "sun-edge", "nadir", "tumbling"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select></label>
+          <label className="ct-field"><span className="ct-field-head">Attitude</span><select data-analytics-id="l06requirements-budgets-select-1" data-analytics-event="parameter_change" className="ct-select" value={p.attitude} onChange={(e) => set("attitude", e.target.value as AttitudeMode)}>{(["sun-face", "sun-edge", "nadir", "tumbling"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select></label>
           <Slider label="Payload duty" value={p.duty} min={0} max={0.8} step={0.1} onChange={(v) => set("duty", Math.round(v * 10) / 10)} format={(v) => `${(v * 100).toFixed(0)} %`} />
           <Slider label="Ground passes per day" value={p.passes} min={1} max={8} step={1} onChange={(v) => set("passes", v)} />
           <Slider label="Payload data rate (assumption)" value={p.payloadKbps} min={0.5} max={20} step={0.5} onChange={(v) => set("payloadKbps", v)} format={(v) => `${v} kbit/s`} />
@@ -225,7 +225,7 @@ export default function L06RequirementsBudgets({ info, earth, links }: LessonMod
           { key: "budget", title: "Budgets", body: <p>A budget sums one resource across the spacecraft: mass, energy, data, pointing error, link margin. Each one is owned, versioned and checked against its requirement at every review.</p> },
           { key: "margin", title: "Margins and allowances", body: <p>Margin = (available − required)/required. Growth allowances are added to immature estimates; margins are what is left. Both shrink as the design matures: a project that starts with no margin will not finish with any.</p> },
           { key: "life", title: "Life cycle", body: <>
-            <div className="l06-phases" role="radiogroup" aria-label="Life-cycle phase">{PHASES.map((x) => <button key={x.id} type="button" role="radio" aria-checked={phase === x.id} onClick={() => setPhase(x.id)}><b>{x.id}</b><span>{x.review}</span></button>)}</div>
+            <div className="l06-phases" role="radiogroup" aria-label="Life-cycle phase">{PHASES.map((x) => <button data-analytics-id="l06requirements-budgets-button-3" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={phase === x.id} onClick={() => setPhase(x.id)}><b>{x.id}</b><span>{x.review}</span></button>)}</div>
             {(() => { const x = PHASES.find((q) => q.id === phase)!; return <p><b>Phase {x.id}: {x.name}.</b> Key review{x.review.includes(",") ? "s" : ""}: {x.review}. Products: {x.out}. Phase names and reviews follow the NASA Systems Engineering Handbook (NASA/SP-2016-6105 Rev 2), simplified.</p>; })()}
           </> },
         ]} />

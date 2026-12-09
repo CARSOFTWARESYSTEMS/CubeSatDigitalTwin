@@ -1,6 +1,5 @@
 // Head tags for one page, written into its HTML at build time (link previews and crawlers
 // do not run JavaScript). Used by the prerender step and, for the root page, by the dev server.
-import { analyticsSnippet } from "./analytics.ts";
 import { IMAGES } from "./images.ts";
 import type { RouteMeta } from "./routes.ts";
 import { structuredData, type FaqItem } from "./schema.ts";
@@ -65,7 +64,6 @@ export function headTags(meta: RouteMeta, ctx: HeadContext = {}): string {
       const json = JSON.stringify(structuredData(meta, ctx.siteUrl, { faq: ctx.faq })).replace(/</g, "\\u003c");
       tags.push(`<script type="application/ld+json">${json}</script>`);
     }
-    if (ctx.analyticsId) tags.push(analyticsSnippet(ctx.analyticsId, meta.kind));
   }
   return `${SEO_START}\n    ${tags.join("\n    ")}\n    ${SEO_END}`;
 }

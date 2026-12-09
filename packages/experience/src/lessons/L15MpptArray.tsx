@@ -156,15 +156,15 @@ export default function L15MpptArray({ info, links }: LessonModuleProps) {
       questions={questions}
     >
       <Stage id="wonder" title="Plug it straight in?" lead="A face's six cells could give 7.2 W. Wire them directly to the 7.4 V battery. What do you get?">
-        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["About 7 W", "About 6 W", "About 4 W", "Nothing"].map((x, i) => <button key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
+        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["About 7 W", "About 6 W", "About 4 W", "Nothing"].map((x, i) => <button data-analytics-id="l15mppt-array-button-1" data-analytics-event="feature_use" key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} {checks[4]!.detail.replace("W of", "W out of")}: the battery holds the string at its own voltage, where the cells still push their full current but at half the voltage they could reach.</p>}
       </Stage>
 
       <Stage id="observe" title="Shade the cells, move the battery." lead="Tap a cell to dim it (100 → 50 → 20 → 0 %). The P–V curve on the left is the engine's string model with bypass diodes.">
         <div className="l15-cells" role="group" aria-label="Light on each cell">
-          {masks.map((m, i) => <button key={i} type="button" className="l15-cellbtn" onClick={() => cycle(i)} aria-label={`Cell ${i + 1}: ${Math.round(m * 100)} % light`} style={{ ["--lit" as string]: String(m) }}><span>{i + 1}</span><b>{Math.round(m * 100)} %</b></button>)}
+          {masks.map((m, i) => <button data-analytics-id="l15mppt-array-button-2" data-analytics-event="feature_use" key={i} type="button" className="l15-cellbtn" onClick={() => cycle(i)} aria-label={`Cell ${i + 1}: ${Math.round(m * 100)} % light`} style={{ ["--lit" as string]: String(m) }}><span>{i + 1}</span><b>{Math.round(m * 100)} %</b></button>)}
         </div>
-        <div className="ct-seg l15-presets" role="radiogroup" aria-label="Shading preset">{PRESETS.map((p) => <button key={p.k} type="button" role="radio" aria-checked={p.m.every((x, i) => x === masks[i])} onClick={() => setMasks(p.m)}>{p.k}</button>)}</div>
+        <div className="ct-seg l15-presets" role="radiogroup" aria-label="Shading preset">{PRESETS.map((p) => <button data-analytics-id="l15mppt-array-button-3" data-analytics-event="feature_use" key={p.k} type="button" role="radio" aria-checked={p.m.every((x, i) => x === masks[i])} onClick={() => setMasks(p.m)}>{p.k}</button>)}</div>
         <Slider label="Battery voltage (2S Li-ion)" value={vBat} min={6} max={8.4} step={0.1} onChange={setVBat} format={(v) => `${v.toFixed(1)} V`} />
         <div className="l14-readouts">
           <Readout label="Best available (global peak)" value={pMpp} unit="W" d={2} tone="solar" m="l15-pmpp" />
@@ -214,12 +214,12 @@ export default function L15MpptArray({ info, links }: LessonModuleProps) {
 
       <Stage id="experiment" title="Run the tracker." lead="Play perturb and observe on the left: the white dot steps along the live curve. Change where it starts and how big its steps are; shade cells to create a second peak.">
         <div className="ct-row l15-play">
-          <button type="button" className="ct-btn primary small" onClick={() => { if (kk >= (trace?.tS.length ?? 1) - 1) setK(0); setPlaying((p) => !p); }} aria-pressed={playing}>{playing ? "Pause" : "Run the tracker"}</button>
-          <button type="button" className="ct-btn small" onClick={() => { setPlaying(false); setK(0); }}>Reset</button>
+          <button data-analytics-id="l15mppt-array-button-4" data-analytics-event="feature_use" type="button" className="ct-btn primary small" onClick={() => { if (kk >= (trace?.tS.length ?? 1) - 1) setK(0); setPlaying((p) => !p); }} aria-pressed={playing}>{playing ? "Pause" : "Run the tracker"}</button>
+          <button data-analytics-id="l15mppt-array-button-5" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => { setPlaying(false); setK(0); }}>Reset</button>
           <span className="ct-micro">step {kk} of {(trace?.tS.length ?? 1) - 1} · {trace ? (trace.tS[kk]! * 1000).toFixed(0) : 0} ms</span>
         </div>
         <div className="l15-cells" role="group" aria-label="Light on each cell">
-          {masks.map((m, i) => <button key={i} type="button" className="l15-cellbtn" onClick={() => cycle(i)} aria-label={`Cell ${i + 1}: ${Math.round(m * 100)} % light`} style={{ ["--lit" as string]: String(m) }}><span>{i + 1}</span><b>{Math.round(m * 100)} %</b></button>)}
+          {masks.map((m, i) => <button data-analytics-id="l15mppt-array-button-6" data-analytics-event="feature_use" key={i} type="button" className="l15-cellbtn" onClick={() => cycle(i)} aria-label={`Cell ${i + 1}: ${Math.round(m * 100)} % light`} style={{ ["--lit" as string]: String(m) }}><span>{i + 1}</span><b>{Math.round(m * 100)} %</b></button>)}
         </div>
         <div className="l01-controls">
           <Slider label="Tracker start voltage" value={vStart} min={4} max={16} step={0.2} onChange={setVStart} format={(v) => `${v.toFixed(1)} V`} />

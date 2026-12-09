@@ -25,7 +25,8 @@ Companion documents: [network model specification](../spec/models/battery-networ
 | Thermal model | **Not implemented**: isothermal; temperature is an input, heat generation is shown separately |
 | 3D state overlays (B3), data import and calibration (B4), emulation and connection (B3, B6) | **Not implemented** |
 | Experimental validation | **Not achieved**: no measured data exists |
-| Windows CI, physical phones and tablets | **Unverified** (Playwright engines with device emulation only) |
+| Windows CI | **Passed** on the merge push to `main` (with B2.1; run 48244698244) |
+| Physical phones and tablets | **Unverified** (Playwright engines with device emulation only) |
 
 ## 2. Multi-pack engineering audit (what B2 builds on)
 
@@ -190,7 +191,7 @@ Static scenes are pixel-stable (no z-fighting or shimmer); the drag values are e
 
 ## 15. Browser compatibility and devices
 
-[browsers-b2.txt](evidence/b2/browsers-b2.txt): **8/8 profiles, 13/13 pages each** on the final build — iPhone 15 (iOS), iPad Pro 11 portrait and landscape (iPadOS) and Desktop Safari on WebKit 26.5; Pixel 7, Galaxy Tab S4 and Desktop Chrome / Edge on Chromium 151; Desktop Firefox 153. The 13 pages are B1's 11 plus `/subsystems/battery?ws=operate&packs=4` and `?ws=hardware&packs=4`. (One earlier run on the previous build, with the machine's load average above 10, recorded Desktop Safari 12/13: the orientation lesson's 3D canvas did not appear within the check's wait; that page is not changed by B2 and passed in the runs before and after.) Every page: HTTP 200, no script errors, no sideways scrolling, navigation and logo, touch menu, a WebGL canvas on the 3D pages; installable on Android and desktop Chromium. The bench pages were also checked at 390 × 844 (phone, DPR 2) and 1440 × 1000 in the screenshots below. **Not verified:** physical iPhones, iPads and Android devices (Playwright engines with device emulation are not the shipped browsers), mobile frame rate, Windows CI (pending a real Windows run).
+[browsers-b2.txt](evidence/b2/browsers-b2.txt): **8/8 profiles, 13/13 pages each** on the final build — iPhone 15 (iOS), iPad Pro 11 portrait and landscape (iPadOS) and Desktop Safari on WebKit 26.5; Pixel 7, Galaxy Tab S4 and Desktop Chrome / Edge on Chromium 151; Desktop Firefox 153. The 13 pages are B1's 11 plus `/subsystems/battery?ws=operate&packs=4` and `?ws=hardware&packs=4`. (One earlier run on the previous build, with the machine's load average above 10, recorded Desktop Safari 12/13: the orientation lesson's 3D canvas did not appear within the check's wait; that page is not changed by B2 and passed in the runs before and after.) Every page: HTTP 200, no script errors, no sideways scrolling, navigation and logo, touch menu, a WebGL canvas on the 3D pages; installable on Android and desktop Chromium. The bench pages were also checked at 390 × 844 (phone, DPR 2) and 1440 × 1000 in the screenshots below. **Not verified:** physical iPhones, iPads and Android devices (Playwright engines with device emulation are not the shipped browsers), mobile frame rate, Windows CI was pending a real Windows run when this report was written; it passed on the merge push to `main` (B2.1 report).
 
 ## 16. Screenshots (actual interface, production build)
 

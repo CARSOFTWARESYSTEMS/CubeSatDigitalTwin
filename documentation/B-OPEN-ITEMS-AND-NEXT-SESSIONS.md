@@ -6,11 +6,11 @@ Workstream B · state at 9 December 2026 · **A living document: update it at th
 
 | | |
 | --- | --- |
-| On `main` | B0 audit, B0.1 baseline remediation, B1 single-pack twin, B2 multi-pack virtual laboratory bench, B2.1 follow-up fixes, merged at the owner's instruction of 9 December 2026 |
+| On `main` | B0 audit, B0.1 baseline remediation, B1 single-pack twin, B2 multi-pack virtual laboratory bench, B2.1 follow-up fixes, merged (fast-forward to `68f9b50`) and pushed at the owner's instruction of 9 December 2026 |
 | Gate | **B3 has not started.** It starts only on the owner's explicit go-ahead after the B2 review (directive: "Do not proceed to B3 until B2 is reviewed"). The merge into `main` is not by itself that go-ahead |
 | Reports | [B2-IMPLEMENTATION-REPORT](B2-IMPLEMENTATION-REPORT.md) · [B2.1-REMEDIATION-REPORT](B2.1-REMEDIATION-REPORT.md) · [B1-IMPLEMENTATION-REPORT](B1-IMPLEMENTATION-REPORT.md) · [B0.1-REMEDIATION-REPORT](B0.1-REMEDIATION-REPORT.md) · [B0 plan](B0-BATTERY-DIGITAL-TWIN-IMPLEMENTATION-PLAN.md) (gates B3–B6 in §4) |
 | Local verification, final build | Typecheck and build pass; TypeScript tests 593 passed, 1 skipped; e2e 25/25; traceability 15/15; Keynote layout 12/12; 24 rendering scenes at 60 fps; no flicker in static scenes; GPU objects released; lab ZIP deterministic, 170 package tests ([B2.1 report](B2.1-REMEDIATION-REPORT.md)) |
-| CI on `main` | The first CI run with B1, B2 and B2.1 starts with the merge push; its result is recorded in a follow-up commit |
+| CI on `main` | **Passed** on the merge push (commit `68f9b50`, run 48244698244): test jobs on Linux, macOS and Windows, and the browser e2e job |
 
 ## 2. Open items
 
@@ -20,7 +20,7 @@ Workstream B · state at 9 December 2026 · **A living document: update it at th
 | --- | --- | --- | --- |
 | OI-01 | **Physical phones and tablets.** Only browser engines with device emulation were tested (8 profiles, 13 pages); emulation is not the shipped browsers | Run the 13 pages of `scripts/check-browsers.mjs` by hand on at least one phone and one tablet per engine (WebKit, Chromium): page loads, navigation and menu, 3D stage, full screen, the corner controls, no sideways scrolling; record device, OS and browser versions in `documentation/evidence/` | The owner's devices |
 | OI-02 | **Mobile frame rate** unmeasured | Frame time for one pack and the 4-pack bench on named reference devices (a B3 deliverable in the plan) | The owner's devices |
-| OI-03 | **Windows** | B0.1's Windows fix passed CI on 8 December 2026 (commit `863d97a`: Linux, macOS and Windows test jobs and the e2e job). B1, B2 and B2.1 reach the Windows job with the merge push; result in a follow-up commit. The lab ZIP steps do not run on Windows (the runner lacks `zip` and `python3` under those names) | — |
+| OI-03 | ~~Windows CI unverified for B1 and B2~~ | **Closed**: the Windows test job passed on the merge push (run 48244698244), as it did for B0.1 on 8 December 2026. The lab ZIP steps do not run on Windows (the runner lacks `zip` and `python3` under those names); they run on Linux and macOS | — |
 | OI-04 | ~~Keynote layout check environment-limited~~ | **Closed in B2.1**: 12/12 with GPU rendering | — |
 
 ### 2.2 Model scope: documented limitations, not defects

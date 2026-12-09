@@ -6,11 +6,13 @@ Workstream B · state at 9 December 2026 · **A living document: update it at th
 
 | | |
 | --- | --- |
-| On `main` | B0 audit, B0.1 baseline remediation, B1 single-pack twin, B2 multi-pack virtual laboratory bench, B2.1 follow-up fixes, merged (fast-forward to `68f9b50`) and pushed at the owner's instruction of 9 December 2026 |
+| On `main` | B0 audit, B0.1 baseline remediation, B1 single-pack twin, B2 multi-pack virtual laboratory bench, B2.1 follow-up fixes, merged (fast-forward to `68f9b50`) and pushed at the owner's instruction of 9 December 2026. Later the same day: the contact-number change, the WhatsApp demo-access wording, and the merge of the site analytics work (`14c9867`; see the row below) |
+| Branches | `battery-digital-twin-b1` and `battery-digital-twin-b2` were deleted locally and on GitHub after everything on them was in `main` (owner's instruction, 9 December 2026). Work for the next gate starts on a new branch from `main`. `cubetwin-sign-in` belongs to another workstream and was left alone |
+| Site analytics (another workstream) | The analytics work that had been uncommitted in the main checkout was committed on B1 (`365cccd`) and merged into `main` at the owner's instruction. In `BatteryTwin.tsx` the B2 version was kept and the analytics calls re-applied; the B2 controls were annotated with `scripts/instrument-analytics.mjs --write`. Collection stays off in production until `ANALYTICS_GTM_REVIEWED=1` (see `documentation/analytics/GTM_CONFIGURATION_GUIDE.md`) |
 | Gate | **B3 has not started.** It starts only on the owner's explicit go-ahead after the B2 review (directive: "Do not proceed to B3 until B2 is reviewed"). The merge into `main` is not by itself that go-ahead |
 | Reports | [B2-IMPLEMENTATION-REPORT](B2-IMPLEMENTATION-REPORT.md) · [B2.1-REMEDIATION-REPORT](B2.1-REMEDIATION-REPORT.md) · [B1-IMPLEMENTATION-REPORT](B1-IMPLEMENTATION-REPORT.md) · [B0.1-REMEDIATION-REPORT](B0.1-REMEDIATION-REPORT.md) · [B0 plan](B0-BATTERY-DIGITAL-TWIN-IMPLEMENTATION-PLAN.md) (gates B3–B6 in §4) |
 | Local verification, final build | Typecheck and build pass; TypeScript tests 593 passed, 1 skipped; e2e 25/25; traceability 15/15; Keynote layout 12/12; 24 rendering scenes at 60 fps; no flicker in static scenes; GPU objects released; lab ZIP deterministic, 170 package tests ([B2.1 report](B2.1-REMEDIATION-REPORT.md)) |
-| CI on `main` | **Passed** on the merge push (commit `68f9b50`, run 48244698244): test jobs on Linux, macOS and Windows, and the browser e2e job |
+| CI on `main` | **Passed** on the merge push (commit `68f9b50`, run 48244698244) and on `b8fa3c0` (run 48246724585): test jobs on Linux, macOS and Windows, and the browser e2e job |
 
 ## 2. Open items
 
@@ -46,11 +48,12 @@ Each is stated in the B2 report §19 and the network specification. None may be 
 | 1 | **B3 go-ahead** and scope confirmation (plan §4: overlays, BMS v2 states, virtual sensors, emulation interface, mobile frame rate on named devices) | Nothing of B3 is started |
 | 2 | How physical-device checks are done (OI-01, OI-02) | Devices on hand or another arrangement; no external service is used without authorization |
 | 3 | Thermal model scope | Keep isothermal, or a lumped model with cited parameters |
-| 4 | Whether the merged branches `battery-digital-twin-b1` and `battery-digital-twin-b2` are deleted on the remote | Both are fully contained in `main` |
+| 4 | ~~Whether the merged branches `battery-digital-twin-b1` and `battery-digital-twin-b2` are deleted on the remote~~ | Decided 9 December 2026: both deleted, locally and on GitHub |
 
 ### 2.4 Housekeeping
 
 - The header comment of the CI workflow (`ci.yml`) still says the workflow has never run; it has run on every push to `main` since 8 December 2026. Correct the comment when that file is next changed.
+- The B2 battery bench's 3D view uses plain orbit controls, not the analytics `TrackedOrbitControls` that the other 3D views use (the analytics work was written before B2). Tracking it needs a new model name in the analytics vocabulary and in the tag configuration draft: a decision for the analytics workstream, not changed here.
 - The lab ZIP's SHA-256 changes whenever the web build changes (the package carries the web build); determinism is checked by building it twice, locally and in CI.
 
 ## 3. Plan for the next sessions

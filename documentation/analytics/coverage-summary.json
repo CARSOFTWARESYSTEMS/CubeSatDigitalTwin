@@ -12,9 +12,9 @@
   "availableStudies": 25,
   "plannedStudies": 11,
   "hardwareRecords": 518,
-  "sourceControlAndSectionDefinitions": 359,
-  "annotatedDefinitions": 359,
-  "sourceFiles": 54,
+  "sourceControlAndSectionDefinitions": 364,
+  "annotatedDefinitions": 364,
+  "sourceFiles": 55,
   "featureFamiliesIdentified": 18,
   "featureFamiliesInstrumented": 18
 }

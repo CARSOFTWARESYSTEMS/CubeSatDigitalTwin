@@ -108,7 +108,7 @@ function GateView({ site, path, view, busy, requested, onCheck, onRequest }: {
           <h1>{heading}</h1>
           <div className="dx-lead"><p>{meta.description}</p></div>
         </header>
-        <section className="ct-gate" aria-labelledby="ct-gate-title" aria-busy={busy}>
+        <section className="ct-gate" aria-labelledby="ct-gate-title" aria-busy={busy} data-analytics-section="access-gate">
           {view.kind === "anonymous" && <SignedOut site={site} label={meta.label} page={page} />}
           {view.kind === "authenticated" && (
             <NoAccess site={site} email={view.user.email} label={meta.label} page={page} busy={busy} requested={requested} onCheck={onCheck} onRequest={onRequest} />
@@ -166,10 +166,10 @@ function NoAccess({ site, email, label, page, busy, requested, onCheck, onReques
         </dl>
       )}
       <div className="ct-gate-actions">
-        {href && <button type="button" className="ct-btn primary" onClick={open} data-cta="gate_demo_request">Request Demo Access via WhatsApp</button>}
-        <button type="button" className="ct-btn" onClick={onCheck} disabled={busy} data-cta="gate_check_again">{busy ? "Checking…" : "Check access again"}</button>
+        {href && <button type="button" className="ct-btn primary" onClick={open} data-cta="gate_demo_request" data-analytics-id="access-gate-demo-request" data-analytics-event="cta_click">Request Demo Access via WhatsApp</button>}
+        <button type="button" className="ct-btn" onClick={onCheck} disabled={busy} data-cta="gate_check_again" data-analytics-id="access-gate-check-again" data-analytics-event="feature_use">{busy ? "Checking…" : "Check access again"}</button>
         <form method="post" action={logoutAction(page)} className="ct-gate-form">
-          <button type="submit" className="ct-btn" data-cta="gate_other_account">Use another account</button>
+          <button type="submit" className="ct-btn" data-cta="gate_other_account" data-analytics-id="access-gate-other-account" data-analytics-event="logout">Use another account</button>
         </form>
       </div>
       <p className="ct-gate-status" role="status" aria-live="polite">
@@ -187,7 +187,7 @@ function Unavailable({ busy, onCheck }: { busy: boolean; onCheck: () => void }) 
       <h2 id="ct-gate-title">Sign-in isn't available right now</h2>
       <p>We couldn't check your access. Please try again in a moment.</p>
       <div className="ct-gate-actions">
-        <button type="button" className="ct-btn primary" onClick={onCheck} disabled={busy}>{busy ? "Checking…" : "Try again"}</button>
+        <button type="button" className="ct-btn primary" onClick={onCheck} disabled={busy} data-analytics-id="access-gate-retry" data-analytics-event="feature_use">{busy ? "Checking…" : "Try again"}</button>
         <a className="ct-btn" href="/docs">Read the documentation</a>
       </div>
     </>

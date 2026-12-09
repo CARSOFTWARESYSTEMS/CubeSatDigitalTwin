@@ -1,6 +1,6 @@
 # B2 · Battery Digital Twin implementation report — multi-pack virtual laboratory bench
 
-Workstream B, gate B2 (one to four complete packs in parallel) · 9 December 2026 · Status: **implemented and verified locally; submitted for review. B3 has not started** (directive §26).
+Workstream B, gate B2 (one to four complete packs in parallel) · 9 December 2026 · Status: **implemented and verified locally; submitted for review. B3 has not started** (directive §26). Follow-up fixes after this report: [B2.1-REMEDIATION-REPORT](B2.1-REMEDIATION-REPORT.md) (heap retained across canvas remounts, corner controls on narrow screens, the full-screen button over the speed menu).
 
 CubeTwin — Battery Digital Twin: one to four complete CT-REF-3U battery packs operated in parallel on a **virtual laboratory bench**. **Prototype with verified numerical capabilities: not experimentally validated, not physically connected.** P1 is the spacecraft pack; P2–P4 are further instances of the same reference design on the bench. The bench is never presented as an approved parallel wiring design.
 
@@ -159,7 +159,7 @@ The registry pack (carrier board and 2S1P cells, the H1 model) is rendered once 
 
 **Regression classification.** Newly introduced failures: **none known.** Intentional behaviour changes: the *Packs* control in the twin's header; the twin's URL gains `&packs=N` only when N > 1; `parseRunCsv` accepts metadata keys with digits (the bench CSV's `assumption_1` …). Bugs found and fixed during B2 verification: a bench opened from `?packs=3` showed 4.199999999999999 A as its default bus current; resizing the stage re-framed the bench with the 0.6 s camera move on every resize step (the flicker probe's resize scene measured 1998 ppm reversing pixels, 0 after the fix: a size-only change now re-frames immediately); an orbit drag that ended on a component selected it (and moved the camera to it) because the bench's click handler lacked the Hardware Explorer's drag guard (pointer travel > 4 px is not a pick).
 
-## 14. Rendering measurements (Chromium 151, headless, ANGLE Metal, Apple GPU; production build)
+## 14. Rendering measurements (Chromium 151, headless, ANGLE Metal, the machine's integrated GPU; production build)
 
 Frame rate and frame time ([performance-b2.json](evidence/b2/performance-b2.json); 1440 × 900, 6 s per scene, about 361 frames each; the display's 60 Hz vsync bounds the frame rate):
 
@@ -237,8 +237,8 @@ In the app: **Battery Digital Twin → Packs 3 → Operate**: open *Per-cell res
 - One RC pair per cell with constant parameters; the representative OCV of another cell; no ageing. Research inputs are not measurements.
 - Zero-order hold: KVL holds for step averages; instantaneous pack voltages differ from the bus by the drift within one step (`maxInstantDeviationV`, about 5 mV at 5 s steps, larger in the OCV knee); first-order accuracy in the step.
 - No measured data, no calibration, no validation, no physical connection, no emulation, no 3D state overlays. Browser emulation only; physical devices and Windows CI unverified.
-- A canvas remount (switching between one pack and the bench, or the workspace) adds about 0.3 MB of JavaScript heap that is not returned. Measured on the final build ([heap-remount-b2.txt](evidence/b2/heap-remount-b2.txt), after forced GC): the B1 one-pack stage toggled Operate ↔ Hardware ten times grows 18.5 → 21.4 MB (0.33 MB per remount), so this predates B2; changing the bench's pack count without a remount (4 → 2 → 4, ten times) adds about 0.05 MB per cycle. GPU objects are released completely (§14).
-- On phones the site's fixed contact button (bottom-right on every page, the owner's decision of 7 December 2026) covers the right end of the 3D stage's playback dock, including the full-screen button, while the stage's bottom edge is scrolled to the bottom of the screen ([b2-phone-hardware-4-packs.jpg](evidence/b2/b2-phone-hardware-4-packs.jpg)); scrolling moves the dock clear. The stage, dock and full-screen layout are B1's and unchanged in B2; recorded for review rather than changed.
+- ~~A canvas remount adds about 0.3 MB of JavaScript heap that is not returned~~ **Fixed in B2.1**: each unmounted renderer stayed reachable through its "dispose" listeners on shared geometry and three.js's DFG look-up texture; it is now released ([B2.1 report](B2.1-REMEDIATION-REPORT.md) §1, [heap-remount-b2.1.txt](evidence/b2/heap-remount-b2.1.txt)). The measurement as recorded for B2: [heap-remount-b2.txt](evidence/b2/heap-remount-b2.txt).
+- ~~On phones the site's fixed contact button covers the right end of the 3D stage's playback dock, including the full-screen button~~ **Fixed in B2.1** without moving the contact button: on one-column layouts the stage keeps that corner free ([B2.1 report](B2.1-REMEDIATION-REPORT.md) §2).
 
 ## 20. B3 readiness assessment
 

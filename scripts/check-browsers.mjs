@@ -71,6 +71,9 @@ for (const profile of PROFILES) {
       const response = await page.goto(base + path, { waitUntil: "load", timeout: 60000 });
       if (response?.status() !== 200) problems.push(`HTTP ${response?.status()}`);
       await page.waitForTimeout(1500);
+      // A 3D page mounts its canvas once its first run is computed: up to about 18 s after load on a busy machine
+      // with headless software WebGL (the experiment page), so wait for it rather than sample a fixed moment.
+      if (THREE_D.has(path)) await page.waitForSelector("canvas", { timeout: 30000 }).catch(() => {});
       const state = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         nav: !!document.querySelector("[data-nav='site']"),

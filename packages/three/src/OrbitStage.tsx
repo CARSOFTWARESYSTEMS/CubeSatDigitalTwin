@@ -13,6 +13,7 @@ import CubeSat from "./CubeSat";
 import Earth, { type EarthTextures } from "./Earth";
 import { bodyQuaternionToScene, eciToScene } from "./frames";
 import { Stars, SunGlow } from "./Space";
+import { trackRendererListeners } from "./releaseRenderer";
 
 /** Metres to scene units. */
 export const ORBIT_SCALE = 1e-6;
@@ -226,7 +227,7 @@ export default function OrbitStage(p: OrbitStageProps) {
         // ~6.9 units) and the star sphere (radius 900) stays inside 1200 at the 70-unit zoom limit. The ratio
         // fell from 150 000 (near 0.02, far 3000) to 2400: ~60x finer depth steps on the spacecraft.
         camera={{ position: p.cameraPosition ?? [0, 12, 22], fov: 36, near: 0.5, far: 1200 }}
-        onCreated={({ gl, scene }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}
+        onCreated={({ gl, scene }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
         <OrbitScene {...p} />

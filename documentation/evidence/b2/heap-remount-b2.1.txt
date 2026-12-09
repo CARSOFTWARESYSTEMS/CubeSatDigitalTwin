@@ -1,0 +1,32 @@
+B2.1 · JavaScript heap across 3D stage remounts, before and after releasing the renderer's dispose listeners
+9 December 2026 · Chromium 151 headless (ANGLE Metal, --expose-gc) · 1440 x 900 · /subsystems/battery?ws=hardware (one pack)
+One remount = Operate workspace (canvas unmounted) -> Hardware workspace (canvas mounted). Three warm-up remounts,
+then a V8 heap snapshot after forced GC; sizes are the snapshot's self sizes (live objects only).
+
+Cause (heap snapshot retaining paths, unminified production bundle of commit 096d409)
+  After 5 remounts the heap held 5 WebGLRenderer objects (1 live). Each old renderer was reachable from a
+  module-level object through its own "dispose" listener: three.js adds one to every geometry, material and
+  texture a renderer draws and removes it only when that object is disposed. Shared objects that are never
+  disposed: the hardware geometry sets (Assemblies G, Board GEO, Structure GEO), EDGE_BOX (CubeSat), PAD
+  (bench) and three.js's own DFG look-up texture. Each held 5 dispose listeners, one per renderer.
+Fix
+  packages/three/src/releaseRenderer.ts: trackRendererListeners(gl), called in every stage's onCreated, records
+  the dispose listeners added while that renderer draws and removes them when R3F disposes the renderer.
+  After the fix, 5 remounts (workspace toggle) and 5 pack-count changes 1 <-> 4: 1 WebGLRenderer on the heap
+  (the live one); no shared object holds more than one dispose listener.
+
+Heap growth from the warm-up point (production build, same page and method)
+                     | after 10 remounts | after 20  | after 30  | per remount (10-30)
+before (096d409)     total               | +2.80 MB  | +4.34 MB  | +5.76 MB  |
+                     excluding code      | +1239 KB  | +2514 KB  | +3652 KB  | ~120 KB, linear
+after (B2.1)         total               | +1.69 MB  | +2.04 MB  | +2.52 MB  |
+                     excluding code      | +158 KB   | +257 KB   | +331 KB   | ~9 KB, decreasing (99 KB, then 74 KB per 10)
+
+"code" is V8's compiled code and feedback (InstructionStream, Code, FeedbackVector, TrustedByteArray): the
+optimizing tiers compiling functions as they warm up. It is the same in both builds (+1.5 MB in the first 10
+remounts, then +0.25 to +0.4 MB per 10) and is not retained by the application. The remaining non-code growth
+after the fix is mostly arrays, object shapes and the browser's own performance-timeline entries
+(PerformanceEventTiming, LayoutShift, LargestContentfulPaint: bounded buffers).
+
+GPU objects were already released completely before the fix (battery-bench-cleanup-b2.json); the fix concerns
+JavaScript objects only.

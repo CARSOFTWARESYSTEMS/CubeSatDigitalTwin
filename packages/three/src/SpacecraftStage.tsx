@@ -15,6 +15,7 @@ import { bodyQuaternionToScene, eciToScene } from "./frames";
 import { setElementTransform, setSceneEnvironment } from "./mutate";
 import { Stars, SunGlow } from "./Space";
 import { temperatureColor, THERMAL_GRADIENT_CSS, THERMAL_RANGE_C } from "./thermal";
+import { trackRendererListeners } from "./releaseRenderer";
 
 export interface StageProps extends Omit<CubeSatProps, "flows"> {
   result: SimulationResult;
@@ -214,7 +215,7 @@ export default function SpacecraftStage(p: StageProps) {
         dpr={q.dpr}
         gl={{ antialias: true, logarithmicDepthBuffer: true, powerPreference: "high-performance" }}
         camera={{ position: p.cameraPosition ?? [0.62, 0.22, 0.7], fov: 38, near: 0.01, far: 6e7 }}
-        onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}
+        onCreated={({ gl }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}
         onPointerMissed={() => p.onSelect?.(null)}
         style={p.interactive === false ? { pointerEvents: "none", touchAction: "auto" } : undefined}
       >

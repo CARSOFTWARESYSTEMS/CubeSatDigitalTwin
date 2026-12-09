@@ -9,6 +9,7 @@ import { FACE_AXES, hardwareById, type FaceKey } from "@cubetwin/core";
 import { useAdaptiveQuality } from "./adaptive";
 import CubeSat, { computeTargetBox, type CubeSatProps } from "./CubeSat";
 import { Environment } from "./SpacecraftStage";
+import { trackRendererListeners } from "./releaseRenderer";
 
 export interface HardwareStageProps extends CubeSatProps {
   /** Registry or R1 ID to frame; null frames the whole spacecraft. */
@@ -171,7 +172,7 @@ export default function HardwareStage({ focus = null, focusNonce = 0, label, cla
         dpr={q.dpr}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: HOME_DIR.clone().multiplyScalar(HOME_DISTANCE).toArray() as [number, number, number], fov: 32, near: 0.002, far: 40 }}
-        onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}
+        onCreated={({ gl }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}
         onPointerMissed={() => { model.onSelect?.(null); model.onSelectPart?.(null); }}
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />

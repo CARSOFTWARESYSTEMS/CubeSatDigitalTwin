@@ -15,6 +15,7 @@ import { BatteryPack } from "./hardware/Assemblies";
 import BoardModel from "./hardware/Board";
 import { createHardwareMaterials, disposeHardwareMaterials } from "./hardware/materials";
 import { Environment } from "./SpacecraftStage";
+import { trackRendererListeners } from "./releaseRenderer";
 
 export interface BenchPackState { id: string; connected: boolean }
 
@@ -184,7 +185,7 @@ export default function BatteryBench({ label, className, reducedMotion = false, 
   return (
     <div className={className} role="img" aria-label={label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas dpr={q.dpr} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ fov: 32, near: 0.005, far: 10 }}
-        onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
+        onCreated={({ gl }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
         <Environment intensity={0.55} background={null} />
         <ambientLight intensity={0.06} />

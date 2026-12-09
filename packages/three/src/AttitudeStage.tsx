@@ -12,6 +12,7 @@ import CubeSat from "./CubeSat";
 import { bodyQuaternionToScene, eciToScene } from "./frames";
 import { Stars } from "./Space";
 import { Environment } from "./SpacecraftStage";
+import { trackRendererListeners } from "./releaseRenderer";
 
 type V = readonly number[];
 export interface AttitudeVector {
@@ -218,7 +219,7 @@ export default function AttitudeStage(p: AttitudeStageProps) {
   return (
     <div ref={root} className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas dpr={q.dpr} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: [0.7, 0.5, 0.8], fov: 32, near: 0.01, far: 80 }}
-        onCreated={({ gl }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
+        onCreated={({ gl }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.0; gl.setClearColor(0x000000, 0); }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(55, refresh - 5), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
         <Scene p={p} els={els} root={root} />
         <OrbitControls makeDefault enablePan={false} enableDamping dampingFactor={0.12} minDistance={0.45} maxDistance={3} />

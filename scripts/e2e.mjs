@@ -427,6 +427,30 @@ if (site === "standalone") {
       && oneUrl === "?ws=hardware#battery%3AU1" && /CUBETWIN CIRCUIT AND BMS MODEL/i.test(chip) && !/MULTI-PACK/i.test(chip) && (await page.locator(".bt-stage canvas").count()) >= 1,
     { side: side.slice(0, 120), p2, p1Url, fullScreen: { w0, wFs, w1, fsOn, fsOff }, oneUrl, chip: chip.slice(0, 80) });
   await page.context().close();
+
+  // The stage's corner controls stay clear of the site's fixed contact button (which never moves) and of each
+  // other: at phone width with the stage's bottom edge at the bottom of the screen, and at desktop width.
+  const corner = [];
+  for (const [w, h, mobile] of [[390, 844, true], [1440, 900, false]]) {
+    const cp = await newPage(`battery corner ${w}`, { viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 3 : 1 });
+    await cp.goto(`${base}/subsystems/battery?ws=hardware&packs=4`);
+    await cp.waitForSelector(".bt-dock .ct-dock", { timeout: 60000 });
+    corner.push(await cp.evaluate((width) => {
+      const s = document.querySelector(".bt-stage").getBoundingClientRect();
+      window.scrollBy(0, s.bottom - window.innerHeight);
+      const r = (e) => e.getBoundingClientRect();
+      const meet = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      const fab = document.querySelector(".ct-wa-fab"), fs = document.querySelector(".ctk-fs-btn");
+      const controls = [...document.querySelectorAll(".bt-dock .ct-dock > *")].filter((e) => e.getClientRects().length);
+      const hits = [];
+      for (const c of [...controls, fs]) if (fab && c && meet(r(c), r(fab))) hits.push(`contact button over ${c.getAttribute("aria-label") || c.className}`);
+      for (const c of controls) if (fs && meet(r(c), r(fs))) hits.push(`full-screen button over ${c.className}`);
+      return { width, fab: !!fab, fs: !!fs, controls: controls.length, hits };
+    }, w));
+    await cp.context().close();
+  }
+  check("battery stage: playback dock and full-screen button clear of the fixed contact button and of each other (390 px, stage bottom at the screen's bottom; 1440 px)",
+    corner.every((c) => c.fab && c.fs && c.controls >= 4 && c.hits.length === 0), { corner });
   writeFileSync(`${OUT}battery-bench-trace${tag ? `-${tag}` : ""}.json`, JSON.stringify(benchTrace, null, 1) + "\n");
 }
 

@@ -34,10 +34,13 @@ const CONTROLS = [
 ];
 
 const launchers = { webkit, chromium };
+// Chromium renders WebGL with the GPU, as in e2e.mjs: headless Chromium's default software renderer drew the
+// Keynote at about 3 fps, so a tap could take longer than the 4 s timeout on a busy machine (B2 report §13).
+const GPU_ARGS = ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"];
 const browsers = {};
 let failures = 0;
 for (const [name, engine, custom] of PROFILES) {
-  browsers[engine] ??= await launchers[engine].launch(opt(engine) ? { executablePath: opt(engine) } : {});
+  browsers[engine] ??= await launchers[engine].launch({ ...(opt(engine) ? { executablePath: opt(engine) } : {}), ...(engine === "chromium" ? { args: GPU_ARGS } : {}) });
   const ctx = await browsers[engine].newContext(custom ?? strip(devices[name]));
   const page = await ctx.newPage();
   const problems = [];

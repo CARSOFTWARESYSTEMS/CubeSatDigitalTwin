@@ -1,9 +1,9 @@
 {
- "run": "2026-12-09T03:55:12.187Z",
+ "run": "2026-12-09T06:31:47.182Z",
  "base": "http://127.0.0.1:4291",
  "site": "standalone",
  "browser": "Playwright Chromium 151.0.7922.34",
- "passed": 24,
+ "passed": 25,
  "failed": 0,
  "results": [
   {
@@ -131,7 +131,7 @@
   {
    "name": "keynote: autoplay (K) advances to the next sub-slide",
    "pass": true,
-   "advancedAfterMs": 4813,
+   "advancedAfterMs": 4824,
    "hash": "#1.2"
   },
   {
@@ -152,9 +152,9 @@
    "pass": true,
    "href": "/downloads/cubetwin-lab-01-orientation-energy.zip",
    "status": 200,
-   "bytes": 7047486,
-   "sha256": "863c123d8ebca2c4303d8ffff6f2634cc1c3e23bc399756c4ac6ab204453e7c1",
-   "expected": "863c123d8ebca2c4303d8ffff6f2634cc1c3e23bc399756c4ac6ab204453e7c1"
+   "bytes": 7047501,
+   "sha256": "78f92d8afd23bfe9c5255bc12d2de57d8123aaa3441d4922532988790f8c0ec2",
+   "expected": "78f92d8afd23bfe9c5255bc12d2de57d8123aaa3441d4922532988790f8c0ec2"
   },
   {
    "name": "keynote: GitHub links in the UI",
@@ -225,7 +225,7 @@
    "name": "flagship: 14-day run with a four-scenario comparison completes",
    "pass": true,
    "rows": 4,
-   "ms": 8201
+   "ms": 2520
   },
   {
    "name": "flagship: 3D orbit view, per-face table and full-screen control are present",
@@ -327,6 +327,26 @@
    "chip": "CUBETWIN CIRCUIT AND BMS MODEL\nMODE · SIMULATION\nPHYSICAL BATTERY · NOT CONNECTE"
   },
   {
+   "name": "battery stage: playback dock and full-screen button clear of the fixed contact button and of each other (390 px, stage bottom at the screen's bottom; 1440 px)",
+   "pass": true,
+   "corner": [
+    {
+     "width": 390,
+     "fab": true,
+     "fs": true,
+     "controls": 4,
+     "hits": []
+    },
+    {
+     "width": 1440,
+     "fab": true,
+     "fs": true,
+     "controls": 6,
+     "hits": []
+    }
+   ]
+  },
+  {
    "name": "console: no errors or page errors on any page",
    "pass": true,
    "consoleErrors": {
@@ -336,7 +356,9 @@
     "experiment": [],
     "lesson": [],
     "battery-twin": [],
-    "battery-bench": []
+    "battery-bench": [],
+    "battery corner 390": [],
+    "battery corner 1440": []
    }
   }
  ],
@@ -347,6 +369,8 @@
   "experiment": [],
   "lesson": [],
   "battery-twin": [],
-  "battery-bench": []
+  "battery-bench": [],
+  "battery corner 390": [],
+  "battery corner 1440": []
  }
 }

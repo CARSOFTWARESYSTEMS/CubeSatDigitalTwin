@@ -100,9 +100,19 @@
 .bt-export .ct-btn { flex: 1 1 0; justify-content: center; }
 .bt-run .bt-card:last-child { margin-bottom: 0; }
 .bt-config { position: sticky; top: calc(var(--ct-nav-h) + 12px); }
-.bt-dock { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; }
+/* Playback dock and full-screen button: the dock ends short of the button, which sits at its right end
+   (the button used to lie on top of the dock's playback-speed menu). */
+.bt-fs { --ct-fs-right: 12px; --ct-fs-bottom: 18px; }
+.bt-dock { position: absolute; left: 12px; right: 68px; bottom: 12px; z-index: 2; }
 .bt-hw .bt-side .ctk-hw-inspector, .bt-hw .bt-side > section { margin-top: 8px; }
 @media (max-width: 1100px) {
+  /* One column: the stage's right edge is the screen's, so its bottom-right corner is where the site's fixed
+     contact button sits whenever the stage's bottom edge is at the bottom of the screen (the button never
+     moves; owner's decision, 7 Dec 2026). That corner stays free: the dock ends left of the button's column
+     and the full-screen button sits above it (--ct-fab-zone), as on the hero 3D views. Full screen hides
+     the contact button, so there the dock takes the full width again. */
+  .bt-fs:not(.ctk-fs-on) { --ct-fs-right: calc(max(18px, calc(env(safe-area-inset-right, 0px) + 12px)) + 3px); --ct-fs-bottom: var(--ct-fab-zone); }
+  .bt-fs:not(.ctk-fs-on) .bt-dock { right: calc(max(18px, calc(env(safe-area-inset-right, 0px) + 12px)) + 68px); }
   .bt-config { position: static; }
   .bt-results { order: 1; }
   .bt-config { order: 2; }

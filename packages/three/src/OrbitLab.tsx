@@ -11,6 +11,7 @@ import Earth, { type EarthTextures } from "./Earth";
 import { bodyQuaternionToScene, eciToScene } from "./frames";
 import { ORBIT_SCALE, SPACECRAFT_ENLARGEMENT } from "./OrbitStage";
 import { Stars, SunGlow } from "./Space";
+import { trackRendererListeners } from "./releaseRenderer";
 
 type V = readonly number[];
 export interface LabPath { id: string; points: readonly V[]; color: string; width?: number; dashed?: boolean; opacity?: number }
@@ -209,7 +210,7 @@ export default function OrbitLab(p: OrbitLabProps) {
   return (
     <div className={p.className} role="img" aria-label={p.label} style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 14, 30], fov: 36, near: 0.05, far: far * 20 }}
-        onCreated={({ gl, scene }) => { gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}>
+        onCreated={({ gl, scene }) => { trackRendererListeners(gl); gl.toneMapping = ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.background = null; }}>
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))} onFallback={() => setDpr(1)} />
         <Scene {...p} labels={labels} els={els} />
         <OrbitControls makeDefault enablePan={false} minDistance={8} maxDistance={far} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />

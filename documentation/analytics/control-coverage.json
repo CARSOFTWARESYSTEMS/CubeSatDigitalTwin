@@ -318,7 +318,7 @@
     "id": "access-gate",
     "event": "section_view",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 149,
+    "line": 163,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -327,7 +327,7 @@
     "id": "access-gate-demo-request",
     "event": "cta_click",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 321,
+    "line": 335,
     "tag": "button",
     "label": "Request Demo Access",
     "annotated": true
@@ -336,7 +336,7 @@
     "id": "access-gate-check-again",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 336,
+    "line": 350,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -345,7 +345,7 @@
     "id": "access-gate-other-account",
     "event": "logout",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 338,
+    "line": 352,
     "tag": "button",
     "label": "Use another account",
     "annotated": true
@@ -354,16 +354,7 @@
     "id": "access-gate-retry",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 370,
-    "tag": "button",
-    "label": "",
-    "annotated": true
-  },
-  {
-    "id": "demo-dialog-check-again",
-    "event": "feature_use",
-    "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 123,
+    "line": 384,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -372,7 +363,7 @@
     "id": "demo-dialog-continue",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 126,
+    "line": 124,
     "tag": "button",
     "label": "Continue to Website",
     "annotated": true
@@ -381,7 +372,7 @@
     "id": "demo-dialog-whatsapp-again",
     "event": "demo_whatsapp_clicked",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 130,
+    "line": 128,
     "tag": "button",
     "label": "Open WhatsApp again",
     "annotated": true
@@ -390,7 +381,7 @@
     "id": "demo-dialog-whatsapp",
     "event": "demo_whatsapp_clicked",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 147,
+    "line": 145,
     "tag": "button",
     "label": "Request Demo Access via WhatsApp",
     "annotated": true
@@ -399,7 +390,7 @@
     "id": "demo-dialog-return",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 159,
+    "line": 157,
     "tag": "button",
     "label": "Return to website",
     "annotated": true
@@ -408,7 +399,7 @@
     "id": "demo-dialog-close",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 184,
+    "line": 182,
     "tag": "button",
     "label": "Close",
     "annotated": true

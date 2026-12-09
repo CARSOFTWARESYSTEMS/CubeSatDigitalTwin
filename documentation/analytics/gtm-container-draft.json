@@ -800,7 +800,7 @@
             ]
           },
           {
-            "type": "EQUALS",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
                 "type": "TEMPLATE",
@@ -810,7 +810,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "cubetwin.ev.engineer"
+                "value": "^cubetwin\\.(ev\\.engineer|gamyaa\\.in)$"
               }
             ]
           },
@@ -869,7 +869,7 @@
             ]
           },
           {
-            "type": "EQUALS",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
                 "type": "TEMPLATE",
@@ -879,7 +879,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "cubetwin.ev.engineer"
+                "value": "^cubetwin\\.(ev\\.engineer|gamyaa\\.in)$"
               }
             ]
           }

@@ -1,6 +1,6 @@
 # Sign-in and demo access
 
-Decision D30 (9 Dec 2026). The interactive CubeTwin pages open only for signed-in visitors with demo access, on both hosts the site is served from.
+Decisions D30 and D32 (9 Dec 2026). The interactive CubeTwin pages open for signed-in visitors who have demo access or have requested it, on both hosts the site is served from. The request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the pages (D32).
 
 ## Who signs in where
 
@@ -29,6 +29,7 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 |---|---|
 | (while checking) | The site's dark background, with no flash of the gate for members |
 | `authenticated: false` | **Login**, which returns to the exact URL (query and `#hash` included) |
+| `authenticated: true`, `roles: []`, requested and continued in this browser (30 days) | The page itself |
 | `authenticated: true`, `roles: []` | The **Request Demo Access** dialog (below), over a card with **Request Demo Access**, **Check access again**, **Use another account** |
 | `authenticated: true`, any role, `domain` = this host | The page itself. Its script loads only now. |
 | anything else (error, 403, HTML, a session for another host) | "Sign-in isn't available right now", **Try again** (no access) |
@@ -53,11 +54,13 @@ Kindly provide me with demo access.
 Thank you.
 ```
 
-WhatsApp opens in a new tab (the app where installed, otherwise WhatsApp Web or its download page), so this page and its session stay. Where the browser refuses a new tab (some in-app browsers), it opens in this tab and Back returns here. The visitor presses Send. WhatsApp reports nothing back, so the page only says *If you have sent your WhatsApp request, our team will review it.*, with **Check access again**, **Continue to Website** and *Open WhatsApp again*. Coming back (the tab visible or focused again, the back/forward cache, or a reload) reads the roles again at once, so an approval opens the page without signing in again, with a one-time *Demo access approved* note. The browser keeps only which pages it showed the dialog for, opened WhatsApp for or requested (`demoState.ts`): never the email, the message or the link.
+WhatsApp opens in a new tab (the app where installed, otherwise WhatsApp Web or its download page), so this page and its session stay. Where the browser refuses a new tab (some in-app browsers), it opens in this tab and Back returns here. The visitor presses Send. WhatsApp reports nothing back, so the page only says *If you have sent your WhatsApp request, our team will review it.* and *Our team will reply on WhatsApp to schedule your demo.*, with **Continue to Website** and *Open WhatsApp again*.
+
+**Continue to Website opens the pages.** After the request, Continue to Website opens the page, and every other interactive page on this host, for that signed-in account in this browser for 30 days. It is not tied to the message being sent, which nobody can see; it does need WhatsApp to have been opened (before that the dialog offers only *Return to website*, which closes it). Another account, another browser or day 31 gets the request again. Coming back (the tab visible or focused again, the back/forward cache, or a reload) also reads the roles again, so an Admin's approval shows a one-time *Demo access approved* note. The browser keeps only which pages it showed the dialog for, opened WhatsApp for or requested, and a one-way tag of the account that continued (`demoState.ts`): never the email, the account id, the message or the link.
 
 The request button is a button, not a link, and the dialog is excluded from automatic click tracking: the message carries the visitor's email. Analytics gets six events with the page's section, the provider and the access status only: `demo_login_started`, `demo_login_success`, `demo_access_modal_viewed`, `demo_whatsapp_clicked`, `demo_website_returned`, `demo_access_granted` (documentation/analytics/ANALYTICS_EVENT_CATALOG.md). There is no "sent" event. A signed-in visitor's GA4 User-ID is an opaque hash of the account id (`identity.ts`), sent only with analytics consent.
 
-**Approving** a request: in the Intern2026 dashboard on the host's login host (Admin → Users or Invitations), give the email an Active membership on the Partner in the table. Any role opens CubeTwin, but every role also opens that Partner's Engineering Command Center (Viewer: read-only). Intern2026 has no demo-only role.
+**Approving** a request is optional now: the pages open after the request. An Active membership on the Partner in the table (Intern2026 dashboard on the host's login host, Admin → Users or Invitations) opens them in every browser without asking, but every role also opens that Partner's Engineering Command Center (Viewer: read-only). Intern2026 has no demo-only role.
 
 ## What this is not
 

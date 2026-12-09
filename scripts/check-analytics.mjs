@@ -126,8 +126,14 @@ try {
   // Still in the dialog, with the neutral text: coming back says nothing about a message being sent.
   await dialog.getByText('If you have sent your WhatsApp request, our team will review it.', { exact: true }).waitFor();
   assert(await dialog.getByRole('button', { name: 'Continue to Website' }).isVisible());
+  // Continue to Website opens the platform (D32): the request is for a demo, not a gate. No approval yet.
+  await dialog.getByRole('button', { name: 'Continue to Website' }).click();
+  await demo.getByRole('button', { name: 'Toggle x-ray', exact: true }).waitFor();
+  assert.equal(await demo.locator('dialog.ct-demo-dialog[open]').count(), 0);
+  assert.equal(await demo.locator('.ct-demo-greeting').count(), 0);
+  // An Admin's approval later is still greeted once, in the browser that asked.
   demoCtx.session = 'member';
-  await dialog.getByRole('button', { name: 'Check access again' }).click();
+  await demo.reload();
   await demo.locator('.ct-demo-greeting').waitFor();
   assert.deepEqual(demoNames(), ['demo_login_started', 'demo_login_success', 'demo_access_modal_viewed', 'demo_whatsapp_clicked', 'demo_website_returned', 'demo_access_granted']);
   const all = recorded.join('\n');
@@ -142,7 +148,7 @@ try {
   const identity = await demo.evaluate(() => window.dataLayer.find(e => e?.event === 'ct_identity').ct_user_id);
   assert.equal(identity, userId);
   assert.equal((await ev(demo, 'page_view'))[0].ct_params.page_location, origin + '/research');
-  report.checks.push('Second domain: page_location under its own hostname', 'Login → back → Authentication successful dialog', 'WhatsApp in a new tab with email and URL', 'Return re-reads access; approval greeted once', 'Six demo events, no email/URL/message in any data-layer entry', 'Opaque 32-hex User-ID, the same on both domains');
+  report.checks.push('Second domain: page_location under its own hostname', 'Login → back → Authentication successful dialog', 'WhatsApp in a new tab with email and URL', 'Return re-reads access; Continue to Website opens the platform; approval greeted once', 'Six demo events, no email/URL/message in any data-layer entry', 'Opaque 32-hex User-ID, the same on both domains');
   await demoCtx.close();
 } finally { await browser.close(); }
 writeFileSync('documentation/analytics/evidence/browser-checks.json', JSON.stringify(report, null, 2) + '\n');

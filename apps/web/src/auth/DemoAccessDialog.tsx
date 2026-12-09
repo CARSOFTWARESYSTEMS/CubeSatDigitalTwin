@@ -32,7 +32,8 @@ export interface DemoDialogProps {
   checking: boolean;
   notYet: boolean;
   onRequest: () => void;
-  onCheckAgain: () => void;
+  /** Continue to Website after the request: the page opens (the request is for a demo, not a gate). */
+  onContinue: () => void;
   onClose: () => void;
 }
 
@@ -62,7 +63,7 @@ function CloseIcon() {
 }
 
 export function DemoAccessDialog(props: DemoDialogProps) {
-  const { open, brand, justSignedIn, email, pageName, requestUrl, ready, visit, checking, notYet, onRequest, onCheckAgain, onClose } = props;
+  const { open, brand, justSignedIn, email, pageName, requestUrl, ready, visit, checking, notYet, onRequest, onContinue, onClose } = props;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -117,13 +118,10 @@ export function DemoAccessDialog(props: DemoDialogProps) {
               ? "Demo access hasn’t been approved yet. If you have sent your WhatsApp request, our team will review it."
               : "If you have sent your WhatsApp request, our team will review it."}
         </p>
-        <p>Once access is approved, {pageName} opens here — no need to sign in again. Your login session remains active.</p>
+        <p>Our team will reply on WhatsApp to schedule your demo. Meanwhile, continue to the website. Your login session remains active.</p>
       </div>
       <div className="ct-demo-actions">
-        <button type="button" className="ct-btn primary" disabled={checking} onClick={onCheckAgain} data-analytics-id="demo-dialog-check-again" data-analytics-event="feature_use">
-          {checking ? "Checking…" : "Check access again"}
-        </button>
-        <button type="button" className="ct-btn" onClick={onClose} data-analytics-id="demo-dialog-continue" data-analytics-event="feature_use">Continue to Website</button>
+        <button type="button" className="ct-btn primary" onClick={onContinue} data-analytics-id="demo-dialog-continue" data-analytics-event="feature_use">Continue to Website</button>
       </div>
       <p className="ct-demo-fine">
         WhatsApp didn’t open, or the message wasn’t sent?{" "}

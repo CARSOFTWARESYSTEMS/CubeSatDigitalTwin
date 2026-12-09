@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
-  DEMO_REQUEST_MEMORY_MS, DEMO_STORAGE_KEYS, LOGIN_PENDING_MS, dialogShownFor, markDialogShown, markLoginPending, markWhatsAppOpened,
+  DEMO_REQUEST_MEMORY_MS, DEMO_STORAGE_KEYS, LOGIN_PENDING_MS, accountTag, continuedFor, dialogShownFor, markContinued, markDialogShown, markLoginPending, markWhatsAppOpened,
   markWhatsAppReturned, openWhatsApp, takeLoginPending, takeRequestFor, whatsAppVisitFor,
 } from "./demoState";
 
@@ -90,5 +90,32 @@ describe("opening WhatsApp", () => {
     vi.stubGlobal("location", { ...window.location, assign });
     expect(openWhatsApp("https://wa.me/919108206147?text=x")).toBe("this-tab");
     expect(assign).toHaveBeenCalledWith("https://wa.me/919108206147?text=x");
+  });
+});
+
+describe("requested, then Continue to Website", () => {
+  test("remembers the account for 30 days, by a one-way tag only", () => {
+    expect(continuedFor("uid-1", NOW)).toBe(false);
+    markContinued("uid-1", NOW);
+    expect(continuedFor("uid-1", NOW + 1000)).toBe(true);
+    expect(continuedFor("uid-2", NOW + 1000)).toBe(false);
+    expect(continuedFor(null, NOW)).toBe(false);
+    expect(continuedFor("uid-1", NOW + DEMO_REQUEST_MEMORY_MS)).toBe(false);
+    const stored = window.localStorage.getItem(DEMO_STORAGE_KEYS.continued)!;
+    expect(stored).not.toContain("uid-1");
+    expect(JSON.parse(stored)).toEqual({ [accountTag("uid-1")]: NOW });
+  });
+
+  test("tags accounts apart, stably, the same as AutonomousEV", () => {
+    expect(accountTag("uid-1")).toMatch(/^[0-9a-f]{8}$/);
+    expect(accountTag("uid-1")).toBe(accountTag("uid-1"));
+    expect(accountTag("uid-1")).not.toBe(accountTag("uid-2"));
+  });
+
+  test("survives unreadable storage", () => {
+    window.localStorage.setItem(DEMO_STORAGE_KEYS.continued, "not json");
+    expect(continuedFor("uid-1", NOW)).toBe(false);
+    markContinued("uid-1", NOW);
+    expect(continuedFor("uid-1", NOW)).toBe(true);
   });
 });

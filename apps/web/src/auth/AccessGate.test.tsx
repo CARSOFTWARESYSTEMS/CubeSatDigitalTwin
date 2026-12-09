@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, test, vi, type Mock } from "vi
 import { clearUserId, setUserId, trackEvent } from "../../../../packages/analytics/src";
 import { AccessGate } from "./AccessGate";
 import { SIGN_IN_SITES } from "./access";
-import { DEMO_STORAGE_KEYS } from "./demoState";
+import { DEMO_STORAGE_KEYS, accountTag } from "./demoState";
 
 vi.mock("../../../../packages/analytics/src", () => ({ trackEvent: vi.fn(), setUserId: vi.fn(), clearUserId: vi.fn() }));
 
@@ -192,7 +192,7 @@ describe("signed in without demo access", () => {
     expect(names()).toContain("demo_website_returned");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(leafText("3D platform")).toBeNull();
-    await click(inDialog("button", "Check access again"));
+    await click(named("button", "Check access again", gateCard()));
     expect(leafText("3D platform")).not.toBeNull();
     expect(document.querySelector(".ct-demo-greeting")!.textContent).toBe("Demo access approved. Welcome to CubeTwin Platform.");
     expect(names().at(-1)).toBe("demo_access_granted");
@@ -204,8 +204,72 @@ describe("signed in without demo access", () => {
     allowNewTabs();
     await gate();
     await click(inDialog("button", "Request Demo Access via WhatsApp"));
-    await click(inDialog("button", "Check access again"));
+    await click(named("button", "Check access again", gateCard()));
     expect(dialog()!.textContent).toContain("Demo access hasn’t been approved yet. If you have sent your WhatsApp request, our team will review it.");
+  });
+
+  test("Continue to Website after the WhatsApp request opens the page: a demo request, not a gate", async () => {
+    answer(NO_ROLE);
+    allowNewTabs();
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await leaveAndComeBack();
+    expect(leafText("3D platform")).toBeNull();
+    expect(dialog()!.textContent).toContain("Our team will reply on WhatsApp to schedule your demo.");
+    expect(inDialog("button", "Check access again")).toBeNull();
+    await click(inDialog("button", "Continue to Website"));
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(dialog()).toBeNull();
+    expect(document.documentElement.style.overflow).toBe("");
+    // Not an approval: no greeting, no demo_access_granted.
+    expect(document.querySelector(".ct-demo-greeting")).toBeNull();
+    expect(names()).not.toContain("demo_access_granted");
+    // The browser keeps a one-way tag of the account, never the email or the id.
+    expect(window.localStorage.getItem(DEMO_STORAGE_KEYS.continued)).toMatch(/^\{"[0-9a-f]{8}":\d+\}$/);
+    expect(JSON.stringify({ ...window.localStorage, ...window.sessionStorage })).not.toMatch(/@|wa\.me|text=|"u1"/);
+  });
+
+  test("once continued, the account's pages open on later visits; another account and day 31 get the request", async () => {
+    window.localStorage.setItem(DEMO_STORAGE_KEYS.continued, JSON.stringify({ [accountTag("u1")]: Date.now() - 60_000 }));
+    answer(NO_ROLE);
+    await gate();
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(dialog()).toBeNull();
+    await unmount();
+
+    answer({ ...NO_ROLE, user: { id: "u2", name: "Ravi", email: "ravi@example.com" } });
+    await gate();
+    expect(leafText("3D platform")).toBeNull();
+    expect(named("h2", "Request Demo Access", gateCard())).not.toBeNull();
+    await unmount();
+
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(Date.now() + 31 * 24 * 60 * 60_000);
+    answer(NO_ROLE);
+    await gate();
+    expect(leafText("3D platform")).toBeNull();
+  });
+
+  test("Return to website before any request keeps the page closed", async () => {
+    answer(NO_ROLE);
+    await gate();
+    await click(inDialog("button", "Return to website"));
+    expect(leafText("3D platform")).toBeNull();
+    expect(window.localStorage.getItem(DEMO_STORAGE_KEYS.continued)).toBeNull();
+  });
+
+  test("an approval after Continue to Website is still greeted once", async () => {
+    window.localStorage.setItem(DEMO_STORAGE_KEYS.continued, JSON.stringify({ [accountTag("u1")]: Date.now() - 60_000 }));
+    window.localStorage.setItem(DEMO_STORAGE_KEYS.requested, JSON.stringify({ "/platform": Date.now() - 60_000 }));
+    answer(NO_ROLE);
+    await gate();
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(document.querySelector(".ct-demo-greeting")).toBeNull();
+    await unmount();
+    answer(MEMBER);
+    await gate();
+    expect(document.querySelector(".ct-demo-greeting")!.textContent).toBe("Demo access approved. Welcome to CubeTwin Platform.");
+    expect(names().filter((n) => n === "demo_access_granted")).toHaveLength(1);
   });
 
   test("a reload after WhatsApp counts as coming back, and doesn't reopen the dialog", async () => {
@@ -280,7 +344,7 @@ describe("signed in without demo access", () => {
     await gate();
     await click(inDialog("button", "Request Demo Access via WhatsApp"));
     await leaveAndComeBack();
-    await click(inDialog("button", "Check access again"));
+    await click(named("button", "Check access again", gateCard()));
     expect(names()).toEqual(["demo_login_success", "demo_access_modal_viewed", "demo_whatsapp_clicked", "demo_website_returned", "demo_access_granted"]);
     for (const { params } of events()) expect(Object.keys(params).sort()).toEqual(["access_status", "authentication_provider", "platform_name"]);
     const sent = JSON.stringify(events());

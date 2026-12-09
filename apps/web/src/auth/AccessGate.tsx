@@ -3,16 +3,19 @@
 //   signed out                    → Login (back to this exact page)
 //   signed in, no role            → "Authentication successful · Request Demo Access": the dialog opens by
 //                                   itself once per page per tab; WhatsApp with the request written out;
-//                                   Check access again; Use another account
+//                                   then Continue to Website opens the page; Check access again;
+//                                   Use another account
+//   signed in, requested and continued (this browser, 30 days) → the page itself
 //   signed in with a role         → the page itself (with a one-time greeting after an approval)
 //   no usable answer              → "Sign-in isn't available right now" (no access, as Intern2026 requires)
 // The page's script loads only once access is granted. Around the card the visitor sees the page's
 // public summary: the same text its HTML carries in <noscript> for visitors and crawlers without
 // JavaScript, so people and crawlers that run JavaScript get the same preview.
 //
-// Opening WhatsApp unlocks nothing and proves nothing: Click-to-Chat reports nothing back. Access is
-// the session's roles, granted by an Admin in Intern2026; coming back re-reads them, so an approval
-// opens the page without signing in again.
+// The request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the
+// pages (owner's decision, 9 Dec 2026). Opening WhatsApp proves nothing (Click-to-Chat reports nothing
+// back), so the page opens on Continue to Website after it, not on the click itself. An approval is
+// still the session's roles, granted by an Admin in Intern2026; coming back re-reads them.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Shell } from "../docs/Layout";
 import { routeMeta } from "../seo/routes";
@@ -24,8 +27,8 @@ import { CheckIcon, DemoAccessDialog } from "./DemoAccessDialog";
 import { trackDemo } from "./demoAnalytics";
 import { syncAnalyticsIdentity } from "./identity";
 import {
-  dialogShownFor, markDialogShown, markLoginPending, markWhatsAppOpened, markWhatsAppReturned, openWhatsApp,
-  takeLoginPending, takeRequestFor, whatsAppVisitFor, type WhatsAppVisit,
+  continuedFor, dialogShownFor, markContinued, markDialogShown, markLoginPending, markWhatsAppOpened, markWhatsAppReturned,
+  openWhatsApp, takeLoginPending, takeRequestFor, whatsAppVisitFor, type WhatsAppVisit,
 } from "./demoState";
 import "./gate.css";
 
@@ -94,8 +97,19 @@ export function AccessGate({ site, path, children }: { site: SignInSite; path: s
     return () => controller.abort();
   }, [check]);
 
-  const granted = view.kind === "authenticated" && hasDemoAccess(view.roles);
-  const waiting = view.kind === "authenticated" && !granted;
+  // Set when this tab chooses Continue to Website; storage answers for earlier visits.
+  const [, setContinuedAt] = useState(0);
+  const accountId = view.kind === "authenticated" ? view.user.id : null;
+  const continued = continuedFor(accountId, Date.now());
+  const approved = view.kind === "authenticated" && hasDemoAccess(view.roles);
+  const granted = approved || (view.kind === "authenticated" && continued);
+  const waiting = view.kind === "authenticated" && !approved;
+  const continueToWebsite = useCallback(() => {
+    if (!accountId) return;
+    const now = Date.now();
+    markContinued(accountId, now);
+    setContinuedAt(now);
+  }, [accountId]);
 
   // Back in this tab (from the dashboard, another tab, an Admin's approval): read the roles again.
   useEffect(() => {
@@ -109,12 +123,12 @@ export function AccessGate({ site, path, children }: { site: SignInSite; path: s
 
   // A request this browser made has been approved: say so once.
   useEffect(() => {
-    if (!granted || !takeRequestFor(path, Date.now())) return;
+    if (!approved || !takeRequestFor(path, Date.now())) return;
     trackDemo("demo_access_granted", path, "granted");
     setGreeting(`Demo access approved. Welcome to CubeTwin ${pageLabel(path)}.`);
     const timer = window.setTimeout(() => setGreeting(null), GREETING_MS);
     return () => window.clearTimeout(timer);
-  }, [granted, path]);
+  }, [approved, path]);
 
   if (granted) {
     return (
@@ -127,11 +141,11 @@ export function AccessGate({ site, path, children }: { site: SignInSite; path: s
   if (view.kind === "checking") {
     return <div className="ct-gate-blank" role="status" aria-live="polite"><span className="ct-gate-sr">Checking access…</span></div>;
   }
-  return <GateView site={site} path={path} view={view} busy={busy} justSignedIn={justSignedIn} cancelled={cancelled} recheck={check} />;
+  return <GateView site={site} path={path} view={view} busy={busy} justSignedIn={justSignedIn} cancelled={cancelled} recheck={check} onContinue={continueToWebsite} />;
 }
 
-function GateView({ site, path, view, busy, justSignedIn, cancelled, recheck }: {
-  site: SignInSite; path: string; view: SessionCheck; busy: boolean; justSignedIn: boolean; cancelled: boolean; recheck: () => Promise<void>;
+function GateView({ site, path, view, busy, justSignedIn, cancelled, recheck, onContinue }: {
+  site: SignInSite; path: string; view: SessionCheck; busy: boolean; justSignedIn: boolean; cancelled: boolean; recheck: () => Promise<void>; onContinue: () => void;
 }) {
   const meta = routeMeta(path) ?? routeMeta("/platform")!;
   const page = here();
@@ -149,7 +163,7 @@ function GateView({ site, path, view, busy, justSignedIn, cancelled, recheck }: 
         <section className="ct-gate" aria-labelledby="ct-gate-title" aria-busy={busy} data-analytics-section="access-gate">
           {view.kind === "anonymous" && <SignedOut site={site} path={path} label={meta.label} page={page} cancelled={cancelled} />}
           {view.kind === "authenticated" && (
-            <NoAccess site={site} path={path} email={view.user.email} label={meta.label} page={page} busy={busy} justSignedIn={justSignedIn} recheck={recheck} />
+            <NoAccess site={site} path={path} email={view.user.email} label={meta.label} page={page} busy={busy} justSignedIn={justSignedIn} recheck={recheck} onContinue={onContinue} />
           )}
           {view.kind === "unavailable" && <Unavailable busy={busy} onCheck={() => void recheck()} />}
         </section>
@@ -275,8 +289,8 @@ function useDemoRequest(path: string, href: string | null, recheck: () => Promis
   return { visit, checking, notYet, openRequest, checkAgain };
 }
 
-function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck }: {
-  site: SignInSite; path: string; email: string; label: string; page: PageLocation; busy: boolean; justSignedIn: boolean; recheck: () => Promise<void>;
+function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck, onContinue }: {
+  site: SignInSite; path: string; email: string; label: string; page: PageLocation; busy: boolean; justSignedIn: boolean; recheck: () => Promise<void>; onContinue: () => void;
 }) {
   // The request names this gate's host (the gate only runs on it, so it is the address bar's host).
   const asked = { ...page, hostname: site.host };
@@ -310,7 +324,7 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck 
       </p>
       <h2 id="ct-gate-title">Request Demo Access</h2>
       {href ? (
-        <p>This engineering platform opens once demo access is approved for your account.</p>
+        <p>This engineering platform opens once you have requested demo access on WhatsApp. Our team schedules your demo with you there.</p>
       ) : (
         <p>You are signed in, but we couldn't read an email address for this account. Use another account to request demo access.</p>
       )}
@@ -338,7 +352,7 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck 
           <button type="submit" className="ct-btn" data-analytics-id="access-gate-other-account" data-analytics-event="logout">Use another account</button>
         </form>
       </div>
-      <p className="ct-gate-fine">Sign-in is provided by {site.brand}. Opening WhatsApp unlocks nothing: this page opens once the team approves your email.</p>
+      <p className="ct-gate-fine">Sign-in is provided by {site.brand}. Once you have sent the request, Continue to Website in the request window opens this page; our team schedules your demo on WhatsApp.</p>
       {href && (
         <DemoAccessDialog
           open={open}
@@ -352,7 +366,7 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck 
           checking={checking}
           notYet={notYet}
           onRequest={openRequest}
-          onCheckAgain={() => void checkAgain()}
+          onContinue={onContinue}
           onClose={() => setOpen(false)}
         />
       )}

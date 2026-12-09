@@ -2,12 +2,14 @@
 //
 // Which page a Login click left from (so the page it comes back to can say "Authentication
 // successful"), which request dialogs this tab has shown, whether this tab opened WhatsApp and came
-// back, and which pages this browser asked for (so an approval is greeted once). Keys are page
-// paths. Never an email, a message, a WhatsApp link or anything else from the session.
+// back, which pages this browser asked for (so an approval is greeted once), and which accounts asked
+// and continued to the website. Keys are page paths and a one-way tag of the account id. Never an
+// email, a message, a WhatsApp link or anything else from the session.
 //
-// None of it is evidence that a request was sent: Click-to-Chat reports nothing back. And none of it
-// opens anything: access is the session's roles (access.ts). Storage can be missing or throw (private
-// modes, blocked storage); every access is guarded.
+// None of it is evidence that a request was sent: Click-to-Chat reports nothing back. The request asks
+// for a demo, scheduled over WhatsApp: after it, Continue to Website opens the pages for that account
+// (continuedFor). Roles from Intern2026 are what an approval means. Storage can be missing or throw
+// (private modes, blocked storage); every access is guarded.
 //
 // Mirrors AutonomousEV's src/lib/auth/demoAccessState.ts, which the same visitors meet there.
 
@@ -25,6 +27,8 @@ export const DEMO_STORAGE_KEYS = {
   whatsApp: "cubetwin.demo-whatsapp",
   /** localStorage: pages this browser opened a request for ({ [path]: at }). */
   requested: "cubetwin.demo-requested",
+  /** localStorage: accounts that requested demo access and chose Continue to Website ({ [accountTag]: at }). */
+  continued: "cubetwin.demo-continued",
 } as const;
 
 type Area = "local" | "session";
@@ -141,6 +145,39 @@ export function takeRequestFor(key: string, now: number): boolean {
 
 // ── Opening WhatsApp ─────────────────────────────────────────────────────────
 
+
+// ── Requested, then Continue to Website: the interactive pages open ────────
+// A signed-in account that opened the request and chose Continue to Website sees every gated page on
+// this host in this browser for 30 days. "Demo access approved" still needs a role (AccessGate).
+
+/** A one-way tag of the account id (FNV-1a), so the browser keeps no session data and accounts stay apart. */
+export function accountTag(accountId: string): string {
+  let hash = 0x811c9dc5;
+  for (const char of `demo-access:${accountId}`) {
+    hash ^= char.codePointAt(0)!;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, "0");
+}
+
+function continuedAccounts(): Record<string, number> {
+  const value = readJson("local", DEMO_STORAGE_KEYS.continued);
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, at]) => isTime(at))) as Record<string, number>;
+}
+
+export function markContinued(accountId: string, now: number): void {
+  const accounts = continuedAccounts();
+  accounts[accountTag(accountId)] = now;
+  writeJson("local", DEMO_STORAGE_KEYS.continued, accounts);
+}
+
+/** Whether this account requested demo access and continued to the website in this browser, within 30 days. */
+export function continuedFor(accountId: string | null | undefined, now: number): boolean {
+  if (!accountId) return false;
+  const at = continuedAccounts()[accountTag(accountId)];
+  return at !== undefined && at <= now && now - at < DEMO_REQUEST_MEMORY_MS;
+}
 /**
  * Opens a Click-to-Chat link in a new tab, which hands over to the WhatsApp app where one is
  * installed and otherwise shows WhatsApp Web or its download page, so this page and its session stay

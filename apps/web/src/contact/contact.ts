@@ -6,7 +6,7 @@ import { RESEARCHER } from "../landing/content";
 export const CONTACT_PATH = "/contact";
 
 /** The researcher's WhatsApp number: digits only (wa.me's international format) and as shown. */
-export const WHATSAPP = { e164: "919845561518", display: "+91 98455 61518" } as const;
+export const WHATSAPP = { e164: "919108206147", display: "+91 91082 06147" } as const;
 
 /** Pre-filled first messages, one per place the conversation starts from. */
 export const WHATSAPP_MESSAGES = {

@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T06:31:47.182Z",
+ "run": "2026-12-09T06:45:47.464Z",
  "base": "http://127.0.0.1:4291",
  "site": "standalone",
  "browser": "Playwright Chromium 151.0.7922.34",
@@ -131,7 +131,7 @@
   {
    "name": "keynote: autoplay (K) advances to the next sub-slide",
    "pass": true,
-   "advancedAfterMs": 4824,
+   "advancedAfterMs": 4805,
    "hash": "#1.2"
   },
   {
@@ -152,9 +152,9 @@
    "pass": true,
    "href": "/downloads/cubetwin-lab-01-orientation-energy.zip",
    "status": 200,
-   "bytes": 7047501,
-   "sha256": "78f92d8afd23bfe9c5255bc12d2de57d8123aaa3441d4922532988790f8c0ec2",
-   "expected": "78f92d8afd23bfe9c5255bc12d2de57d8123aaa3441d4922532988790f8c0ec2"
+   "bytes": 7048053,
+   "sha256": "236980007bed76556044e47225edef04c9bfbc5771ec7ac16ecc4032e5b4222e",
+   "expected": "236980007bed76556044e47225edef04c9bfbc5771ec7ac16ecc4032e5b4222e"
   },
   {
    "name": "keynote: GitHub links in the UI",
@@ -225,7 +225,7 @@
    "name": "flagship: 14-day run with a four-scenario comparison completes",
    "pass": true,
    "rows": 4,
-   "ms": 2520
+   "ms": 2531
   },
   {
    "name": "flagship: 3D orbit view, per-face table and full-screen control are present",

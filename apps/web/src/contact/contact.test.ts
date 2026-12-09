@@ -19,8 +19,9 @@ describe("Contact Us", () => {
 
   it("builds wa.me links in the international format, the message encoded", () => {
     expect(WHATSAPP.e164).toMatch(/^91\d{10}$/);
+    expect(WHATSAPP.display).toBe("+91 91082 06147");
     const href = whatsappHref(WHATSAPP_MESSAGES.researcher);
-    expect(href.startsWith("https://wa.me/919845561518?text=")).toBe(true);
+    expect(href.startsWith("https://wa.me/919108206147?text=")).toBe(true);
     expect(decodeURIComponent(href.split("?text=")[1]!)).toBe(WHATSAPP_MESSAGES.researcher);
     expect(WHATSAPP_MESSAGES.floating).toMatch(/CubeTwin/);
     expect(WHATSAPP_MESSAGES.floating).toMatch(/Satellite Digital Twin consultation/);

@@ -25,6 +25,7 @@ describe("Contact Us", () => {
     expect(decodeURIComponent(href.split("?text=")[1]!)).toBe(WHATSAPP_MESSAGES.researcher);
     expect(WHATSAPP_MESSAGES.floating).toMatch(/CubeTwin/);
     expect(WHATSAPP_MESSAGES.floating).toMatch(/Satellite Digital Twin consultation/);
+    for (const m of Object.values(WHATSAPP_MESSAGES)) expect(m).toMatch(/I would also like to request CubeTwin demo access\.$/);
   });
 
   it("the home page keeps section 04 and adds the number, the pitch and both calls to action", () => {

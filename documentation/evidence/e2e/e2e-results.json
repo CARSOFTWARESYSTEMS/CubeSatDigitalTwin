@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T06:45:47.464Z",
+ "run": "2026-12-09T06:48:38.641Z",
  "base": "http://127.0.0.1:4291",
  "site": "standalone",
  "browser": "Playwright Chromium 151.0.7922.34",
@@ -131,7 +131,7 @@
   {
    "name": "keynote: autoplay (K) advances to the next sub-slide",
    "pass": true,
-   "advancedAfterMs": 4805,
+   "advancedAfterMs": 4815,
    "hash": "#1.2"
   },
   {
@@ -225,7 +225,7 @@
    "name": "flagship: 14-day run with a four-scenario comparison completes",
    "pass": true,
    "rows": 4,
-   "ms": 2531
+   "ms": 1826
   },
   {
    "name": "flagship: 3D orbit view, per-face table and full-screen control are present",

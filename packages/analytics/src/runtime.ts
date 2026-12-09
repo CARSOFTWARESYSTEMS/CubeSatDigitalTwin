@@ -1,6 +1,6 @@
 import { EVENTS } from "./events";
 import type { EventName } from "./events";
-import { canonicalPath, CONSENT_KEY, CONSENT_MAX_AGE, eligible, safeUrl, sanitize } from "./privacy";
+import { canonicalPath, CONSENT_KEY, CONSENT_MAX_AGE, eligible, platformOrigins, safeUrl, sanitize } from "./privacy";
 import type { AnalyticsClient, AnalyticsConfig, Consent, EventParams } from "./types";
 
 const DENIED = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
@@ -14,6 +14,9 @@ export function createAnalytics(config: AnalyticsConfig, w: Window = window): An
   let minute = Date.now(), count = 0;
   const cleanups: (() => void)[] = [];
   const enabled = eligible(config, w);
+  // Both CubeTwin hosts are one platform: each page is reported under the origin it was visited on, so GA4's
+  // Hostname dimension separates the domains while every other report combines them.
+  const origin = platformOrigins(config).includes(w.location.origin) ? w.location.origin : config.origin;
   const push = (v: unknown) => { try { (w.dataLayer ??= []).push(v); } catch { /* A blocked or broken vendor must not break navigation. */ } };
   function command(..._args: unknown[]) { push(arguments); }
   const tick = () => {
@@ -36,10 +39,10 @@ export function createAnalytics(config: AnalyticsConfig, w: Window = window): An
     const m = currentMeta ?? meta();
     push({ ct_params: null, ct_user_id: null }); // Reset GTM v2 nested state so absent fields cannot leak from the previous event.
     push({ event: "ct_event", ct_event_name: event, ct_consent: "granted", ct_params: {
-      page_location: config.origin + m.path, page_path: m.path, page_title: m.title,
+      page_location: origin + m.path, page_path: m.path, page_title: m.title,
       page_category: m.category, page_section: m.section, module_name: m.module ?? m.section,
       project_name: "cubetwin", platform_name: "cubetwin", 
-      page_referrer: previous || safeUrl(d.referrer, config), auth_state: userId ? "authenticated" : "anonymous", ...fields,
+      page_referrer: previous || safeUrl(d.referrer, config, origin), auth_state: userId ? "authenticated" : "anonymous", ...fields,
     }, ct_user_id: userId });
   };
   const closeFeature = (name: string) => {
@@ -57,12 +60,12 @@ export function createAnalytics(config: AnalyticsConfig, w: Window = window): An
     if (path === lastPath) return;
     // End the old page using its stored context before advancing to the new page.
     flush(); [...features.keys()].forEach(closeFeature);
-    previous = lastPath ? config.origin + (config.routes.some((r) => r.path === lastPath) ? lastPath : "/404") : "";
+    previous = lastPath ? origin + (config.routes.some((r) => r.path === lastPath) ? lastPath : "/404") : "";
     lastPath = path; const m = meta(); currentMeta = m;
     entry ||= m.path;
     activeMs = 0; reportedMs = 0; lastTick = lastActivity = Date.now(); exited = false; scrollSeen.clear();
     // Sanitized defaults also apply to Google's automatic session/engagement events.
-    command("set", { page_location: config.origin + m.path, page_title: m.title, page_referrer: previous || safeUrl(d.referrer, config) });
+    command("set", { page_location: origin + m.path, page_title: m.title, page_referrer: previous || safeUrl(d.referrer, config, origin) });
     track("page_view"); feature(m.section);
     if (["/platform", "/subsystems/battery"].includes(m.path)) track("digital_twin_open");
     if (m.path.startsWith("/research/")) track("research_topic_view");
@@ -138,7 +141,7 @@ export function createAnalytics(config: AnalyticsConfig, w: Window = window): An
   }
   return { track, page, consent: setConsent, getConsent: () => consent, feature,
     setUserId(id) {
-      // Future auth adapter accepts opaque UUIDs / random hex identifiers only. No auth exists today.
+      // Opaque identifiers only (apps/web/src/auth/identity.ts hashes the sign-in account's id): never an email or name.
       if (id !== null && !/^(?:[a-f0-9]{32,64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(id)) return;
       userId = id;
       if (enabled && consent === "granted") { command("set", { user_id: id }); push({ event: "ct_identity", ct_user_id: id, ct_consent: consent }); }

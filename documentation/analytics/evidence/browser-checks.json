@@ -203,17 +203,17 @@
     {
       "browser": "Safari iPhone",
       "version": "26.5",
-      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+      "checks": "Static consent UI; persisted consent; hydrated research page; Request Demo Access dialog (bottom sheet on phones) and WhatsApp; no horizontal overflow"
     },
     {
       "browser": "Firefox desktop",
       "version": "153.0",
-      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+      "checks": "Static consent UI; persisted consent; hydrated research page; Request Demo Access dialog (bottom sheet on phones) and WhatsApp; no horizontal overflow"
     },
     {
       "browser": "Chrome Android",
       "version": "151.0.7922.34",
-      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+      "checks": "Static consent UI; persisted consent; hydrated research page; Request Demo Access dialog (bottom sheet on phones) and WhatsApp; no horizontal overflow"
     }
   ],
   "checks": [
@@ -227,6 +227,12 @@
     "Hardware deep-link inspection",
     "Search without text",
     "Battery simulation and CSV export",
-    "Flagship experiment completion"
+    "Flagship experiment completion",
+    "Second domain: page_location under its own hostname",
+    "Login → back → Authentication successful dialog",
+    "WhatsApp in a new tab with email and URL",
+    "Return re-reads access; approval greeted once",
+    "Six demo events, no email/URL/message in any data-layer entry",
+    "Opaque 32-hex User-ID, the same on both domains"
   ]
 }

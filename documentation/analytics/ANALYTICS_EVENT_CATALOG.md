@@ -1,6 +1,6 @@
 # Analytics event catalog
 
-59 allowed names; 52 currently instrumented and 7 reserved for absent workflows or separate contracts. No names are generated from data. All events pass through the ct_event envelope to the single GA4 Event tag. Reserved support is not a claim that these features exist.
+65 allowed names; 59 currently instrumented and 6 reserved for absent workflows or separate contracts. No names are generated from data. All events pass through the ct_event envelope to the single GA4 Event tag. Reserved support is not a claim that these features exist.
 
 | Event | Status | Meaning / source |
 |---|---|---|
@@ -22,9 +22,9 @@
 | `fullscreen_exit` | Instrumented | Actual native fullscreen exit or fallback pinned exit. |
 | `file_download` | Instrumented | Linked asset click or CSV/JSON blob export initiation; not successful saving. |
 | `outbound_click` | Instrumented | HTTP(S) external links; approved origins only, no external paths. |
-| `login` | Reserved; not emitted | No authentication system. |
-| `sign_up` | Reserved; not emitted | No registration system. |
-| `logout` | Reserved; not emitted | No logout flow. |
+| `login` | Reserved; not emitted | Sign-in exists (Google through the Intern2026 login hosts) and is measured by demo_login_started/demo_login_success. |
+| `sign_up` | Reserved; not emitted | No registration system: accounts are Google accounts, access is granted in Intern2026. |
+| `logout` | Instrumented | "Use another account" on the sign-in gate (signs out of this host and returns to the page). |
 | `share` | Reserved; not emitted | No native share workflow. |
 | `app_error` | Instrumented | Fixed error code from runtime/rejection/error-boundary, never error messages. |
 | `digital_twin_open` | Instrumented | Platform or battery page opened. |
@@ -63,11 +63,17 @@
 | `telemetry_view` | Instrumented | Inspector Telemetry tab visible. |
 | `chart_interact` | Instrumented | Deliberate chart click; not pointer-hover samples. |
 | `study_complete` | Instrumented | Explicit enabled Mark study complete control after the existing knowledge check. |
+| `demo_login_started` | Instrumented | Login on the sign-in gate of an interactive page; access_status=signed_out. |
+| `demo_login_success` | Instrumented | That Login came back signed in (first session answer on the page it left from); access_status demo_required or granted. |
+| `demo_access_modal_viewed` | Instrumented | The Request Demo Access dialog opened offering the request (by itself once per page per tab, or from the card). |
+| `demo_whatsapp_clicked` | Instrumented | Request Demo Access via WhatsApp (or Open WhatsApp again). Opening WhatsApp, not sending: no event claims a message was sent. |
+| `demo_website_returned` | Instrumented | Back on the page after WhatsApp opened (tab visible/focused again, back/forward cache, or a reload). |
+| `demo_access_granted` | Instrumented | Access found for a page this browser had requested within 30 days; once. |
 
 ## Context and parameters
 
-Every envelope contains registry page_location/path/title/category/section, module, constant project/platform names, a sanitized previous page/referrer, auth_state and a separate nullable ct_user_id. Events may add feature_name, experiment_name, simulation_type, scenario_name, component_name, subsystem_name, model_name, interaction_type, completion_status, error_code, file_type, cta_id, section_name, duration_seconds, percent_scrolled or sanitized link_url. String values outside the build allowlist and all undeclared fields are dropped.
+Every envelope contains registry page_location/path/title/category/section, module, constant project/platform names, a sanitized previous page/referrer, auth_state and a separate nullable ct_user_id. Events may add feature_name, experiment_name, simulation_type, scenario_name, component_name, subsystem_name, model_name, interaction_type, completion_status, error_code, file_type, cta_id, section_name, duration_seconds, percent_scrolled or sanitized link_url. Demo-access events add access_status (signed_out, demo_required, granted), authentication_provider (google) and platform_name, set to the page's section (platform, hardware, battery, keynote, research, eclipse-survival). String values outside the build allowlist and all undeclared fields are dropped. page_location carries the host the page was visited on (cubetwin.ev.engineer or cubetwin.gamyaa.in).
 
-The GTM draft maps 24 page/context/event fields plus User-ID. Constant project/platform names remain available locally but are omitted from GA4 to avoid redundant parameters. No individual IDs, result numbers, user inputs, filenames, DOM text or error strings are registered as dimensions. See GA4_REPORTING_GUIDE.md for the smaller recommended custom-definition set.
+The GTM draft maps 27 page/context/event fields plus User-ID. The constant project name remains local; platform_name is mapped because demo-access events give it the page's section. No individual IDs, result numbers, user inputs, filenames, DOM text or error strings are registered as dimensions. See GA4_REPORTING_GUIDE.md for the smaller recommended custom-definition set.
 
 `feature_name` on generic controls identifies a source widget definition, contextualized by page/module. It is not a unique DOM instance ID. `duration_seconds` is interpreted by event type, not summed across event types. Data-layer ct_params is cleared before each event to avoid stale optional fields in GTM. Default simulation runs and user-triggered recomputation both count as computation; only explicit study completion is presently recommended as a key event.

@@ -6,11 +6,14 @@ export function canonicalPath(path: string): string {
   const p = path.replace(/\/+$/, "") || "/";
   return p === "/tutorial" || p === "/lesson" ? "/research" : p.startsWith("/lesson/") ? p.replace("/lesson/", "/research/") : p;
 }
-export function safeUrl(raw: string, config: AnalyticsConfig): string {
+/** The platform's origins: both CubeTwin hosts are one platform, each reported under its own hostname. */
+export const platformOrigins = (config: AnalyticsConfig): string[] => config.origins?.length ? config.origins : [config.origin];
+/** `raw` as events may carry it: a platform page as origin + registered path (no query, hash or credentials), an approved external origin, or "". */
+export function safeUrl(raw: string, config: AnalyticsConfig, base: string = config.origin): string {
   try {
-    const u = new URL(raw, config.origin);
+    const u = new URL(raw, base);
     if (!/^https?:$/.test(u.protocol) || u.username || u.password) return "";
-    if (u.origin === config.origin) {
+    if (platformOrigins(config).includes(u.origin)) {
       const p = canonicalPath(u.pathname);
       return u.origin + (config.routes.some((r) => r.path === p) ? p : "/404");
     }
@@ -32,7 +35,7 @@ export function sanitize(params: EventParams, config: AnalyticsConfig): Record<s
 }
 export function eligible(config: AnalyticsConfig, w: Window): boolean {
   return config.enabled && /^GTM-[A-Z0-9]+$/.test(config.containerId) && /^G-[A-Z0-9]+$/.test(config.measurementId)
-    && w.location.protocol === "https:" && w.location.origin === config.origin
+    && w.location.protocol === "https:" && platformOrigins(config).includes(w.location.origin)
     && !/^(localhost|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])|\.(local|test|invalid)$/.test(w.location.hostname)
     && !w.navigator.webdriver;
 }

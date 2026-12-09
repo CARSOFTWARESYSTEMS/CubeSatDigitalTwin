@@ -9,8 +9,10 @@ export const EVENTS = [
   "component_select", "subsystem_select", "subcomponent_select", "component_inspect", "exploded_view_enable", "exploded_view_disable",
   "cutaway_view_enable", "cutaway_view_disable", "hotspot_select", "technical_spec_view", "animation_play", "animation_pause", "animation_complete",
   "telemetry_view", "chart_interact", "study_complete",
+  // Sign-in and the WhatsApp demo-access request (apps/web/src/auth). No event says a request was sent: Click-to-Chat reports nothing back.
+  "demo_login_started", "demo_login_success", "demo_access_modal_viewed", "demo_whatsapp_clicked", "demo_website_returned", "demo_access_granted",
 ] as const;
 export type EventName = typeof EVENTS[number];
 export const PARAMS = ["feature_name", "project_name", "platform_name", "module_name", "experiment_name", "simulation_type", "scenario_name",
   "component_name", "subsystem_name", "model_name", "interaction_type", "completion_status", "error_code", "file_type", "cta_id",
-  "section_name", "duration_seconds", "percent_scrolled", "link_url"] as const;
+  "section_name", "duration_seconds", "percent_scrolled", "link_url", "access_status", "authentication_provider"] as const;

@@ -25,7 +25,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     q: "What do I need to use CubeTwin?",
-    a: "A current web browser. The 3D views need WebGL; the Keynote, the Research Studies and the experiment fall back to schematics with engine values when WebGL is not available. Nothing needs to be installed and there is no sign-in.",
+    a: "A current web browser. The 3D views need WebGL; the Keynote, the Research Studies and the experiment fall back to schematics with engine values when WebGL is not available. Nothing needs to be installed. On this website the interactive pages (the platform, the hardware explorer, the battery twin, the Keynote, the Research Studies and the experiment) need a Google sign-in and demo access; the documentation and the research overview are open to everyone. Downloaded labs need no sign-in.",
   },
   {
     q: "Who is behind CubeTwin?",

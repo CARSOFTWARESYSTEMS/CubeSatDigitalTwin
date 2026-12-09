@@ -1,6 +1,6 @@
 # Analytics architecture
 
-CubeTwin is a Vite 8 / React 19 application with full-document navigation, lazy interactive pages, two hydrated pages, and prerendered documentation/contact/about HTML. It has no authentication, account database or server-side user sessions. This implementation adds no dependencies, accounts, dashboards or changes to physical calculations.
+CubeTwin is a Vite 8 / React 19 application with full-document navigation, lazy interactive pages, two hydrated pages, and prerendered documentation/contact/about HTML. It is served on two hosts, `cubetwin.ev.engineer` and `cubetwin.gamyaa.in`, measured as one platform with one container and property; each page is reported under the host it was visited on (`PLATFORM_ORIGINS`). It has no account database of its own: since 9 December 2026 the interactive pages ask for a Google sign-in through Intern2026's login hosts, reached through same-origin `/api/auth/*` rewrites (documentation/SIGN-IN-AND-DEMO-ACCESS.md). This implementation adds no dependencies, dashboards or changes to physical calculations.
 
 ## Components
 
@@ -18,7 +18,7 @@ The previous optional direct `gtag.js` snippet was removed; `GA_MEASUREMENT_ID` 
 
 ## Data flow
 
-A semantic hook or a `data-analytics-*` control calls the shared client. The client checks environment and consent, strips unapproved keys/values, adds registry page context, clears stale GTM parameter state, and pushes `ct_event` with `ct_event_name`, `ct_params` and `ct_user_id`. A single GTM GA4 Event tag maps this envelope to the requested GA4 event name. Identity updates use `ct_identity` and a no-page-view Google tag update.
+A semantic hook or a `data-analytics-*` control calls the shared client. The client checks environment and consent, strips unapproved keys/values, adds registry page context, clears stale GTM parameter state, and pushes `ct_event` with `ct_event_name`, `ct_params` and `ct_user_id`. A single GTM GA4 Event tag maps this envelope to the requested GA4 event name. Identity updates use `ct_identity` and a no-page-view Google tag update. `apps/web/src/auth/identity.ts` sets the User-ID from the session (an opaque SHA-256-derived id of the sign-in account, never the email) and clears it when signed out: on gated pages from the gate's own session check, elsewhere from one check made after consent. Demo-access events come from `apps/web/src/auth/demoAnalytics.ts`.
 
 GTM loads asynchronously only after consent. Defaults deny all four Consent Mode v2 categories; opting in grants analytics storage only. There is no noscript iframe, because it would bypass the consent mechanism. The application never calls a Google collection endpoint directly.
 

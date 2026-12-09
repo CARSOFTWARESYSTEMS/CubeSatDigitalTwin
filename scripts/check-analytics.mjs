@@ -1,25 +1,43 @@
-// All traffic is intercepted: production-origin requests use a LOCAL build; Google is stubbed.
+// All traffic is intercepted: production-origin requests (both CubeTwin hosts) use a LOCAL build; Google,
+// WhatsApp and the sign-in API are stubbed.
 // No test events reach GA4. Requires the reviewed-test build described in ANALYTICS_TEST_REPORT.md.
 import { chromium, firefox, webkit, devices } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const base = process.argv[2] ?? 'http://localhost:4182';
-const origin = 'https://cubetwin.ev.engineer';
+// Both CubeTwin hosts are one platform: one container and property, each reported under its own hostname.
+const origins = ['https://cubetwin.ev.engineer', 'https://cubetwin.gamyaa.in'];
+const origin = origins[0];
+// The interactive pages sit behind sign-in on both hosts. /api/auth/* is simulated here (never the real login
+// hosts): a signed-in member by default, so the existing journeys open the pages as before.
+const TEST_USER = { id: 'test-account-0001', name: 'Test Visitor', email: 'visitor@example.com' };
+const sessionBody = (kind, host) => kind === 'anonymous' ? { authenticated: false }
+  : { authenticated: true, user: TEST_USER, roles: kind === 'member' ? ['Viewer'] : [], domain: host };
 const paths = [...readFileSync('apps/web/dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
 const report = { consoleErrors: [], scope: 'Local build; GTM stubbed; no production GA4 receipt verified', routes: [], browsers: [], checks: [] };
 const ev = (page, name) => page.evaluate(name => (window.dataLayer ?? []).filter(e => e?.event === 'ct_event' && (!name || e.ct_event_name === name)), name);
-async function context(browser, consent, options = {}) {
+async function context(browser, consent, options = {}, session = 'member') {
   const ctx = await browser.newContext(options);
+  ctx.session = session;
   await ctx.addInitScript(({ consent }) => {
     // Test harness only: exercise eligibility on a locally intercepted HTTPS origin.
     Object.defineProperty(navigator, 'webdriver', { get: () => false });
-    if (consent !== null) localStorage.setItem('cubetwin.analytics-consent.v1', JSON.stringify({ value: consent, at: Date.now() }));
+    // Only in a real page, and only once: a new tab starts as about:blank with its opener's storage, and writing the
+    // preference there would make the opener reload (the cross-tab consent sync), which no real tab does.
+    const key = 'cubetwin.analytics-consent.v1';
+    if (consent !== null && location.protocol === 'https:' && !localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ value: consent, at: Date.now() }));
   }, { consent });
   await ctx.route('**/*', async route => {
     const u = new URL(route.request().url());
     if (u.hostname === 'www.googletagmanager.com') return route.fulfill({ status: 200, contentType: 'text/javascript', body: 'window.__gtmStubLoads=(window.__gtmStubLoads||0)+1;' });
-    if (u.origin !== origin) return route.abort();
-    try { const response = await route.fetch({ url: base + u.pathname + u.search }); await route.fulfill({ response }); } catch { await route.abort(); }
+    if (u.hostname === 'wa.me' || u.hostname === 'api.whatsapp.com') return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>WhatsApp (test stub)</title><p>WhatsApp test stub</p>' });
+    if (!origins.includes(u.origin)) return route.abort();
+    if (u.pathname === '/api/auth/session') return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'no-store' }, body: JSON.stringify(sessionBody(ctx.session, u.hostname)) });
+    // Not a 302: Playwright doesn't intercept the request a fulfilled redirect leads to, so it would reach the live site.
+    if (u.pathname === '/api/auth/login') return route.fulfill({ status: 200, contentType: 'text/html', body: `<!doctype html><script>location.replace(${JSON.stringify(u.searchParams.get('return') ?? '/')})</script>` });
+    // Without the original Host header: Firefox keeps it, and the local server only answers for its own name.
+    const { host: _host, ...headers } = route.request().headers();
+    try { const response = await route.fetch({ url: base + u.pathname + u.search, headers }); await route.fulfill({ response }); } catch { await route.abort().catch(() => {}); } // A closing tab may have answered it already.
   });
   return ctx;
 }
@@ -71,6 +89,61 @@ try {
   await routePage.waitForFunction(() => window.dataLayer?.some(e => e?.ct_event_name === 'experiment_complete'));
   report.checks.push('Platform view mode', 'Hardware deep-link inspection', 'Search without text', 'Battery simulation and CSV export', 'Flagship experiment completion');
   await routesCtx.close();
+
+  // Sign-in and demo access on the second domain. Every data-layer entry is recorded across page loads, so the
+  // event sent just before the Login navigation counts too, and none may carry the email, the URL or the message.
+  const demoCtx = await context(browser, 'granted', { viewport: { width: 1440, height: 900 } }, 'anonymous');
+  const recorded = [];
+  await demoCtx.exposeBinding('__ctRecord', (_, entry) => { recorded.push(entry); });
+  await demoCtx.addInitScript(() => {
+    const layer = window.dataLayer = window.dataLayer ?? [];
+    const push = layer.push.bind(layer);
+    layer.push = (...items) => { for (const item of items) { try { window.__ctRecord(JSON.stringify(item)); } catch {} } return push(...items); };
+  });
+  const demo = await demoCtx.newPage(); demo.on('pageerror', error => report.consoleErrors.push(error.message));
+  const gamyaa = origins[1], asked = `${gamyaa}/platform?view=orbit#top`;
+  const demoNames = () => recorded.map(r => JSON.parse(r)).filter(e => e?.event === 'ct_event' && e.ct_event_name.startsWith('demo_')).map(e => e.ct_event_name);
+  await demo.goto(asked);
+  const login = demo.getByRole('link', { name: 'Login', exact: true }); await login.waitFor();
+  demoCtx.session = 'no-role';
+  await login.click();
+  const dialog = demo.locator('dialog.ct-demo-dialog[open]'); await dialog.waitFor();
+  assert(await dialog.getByText('Authentication successful').isVisible());
+  assert(await dialog.getByText(asked, { exact: true }).isVisible());
+  assert(await dialog.getByText('visitor@example.com', { exact: true }).isVisible());
+  assert.equal(await demo.evaluate(() => document.activeElement?.classList.contains('ct-demo-panel')), true);
+  await demo.screenshot({ path: 'documentation/analytics/evidence/demo-dialog-chrome-desktop.png' });
+  const [whatsApp] = await Promise.all([demoCtx.waitForEvent('page'), dialog.getByRole('button', { name: 'Request Demo Access via WhatsApp' }).click()]);
+  await whatsApp.waitForLoadState();
+  const message = new URL(whatsApp.url()).searchParams.get('text') ?? '';
+  assert(whatsApp.url().startsWith('https://wa.me/919108206147?text='));
+  assert(message.includes(`URL: ${asked}`) && message.includes('Registered Email: visitor@example.com'));
+  await whatsApp.close(); await demo.bringToFront();
+  // Headless browsers don't always move focus between tabs: make the leave and return explicit if needed.
+  await demo.waitForFunction(() => window.dataLayer.some(e => e?.ct_event_name === 'demo_website_returned'), null, { timeout: 2000 })
+    .catch(() => demo.evaluate(() => { window.dispatchEvent(new Event('blur')); window.dispatchEvent(new Event('focus')); }));
+  await demo.waitForFunction(() => window.dataLayer.some(e => e?.ct_event_name === 'demo_website_returned'));
+  // Still in the dialog, with the neutral text: coming back says nothing about a message being sent.
+  await dialog.getByText('If you have sent your WhatsApp request, our team will review it.', { exact: true }).waitFor();
+  assert(await dialog.getByRole('button', { name: 'Continue to Website' }).isVisible());
+  demoCtx.session = 'member';
+  await dialog.getByRole('button', { name: 'Check access again' }).click();
+  await demo.locator('.ct-demo-greeting').waitFor();
+  assert.deepEqual(demoNames(), ['demo_login_started', 'demo_login_success', 'demo_access_modal_viewed', 'demo_whatsapp_clicked', 'demo_website_returned', 'demo_access_granted']);
+  const all = recorded.join('\n');
+  for (const leak of ['visitor@example.com', 'test-account-0001', 'wa.me', 'Hello Team', 'view=orbit', '#top']) assert(!all.includes(leak), leak);
+  const events = recorded.map(r => JSON.parse(r)).filter(e => e?.event === 'ct_event');
+  assert(events.every(e => !e.ct_params.page_location || e.ct_params.page_location.startsWith(gamyaa)), 'page_location on the second domain');
+  const userId = events.map(e => e.ct_user_id).find(Boolean);
+  assert.match(userId, /^[a-f0-9]{32}$/);
+  assert.equal(events.find(e => e.ct_event_name === 'demo_access_granted').ct_params.auth_state, 'authenticated');
+  // The same person on the other domain: same opaque User-ID, reported under that hostname.
+  await demo.goto(origin + '/research'); await demo.waitForFunction(() => window.dataLayer.some(e => e?.event === 'ct_identity'));
+  const identity = await demo.evaluate(() => window.dataLayer.find(e => e?.event === 'ct_identity').ct_user_id);
+  assert.equal(identity, userId);
+  assert.equal((await ev(demo, 'page_view'))[0].ct_params.page_location, origin + '/research');
+  report.checks.push('Second domain: page_location under its own hostname', 'Login → back → Authentication successful dialog', 'WhatsApp in a new tab with email and URL', 'Return re-reads access; approval greeted once', 'Six demo events, no email/URL/message in any data-layer entry', 'Opaque 32-hex User-ID, the same on both domains');
+  await demoCtx.close();
 } finally { await browser.close(); }
 writeFileSync('documentation/analytics/evidence/browser-checks.json', JSON.stringify(report, null, 2) + '\n');
 for (const [name, engine, device] of [['Safari iPhone', webkit, devices['iPhone 13']], ['Firefox desktop', firefox, { viewport: { width: 1440, height: 900 } }], ['Chrome Android', chromium, devices['Pixel 7']]]) {
@@ -84,7 +157,19 @@ for (const [name, engine, device] of [['Safari iPhone', webkit, devices['iPhone 
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     await p.goto(origin + '/research'); await p.waitForFunction(() => window.dataLayer?.some(e => e?.ct_event_name === 'page_view'));
     assert.equal((await ev(p, 'page_view')).length, 1);
-    report.browsers.push({ browser: name, version: b.version(), checks: 'Static consent UI; persisted consent; hydrated research page; no horizontal overflow' }); await c.close();
+    c.session = 'no-role';
+    await p.goto(origin + '/platform');
+    const sheet = p.locator('dialog.ct-demo-dialog[open]'); await sheet.waitFor();
+    assert(await sheet.getByRole('button', { name: 'Request Demo Access via WhatsApp' }).isVisible());
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    const box = await sheet.locator('.ct-demo-panel').boundingBox(); const viewport = p.viewportSize();
+    if (viewport.width <= 560) assert(Math.abs(box.y + box.height - viewport.height) <= 1, 'bottom sheet on phones');
+    await p.screenshot({ path: `documentation/analytics/evidence/demo-dialog-${name.split(' ')[0].toLowerCase()}.png` });
+    const opened = c.waitForEvent('page', { timeout: 5000 }).catch(() => null);
+    await sheet.getByRole('button', { name: 'Request Demo Access via WhatsApp' }).click();
+    const tab = await opened; if (tab) await tab.waitForLoadState();
+    assert((tab ?? p).url().startsWith('https://wa.me/919108206147?text='), 'WhatsApp opened');
+    report.browsers.push({ browser: name, version: b.version(), checks: 'Static consent UI; persisted consent; hydrated research page; Request Demo Access dialog (bottom sheet on phones) and WhatsApp; no horizontal overflow' }); await c.close();
   } finally { await b.close(); }
 }
 assert.deepEqual(report.consoleErrors, []);

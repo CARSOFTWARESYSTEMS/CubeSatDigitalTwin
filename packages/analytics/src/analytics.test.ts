@@ -6,7 +6,7 @@ import { eligible, sanitize, safeUrl, CONSENT_KEY, CONSENT_MAX_AGE } from './pri
 import { observeUI } from './dom';
 import { trackOperation } from './index';
 import type { AnalyticsClient, AnalyticsConfig, EventParams } from './types';
-const config: AnalyticsConfig = { enabled: true, containerId: 'GTM-KWCW77PM', measurementId: 'G-11F1WR76KG', origin: 'https://cubetwin.ev.engineer',
+const config: AnalyticsConfig = { enabled: true, containerId: 'GTM-KWCW77PM', measurementId: 'G-11F1WR76KG', origin: 'https://cubetwin.ev.engineer', origins: ['https://cubetwin.ev.engineer', 'https://cubetwin.gamyaa.in'],
   routes: [{ path: '/', title: 'Home', category: 'home', section: 'home' }, { path: '/platform', title: 'Platform', category: 'app', section: 'platform' }, { path: '/research/example', title: 'Study', category: 'research', section: 'research' }],
   values: ['home', 'platform', 'research', 'battery', 'chart', 'csv', 'completed', 'simulation_failed', 'runtime_error'], externalHosts: ['wa.me', 'github.com'] };
 let client: AnalyticsClient;
@@ -94,7 +94,7 @@ describe('privacy and identity', () => {
     expect(JSON.stringify(localStorage)).not.toContain('0123456789abcdef');
   });
   it('excludes dev builds, wrong origins and automated traffic', () => {
-    expect(eligible({ ...config, enabled: false }, window)).toBe(false); expect(eligible({ ...config, origin: 'https://other.example' }, window)).toBe(false);
+    expect(eligible({ ...config, enabled: false }, window)).toBe(false); expect(eligible({ ...config, origin: 'https://other.example', origins: ['https://other.example'] }, window)).toBe(false);
     Object.defineProperty(navigator, 'webdriver', { configurable: true, value: true }); expect(eligible(config, window)).toBe(false);
     Object.defineProperty(navigator, 'webdriver', { configurable: true, value: false });
   });
@@ -111,6 +111,18 @@ describe('events and controls', () => {
     const input = document.querySelector('input')!; for (let i = 0; i < 10; i++) { input.value = String(i); input.dispatchEvent(new Event('input', { bubbles: true })); }
     vi.advanceTimersByTime(600); expect(events('parameter_change')).toHaveLength(1); expect(events('parameter_change')[0].ct_params).not.toHaveProperty('value');
     document.querySelector('button')!.click(); expect(events('feature_use')).toHaveLength(0); stop();
+  });
+  it('ignores a private control that its own click removes', () => {
+    // As a React re-render does: the page's handler runs before the document's and detaches the clicked button.
+    client.consent('granted'); const stop = observeUI(client);
+    document.body.innerHTML = '<dialog open data-analytics-private><div id="panel"><button data-analytics-id="demo-dialog-whatsapp" data-analytics-event="demo_whatsapp_clicked">Request</button></div></dialog><button data-analytics-id="battery" data-analytics-event="feature_use">Open</button>';
+    const panel = document.getElementById('panel')!;
+    panel.addEventListener('click', () => { panel.innerHTML = '<p>Sent?</p>'; });
+    document.querySelector<HTMLButtonElement>('#panel button')!.click();
+    expect(events('demo_whatsapp_clicked')).toHaveLength(0);
+    document.querySelector<HTMLButtonElement>('button[data-analytics-id="battery"]')!.click();
+    expect(events('feature_use')).toHaveLength(1);
+    stop();
   });
   it('preserves operation result/promise identity, records success/failure, never forwards error messages', async () => {
     client.consent('granted'); const promise = Promise.resolve({ secretResult: 5 }); expect(trackOperation(() => promise, 'battery')).toBe(promise); await promise; await Promise.resolve();

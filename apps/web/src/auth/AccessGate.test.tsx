@@ -1,21 +1,32 @@
 // @vitest-environment jsdom
-// The gate in front of the interactive pages: what each session answer shows.
+// The gate in front of the interactive pages: what each session answer shows, the Request Demo Access
+// dialog after sign-in, WhatsApp and the visitor's return, and the analytics it sends.
 // Rendered with react-dom directly (the repository has no @testing-library/dom).
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi, type Mock } from "vitest";
+import { clearUserId, setUserId, trackEvent } from "../../../../packages/analytics/src";
 import { AccessGate } from "./AccessGate";
 import { SIGN_IN_SITES } from "./access";
+import { DEMO_STORAGE_KEYS } from "./demoState";
+
+vi.mock("../../../../packages/analytics/src", () => ({ trackEvent: vi.fn(), setUserId: vi.fn(), clearUserId: vi.fn() }));
 
 const site = SIGN_IN_SITES[0]!; // cubetwin.ev.engineer
 const user = { id: "u1", name: "Ada", email: "ada@example.com" };
+const NO_ROLE = { authenticated: true, user, roles: [], domain: site.host };
+const MEMBER = { ...NO_ROLE, roles: ["Viewer"] };
+const PAGE_URL = `https://${site.host}/platform?view=orbit#top`;
+const MESSAGE = `Hello Team,\n\nI would like to request demo access to the following platform.\n\nURL: ${PAGE_URL}\n\nRegistered Email: ada@example.com\n\nKindly provide me with demo access.\n\nThank you.`;
 
 function answer(...bodies: unknown[]) {
   const queue = [...bodies];
-  vi.stubGlobal("fetch", vi.fn(async () => {
+  const fetchMock = vi.fn(async () => {
     const body = queue.length > 1 ? queue.shift() : queue[0];
     return body instanceof Response ? body : new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
-  }));
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
 }
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -28,103 +39,295 @@ async function gate() {
     root!.render(<AccessGate site={site} path="/platform"><p>3D platform</p></AccessGate>);
   });
 }
+async function unmount() {
+  await act(async () => root?.unmount());
+  root = null;
+}
 
-const text = (t: string) => Array.from(document.querySelectorAll("body *")).find((e) => e.children.length === 0 && e.textContent === t) ?? null;
-const byText = (t: RegExp) => document.body.textContent!.match(t);
-const named = (selector: string, name: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).find((e) => e.textContent === name) ?? null;
+const leafText = (t: string) => Array.from(document.querySelectorAll("body *")).find((e) => e.children.length === 0 && e.textContent === t) ?? null;
+const named = (selector: string, name: string, within: ParentNode = document) =>
+  Array.from(within.querySelectorAll<HTMLElement>(selector)).find((e) => e.textContent?.trim() === name) ?? null;
 const click = async (el: HTMLElement | null) => { expect(el).not.toBeNull(); await act(async () => { el!.click(); }); };
-const screen = {
-  queryByText: text,
-  getByText: (t: string | RegExp) => { const hit = typeof t === "string" ? text(t) : byText(t); expect(hit, String(t)).toBeTruthy(); return hit; },
-  link: (name: string) => named("a", name),
-  button: (name: string) => named("button", name),
-  heading: (name: string) => named("h1, h2", name),
-};
+const dialog = () => document.querySelector<HTMLDialogElement>("dialog.ct-demo-dialog[open]");
+const inDialog = (selector: string, name: string) => { const d = dialog(); expect(d, "an open dialog").not.toBeNull(); return named(selector, name, d!); };
+const gateCard = () => document.querySelector<HTMLElement>(".ct-gate")!;
+const events = () => (trackEvent as Mock).mock.calls.map(([name, params]) => ({ name: name as string, params: params as Record<string, string> }));
+const names = () => events().map((e) => e.name);
+
+/** A WhatsApp tab the browser allows. */
+const allowNewTabs = () => vi.spyOn(window, "open").mockReturnValue({} as Window);
+const returningFromLogin = () =>
+  window.sessionStorage.setItem(DEMO_STORAGE_KEYS.loginPending, JSON.stringify({ path: "/platform", at: Date.now() - 20_000 }));
+async function leaveAndComeBack() {
+  await act(async () => { window.dispatchEvent(new Event("blur")); });
+  await act(async () => { window.dispatchEvent(new Event("focus")); });
+}
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/platform?view=orbit#top");
   window.sessionStorage.clear();
+  window.localStorage.clear();
+  (trackEvent as Mock).mockClear();
+  (setUserId as Mock).mockClear();
+  (clearUserId as Mock).mockClear();
 });
-afterEach(() => {
-  act(() => root?.unmount());
-  root = null;
+afterEach(async () => {
+  await unmount();
   document.body.innerHTML = "";
+  document.documentElement.style.overflow = "";
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-describe("AccessGate", () => {
-  test("signed out: Login back to the exact page, and no platform", async () => {
+describe("signed out", () => {
+  test("Login goes back to the exact page; the click is remembered and counted", async () => {
     answer({ authenticated: false });
     await gate();
-    expect(screen.queryByText("3D platform")).toBeNull();
-    const login = screen.link("Login")!;
+    expect(leafText("3D platform")).toBeNull();
+    const login = named("a", "Login")!;
     expect(login.getAttribute("href")).toBe("/api/auth/login?return=%2Fplatform%3Fview%3Dorbit%23top&trigger=premium_route_required&label=Platform");
-    expect(screen.getByText(/login\.autonomous\.ev\.engineer/)).toBeTruthy();
+    expect(document.body.textContent).toMatch(/login\.autonomous\.ev\.engineer/);
+
+    const stop = (e: Event) => e.preventDefault(); // jsdom does not navigate
+    document.addEventListener("click", stop);
+    await click(login);
+    document.removeEventListener("click", stop);
+    expect(JSON.parse(window.sessionStorage.getItem(DEMO_STORAGE_KEYS.loginPending)!)).toMatchObject({ path: "/platform" });
+    expect(events()).toEqual([{ name: "demo_login_started", params: { platform_name: "platform", authentication_provider: "google", access_status: "signed_out" } }]);
   });
 
-  test("signed in with a role: the page itself", async () => {
-    answer({ authenticated: true, user, roles: ["Viewer"], domain: site.host });
+  test("a cancelled sign-in comes back to Login, saying so", async () => {
+    returningFromLogin();
+    answer({ authenticated: false });
     await gate();
-    expect(screen.getByText("3D platform")).toBeTruthy();
+    expect(named("a", "Login")).not.toBeNull();
+    expect(gateCard().textContent).toContain("Sign-in wasn’t completed.");
+    expect(window.sessionStorage.getItem(DEMO_STORAGE_KEYS.loginPending)).toBeNull();
+  });
+});
+
+describe("signed in with a role", () => {
+  test("the page itself, with no dialog", async () => {
+    answer(MEMBER);
+    await gate();
+    expect(leafText("3D platform")).not.toBeNull();
     expect(document.querySelector("#ct-gate-title")).toBeNull();
+    expect(dialog()).toBeNull();
   });
 
-  test("signed in without a membership: the WhatsApp request with the email, page and URL", async () => {
-    answer({ authenticated: true, user, roles: [], domain: site.host });
+  test("back from Login with access: straight to the page", async () => {
+    returningFromLogin();
+    answer(MEMBER);
     await gate();
-    expect(screen.queryByText("3D platform")).toBeNull();
-    expect(screen.heading("Request demo access")).toBeTruthy();
-    expect(screen.getByText("ada@example.com")).toBeTruthy();
-    expect(screen.getByText(`https://${site.host}/platform?view=orbit#top`)).toBeTruthy();
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(dialog()).toBeNull();
+    expect(events()).toEqual([{ name: "demo_login_success", params: expect.objectContaining({ access_status: "granted" }) }]);
+  });
+});
 
-    const open = vi.spyOn(window, "open").mockReturnValue(null);
-    await click(screen.button("Request Demo Access via WhatsApp"));
-    const [href, target, features] = open.mock.calls[0]!;
-    expect(String(href)).toMatch(/^https:\/\/wa\.me\/919108206147\?text=/);
-    expect(new URL(String(href)).searchParams.get("text")).toContain(`URL: https://${site.host}/platform?view=orbit#top`);
-    expect(new URL(String(href)).searchParams.get("text")).toContain("Registered Email: ada@example.com");
-    expect([target, features]).toEqual(["_blank", "noopener,noreferrer"]);
-    // Neutral: nothing claims the message was sent.
-    expect(document.querySelector(".ct-gate-status")!.textContent).toBe("If you have sent your WhatsApp request, our team will review it.");
-
-    const other = screen.button("Use another account")!.closest("form")!;
-    expect(other.getAttribute("method")).toBe("post");
-    expect(other.getAttribute("action")).toBe("/api/auth/logout?return=%2Fplatform%3Fview%3Dorbit%23top");
+describe("signed in without demo access", () => {
+  test("back from Login: Authentication successful, and the request with the email, page and URL", async () => {
+    returningFromLogin();
+    answer(NO_ROLE);
+    await gate();
+    expect(leafText("3D platform")).toBeNull();
+    const d = dialog()!;
+    expect(d).not.toBeNull();
+    expect(named("span", "Authentication successful", d)).not.toBeNull();
+    expect(named("h2", "Request Demo Access", d)).not.toBeNull();
+    expect(d.textContent).toContain("You are one step away from requesting access to our engineering platform.");
+    expect(named("dd", "ada@example.com", d)).not.toBeNull();
+    expect(named("dd", "CubeTwin Platform", d)).not.toBeNull();
+    expect(named("dd", PAGE_URL, d)).not.toBeNull();
+    expect(d.textContent).toContain("Send the predefined message in WhatsApp and return to this page. Your login session will remain active.");
+    expect(d.textContent).toContain("Nothing is sent until you press Send in WhatsApp.");
+    expect(names()).toEqual(["demo_login_success", "demo_access_modal_viewed"]);
+    expect(events()[0]!.params.access_status).toBe("demo_required");
+    // The page behind it says who is signed in, too.
+    expect(gateCard().textContent).toContain("Authentication successful · ada@example.com");
   });
 
-  test("the request is a button, not a link: analytics never sees the email", async () => {
-    answer({ authenticated: true, user, roles: [], domain: site.host });
+  test("already signed in (no Login click): the same request, as Signed in", async () => {
+    answer(NO_ROLE);
+    await gate();
+    expect(named("span", "Signed in", dialog()!)).not.toBeNull();
+    expect(names()).toEqual(["demo_access_modal_viewed"]);
+  });
+
+  test("Request Demo Access via WhatsApp opens WhatsApp in a new tab with the message; the page stays", async () => {
+    answer(NO_ROLE);
+    const open = allowNewTabs();
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    const [href, target] = open.mock.calls[0]!;
+    expect(String(href)).toMatch(/^https:\/\/wa\.me\/919108206147\?text=/);
+    expect(new URL(String(href)).searchParams.get("text")).toBe(MESSAGE);
+    expect(target).toBe("_blank");
+    // Neutral: nothing claims the message was sent.
+    expect(dialog()!.textContent).toContain("If you have sent your WhatsApp request, our team will review it.");
+    expect(inDialog("button", "Continue to Website")).not.toBeNull();
+    expect(inDialog("button", "Open WhatsApp again")).not.toBeNull();
+    expect(gateCard().querySelector(".ct-gate-status")!.textContent).toBe("If you have sent your WhatsApp request, our team will review it.");
+    expect(names()).toContain("demo_whatsapp_clicked");
+    expect(names().some((n) => /sent/.test(n))).toBe(false);
+  });
+
+  test("where the browser refuses a new tab, WhatsApp opens in this one", async () => {
+    answer(NO_ROLE);
+    vi.spyOn(window, "open").mockReturnValue(null);
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, hostname: window.location.hostname, pathname: "/platform", search: "?view=orbit", hash: "#top", assign });
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    expect(new URL(String(assign.mock.calls[0]![0])).searchParams.get("text")).toBe(MESSAGE);
+  });
+
+  test("coming back from WhatsApp re-reads the session; an approval opens the page and is greeted once", async () => {
+    const fetchMock = answer(NO_ROLE, NO_ROLE, MEMBER);
+    allowNewTabs();
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await leaveAndComeBack();
+    expect(names()).toContain("demo_website_returned");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(leafText("3D platform")).toBeNull();
+    await click(inDialog("button", "Check access again"));
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(document.querySelector(".ct-demo-greeting")!.textContent).toBe("Demo access approved. Welcome to CubeTwin Platform.");
+    expect(names().at(-1)).toBe("demo_access_granted");
+    expect(window.localStorage.getItem(DEMO_STORAGE_KEYS.requested)).toBeNull();
+  });
+
+  test("Check access again without an approval says so, neutrally", async () => {
+    answer(NO_ROLE);
+    allowNewTabs();
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await click(inDialog("button", "Check access again"));
+    expect(dialog()!.textContent).toContain("Demo access hasn’t been approved yet. If you have sent your WhatsApp request, our team will review it.");
+  });
+
+  test("a reload after WhatsApp counts as coming back, and doesn't reopen the dialog", async () => {
+    answer(NO_ROLE);
+    allowNewTabs();
+    await gate();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await unmount();
+    (trackEvent as Mock).mockClear();
+    await gate();
+    expect(dialog()).toBeNull();
+    expect(names()).toEqual(["demo_website_returned"]);
+    expect(gateCard().querySelector(".ct-gate-status")!.textContent).toBe("If you have sent your WhatsApp request, our team will review it.");
+  });
+
+  test("the dialog opens by itself once per page per tab; the card reopens it", async () => {
+    answer(NO_ROLE);
+    await gate();
+    await click(inDialog("button", "Return to website"));
+    expect(dialog()).toBeNull();
+    await unmount();
+    await gate();
+    expect(dialog()).toBeNull();
+    await click(named("button", "Request Demo Access", gateCard()));
+    expect(dialog()).not.toBeNull();
+  });
+
+  test("Escape closes it, scrolling comes back, and focus returns", async () => {
+    answer(NO_ROLE);
+    await gate();
+    await unmount();
+    window.sessionStorage.setItem(DEMO_STORAGE_KEYS.dialogShown, JSON.stringify(["/platform"]));
+    await gate();
+    const opener = named("button", "Request Demo Access", gateCard())!;
+    await click(opener);
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    expect(document.activeElement?.classList.contains("ct-demo-panel")).toBe(true);
+    await act(async () => { dialog()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); });
+    expect(dialog()).toBeNull();
+    expect(document.documentElement.style.overflow).toBe("");
+    expect(document.activeElement).toBe(opener);
+  });
+
+  test("Use another account signs out back to this page", async () => {
+    answer(NO_ROLE);
+    await gate();
+    const form = named("button", "Use another account")!.closest("form")!;
+    expect(form.getAttribute("method")).toBe("post");
+    expect(form.getAttribute("action")).toBe("/api/auth/logout?return=%2Fplatform%3Fview%3Dorbit%23top");
+  });
+
+  test("coming back to the tab later reads the roles again", async () => {
+    answer(NO_ROLE, MEMBER);
+    await gate();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(Date.now() + 20_000);
+    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+    expect(leafText("3D platform")).not.toBeNull();
+  });
+
+  test("no WhatsApp link anywhere: the request is a button, so the email never reaches a link tracker", async () => {
+    answer(NO_ROLE);
     await gate();
     for (const a of Array.from(document.querySelectorAll("a"))) expect(a.getAttribute("href") ?? "").not.toContain("wa.me");
+    expect(dialog()!.hasAttribute("data-analytics-private")).toBe(true);
   });
 
-  test("Check access again opens the page once the membership is approved", async () => {
-    answer({ authenticated: true, user, roles: [], domain: site.host }, { authenticated: true, user, roles: ["Viewer"], domain: site.host });
+  test("no event carries the email, the URL, its query, the message or the WhatsApp link", async () => {
+    returningFromLogin();
+    answer(NO_ROLE, NO_ROLE, MEMBER);
+    allowNewTabs();
     await gate();
-    expect(screen.queryByText("3D platform")).toBeNull();
-    await click(screen.button("Check access again"));
-    expect(screen.getByText("3D platform")).toBeTruthy();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await leaveAndComeBack();
+    await click(inDialog("button", "Check access again"));
+    expect(names()).toEqual(["demo_login_success", "demo_access_modal_viewed", "demo_whatsapp_clicked", "demo_website_returned", "demo_access_granted"]);
+    for (const { params } of events()) expect(Object.keys(params).sort()).toEqual(["access_status", "authentication_provider", "platform_name"]);
+    const sent = JSON.stringify(events());
+    for (const leak of ["ada", "@", "wa.me", "text=", "view=orbit", "Hello Team", "https://"]) expect(sent).not.toContain(leak);
   });
+});
 
-  test("coming back to the tab reads the roles again", async () => {
-    answer({ authenticated: true, user, roles: [], domain: site.host }, { authenticated: true, user, roles: ["Admin"], domain: site.host });
+describe("GA4 User-ID", () => {
+  test("signed in: an opaque 32-hex id, never the email or the account id; the same for the same account", async () => {
+    answer(NO_ROLE);
     await gate();
-    await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
-    expect(screen.getByText("3D platform")).toBeTruthy();
+    await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+    const [id] = (setUserId as Mock).mock.calls[0]!;
+    expect(id).toMatch(/^[a-f0-9]{32}$/);
+    expect(id).not.toContain("u1");
+    await unmount();
+    answer(MEMBER);
+    await gate();
+    await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+    expect((setUserId as Mock).mock.calls.at(-1)![0]).toBe(id);
   });
 
-  test("no usable answer is no access, with a retry", async () => {
+  test("signed out clears it; no answer leaves it alone", async () => {
+    answer({ authenticated: false });
+    await gate();
+    expect(clearUserId).toHaveBeenCalled();
+    await unmount();
+    (clearUserId as Mock).mockClear();
+    answer(new Response("{}", { status: 503, headers: { "content-type": "application/json" } }));
+    await gate();
+    expect(clearUserId).not.toHaveBeenCalled();
+    expect(setUserId).not.toHaveBeenCalled();
+  });
+});
+
+describe("no usable answer", () => {
+  test("is no access, with a retry", async () => {
     answer(new Response(JSON.stringify({ error: "unauthorized_domain" }), { status: 403, headers: { "content-type": "application/json" } }));
     await gate();
-    expect(screen.queryByText("3D platform")).toBeNull();
-    expect(screen.heading("Sign-in isn't available right now")).toBeTruthy();
-    expect(screen.button("Try again")).toBeTruthy();
+    expect(leafText("3D platform")).toBeNull();
+    expect(named("h2", "Sign-in isn't available right now")).not.toBeNull();
+    expect(named("button", "Try again")).not.toBeNull();
   });
 
   test("a session for the other CubeTwin host does not open this one", async () => {
-    answer({ authenticated: true, user, roles: ["Admin"], domain: "cubetwin.gamyaa.in" });
+    answer({ ...MEMBER, domain: "cubetwin.gamyaa.in" });
     await gate();
-    expect(screen.queryByText("3D platform")).toBeNull();
+    expect(leafText("3D platform")).toBeNull();
   });
 });

@@ -16,9 +16,13 @@ export function observeUI(client: AnalyticsClient, d: Document = document): () =
       if (feature_name !== activeFeature && client.getConsent() === "granted") { endFeature(); activeFeature = feature_name; endFeature = client.feature(feature_name); }
     }
   };
+  // Decided as the click starts, before the page's own handlers run: one may re-render the clicked control away,
+  // and a detached element has no private ancestor left to find.
+  let privateClick: Element | null = null;
+  listen('click', e => { const target = element(e); privateClick = target?.closest('[data-analytics-private]') ? target : null; }, true);
   listen('click', e => {
     if (client.getConsent() !== 'granted') return;
-    const target = element(e); if (!target || target.closest('[data-analytics-private]')) return;
+    const target = element(e); if (!target || target === privateClick || target.closest('[data-analytics-private]')) return;
     const el = target.closest('[data-analytics-id]');
     if (el && !el.matches('input, select, summary') && !el.matches(':disabled')) emitControl(el);
     const link = target.closest<HTMLAnchorElement>('a[href]');

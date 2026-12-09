@@ -541,6 +541,51 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
+                    "value": "platform_name"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{CT - platform_name}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "access_status"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{CT - access_status}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "authentication_provider"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{CT - authentication_provider}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
                     "value": "user_id"
                   },
                   {
@@ -780,7 +825,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(page_view|page_engagement|page_exit|scroll_depth|feature_open|feature_use|feature_close|cta_click|navigation_click|tab_select|section_view|search|filter_apply|view_mode_change|fullscreen_enter|fullscreen_exit|file_download|outbound_click|login|sign_up|logout|share|app_error|digital_twin_open|simulation_start|simulation_pause|simulation_resume|simulation_complete|simulation_reset|simulation_error|experiment_open|experiment_start|experiment_complete|experiment_result_view|experiment_export|parameter_change|fault_scenario_select|research_topic_view|equation_view|model_3d_open|model_3d_interact|model_3d_rotate|model_3d_zoom|component_select|subsystem_select|subcomponent_select|component_inspect|exploded_view_enable|exploded_view_disable|cutaway_view_enable|cutaway_view_disable|hotspot_select|technical_spec_view|animation_play|animation_pause|animation_complete|telemetry_view|chart_interact|study_complete)$"
+                "value": "^(page_view|page_engagement|page_exit|scroll_depth|feature_open|feature_use|feature_close|cta_click|navigation_click|tab_select|section_view|search|filter_apply|view_mode_change|fullscreen_enter|fullscreen_exit|file_download|outbound_click|login|sign_up|logout|share|app_error|digital_twin_open|simulation_start|simulation_pause|simulation_resume|simulation_complete|simulation_reset|simulation_error|experiment_open|experiment_start|experiment_complete|experiment_result_view|experiment_export|parameter_change|fault_scenario_select|research_topic_view|equation_view|model_3d_open|model_3d_interact|model_3d_rotate|model_3d_zoom|component_select|subsystem_select|subcomponent_select|component_inspect|exploded_view_enable|exploded_view_disable|cutaway_view_enable|cutaway_view_disable|hotspot_select|technical_spec_view|animation_play|animation_pause|animation_complete|telemetry_view|chart_interact|study_complete|demo_login_started|demo_login_success|demo_access_modal_viewed|demo_whatsapp_clicked|demo_website_returned|demo_access_granted)$"
               }
             ]
           }
@@ -1317,6 +1362,57 @@
           }
         ],
         "variableId": "1027"
+      },
+      {
+        "name": "CT - platform_name",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "ct_params.platform_name"
+          },
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          }
+        ],
+        "variableId": "1028"
+      },
+      {
+        "name": "CT - access_status",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "ct_params.access_status"
+          },
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          }
+        ],
+        "variableId": "1029"
+      },
+      {
+        "name": "CT - authentication_provider",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "ct_params.authentication_provider"
+          },
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          }
+        ],
+        "variableId": "1030"
       }
     ],
     "builtInVariable": [

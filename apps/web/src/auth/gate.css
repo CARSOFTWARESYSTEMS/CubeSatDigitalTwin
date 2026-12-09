@@ -31,3 +31,64 @@
   .ct-gate-actions { flex-direction: column; align-items: stretch; }
   .ct-gate-actions .ct-btn { white-space: normal; text-align: center; }
 }
+
+/* Signed in: the account the request names. */
+.ct-demo-signed-in { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px !important; font-size: 13.5px; font-weight: 600; color: var(--ct-nominal, #45e0a8) !important; }
+.ct-demo-signed-in svg { flex: none; margin-top: 2px; }
+.ct-demo-email { font-weight: 500; color: var(--ct-ink-2, #b9bfc9); overflow-wrap: anywhere; }
+
+/* The Request Demo Access dialog (DemoAccessDialog.tsx): a modal, a bottom sheet on phones. It is portalled
+   to <body>, outside the documentation frame, so it uses the design system's global tokens. The <dialog>
+   fills the viewport; the panel is the box, and a click beside it is a click on the backdrop. */
+.ct-demo-dialog {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px;
+  border: 0; background: transparent; color: var(--ct-ink, #f5f6f8); font-family: var(--ct-text, system-ui, sans-serif);
+  display: grid; place-items: center; overflow: hidden;
+}
+.ct-demo-dialog:not([open]) { display: none; }
+.ct-demo-dialog::backdrop { background: rgba(3, 5, 8, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ct-demo-panel {
+  position: relative; width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 28px 28px 24px; border-radius: 20px; border: 1px solid var(--ct-hair-2, rgba(255, 255, 255, 0.14));
+  background: linear-gradient(180deg, #10151c 0%, #080b10 100%); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); outline: none;
+}
+.ct-demo-panel:focus-visible { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--ct-hair-3, rgba(255, 255, 255, 0.24)); }
+.ct-demo-close {
+  position: absolute; top: 12px; right: 12px; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ct-ink-2, #b9bfc9); cursor: pointer;
+}
+.ct-demo-close:hover { background: rgba(255, 255, 255, 0.06); color: var(--ct-ink, #f5f6f8); }
+.ct-demo-close:focus-visible { outline: 2px solid var(--ct-ink, #f5f6f8); outline-offset: 2px; }
+.ct-demo-brand { margin: 0 52px 16px 0; font: 600 12px/1.4 var(--ct-mono, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ct-ink-3, #8a919c); }
+.ct-demo-kicker { margin: 0 0 8px; font: 500 12px/1.4 var(--ct-mono, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3, #8a919c); }
+.ct-demo-panel h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ct-ink, #f5f6f8); }
+.ct-demo-panel p { margin: 0 0 12px; color: var(--ct-ink-2, #b9bfc9); line-height: 1.55; font-size: 15px; }
+.ct-demo-panel .ct-demo-signed-in { font-size: 13.5px; }
+.ct-demo-details { display: grid; gap: 8px; margin: 14px 0 18px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--ct-hair, rgba(255, 255, 255, 0.08)); background: rgba(255, 255, 255, 0.025); }
+.ct-demo-details div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: baseline; }
+.ct-demo-details dt { font: 500 11px/1.5 var(--ct-mono, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3, #8a919c); }
+.ct-demo-details dd { margin: 0; font-size: 14px; color: var(--ct-ink, #f5f6f8); overflow-wrap: anywhere; }
+.ct-demo-actions { display: grid; gap: 10px; margin: 4px 0 14px; }
+.ct-demo-actions .ct-btn { width: 100%; white-space: normal; text-align: center; }
+.ct-demo-actions-tight { margin: 6px 0 0; }
+.ct-demo-panel .ct-demo-fine { font-size: 13px; color: var(--ct-ink-3, #8a919c); }
+.ct-demo-status { color: var(--ct-ink, #f5f6f8) !important; font-weight: 500; }
+.ct-demo-link { padding: 0; border: 0; background: none; color: var(--ct-ink, #f5f6f8); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ct-demo-link[disabled] { opacity: 0.45; cursor: not-allowed; }
+.ct-demo-link:focus-visible { outline: 2px solid var(--ct-ink, #f5f6f8); outline-offset: 2px; border-radius: 2px; }
+
+@media (max-width: 560px) {
+  .ct-demo-dialog { padding: 12px 0 0; place-items: end stretch; }
+  .ct-demo-panel {
+    width: 100%; max-height: calc(100dvh - 12px); border-radius: 20px 20px 0 0; border-bottom: 0;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* After an approval, once: a quiet note over the page, which has just opened. */
+.ct-demo-greeting {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60;
+  max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--ct-hair-2, rgba(255, 255, 255, 0.14));
+  background: rgba(10, 12, 16, 0.92); color: var(--ct-ink, #f5f6f8); font: 500 14px/1.4 var(--ct-text, system-ui, sans-serif);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); pointer-events: none;
+}

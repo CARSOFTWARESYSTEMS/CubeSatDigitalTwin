@@ -29,11 +29,13 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 |---|---|
 | (while checking) | The site's dark background, with no flash of the gate for members |
 | `authenticated: false` | **Login**, which returns to the exact URL (query and `#hash` included) |
-| `authenticated: true`, `roles: []` | **Request Demo Access via WhatsApp**, **Check access again**, **Use another account** |
+| `authenticated: true`, `roles: []` | The **Request Demo Access** dialog (below), over a card with **Request Demo Access**, **Check access again**, **Use another account** |
 | `authenticated: true`, any role, `domain` = this host | The page itself. Its script loads only now. |
 | anything else (error, 403, HTML, a session for another host) | "Sign-in isn't available right now", **Try again** (no access) |
 
 Around the card, the visitor sees the page's public summary: the same text the page's HTML carries in `<noscript>`.
+
+**The dialog** (`DemoAccessDialog.tsx`, the same one AutonomousEV shows) opens by itself once per page per browser tab, usually right after sign-in, and from the card after that. It shows *Authentication successful* when a Login click from this page has just come back (otherwise *Signed in*), *Request Demo Access*, *You are one step away from requesting access to our engineering platform.*, the email, the page ("CubeTwin Platform") and its URL, and **Request Demo Access via WhatsApp** with the WhatsApp icon. It says the email and URL will be shared with the team on WhatsApp and that nothing is sent until the visitor presses Send. **Return to website** closes it. It is a modal on wider screens and a bottom sheet on phones (safe-area aware); focus stays inside, Escape and the backdrop close it, and focus returns to where it was.
 
 **The request** opens WhatsApp Click-to-Chat at +91 91082 06147 (`WHATSAPP` in `apps/web/src/contact/contact.ts`) with this message, word for word the same as AutonomousEV's:
 
@@ -51,9 +53,9 @@ Kindly provide me with demo access.
 Thank you.
 ```
 
-The visitor presses Send. WhatsApp reports nothing back, so the page only says *If you have sent your WhatsApp request, our team will review it.* Returning to the tab or pressing **Check access again** reads the roles again, so an approval opens the page without signing in again.
+WhatsApp opens in a new tab (the app where installed, otherwise WhatsApp Web or its download page), so this page and its session stay. Where the browser refuses a new tab (some in-app browsers), it opens in this tab and Back returns here. The visitor presses Send. WhatsApp reports nothing back, so the page only says *If you have sent your WhatsApp request, our team will review it.*, with **Check access again**, **Continue to Website** and *Open WhatsApp again*. Coming back (the tab visible or focused again, the back/forward cache, or a reload) reads the roles again at once, so an approval opens the page without signing in again, with a one-time *Demo access approved* note. The browser keeps only which pages it showed the dialog for, opened WhatsApp for or requested (`demoState.ts`): never the email, the message or the link.
 
-The request button is a button, not a link: the message carries the visitor's email, and analytics records the address of links that leave the site.
+The request button is a button, not a link, and the dialog is excluded from automatic click tracking: the message carries the visitor's email. Analytics gets six events with the page's section, the provider and the access status only: `demo_login_started`, `demo_login_success`, `demo_access_modal_viewed`, `demo_whatsapp_clicked`, `demo_website_returned`, `demo_access_granted` (documentation/analytics/ANALYTICS_EVENT_CATALOG.md). There is no "sent" event. A signed-in visitor's GA4 User-ID is an opaque hash of the account id (`identity.ts`), sent only with analytics consent.
 
 **Approving** a request: in the Intern2026 dashboard on the host's login host (Admin → Users or Invitations), give the email an Active membership on the Partner in the table. Any role opens CubeTwin, but every role also opens that Partner's Engineering Command Center (Viewer: read-only). Intern2026 has no demo-only role.
 
@@ -73,4 +75,4 @@ The request button is a button, not a link: the message carries the visitor's em
 
 If this site goes live before step 1, the gated pages show "Sign-in isn't available right now" until Intern2026 is deployed.
 
-Tests: `apps/web/src/auth/access.test.ts` (hosts, pages, return paths, session parsing, the message, the `vercel.json` rewrites) and `apps/web/src/auth/AccessGate.test.tsx` (each state).
+Tests: `apps/web/src/auth/access.test.ts` (hosts, pages, return paths, session parsing, the message, the `vercel.json` rewrites), `apps/web/src/auth/AccessGate.test.tsx` (each state, the dialog, WhatsApp and the return, the User-ID, analytics without personal data) and `apps/web/src/auth/demoState.test.ts` (browser state).

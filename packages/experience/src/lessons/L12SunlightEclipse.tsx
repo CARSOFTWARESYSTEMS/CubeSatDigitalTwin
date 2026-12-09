@@ -212,7 +212,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
           <Slider label="Altitude" value={alt} min={300} max={1200} step={10} onChange={setAlt} format={(v) => `${v} km`} />
           <Slider label="Inclination" value={incl} min={0} max={110} step={0.5} onChange={setIncl} format={(v) => `${v.toFixed(1)}°`} />
           <div className="ct-field"><span className="ct-field-head">Earth's oblateness (J2)</span>
-            <div className="ct-seg" role="radiogroup" aria-label="J2"><button type="button" role="radio" aria-checked={j2} onClick={() => setJ2(true)}>On: the plane turns</button><button type="button" role="radio" aria-checked={!j2} onClick={() => setJ2(false)}>Off: fixed plane</button></div>
+            <div className="ct-seg" role="radiogroup" aria-label="J2"><button data-analytics-id="l12sunlight-eclipse-button-1" data-analytics-event="feature_use" type="button" role="radio" aria-checked={j2} onClick={() => setJ2(true)}>On: the plane turns</button><button data-analytics-id="l12sunlight-eclipse-button-2" data-analytics-event="feature_use" type="button" role="radio" aria-checked={!j2} onClick={() => setJ2(false)}>Off: fixed plane</button></div>
           </div>
         </div>
         <div className="l14-readouts">
@@ -221,7 +221,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
           <Readout label="Node drift (J2)" value={nodeRate} unit="°/day" d={2} tone="data" />
           <Readout label="Critical β" value={criticalBetaDeg(g.a)} unit="°" d={1} tone="data" />
         </div>
-        <div className="ct-row"><button type="button" className="ct-btn small" onClick={() => { if (Number.isFinite(iSso)) setIncl(Math.round(iSso * 2) / 2); }}>Make it sun-synchronous ({Number.isFinite(iSso) ? iSso.toFixed(1) : "—"}°)</button></div>
+        <div className="ct-row"><button data-analytics-id="l12sunlight-eclipse-button-3" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => { if (Number.isFinite(iSso)) setIncl(Math.round(iSso * 2) / 2); }}>Make it sun-synchronous ({Number.isFinite(iSso) ? iSso.toFixed(1) : "—"}°)</button></div>
       </Stage>
 
       <Stage id="understand" title="Sun, shadow, plane." lead="Six ideas, one at a time.">
@@ -268,7 +268,7 @@ export default function L12SunlightEclipse({ info, earth, links }: LessonModuleP
         <LineChart title="Eclipse per orbit over a year" xLabel="days after the epoch" yLabel="eclipse" yUnit="min" xUnit="d" fluid table xMax={360} cursor={day} yMin={0}
           series={[{ id: "fixed", label: "Fixed plane", color: "#8a919c", dash: "4 3", points: year.fixed.map((x) => ({ x: x.d, y: x.night })) }, { id: "j2", label: "With J2", color: "#94a3b8", points: year.j2.map((x) => ({ x: x.d, y: x.night })) }, ...(year.sso.length ? [{ id: "sso", label: "Sun-synchronous", color: "#45e0a8", dash: "2 3", points: year.sso.map((x) => ({ x: x.d, y: x.night })) }] : [])]} />
         <h3 className="ct-h3">What else pushes on CT-REF-3U?</h3>
-        <div className="ct-seg" role="radiogroup" aria-label="Atmospheric density">{DENSITY.map((x, k) => <button key={x.k} type="button" role="radio" aria-checked={dens === k} onClick={() => setDens(k)}>{x.k}</button>)}</div>
+        <div className="ct-seg" role="radiogroup" aria-label="Atmospheric density">{DENSITY.map((x, k) => <button data-analytics-id="l12sunlight-eclipse-button-4" data-analytics-event="feature_use" key={x.k} type="button" role="radio" aria-checked={dens === k} onClick={() => setDens(k)}>{x.k}</button>)}</div>
         <div className="l12-budget" role="table" aria-label="Accelerations at this altitude">
           {budget.map((b) => (
             <div key={b.id} role="row" className="l12-brow">

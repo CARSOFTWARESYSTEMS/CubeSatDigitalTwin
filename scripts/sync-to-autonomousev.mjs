@@ -21,7 +21,7 @@ rmSync(publicDir, { recursive: true, force: true });
 mkdirSync(vendor, { recursive: true });
 
 const skip = (s) => /\.test\.tsx?$|__pycache__|\.DS_Store/.test(s);
-for (const p of ["core", "three", "experience"]) cpSync(join(root, "packages", p, "src"), join(vendor, "packages", p, "src"), { recursive: true, filter: (s) => !skip(s) });
+for (const p of ["core", "three", "experience", "analytics"]) cpSync(join(root, "packages", p, "src"), join(vendor, "packages", p, "src"), { recursive: true, filter: (s) => !skip(s) });
 mkdirSync(join(vendor, "spec/fixtures"), { recursive: true });
 cpSync(join(root, "spec/parameters"), join(vendor, "spec/parameters"), { recursive: true });
 cpSync(join(root, "spec/models"), join(vendor, "spec/models"), { recursive: true });

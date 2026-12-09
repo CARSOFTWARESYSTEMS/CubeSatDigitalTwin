@@ -19,7 +19,7 @@ export default function DesignMap({ cells, duties, phases, reserve, selected, on
             const c = cells.find((x) => Math.abs(x.duty - d) < 1e-9 && Math.abs(x.phase - p) < 1e-9);
             const sel = Math.abs(selected.duty - d) < 1e-9 && Math.abs(selected.phase - p) < 1e-9;
             return (
-              <button key={d} type="button" role="gridcell" aria-selected={sel} className={`l20-cell${sel ? " sel" : ""}${c && c.safeEntries > 0 ? " safe" : ""}`} style={{ background: c ? color(c.minSoc) : "rgba(255,255,255,0.04)" }}
+              <button data-analytics-id="design-map-button-1" data-analytics-event="feature_use" key={d} type="button" role="gridcell" aria-selected={sel} className={`l20-cell${sel ? " sel" : ""}${c && c.safeEntries > 0 ? " safe" : ""}`} style={{ background: c ? color(c.minSoc) : "rgba(255,255,255,0.04)" }}
                 onClick={() => onSelect(d, p)} aria-label={c ? `Duty ${Math.round(d * 100)} %, phase ${p.toFixed(1)}: minimum SOC ${(c.minSoc * 100).toFixed(0)} %${c.safeEntries ? `, ${c.safeEntries} safe-mode entries` : ""}` : "running"}>
                 {c ? `${Math.round(c.minSoc * 100)}` : "…"}
               </button>

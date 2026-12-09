@@ -1,8 +1,9 @@
+import { TrackedOrbitControls } from "./TrackedOrbitControls";
 // Close-up stage at TRUE scale (metres): the spacecraft at the origin, Earth at
 // its real distance and size in the nadir direction, the Sun along the engine's
 // Sun vector. Everything comes from the stored trajectory at time t; this file
 // computes no orbit, attitude or power.
-import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import { ACESFilmicToneMapping, ArrowHelper, Color, Group, PMREMGenerator, Quaternion, Vector3 } from "three";
@@ -221,7 +222,7 @@ export default function SpacecraftStage(p: StageProps) {
       >
         <PerformanceMonitor flipflops={3} bounds={(refresh) => [Math.min(57, refresh - 3), refresh + 1]} onDecline={q.onDecline} onIncline={q.onIncline} onFallback={q.onFallback} />
         <SceneContent {...p} shading={p.shading ?? q.shading} bodyGroup={bodyGroup} labelEls={labelEls} />
-        {p.interactive !== false && <OrbitControls makeDefault enablePan={false} minDistance={0.22} maxDistance={4} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />}
+        {p.interactive !== false && <TrackedOrbitControls makeDefault enablePan={false} minDistance={0.22} maxDistance={4} autoRotate={p.autoRotate && !p.reducedMotion} autoRotateSpeed={0.35} enableDamping />}
       </Canvas>
       {p.showFaceNormals && (
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>

@@ -55,11 +55,11 @@ export default function TutorialHero({ reducedMotion, onChapter }: { reducedMoti
       )}
       {run && !closed && <CalloutLayer card={card} leader={leader} icon={h.id.startsWith("solar") ? <Icon.Sun /> : h.id === "battery" ? <Icon.Battery /> : h.id === "radio-uhf" ? <Icon.Signal /> : <Icon.Cube />}
         title={h.label} detail={h.why} onClose={() => { setAuto(false); setClosed(true); }}>
-        <button type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open Module {String(h.chapter).padStart(2, "0")}</button>
+        <button data-analytics-id="tutorial-hero-button-1" data-analytics-event="feature_use" type="button" className="tu-callout-go" onClick={() => onChapter(h.chapter)}>Open Module {String(h.chapter).padStart(2, "0")}</button>
       </CalloutLayer>}
       <div className="tu-chips" role="radiogroup" aria-label="Highlight a component">
         {HIGHLIGHTS.map((x, k) => (
-          <button key={x.id} type="button" role="radio" aria-checked={!closed && k === i} onClick={() => pick(k)}>{x.label}</button>
+          <button data-analytics-id="tutorial-hero-button-2" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={!closed && k === i} onClick={() => pick(k)}>{x.label}</button>
         ))}
       </div>
       </FullscreenFrame>

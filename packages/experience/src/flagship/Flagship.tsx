@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent, trackOperation } from "../../../analytics/src";
 // Flagship experiment: "Will the spacecraft survive its next eclipse — and the next fifty?"
 // Every number is computed by the engine (Web Worker) for the current controls; this
 // file only selects, formats and plots engine output.
@@ -139,7 +140,8 @@ export default function Flagship({ preset, onInteract, compact, earth = null, st
   useEffect(() => {
     let alive = true;
     const cfg = c, k = key;
-    runSimulation(paramsFor(cfg)).then((r) => { if (alive) setRun({ r, c: cfg, key: k }); });
+    trackEvent("experiment_start", { experiment_name: "eclipse-survival" });
+    runSimulation(paramsFor(cfg)).then((r) => { if (alive) { setRun({ r, c: cfg, key: k }); trackEvent("experiment_complete", { experiment_name: "eclipse-survival", completion_status: "completed" }); } });
     if (mode !== "off") {
       const p0 = paramsFor(cfg);
       // Long comparison runs keep every n-th engine sample for the chart (≤ about 3000 points); metrics use the full run.
@@ -194,11 +196,11 @@ export default function Flagship({ preset, onInteract, compact, earth = null, st
       {stage.controls && (
         <div className="ctk-stage-mini" role="group" aria-label="Experiment parameters">
           <label>Attitude
-            <select value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })}>
+            <select data-analytics-id="flagship-select-1" data-analytics-event="parameter_change" value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })}>
               {ATTITUDE_MODES.map((a) => <option key={a} value={a}>{ATT_LABEL[a]}</option>)}
             </select>
           </label>
-          <label>Battery health <b>{(c.soh * 100).toFixed(0)} %</b><input type="range" min={RANGES.soh[0]} max={RANGES.soh[1]} step={0.05} value={c.soh} onChange={(e) => set({ soh: +e.target.value })} /></label>
+          <label>Battery health <b>{(c.soh * 100).toFixed(0)} %</b><input data-analytics-id="flagship-input-1" data-analytics-event="parameter_change" type="range" min={RANGES.soh[0]} max={RANGES.soh[1]} step={0.05} value={c.soh} onChange={(e) => set({ soh: +e.target.value })} /></label>
         </div>
       )}
       {socChart ?? <p className="ctk-muted" role="status">Computing…</p>}
@@ -210,35 +212,35 @@ export default function Flagship({ preset, onInteract, compact, earth = null, st
       <div className="ctk-flag-controls" role="group" aria-label="Experiment parameters">
         <div className="ctk-seg" role="radiogroup" aria-label="Scenario preset">
           {REFERENCE_SCENARIOS.map((s) => (
-            <button key={s.id} role="radio" aria-checked={c.scenario === s.id} className={c.scenario === s.id ? "on" : ""}
+            <button data-analytics-id="flagship-button-1" data-analytics-event="feature_use" key={s.id} role="radio" aria-checked={c.scenario === s.id} className={c.scenario === s.id ? "on" : ""}
               onClick={() => set({ ...presetConfig(s.id, c.orbits), days: c.days, compare: c.compare })}>{s.name}</button>
           ))}
         </div>
         <div className="ctk-seg" role="radiogroup" aria-label="Duration">
           {DURATIONS.filter((d) => !compact || !d.days).map((d) => (
-            <button key={d.id} role="radio" aria-checked={durationId === d.id} className={durationId === d.id ? "on" : ""} onClick={() => set({ orbits: d.orbits || c.orbits, days: d.days })}>{d.label}</button>
+            <button data-analytics-id="flagship-button-2" data-analytics-event="feature_use" key={d.id} role="radio" aria-checked={durationId === d.id} className={durationId === d.id ? "on" : ""} onClick={() => set({ orbits: d.orbits || c.orbits, days: d.days })}>{d.label}</button>
           ))}
         </div>
         <label>Attitude
-          <select value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })} disabled={mode === "scenarios"}>
+          <select data-analytics-id="flagship-select-2" data-analytics-event="parameter_change" value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })} disabled={mode === "scenarios"}>
             {ATTITUDE_MODES.map((a) => <option key={a} value={a}>{ATT_LABEL[a]}</option>)}
           </select>
         </label>
-        <label>Payload duty <b>{(c.payloadDuty * 100).toFixed(0)} %</b><input type="range" min={RANGES.payloadDuty[0]} max={RANGES.payloadDuty[1]} step={0.05} value={c.payloadDuty} onChange={(e) => set({ payloadDuty: +e.target.value })} /></label>
-        <label>Battery state of health <b>{(c.soh * 100).toFixed(0)} %</b><input type="range" min={RANGES.soh[0]} max={RANGES.soh[1]} step={0.05} value={c.soh} onChange={(e) => set({ soh: +e.target.value })} /></label>
+        <label>Payload duty <b>{(c.payloadDuty * 100).toFixed(0)} %</b><input data-analytics-id="flagship-input-2" data-analytics-event="parameter_change" type="range" min={RANGES.payloadDuty[0]} max={RANGES.payloadDuty[1]} step={0.05} value={c.payloadDuty} onChange={(e) => set({ payloadDuty: +e.target.value })} /></label>
+        <label>Battery state of health <b>{(c.soh * 100).toFixed(0)} %</b><input data-analytics-id="flagship-input-3" data-analytics-event="parameter_change" type="range" min={RANGES.soh[0]} max={RANGES.soh[1]} step={0.05} value={c.soh} onChange={(e) => set({ soh: +e.target.value })} /></label>
         {!compact && <>
-          <label>Initial SOC <b>{(c.soc0 * 100).toFixed(0)} %</b><input type="range" min={RANGES.soc0[0]} max={RANGES.soc0[1]} step={0.05} value={c.soc0} onChange={(e) => set({ soc0: +e.target.value })} /></label>
-          <label>Nominal capacity <b>{c.capacityWh.toFixed(0)} Wh</b><input type="range" min={RANGES.capacityWh[0]} max={RANGES.capacityWh[1]} step={1} value={c.capacityWh} onChange={(e) => set({ capacityWh: +e.target.value })} /></label>
-          <label>Minimum reserve <b>{(c.reserve * 100).toFixed(0)} %</b><input type="range" min={RANGES.reserve[0]} max={RANGES.reserve[1]} step={0.01} value={c.reserve} onChange={(e) => set({ reserve: +e.target.value })} /></label>
-          <label className="ctk-toggle"><input type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
-          {c.eclipseOverrideMin !== null && <label>Override duration <b>{c.eclipseOverrideMin} min</b> <Badge tone="gold">ARTIFICIAL</Badge><input type="range" min={RANGES.eclipseOverrideMin[0]} max={RANGES.eclipseOverrideMin[1]} step={1} value={c.eclipseOverrideMin} onChange={(e) => set({ eclipseOverrideMin: +e.target.value })} /></label>}
+          <label>Initial SOC <b>{(c.soc0 * 100).toFixed(0)} %</b><input data-analytics-id="flagship-input-4" data-analytics-event="parameter_change" type="range" min={RANGES.soc0[0]} max={RANGES.soc0[1]} step={0.05} value={c.soc0} onChange={(e) => set({ soc0: +e.target.value })} /></label>
+          <label>Nominal capacity <b>{c.capacityWh.toFixed(0)} Wh</b><input data-analytics-id="flagship-input-5" data-analytics-event="parameter_change" type="range" min={RANGES.capacityWh[0]} max={RANGES.capacityWh[1]} step={1} value={c.capacityWh} onChange={(e) => set({ capacityWh: +e.target.value })} /></label>
+          <label>Minimum reserve <b>{(c.reserve * 100).toFixed(0)} %</b><input data-analytics-id="flagship-input-6" data-analytics-event="parameter_change" type="range" min={RANGES.reserve[0]} max={RANGES.reserve[1]} step={0.01} value={c.reserve} onChange={(e) => set({ reserve: +e.target.value })} /></label>
+          <label className="ctk-toggle"><input data-analytics-id="flagship-input-7" data-analytics-event="parameter_change" type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
+          {c.eclipseOverrideMin !== null && <label>Override duration <b>{c.eclipseOverrideMin} min</b> <Badge tone="gold">ARTIFICIAL</Badge><input data-analytics-id="flagship-input-8" data-analytics-event="parameter_change" type="range" min={RANGES.eclipseOverrideMin[0]} max={RANGES.eclipseOverrideMin[1]} step={1} value={c.eclipseOverrideMin} onChange={(e) => set({ eclipseOverrideMin: +e.target.value })} /></label>}
         </>}
         {compact
-          ? <label className="ctk-toggle"><input type="checkbox" checked={mode === "attitudes"} onChange={(e) => set({ compare: e.target.checked ? "attitudes" : "off" })} /> Compare the four attitudes</label>
+          ? <label className="ctk-toggle"><input data-analytics-id="flagship-input-9" data-analytics-event="parameter_change" type="checkbox" checked={mode === "attitudes"} onChange={(e) => set({ compare: e.target.checked ? "attitudes" : "off" })} /> Compare the four attitudes</label>
           : (
             <div className="ctk-seg" role="radiogroup" aria-label="Comparison">
               {([["off", "No comparison"], ["attitudes", "Compare four attitudes"], ["scenarios", "Compare four scenarios"]] as [CompareMode, string][]).map(([id, label]) => (
-                <button key={id} role="radio" aria-checked={mode === id} className={mode === id ? "on" : ""} onClick={() => set({ compare: id })}>{label}</button>
+                <button data-analytics-id="flagship-button-3" data-analytics-event="feature_use" key={id} role="radio" aria-checked={mode === id} className={mode === id ? "on" : ""} onClick={() => set({ compare: id })}>{label}</button>
               ))}
             </div>
           )}
@@ -267,7 +269,7 @@ export default function Flagship({ preset, onInteract, compact, earth = null, st
           {!compact && <CapacityAndThermal r={main} xUnitDays={xUnitDays} />}
           {!compact && (
             <details className="ctk-ledger">
-              <summary>Energy ledger, assumptions and provenance</summary>
+              <summary data-analytics-id="flagship-summary-1" data-analytics-event="feature_open">Energy ledger, assumptions and provenance</summary>
               <table>
                 <tbody>
                   <tr><th>Array output (cells)</th><td>{(main.ledger.pvJ / J_PER_WH).toFixed(3)} Wh</td></tr>
@@ -323,7 +325,7 @@ function Concepts({ r }: { r: SimulationResult }) {
   const ops = m.safeEntries === 0 && m.unmetWh <= 1e-9 && sustainable === true && reserveOk;
   const tag = (ok: boolean | null) => (ok === null ? <span className="ctk-tag na">NOT SHOWN</span> : ok ? <span className="ctk-tag ok">YES</span> : <span className="ctk-tag no">NO</span>);
   return (
-    <section className="ctk-concepts" aria-label="Four questions this run answers">
+    <section data-analytics-section="flagship-section-1" className="ctk-concepts" aria-label="Four questions this run answers">
       <article className={survived === false ? "no" : survived ? "ok" : ""}>
         <h4>1 · Eclipse survival {tag(survived)}</h4>
         <p>Can the battery carry the load through one eclipse without reaching safe mode?</p>
@@ -424,27 +426,27 @@ function InstantExplorer({ r, earth }: { r: RunResult; earth: EarthTextures | nu
   const o0 = orbitSamples[0]?.t ?? 0;
   const show3d = webgl && view === "3d";
   return (
-    <section className="ctk-instant" aria-label="Inside one instant of the run">
+    <section data-analytics-section="flagship-section-2" className="ctk-instant" aria-label="Inside one instant of the run">
       <h3>Inside one instant</h3>
       <div className="ctk-scrub">
-        <button type="button" onClick={() => setPlaying((x) => !x)} aria-pressed={playing}>{playing ? "Pause" : "Play"}</button>
+        <button data-analytics-id="flagship-button-4" data-analytics-event="feature_use" type="button" onClick={() => setPlaying((x) => !x)} aria-pressed={playing}>{playing ? "Pause" : "Play"}</button>
         <label>Time in run <b>T+{hhmm(t)}</b> · orbit {s.orbit} · {s.shadow ? "eclipse" : "sunlight"}
-          <input type="range" min={0} max={end} step={Math.max(1, r.params.simulation.step)} value={t} onChange={(ev) => { setPlaying(false); setPicked(+ev.target.value); }} aria-label="Time in run" />
+          <input data-analytics-id="flagship-input-10" data-analytics-event="parameter_change" type="range" min={0} max={end} step={Math.max(1, r.params.simulation.step)} value={t} onChange={(ev) => { setPlaying(false); setPicked(+ev.target.value); }} aria-label="Time in run" />
         </label>
         <div className="ctk-jumps" role="group" aria-label="Jump to">
-          {e && <button type="button" onClick={() => jump(e.start)}>First eclipse</button>}
-          {e && <button type="button" onClick={() => jump(e.end)}>Eclipse exit</button>}
-          <button type="button" onClick={() => jump(lowest.t)}>Lowest SOC</button>
-          {safe && <button type="button" onClick={() => jump(safe.t)}>First safe-mode entry</button>}
-          <button type="button" onClick={() => jump(end)}>End</button>
+          {e && <button data-analytics-id="flagship-button-5" data-analytics-event="feature_use" type="button" onClick={() => jump(e.start)}>First eclipse</button>}
+          {e && <button data-analytics-id="flagship-button-6" data-analytics-event="feature_use" type="button" onClick={() => jump(e.end)}>Eclipse exit</button>}
+          <button data-analytics-id="flagship-button-7" data-analytics-event="feature_use" type="button" onClick={() => jump(lowest.t)}>Lowest SOC</button>
+          {safe && <button data-analytics-id="flagship-button-8" data-analytics-event="feature_use" type="button" onClick={() => jump(safe.t)}>First safe-mode entry</button>}
+          <button data-analytics-id="flagship-button-9" data-analytics-event="feature_use" type="button" onClick={() => jump(end)}>End</button>
         </div>
       </div>
       <div className="ctk-instant-grid">
         <div className="ctk-instant-stage">
           {webgl && (
             <div className="ctk-seg ctk-seg-mini" role="radiogroup" aria-label="Orbit view type">
-              <button role="radio" aria-checked={view === "3d"} className={view === "3d" ? "on" : ""} onClick={() => setView("3d")}>3D orbit</button>
-              <button role="radio" aria-checked={view === "2d"} className={view === "2d" ? "on" : ""} onClick={() => setView("2d")}>Orbit-plane diagram</button>
+              <button data-analytics-id="flagship-button-10" data-analytics-event="view_mode_change" role="radio" aria-checked={view === "3d"} className={view === "3d" ? "on" : ""} onClick={() => setView("3d")}>3D orbit</button>
+              <button data-analytics-id="flagship-button-11" data-analytics-event="view_mode_change" role="radio" aria-checked={view === "2d"} className={view === "2d" ? "on" : ""} onClick={() => setView("2d")}>Orbit-plane diagram</button>
             </div>
           )}
           <FullscreenFrame label="orbit view" className="ctk-orbit-frame">
@@ -605,7 +607,7 @@ function CapacityAndThermal({ r, xUnitDays }: { r: SimulationResult; xUnitDays: 
   const pts = r.samples.filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 900)) === 0 || i === a.length - 1);
   return (
     <div className="ctk-two-panels">
-      <section className="ctk-capacity" aria-label="Battery capacity">
+      <section data-analytics-section="flagship-section-3" className="ctk-capacity" aria-label="Battery capacity">
         <h3>Battery capacity</h3>
         <table>
           <tbody>
@@ -619,7 +621,7 @@ function CapacityAndThermal({ r, xUnitDays }: { r: SimulationResult; xUnitDays: 
         </table>
         <p className="ctk-muted ctk-small">L1 keeps state of health constant within a run (no ageing model). Capacity changes are studied by comparing runs: choose “Compare four scenarios” to see the 60 % health battery beside the nominal one.</p>
       </section>
-      <section className="ctk-thermal" aria-label="Thermal state">
+      <section data-analytics-section="flagship-section-4" className="ctk-thermal" aria-label="Thermal state">
         <h3>Thermal state <Badge tone="gold">L1 · ONE NODE</Badge></h3>
         <LineChart title="Spacecraft node temperature over the run (one-node L1 model)" xLabel={xUnitDays ? "days" : "hours"} yLabel="°C" height={180} fluid
           series={[{ id: "temp", label: "node temperature (uniform)", color: pal.temp, points: pts.map((s) => ({ x: s.t / div, y: s.temperatureK - 273.15 })) }]} />
@@ -632,6 +634,8 @@ function CapacityAndThermal({ r, xUnitDays }: { r: SimulationResult; xUnitDays: 
 /* ------------------------------------------------------------ export/import */
 
 function download(name: string, text: string, type: string) {
+  trackEvent("experiment_export", { experiment_name: "eclipse-survival", file_type: type === "text/csv" ? "csv" : "json" });
+  trackEvent("file_download", { feature_name: "eclipse-survival", file_type: type === "text/csv" ? "csv" : "json" });
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");
   a.href = url;
@@ -655,13 +659,13 @@ function ExportImport({ c, r, onImport }: { c: FlagshipConfig; r: SimulationResu
     else setMsg({ ok: false, lines: v.errors });
   };
   return (
-    <section className="ctk-export" aria-label="Export and import">
+    <section data-analytics-section="flagship-section-5" className="ctk-export" aria-label="Export and import">
       <h3>Reproduce this run</h3>
       <div className="ctk-export-row">
-        <button type="button" onClick={() => download(`${stem}.csv`, samplesCsv(c, r), "text/csv")}>Download samples (CSV)</button>
-        <button type="button" onClick={() => download(`${stem}.json`, JSON.stringify(runExport(c, r), null, 2), "application/json")}>Download run (JSON)</button>
-        <button type="button" onClick={() => download(`${stem}.config.json`, JSON.stringify(configExport(c, r), null, 2), "application/json")}>Download configuration</button>
-        <label className="ctk-file">Import configuration (JSON)<input type="file" accept="application/json,.json" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+        <button data-analytics-id="flagship-button-12" data-analytics-event="feature_use" type="button" onClick={() => download(`${stem}.csv`, samplesCsv(c, r), "text/csv")}>Download samples (CSV)</button>
+        <button data-analytics-id="flagship-button-13" data-analytics-event="feature_use" type="button" onClick={() => download(`${stem}.json`, JSON.stringify(runExport(c, r), null, 2), "application/json")}>Download run (JSON)</button>
+        <button data-analytics-id="flagship-button-14" data-analytics-event="feature_use" type="button" onClick={() => download(`${stem}.config.json`, JSON.stringify(configExport(c, r), null, 2), "application/json")}>Download configuration</button>
+        <label className="ctk-file">Import configuration (JSON)<input data-analytics-id="flagship-input-11" data-analytics-event="feature_use" type="file" accept="application/json,.json" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
       </div>
       {msg && (
         <div className={`ctk-import-msg ${msg.ok ? "ok" : "no"}`} role={msg.ok ? "status" : "alert"}>
@@ -798,7 +802,7 @@ function Workstation({ c, set, onImport, mode, durationId, main, run, comp, busy
           <XpSetup c={c} set={set} mode={mode} durationId={durationId} busy={busy} question={sc?.question} />
         </div>
 
-        <section className="xp-stage ct-stage" ref={stageRef} aria-label="Spacecraft and orbit view">
+        <section data-analytics-section="flagship-section-6" className="xp-stage ct-stage" ref={stageRef} aria-label="Spacecraft and orbit view">
           <FullscreenFrame label="experiment view" className="ctk-orbit-frame xp-frame" control={fs} button="fullscreen">
             {main
               ? <XpScene r={main} clock={clock} view={view} earth={earth} reducedMotion={reducedMotion} active={inView || fs.on} />
@@ -809,7 +813,7 @@ function Workstation({ c, set, onImport, mode, durationId, main, run, comp, busy
             {webgl && (
               <div className="ct-seg xp-views" role="radiogroup" aria-label="View">
                 {([["craft", "Spacecraft"], ["orbit", "Orbit"], ["plane", "Orbit plane"]] as [View, string][]).map(([id, label]) => (
-                  <button key={id} type="button" role="radio" aria-checked={view === id} onClick={() => setView(id)}
+                  <button data-analytics-id="flagship-button-15" data-analytics-event="view_mode_change" key={id} type="button" role="radio" aria-checked={view === id} onClick={() => setView(id)}
                     title={VIEW_NOTE[id]}>{label}</button>
                 ))}
               </div>
@@ -818,7 +822,7 @@ function Workstation({ c, set, onImport, mode, durationId, main, run, comp, busy
               {main && <p className="xp-view-note ct-micro">{VIEW_NOTE[view]}</p>}
               {main && (
                 <div className="xp-jumps" role="group" aria-label="Jump to">
-                  {jumps.map(([label, t]) => <button key={label} type="button" onClick={() => jump(t)}>{label}</button>)}
+                  {jumps.map(([label, t]) => <button data-analytics-id="flagship-button-16" data-analytics-event="feature_use" key={label} type="button" onClick={() => jump(t)}>{label}</button>)}
                 </div>
               )}
               {/* In full screen the frame's own corner button (bottom right) is the way out, as on every stage. */}
@@ -832,7 +836,7 @@ function Workstation({ c, set, onImport, mode, durationId, main, run, comp, busy
 
         <aside className="xp-right" aria-label="Run result and engine state">
           {v && main && (
-            <section className={`xp-verdict ct-glass ${v.tone}`} aria-label="Verdict">
+            <section data-analytics-section="flagship-section-7" className={`xp-verdict ct-glass ${v.tone}`} aria-label="Verdict">
               <p className="ct-eyebrow">{v.tone === "good" ? "Energy-positive" : v.tone === "warn" ? "Energy-negative" : "Not sustainable"} · {DURATIONS.find((d) => d.id === durationId)?.label ?? `${main.metrics.orbits.toFixed(1)} orbits`}</p>
               <p className="xp-verdict-text" role="status">{v.text}</p>
             </section>
@@ -855,11 +859,11 @@ function XpSetup({ c, set, mode, durationId, busy, question }: { c: FlagshipConf
   const range = (label: string, value: number, [lo, hi]: readonly [number, number], step: number, shown: string, on: (v: number) => void, extra?: ReactNode) => (
     <label className="ct-field xp-range">
       <span className="ct-field-head">{label}<output>{shown}{extra}</output></span>
-      <input className="ct-range" type="range" min={lo} max={hi} step={step} value={value} onChange={(e) => on(+e.target.value)} style={{ ["--ct-fill" as string]: `${((value - lo) / (hi - lo || 1)) * 100}%` }} />
+      <input data-analytics-id="flagship-input-12" data-analytics-event="parameter_change" className="ct-range" type="range" min={lo} max={hi} step={step} value={value} onChange={(e) => on(+e.target.value)} style={{ ["--ct-fill" as string]: `${((value - lo) / (hi - lo || 1)) * 100}%` }} />
     </label>
   );
   return (
-    <section className="xp-setup ct-glass" role="group" aria-label="Experiment parameters">
+    <section data-analytics-section="flagship-section-8" className="xp-setup ct-glass" role="group" aria-label="Experiment parameters">
       <div className="ct-panel-head">
         <p className="ct-panel-title"><Icon.Flask /> Experiment</p>
         {busy ? <span className="ct-chip data"><i />Computing</span> : <span className="ct-chip">L1 engine</span>}
@@ -868,7 +872,7 @@ function XpSetup({ c, set, mode, durationId, busy, question }: { c: FlagshipConf
         <span className="xp-label" id={`${id}-s`}>Scenario</span>
         <div className="xp-scen" role="radiogroup" aria-labelledby={`${id}-s`}>
           {REFERENCE_SCENARIOS.map((s) => (
-            <button key={s.id} type="button" role="radio" aria-checked={c.scenario === s.id} title={s.question}
+            <button data-analytics-id="flagship-button-17" data-analytics-event="feature_use" key={s.id} type="button" role="radio" aria-checked={c.scenario === s.id} title={s.question}
               onClick={() => set({ ...presetConfig(s.id, c.orbits), days: c.days, compare: c.compare })}>{s.name}</button>
           ))}
         </div>
@@ -877,24 +881,24 @@ function XpSetup({ c, set, mode, durationId, busy, question }: { c: FlagshipConf
       <div className="xp-group">
         <span className="xp-label" id={`${id}-d`}>Duration</span>
         <div className="ct-seg xp-seg" role="radiogroup" aria-labelledby={`${id}-d`}>
-          {DURATIONS.map((d) => <button key={d.id} type="button" role="radio" aria-checked={durationId === d.id} onClick={() => set({ orbits: d.orbits || c.orbits, days: d.days })}>{d.label}</button>)}
+          {DURATIONS.map((d) => <button data-analytics-id="flagship-button-18" data-analytics-event="feature_use" key={d.id} type="button" role="radio" aria-checked={durationId === d.id} onClick={() => set({ orbits: d.orbits || c.orbits, days: d.days })}>{d.label}</button>)}
         </div>
       </div>
       <label className="ct-field">
         <span className="ct-field-head">Attitude{mode === "scenarios" && <output>per scenario</output>}</span>
-        <select className="ct-select" value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })} disabled={mode === "scenarios"}>
+        <select data-analytics-id="flagship-select-3" data-analytics-event="parameter_change" className="ct-select" value={c.attitude} onChange={(e) => set({ attitude: e.target.value as AttitudeMode })} disabled={mode === "scenarios"}>
           {ATTITUDE_MODES.map((a) => <option key={a} value={a}>{ATT_LABEL[a]}</option>)}
         </select>
       </label>
       {range("Payload duty", c.payloadDuty, RANGES.payloadDuty, 0.05, pctTxt(c.payloadDuty), (x) => set({ payloadDuty: x }))}
       {range("Battery state of health", c.soh, RANGES.soh, 0.05, pctTxt(c.soh), (x) => set({ soh: x }))}
       <details className="xp-adv">
-        <summary>Advanced parameters</summary>
+        <summary data-analytics-id="flagship-summary-2" data-analytics-event="feature_open">Advanced parameters</summary>
         <div className="xp-adv-body">
           {range("Initial SOC", c.soc0, RANGES.soc0, 0.05, pctTxt(c.soc0), (x) => set({ soc0: x }))}
           {range("Nominal capacity", c.capacityWh, RANGES.capacityWh, 1, `${c.capacityWh.toFixed(0)} Wh`, (x) => set({ capacityWh: x }))}
           {range("Minimum reserve", c.reserve, RANGES.reserve, 0.01, pctTxt(c.reserve), (x) => set({ reserve: x }))}
-          <label className="ct-check"><input type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
+          <label className="ct-check"><input data-analytics-id="flagship-input-13" data-analytics-event="parameter_change" type="checkbox" checked={c.eclipseOverrideMin !== null} onChange={(e) => set({ eclipseOverrideMin: e.target.checked ? 40 : null })} /> Artificial eclipse override</label>
           {c.eclipseOverrideMin !== null && range("Override duration", c.eclipseOverrideMin, RANGES.eclipseOverrideMin, 1, `${c.eclipseOverrideMin} min`, (x) => set({ eclipseOverrideMin: x }), <span className="ct-chip warning xp-art">Artificial</span>)}
         </div>
       </details>
@@ -951,7 +955,7 @@ const XpEnergyAt = memo(function XpEnergyAt({ r, idx }: { r: RunResult; idx: num
     </div>
   );
   return (
-    <section className="xp-panel ct-glass" aria-label="Energy at the shown instant (engine)">
+    <section data-analytics-section="flagship-section-9" className="xp-panel ct-glass" aria-label="Energy at the shown instant (engine)">
       <div className="ct-panel-head">
         <p className="ct-panel-title"><Icon.Battery /> Energy</p>
         <span className={`ct-chip ${s.mode === "safe" ? "fault" : "nominal"}`}><i />{MODE_LABEL[s.mode] ?? s.mode}</span>
@@ -980,7 +984,7 @@ function XpOrbit({ r, clock, ecl, active }: { r: RunResult; clock: Clock; ecl: R
 const XpOrbitAt = memo(function XpOrbitAt({ r, idx, ecl }: { r: RunResult; idx: number; ecl: ReturnType<typeof firstEclipse> }) {
   const s = r.samples[idx]!;
   return (
-    <section className="xp-panel ct-glass" aria-label="Orbit at the shown instant (engine)">
+    <section data-analytics-section="flagship-section-10" className="xp-panel ct-glass" aria-label="Orbit at the shown instant (engine)">
       <div className="ct-panel-head">
         <p className="ct-panel-title"><Icon.Orbit /> Orbit</p>
         <span className={`ct-chip ${s.shadow ? "eclipse" : "solar"}`}><i />{s.shadow ? "Eclipse" : "Sunlight"}</span>
@@ -1010,7 +1014,7 @@ function XpResults({ set, mode, main, run, comp, clock, onImport, onPick }: {
   const days = main.params.simulation.duration / 3600 > 72;
   const metric = (label: string, node: ReactNode, note?: string) => <div className="xp-metric"><dt>{label}{note && <small>{note}</small>}</dt><dd>{node}</dd></div>;
   return (
-    <section className="xp-results ctk-flag-results" aria-labelledby="xp-results-h">
+    <section data-analytics-section="flagship-section-11" className="xp-results ctk-flag-results" aria-labelledby="xp-results-h">
       <header className="xp-results-head">
         <p className="ct-eyebrow">Results · <b>{scenarioName(run.c.scenario)}</b> · {ATT_LABEL[main.params.operations.attitude]} · {m.orbits.toFixed(1)} orbits · {main.samples.length.toLocaleString("en")} engine samples</p>
         <h2 className="ct-h2" id="xp-results-h">What this run shows</h2>
@@ -1022,7 +1026,7 @@ function XpResults({ set, mode, main, run, comp, clock, onImport, onPick }: {
 
       <Concepts r={main} />
 
-      <section className="xp-card xp-metrics" aria-label="Run metrics (engine)">
+      <section data-analytics-section="flagship-section-12" className="xp-card xp-metrics" aria-label="Run metrics (engine)">
         <div className="xp-card-head"><h3 className="ct-h3">Run metrics</h3><span className="ct-chip data"><i />Engine · simulated</span></div>
         <dl>
           {metric("First eclipse costs", <V v={(ecl?.dod ?? 0) * 100} unit="% SOC" d={1} src="ENGINE" m="firstEclipseDodPct" />)}
@@ -1039,7 +1043,7 @@ function XpResults({ set, mode, main, run, comp, clock, onImport, onPick }: {
 
       <XpSocCard main={main} comp={comp} mode={mode} set={set} clock={clock} days={days} />
 
-      <section className="xp-card" aria-label="Energy balance of each orbit">
+      <section data-analytics-section="flagship-section-13" className="xp-card" aria-label="Energy balance of each orbit">
         <div className="xp-card-head"><h3 className="ct-h3">Energy balance per orbit</h3><span className="ct-micro">Wh · generation − load served</span></div>
         {main.orbits.some((o) => o.endS - o.startS > m.periodS - 1e-6)
           ? <OrbitBalance r={main} />
@@ -1053,7 +1057,7 @@ function XpResults({ set, mode, main, run, comp, clock, onImport, onPick }: {
       <div className="xp-grid">
         <ExportImport c={run.c} r={run.r} onImport={onImport} />
         <details className="ctk-ledger xp-card">
-          <summary>Energy ledger, assumptions and provenance</summary>
+          <summary data-analytics-id="flagship-summary-3" data-analytics-event="feature_open">Energy ledger, assumptions and provenance</summary>
           <table>
             <tbody>
               <tr><th>Array output (cells)</th><td>{(main.ledger.pvJ / J_PER_WH).toFixed(3)} Wh</td></tr>
@@ -1094,14 +1098,14 @@ function XpSocCard({ main, comp, mode, set, clock, days }: { main: RunResult; co
   const bands = useMemo(() => (hours <= 5 ? bandsOf(main) : undefined), [main, hours]);
   const t = main.samples[idx]!.t;
   return (
-    <section className="xp-card xp-soc" ref={box} aria-label="Battery state of charge over the run">
+    <section data-analytics-section="flagship-section-14" className="xp-card xp-soc" ref={box} aria-label="Battery state of charge over the run">
       <div className="xp-card-head">
         <h3 className="ct-h3">Battery state of charge</h3>
         <div className="xp-compare">
           <span className="xp-label" id={`${id}-c`}>Compare</span>
           <div className="ct-seg xp-seg" role="radiogroup" aria-labelledby={`${id}-c`}>
             {([["off", "Off", undefined], ["attitudes", "Attitudes", "Compare four attitudes"], ["scenarios", "Scenarios", "Compare four scenarios"]] as [CompareMode, string, string | undefined][]).map(([cm, label, aria]) => (
-              <button key={cm} type="button" role="radio" aria-checked={mode === cm} aria-label={aria} title={aria ?? "No comparison"} onClick={() => set({ compare: cm })}>{label}</button>
+              <button data-analytics-id="flagship-button-19" data-analytics-event="feature_use" key={cm} type="button" role="radio" aria-checked={mode === cm} aria-label={aria} title={aria ?? "No comparison"} onClick={() => set({ compare: cm })}>{label}</button>
             ))}
           </div>
         </div>
@@ -1133,7 +1137,7 @@ const XpInstantAt = memo(function XpInstantAt({ r, idx, onPick, box }: { r: RunR
   const s = r.samples[idx]!;
   const o0 = useMemo(() => r.samples.find((x) => x.orbit === s.orbit)?.t ?? 0, [r, s.orbit]);
   return (
-    <section className="ctk-instant xp-card" ref={box} aria-label="Inside one instant of the run">
+    <section data-analytics-section="flagship-section-15" className="ctk-instant xp-card" ref={box} aria-label="Inside one instant of the run">
       <div className="xp-card-head"><h3 className="ct-h3">Inside one instant</h3><span className="ct-micro">T+{hhmm(s.t)} · orbit {s.orbit} · {s.shadow ? "eclipse" : "sunlight"}</span></div>
       <div className="xp-instant-grid">
         <div className="xp-instant-plots">

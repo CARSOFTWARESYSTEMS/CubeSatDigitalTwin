@@ -154,12 +154,12 @@ export default function L21EclipseSurvival({ info, links }: LessonModuleProps) {
   const focusPart = f.part || "eps";
   const chips = (
     <div className="l21-chips" role="radiogroup" aria-label="Fault">
-      {FAULTS.map((x) => <button key={x.id} type="button" role="radio" aria-checked={fault === x.id} className="l21-chip" onClick={() => setFault(x.id)}>{SHORT[x.id]}</button>)}
+      {FAULTS.map((x) => <button data-analytics-id="l21eclipse-survival-button-1" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={fault === x.id} className="l21-chip" onClick={() => setFault(x.id)}>{SHORT[x.id]}</button>)}
     </div>
   );
   const planSeg = (
     <div className="ct-seg l21-plan" role="radiogroup" aria-label="Operating plan">
-      {PLANS.map((x) => <button key={x.id} type="button" role="radio" aria-checked={plan === x.id} onClick={() => setPlan(x.id)}>{x.label}</button>)}
+      {PLANS.map((x) => <button data-analytics-id="l21eclipse-survival-button-2" data-analytics-event="feature_use" key={x.id} type="button" role="radio" aria-checked={plan === x.id} onClick={() => setPlan(x.id)}>{x.label}</button>)}
     </div>
   );
   const planCells = cells.filter((c) => c.plan === plan);

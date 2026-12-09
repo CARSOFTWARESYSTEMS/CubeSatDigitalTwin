@@ -73,7 +73,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
         <h1>Why does spacecraft orientation determine energy autonomy?</h1>
         <p className="ctk-lede">A short answer first: a body-mounted solar panel only collects the part of sunlight that hits it head-on. Turn the spacecraft and the same Sun delivers less power. Over many orbits, that small loss decides whether the battery keeps up.</p>
         <div className="ctk-seg" role="radiogroup" aria-label="Depth">
-          {(["concept", "engineering", "research"] as Level[]).map((l) => <button key={l} role="radio" aria-checked={level === l} className={level === l ? "on" : ""} onClick={() => setLevel(l)}>{l[0]!.toUpperCase() + l.slice(1)} level</button>)}
+          {(["concept", "engineering", "research"] as Level[]).map((l) => <button data-analytics-id="orientation-lesson-button-1" data-analytics-event="feature_use" key={l} role="radio" aria-checked={level === l} className={level === l ? "on" : ""} onClick={() => setLevel(l)}>{l[0]!.toUpperCase() + l.slice(1)} level</button>)}
         </div>
         <nav className="ctk-stages" aria-label="Study stages">{STAGES.map((st, i) => <a key={st} href={`#stage-${i + 1}`}><span>{i + 1}</span>{st}</a>)}</nav>
       </header>
@@ -87,10 +87,10 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
             ) : <div className="ctk-fallback"><p>{webgl ? "Computing…" : "3D is unavailable; the tables and charts below show the same engine values."}</p></div>}
           </FullscreenFrame>
           <div className="ctk-stage-controls">
-            <label>Attitude<select value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode)}>{ATTITUDE_MODES.map((a) => <option key={a} value={a}>{LABEL[a]}</option>)}</select></label>
-            <label>β angle <b>{beta}°</b><input type="range" min={-80} max={80} step={5} value={beta} onChange={(e) => setBeta(+e.target.value)} /></label>
-            <label>Orbit time <b>{(t / 60).toFixed(0)} min</b><input type="range" min={0} max={T} step={10} value={t} onChange={(e) => setT(+e.target.value)} /></label>
-            <label className="ctk-toggle ctk-stage-toggle"><input type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
+            <label>Attitude<select data-analytics-id="orientation-lesson-select-1" data-analytics-event="parameter_change" value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode)}>{ATTITUDE_MODES.map((a) => <option key={a} value={a}>{LABEL[a]}</option>)}</select></label>
+            <label>β angle <b>{beta}°</b><input data-analytics-id="orientation-lesson-input-1" data-analytics-event="parameter_change" type="range" min={-80} max={80} step={5} value={beta} onChange={(e) => setBeta(+e.target.value)} /></label>
+            <label>Orbit time <b>{(t / 60).toFixed(0)} min</b><input data-analytics-id="orientation-lesson-input-2" data-analytics-event="parameter_change" type="range" min={0} max={T} step={10} value={t} onChange={(e) => setT(+e.target.value)} /></label>
+            <label className="ctk-toggle ctk-stage-toggle"><input data-analytics-id="orientation-lesson-input-3" data-analytics-event="parameter_change" type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
           </div>
           {s && (
             <table className="ctk-faces" aria-label="Per-face incidence and power at this instant (engine)">
@@ -106,11 +106,11 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
         </div>
 
         <article className="ctk-lesson-text">
-          <section id="stage-1"><h2><span>1</span>Wonder</h2>
+          <section data-analytics-section="orientation-lesson-section-1" id="stage-1"><h2><span>1</span>Wonder</h2>
             <p>Two identical CubeSats fly the same orbit. One keeps a solar face towards the Sun; the other points that face at Earth for its camera. Which collects more energy over an orbit, and by how much?</p>
             <div className="ctk-predict" role="group" aria-label="Predict before you test">
               {["About the same", "Pointing at Earth loses about a quarter", "Pointing at Earth loses about half"].map((o) => (
-                <button key={o} className={guess === o ? "on" : ""} onClick={() => setGuess(o)}>{o}</button>
+                <button data-analytics-id="orientation-lesson-button-2" data-analytics-event="feature_use" key={o} className={guess === o ? "on" : ""} onClick={() => setGuess(o)}>{o}</button>
               ))}
             </div>
             {guess && both && (
@@ -118,19 +118,19 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
             )}
           </section>
 
-          <section id="stage-2"><h2><span>2</span>Observe</h2>
+          <section data-analytics-section="orientation-lesson-section-2" id="stage-2"><h2><span>2</span>Observe</h2>
             <p>Change the attitude and drag the orbit time. The table shows each long face’s angle to the Sun and the power it produces, straight from the engine. In nadir attitude the lit face changes around the orbit; in Sun-pointing attitude one face stays square to the Sun until eclipse.</p>
             {run && <LineChart title="Bus power over one orbit" xLabel="minutes" yLabel="W" yMin={0} cursor={t / 60}
               bands={bandsMin(run)} series={[{ id: "bus", label: `${LABEL[attitude]}, β = ${beta}°`, color: "#22d3ee", points: run.samples.map((x) => ({ x: x.t / 60, y: x.busW })) }]} />}
             {run && <p>Orbit-average: <V v={avgBus(run)} unit="W" src="ENGINE" /> · eclipse <V v={(run.orbits[0]?.eclipseS ?? 0) / 60} unit="min" d={1} src="ENGINE" /></p>}
           </section>
 
-          <section id="stage-3"><h2><span>3</span>Understand</h2>
+          <section data-analytics-section="orientation-lesson-section-3" id="stage-3"><h2><span>3</span>Understand</h2>
             <p>Sunlight is a stream of energy: about {ref.environment.solarIrradiance} W on every square metre facing it near Earth. A panel tilted away from the Sun intercepts less of that stream. Its <em>projected area</em> shrinks with the cosine of the angle between the Sun and the panel’s normal. At 60° it intercepts half; at 90° nothing. A panel facing away from the Sun, or a spacecraft in Earth’s shadow, produces nothing.</p>
             <p>A CubeSat with cells on its four long faces can never have more than two of them partly lit at once. How it is turned, its <em>attitude</em>, sets how much light the cells see.</p>
           </section>
 
-          {show("engineering") && <section id="stage-4"><h2><span>4</span>Derive</h2>
+          {show("engineering") && <section data-analytics-section="orientation-lesson-section-4" id="stage-4"><h2><span>4</span>Derive</h2>
             <p>Let <Tex>{"\\hat{s}"}</Tex> be the unit vector towards the Sun and <Tex>{"\\hat{n}_k"}</Tex> the outward normal of face k. The cosine of the incidence angle is a dot product:</p>
             <Tex block>{"\\cos\\theta_k = \\hat{n}_k \\cdot \\hat{s}, \\qquad P_{pv,k} = S\\, A_{cell,k}\\, \\eta_{cell} \\max(0, \\hat{n}_k\\cdot\\hat{s})\\,(1-\\text{shadow})"}</Tex>
             <Tex block>{"P_{bus} = \\eta_{conv} \\sum_{k=1}^{4} P_{pv,k}, \\qquad \\bar{P} = \\frac{1}{T}\\int_0^T P_{bus}(t)\\,dt"}</Tex>
@@ -147,7 +147,7 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
             <p className="ctk-muted ctk-small">Assumptions: direct sunlight only, uniform illumination of each face, constant efficiencies, no self-shadowing, cylindrical shadow, circular orbit. Valid for LEO teaching studies; not array sizing for flight.</p>
           </section>}
 
-          {show("engineering") && <section id="stage-5"><h2><span>5</span>Implement</h2>
+          {show("engineering") && <section data-analytics-section="orientation-lesson-section-5" id="stage-5"><h2><span>5</span>Implement</h2>
             <p>The same equation in both implementations. Each line maps to a term above: <span className="ctk-mono">max(0, ·)</span> is the clamp, the sum is over faces, and the shadow sets every face to zero.</p>
             <div className="ctk-two">
               <Code code={excerpts.solar.ts.code} path={excerpts.solar.ts.path} firstLine={excerpts.solar.ts.firstLine} lang="TypeScript" />
@@ -156,17 +156,17 @@ export default function OrientationLesson({ earth, packageHref, repositoryHref, 
             <Code code={excerpts.attitude.ts.code} path={excerpts.attitude.ts.path} firstLine={excerpts.attitude.ts.firstLine} lang="TypeScript" />
           </section>}
 
-          <section id="stage-6"><h2><span>6</span>Experiment</h2>
+          <section data-analytics-section="orientation-lesson-section-6" id="stage-6"><h2><span>6</span>Experiment</h2>
             <p>Now couple the power to the battery. Choose an attitude and a duration: one orbit shows eclipse survival; fifty orbits show whether the mission is sustainable.</p>
             <Flagship preset={{ scenario: "nadir-science", orbits: 15, compare: true }} earth={earth} />
           </section>
 
-          <section id="stage-7"><h2><span>7</span>Validate</h2>
+          <section data-analytics-section="orientation-lesson-section-7" id="stage-7"><h2><span>7</span>Validate</h2>
             <Checks attitude={attitude} beta={beta} run={run} pFace={pFace} />
             <p className="ctk-muted ctk-small">These checks are numerical verification against independently derived values. Physical validation needs measured data from an identified asset; none exists yet.</p>
           </section>
 
-          <section id="stage-8"><h2><span>8</span>Research</h2>
+          <section data-analytics-section="orientation-lesson-section-8" id="stage-8"><h2><span>8</span>Research</h2>
             <p>Three open questions that start where this study stops.</p>
             <ol className="ctk-research">
               <li><h3>Rolling about the pointing axis</h3><p>Which attitude maximises energy for a nadir-pointing imager that may roll about its pointing axis?</p></li>

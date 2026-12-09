@@ -183,7 +183,7 @@ export default function L20ModesBudgets({ info, links }: LessonModuleProps) {
           <Slider label="Ground passes per day" value={plan.passes} min={0} max={8} step={1} onChange={set("passes")} format={(v) => `${v}`} />
           <Slider label="Pass duration" value={plan.passMin} min={2} max={12} step={1} onChange={set("passMin")} format={(v) => `${v} min`} />
         </div>
-        <div className="ct-seg" role="radiogroup" aria-label="Attitude">{(["sun-face", "nadir"] as AttitudeMode[]).map((a) => <button key={a} type="button" role="radio" aria-checked={plan.att === a} onClick={() => setPlan((p) => ({ ...p, att: a }))}>{ATTITUDE_LABEL[a]}</button>)}</div>
+        <div className="ct-seg" role="radiogroup" aria-label="Attitude">{(["sun-face", "nadir"] as AttitudeMode[]).map((a) => <button data-analytics-id="l20modes-budgets-button-1" data-analytics-event="feature_use" key={a} type="button" role="radio" aria-checked={plan.att === a} onClick={() => setPlan((p) => ({ ...p, att: a }))}>{ATTITUDE_LABEL[a]}</button>)}</div>
         {run && an && (
           <div className="l14-readouts">
             <Readout label="Minimum SOC" value={run.metrics.minSoc * 100} unit="%" d={1} tone={run.metrics.minSoc >= NOMINAL.operations.reserveSoc ? "nominal" : "fault"} m="l20-minsoc" />

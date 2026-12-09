@@ -1,3 +1,5 @@
+import { trackEvent } from "../../../packages/analytics/src";
+import { useAnalyticsToggle } from "../../../packages/analytics/src/react";
 // /platform — the CubeTwin Spacecraft Lab: CT-REF-3U flown by the verified L1 engine.
 // One full-bleed 3D stage, a mission panel, live energy and orbit instruments, the component
 // inspector with a callout on the part, and the common timeline. Every number is engine output
@@ -44,6 +46,8 @@ export default function App() {
   const [attitude, setAttitude] = useState<AttitudeMode | "scenario">("scenario");
   const [explode, setExplode] = useState(0);
   const [xray, setXray] = useState(false);
+  useAnalyticsToggle(explode > 0, "exploded_view_enable", "exploded_view_disable");
+  useAnalyticsToggle(xray, "view_mode_change", "view_mode_change");
   const [flow, setFlow] = useState(true);
   const [stageView, setStageView] = useState<"close" | "orbit">("close");
   const [normals, setNormals] = useState(false);
@@ -67,7 +71,7 @@ export default function App() {
   const s = result ? result.samples[sampleIndexAt(result.samples, t)]! : null;
   const comp = selected ? componentById(selected) : null;
   const sc = REFERENCE_SCENARIOS.find((x) => x.id === scenario)!;
-  const sel = (id: string | null) => { setSelected(id); if (id) setStageView("close"); };
+  const sel = (id: string | null) => { if (id) trackEvent("component_select", { component_name: id }); setSelected(id); if (id) setStageView("close"); };
   // Full screen is offered in the playback dock (after the speed), not in the stage's corner, which
   // belongs to the floating WhatsApp button; the corner button appears only in full screen, to exit.
   const fs = useFullscreen();
@@ -75,7 +79,7 @@ export default function App() {
   return (
     <PageShell path="/platform" variant="overlay" className="pf-page">
       <main id="main" className="pf">
-        <section className="pf-stage ct-stage viewport" aria-label="Spacecraft stage">
+        <section data-analytics-section="app-section-1" className="pf-stage ct-stage viewport" aria-label="Spacecraft stage">
           <FullscreenFrame label="spacecraft stage" className="stage-frame" control={fs} button="fullscreen">
             {result && s && st ? (stageView === "close" ? (
               <SpacecraftStage
@@ -104,15 +108,15 @@ export default function App() {
             <h1 className="ct-h1">Spacecraft Lab</h1>
             <p className="pf-sub">One verified engine flies the reference CubeSat. Every value here is computed for the plan you choose.</p>
           </header>
-          <section className="pf-mission ct-glass" aria-label="Mission">
+          <section data-analytics-section="app-section-2" className="pf-mission ct-glass" aria-label="Mission">
             <label className="ct-field"><span className="ct-field-head">Scenario</span>
-              <select className="ct-select" value={scenario} onChange={(e) => setScenario(e.target.value)} aria-label="Scenario">
+              <select data-analytics-id="app-select-1" data-analytics-event="fault_scenario_select" className="ct-select" value={scenario} onChange={(e) => setScenario(e.target.value)} aria-label="Scenario">
                 {REFERENCE_SCENARIOS.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
             </label>
             <p className="pf-question">{sc.question}</p>
             <label className="ct-field"><span className="ct-field-head">Attitude</span>
-              <select className="ct-select" value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode | "scenario")} aria-label="Attitude">
+              <select data-analytics-id="app-select-2" data-analytics-event="parameter_change" className="ct-select" value={attitude} onChange={(e) => setAttitude(e.target.value as AttitudeMode | "scenario")} aria-label="Attitude">
                 <option value="scenario">As in scenario ({ATT_LABEL[(result?.params.operations.attitude ?? "sun-face") as AttitudeMode]})</option>
                 {ATTITUDE_MODES.map((m) => <option key={m} value={m}>{ATT_LABEL[m]}</option>)}
               </select>
@@ -120,39 +124,39 @@ export default function App() {
           </section>
           <nav className="pf-rail ct-rail" aria-label="View">
             <div role="radiogroup" aria-label="Stage" className="pf-rail-group">
-              <button type="button" role="radio" aria-checked={stageView === "close"} aria-label="Close-up" title="Close-up" className="ct-icon-btn" aria-pressed={stageView === "close"} onClick={() => setStageView("close")}><Icon.Spacecraft /></button>
-              <button type="button" role="radio" aria-checked={stageView === "orbit"} aria-label="Orbit" title="Orbit" className="ct-icon-btn" aria-pressed={stageView === "orbit"} onClick={() => setStageView("orbit")}><Icon.Orbit /></button>
+              <button data-analytics-id="app-button-1" data-analytics-event="view_mode_change" type="button" role="radio" aria-checked={stageView === "close"} aria-label="Close-up" title="Close-up" className="ct-icon-btn" aria-pressed={stageView === "close"} onClick={() => setStageView("close")}><Icon.Spacecraft /></button>
+              <button data-analytics-id="app-button-2" data-analytics-event="view_mode_change" type="button" role="radio" aria-checked={stageView === "orbit"} aria-label="Orbit" title="Orbit" className="ct-icon-btn" aria-pressed={stageView === "orbit"} onClick={() => setStageView("orbit")}><Icon.Orbit /></button>
             </div>
             <span className="pf-rail-sep" aria-hidden="true" />
-            <button type="button" className="ct-icon-btn" aria-pressed={explode > 0.5} title="Explode the stack" aria-label="Toggle exploded view" onClick={() => { setStageView("close"); setExplode(explode > 0.5 ? 0 : 1); }}><Icon.Explode /></button>
-            <button type="button" className="ct-icon-btn" aria-pressed={xray} title="X-ray" aria-label="Toggle x-ray" onClick={() => { setStageView("close"); setXray(!xray); }}><Icon.Xray /></button>
-            <button type="button" className="ct-icon-btn" aria-pressed={flow} title="Power flow" aria-label="Toggle power flow" onClick={() => setFlow(!flow)}><Icon.Bolt /></button>
-            <button type="button" className="ct-icon-btn" aria-pressed={normals} title="Face normals and cos θ" aria-label="Toggle face normals" onClick={() => { setStageView("close"); setNormals(!normals); }}><Icon.Normals /></button>
-            <button type="button" className="ct-icon-btn" aria-pressed={thermal} title="Thermal view (L1 one-node)" aria-label="Toggle thermal view" onClick={() => { setStageView("close"); setThermal(!thermal); }}><Icon.Thermal /></button>
+            <button data-analytics-id="app-button-3" data-analytics-event="view_mode_change" type="button" className="ct-icon-btn" aria-pressed={explode > 0.5} title="Explode the stack" aria-label="Toggle exploded view" onClick={() => { setStageView("close"); setExplode(explode > 0.5 ? 0 : 1); }}><Icon.Explode /></button>
+            <button data-analytics-id="app-button-4" data-analytics-event="view_mode_change" type="button" className="ct-icon-btn" aria-pressed={xray} title="X-ray" aria-label="Toggle x-ray" onClick={() => { setStageView("close"); setXray(!xray); }}><Icon.Xray /></button>
+            <button data-analytics-id="app-button-5" data-analytics-event="feature_use" type="button" className="ct-icon-btn" aria-pressed={flow} title="Power flow" aria-label="Toggle power flow" onClick={() => setFlow(!flow)}><Icon.Bolt /></button>
+            <button data-analytics-id="app-button-6" data-analytics-event="view_mode_change" type="button" className="ct-icon-btn" aria-pressed={normals} title="Face normals and cos θ" aria-label="Toggle face normals" onClick={() => { setStageView("close"); setNormals(!normals); }}><Icon.Normals /></button>
+            <button data-analytics-id="app-button-7" data-analytics-event="view_mode_change" type="button" className="ct-icon-btn" aria-pressed={thermal} title="Thermal view (L1 one-node)" aria-label="Toggle thermal view" onClick={() => { setStageView("close"); setThermal(!thermal); }}><Icon.Thermal /></button>
           </nav>
         </div>
 
         {/* ---------------- instruments / inspector */}
         <aside className="pf-right" aria-label={comp ? "Inspector" : "Instruments"}>
           {comp ? (
-            <section className="pf-inspector ct-glass strong">
+            <section data-analytics-section="app-section-3" className="pf-inspector ct-glass strong">
               <div className="ct-panel-head">
                 <p className="ct-eyebrow">{comp.subsystem} · <span className="ct-mono">{comp.id}</span></p>
-                <button type="button" className="ct-icon-btn pf-x" onClick={() => setSelected(null)} aria-label="Close the inspector"><Icon.Close /></button>
+                <button data-analytics-id="app-button-8" data-analytics-event="feature_use" type="button" className="ct-icon-btn pf-x" onClick={() => setSelected(null)} aria-label="Close the inspector"><Icon.Close /></button>
               </div>
               <h2 className="ct-h3">{comp.name}</h2>
               <p className="pf-purpose">{comp.purpose}</p>
               {s && st && result && <p className="pf-live"><span className="ct-chip data" title="From the engine's simulation run at the current time. No physical spacecraft is connected."><i />Simulated</span> {liveDetail(comp, s, st.soc, result)}</p>}
               <h3 className="pf-h">Physics</h3><ul>{comp.principles.map((x) => <li key={x}>{x}</li>)}</ul>
               <h3 className="pf-h">Models</h3><ul>{comp.models.length ? comp.models.map((x) => <li key={x} className="ct-mono">{x}</li>) : <li>Not modelled in L1</li>}</ul>
-              <h3 className="pf-h">Interfaces</h3><ul>{comp.interfaces.map((x) => <li key={x.to + x.label}><span className="pf-kind">{x.kind}</span> {x.label} → <button type="button" className="pf-link" onClick={() => sel(x.to)}>{componentById(x.to)?.name ?? x.to}</button></li>)}</ul>
+              <h3 className="pf-h">Interfaces</h3><ul>{comp.interfaces.map((x) => <li key={x.to + x.label}><span className="pf-kind">{x.kind}</span> {x.label} → <button data-analytics-id="app-button-9" data-analytics-event="feature_use" type="button" className="pf-link" onClick={() => sel(x.to)}>{componentById(x.to)?.name ?? x.to}</button></li>)}</ul>
               <h3 className="pf-h">Failure modes</h3><ul>{comp.failureModes.map((x) => <li key={x}>{x}</li>)}</ul>
               <p className="ct-small">{comp.representation}</p>
               <a className="ct-btn small" href={`/hardware#${comp.id}`}>Open in the Hardware Explorer <Icon.ArrowUpRight /></a>
             </section>
           ) : (
             <>
-              <section className="pf-panel ct-glass" aria-label="Energy">
+              <section data-analytics-section="app-section-4" className="pf-panel ct-glass" aria-label="Energy">
                 <div className="ct-panel-head"><p className="ct-panel-title"><Icon.Battery /> Energy</p>{s && <span className={`ct-chip ${s.mode === "safe" ? "warning" : "nominal"}`}><i />{MODE_LABEL[s.mode] ?? s.mode}</span>}</div>
                 {s && st && result ? (
                   <>
@@ -167,7 +171,7 @@ export default function App() {
                   </>
                 ) : <p className="ct-small">Computing…</p>}
               </section>
-              <section className="pf-panel ct-glass" aria-label="Orbit">
+              <section data-analytics-section="app-section-5" className="pf-panel ct-glass" aria-label="Orbit">
                 <div className="ct-panel-head"><p className="ct-panel-title"><Icon.Orbit /> Orbit tracker</p>{s && <span className={`ct-chip ${s.shadow ? "eclipse" : "solar"}`}><i />{s.shadow ? "Eclipse" : "Sunlight"}</span>}</div>
                 {s && result ? (
                   <div className="pf-orbit">
@@ -183,7 +187,7 @@ export default function App() {
                 ) : null}
               </section>
               <details className="pf-panel ct-glass pf-summary">
-                <summary className="ct-panel-title"><Icon.Gauge /> Run summary <span className="ct-micro">{result ? `${fmt(result.metrics.orbits, 1)} orbits` : ""}</span></summary>
+                <summary data-analytics-id="app-summary-1" data-analytics-event="feature_open" className="ct-panel-title"><Icon.Gauge /> Run summary <span className="ct-micro">{result ? `${fmt(result.metrics.orbits, 1)} orbits` : ""}</span></summary>
                 {result && (
                   <dl className="pf-dl">
                     <dt>Orbit-average bus power</dt><dd>{fmt(result.metrics.meanBusW)} W</dd>
@@ -197,8 +201,8 @@ export default function App() {
                 <p className="ct-small">origin: SIMULATED · engine {result?.provenance.engine} {result?.provenance.coreVersion}</p>
               </details>
               <details className="pf-panel ct-glass pf-components" open>
-                <summary className="ct-panel-title"><Icon.Cube /> Components <span className="ct-micro">{COMPONENTS.length}</span></summary>
-                <ul>{COMPONENTS.map((c) => <li key={c.id}><button type="button" onClick={() => sel(c.id)} onMouseEnter={() => setHovered(c.id)} onMouseLeave={() => setHovered(null)}><span>{c.name}</span><em>{c.subsystem}</em></button></li>)}</ul>
+                <summary data-analytics-id="app-summary-2" data-analytics-event="feature_open" className="ct-panel-title"><Icon.Cube /> Components <span className="ct-micro">{COMPONENTS.length}</span></summary>
+                <ul>{COMPONENTS.map((c) => <li key={c.id}><button data-analytics-id="app-button-10" data-analytics-event="feature_use" type="button" onClick={() => sel(c.id)} onMouseEnter={() => setHovered(c.id)} onMouseLeave={() => setHovered(null)}><span>{c.name}</span><em>{c.subsystem}</em></button></li>)}</ul>
               </details>
             </>
           )}
@@ -209,23 +213,23 @@ export default function App() {
           <Timeline t={t} end={end} setT={pb.setT} playing={pb.playing} setPlaying={pb.setPlaying} speed={pb.speed} setSpeed={pb.setSpeed} bands={eclipseBands(result)} label="Mission time" step={60} reducedMotion={reducedMotion}
             after={<FullscreenButton control={fs} label="spacecraft stage" className="ct-icon-btn" />} />
           <details className="pf-model ct-glass strong">
-            <summary><Icon.Layers /> Model</summary>
+            <summary data-analytics-id="app-summary-3" data-analytics-event="feature_open"><Icon.Layers /> Model</summary>
             <div className="pf-model-body">
               <div className="ct-seg" role="radiogroup" aria-label="Camera">
                 {(["hero", "top", "side", "front"] as ViewPreset[]).map((v) => (
-                  <button key={v} type="button" role="radio" aria-checked={viewPreset === v} onClick={() => { setStageView("close"); setViewPreset(v); }}
+                  <button data-analytics-id="app-button-11" data-analytics-event="view_mode_change" key={v} type="button" role="radio" aria-checked={viewPreset === v} onClick={() => { setStageView("close"); setViewPreset(v); }}
                     title={v === "top" ? "Down the long axis (+Z)" : v === "side" ? "Along the +X face normal" : v === "front" ? "Along the +Y face normal" : "Sunlit three-quarter view"}>{v === "hero" ? "Hero" : v[0]!.toUpperCase() + v.slice(1)}</button>
                 ))}
               </div>
               <label className="ct-field"><span className="ct-field-head">Exploded<output>{Math.round(explode * 100)} %</output></span>
-                <input className="ct-range" type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => { setStageView("close"); setExplode(+e.target.value); }} style={{ ["--ct-fill" as string]: `${explode * 100}%` }} /></label>
+                <input data-analytics-id="app-input-1" data-analytics-event="parameter_change" className="ct-range" type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => { setStageView("close"); setExplode(+e.target.value); }} style={{ ["--ct-fill" as string]: `${explode * 100}%` }} /></label>
               <label className="ct-field"><span className="ct-field-head">Assembly<output>{step === null ? "complete" : `step ${step} of 16`}</output></span>
-                <input className="ct-range" type="range" min={0} max={16} step={1} value={step ?? 16} onChange={(e) => { setStageView("close"); setStep(+e.target.value >= 16 ? null : +e.target.value); }} style={{ ["--ct-fill" as string]: `${((step ?? 16) / 16) * 100}%` }} /></label>
+                <input data-analytics-id="app-input-2" data-analytics-event="parameter_change" className="ct-range" type="range" min={0} max={16} step={1} value={step ?? 16} onChange={(e) => { setStageView("close"); setStep(+e.target.value >= 16 ? null : +e.target.value); }} style={{ ["--ct-fill" as string]: `${((step ?? 16) / 16) * 100}%` }} /></label>
               <div className="pf-toggles">
-                <label className="ct-check"><input type="checkbox" checked={normals} onChange={(e) => setNormals(e.target.checked)} /> Face normals and cos θ</label>
-                <label className="ct-check"><input type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
-                <label className="ct-check"><input type="checkbox" checked={xray} onChange={(e) => setXray(e.target.checked)} /> X-ray</label>
-                <label className="ct-check"><input type="checkbox" checked={flow} onChange={(e) => setFlow(e.target.checked)} /> Power flow</label>
+                <label className="ct-check"><input data-analytics-id="app-input-3" data-analytics-event="parameter_change" type="checkbox" checked={normals} onChange={(e) => setNormals(e.target.checked)} /> Face normals and cos θ</label>
+                <label className="ct-check"><input data-analytics-id="app-input-4" data-analytics-event="parameter_change" type="checkbox" checked={thermal} onChange={(e) => setThermal(e.target.checked)} /> Thermal view (L1 one-node)</label>
+                <label className="ct-check"><input data-analytics-id="app-input-5" data-analytics-event="parameter_change" type="checkbox" checked={xray} onChange={(e) => setXray(e.target.checked)} /> X-ray</label>
+                <label className="ct-check"><input data-analytics-id="app-input-6" data-analytics-event="parameter_change" type="checkbox" checked={flow} onChange={(e) => setFlow(e.target.checked)} /> Power flow</label>
               </div>
             </div>
           </details>

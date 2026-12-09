@@ -1,3 +1,4 @@
+import { trackOperation } from "../../../../analytics/src";
 // Study 25's runs: the engine's rigid-body attitude (attitude-dynamics.ts), summarised to what the
 // page draws and run in Web Workers so the page never waits on them. The same functions run on the
 // main thread when workers are unavailable, and in the tests.
@@ -387,7 +388,7 @@ export function submit<T>(job: Job): Promise<T> {
   const local = () => new Promise<unknown>((resolve, reject) => setTimeout(() => { try { resolve(runJob(job)); } catch (err) { reject(err); } }, 0));
   const live = getPool()?.filter((x) => !x.dead) ?? [];
   const slot = live.length ? live.reduce((a, b) => (b.jobs < a.jobs ? b : a)) : null;
-  const p = slot
+  const p = trackOperation(() => slot
     ? new Promise<unknown>((resolve, reject) => {
         const id = ++seq;
         const fallback = () => { local().then(resolve, reject); };
@@ -396,7 +397,7 @@ export function submit<T>(job: Job): Promise<T> {
         slot.w.postMessage({ id, job });
         setTimeout(() => { if (pending.has(id)) { pending.delete(id); slot.jobs--; fallback(); } }, 30_000);
       })
-    : local();
+    : local(), "attitude-dynamics");
   cache.set(key, p);
   p.catch(() => cache.delete(key));
   while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);

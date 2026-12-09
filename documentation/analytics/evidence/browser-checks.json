@@ -1,0 +1,232 @@
+{
+  "consoleErrors": [],
+  "scope": "Local build; GTM stubbed; no production GA4 receipt verified",
+  "routes": [
+    {
+      "path": "/",
+      "pageViews": 1
+    },
+    {
+      "path": "/platform",
+      "pageViews": 1
+    },
+    {
+      "path": "/hardware",
+      "pageViews": 1
+    },
+    {
+      "path": "/subsystems/battery",
+      "pageViews": 1
+    },
+    {
+      "path": "/keynote",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/orientation-energy-autonomy",
+      "pageViews": 1
+    },
+    {
+      "path": "/experiment/eclipse-survival",
+      "pageViews": 1
+    },
+    {
+      "path": "/research",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/cubesat-architecture",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/orbit-and-eclipse",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/solar-array",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/battery",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/electrical-power-system",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/attitude-control",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/thermal-control",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/avionics-and-communications",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/simulation-engine",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/fault-scenarios",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/verification-and-validation",
+      "pageViews": 1
+    },
+    {
+      "path": "/docs/references",
+      "pageViews": 1
+    },
+    {
+      "path": "/about",
+      "pageViews": 1
+    },
+    {
+      "path": "/contact",
+      "pageViews": 1
+    },
+    {
+      "path": "/privacy",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/what-is-a-digital-twin",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/model-simulator-emulator-twin",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/physics-data-hybrid-twins",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/what-is-a-satellite",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/cubesat-anatomy-interfaces",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/requirements-budgets-lifecycle",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/structure-hardware-bom",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/firmware-sensors-interfaces",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/flight-ground-software-verification",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/gravity-kepler-orbital-elements",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/frames-and-propagation",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/sunlight-eclipse-perturbations",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/solar-radiation-photovoltaics",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/mppt-solar-array-modelling",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/battery-capacity-energy-soc",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/equivalent-circuit-state-estimation",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/battery-temperature-ageing-uncertainty",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/power-generation-to-distribution",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/loads-modes-electrical-budgets",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/eclipse-survival-load-scheduling",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/radiation-conduction-optical-properties",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/lumped-thermal-networks",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/coupled-electrical-thermal",
+      "pageViews": 1
+    },
+    {
+      "path": "/research/attitude-quaternions-sensors-actuators",
+      "pageViews": 1
+    },
+    {
+      "path": "/404",
+      "pageViews": 1
+    }
+  ],
+  "browsers": [
+    {
+      "browser": "Safari iPhone",
+      "version": "26.5",
+      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+    },
+    {
+      "browser": "Firefox desktop",
+      "version": "153.0",
+      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+    },
+    {
+      "browser": "Chrome Android",
+      "version": "151.0.7922.34",
+      "checks": "Static consent UI; persisted consent; hydrated research page; no horizontal overflow"
+    }
+  ],
+  "checks": [
+    "Initial denial/no loader",
+    "Decline/allow/withdraw and reload",
+    "One loader and page view",
+    "Full navigation/back/forward",
+    "History API path/query/hash dedup",
+    "Query/fragment PII excluded",
+    "Platform view mode",
+    "Hardware deep-link inspection",
+    "Search without text",
+    "Battery simulation and CSV export",
+    "Flagship experiment completion"
+  ]
+}

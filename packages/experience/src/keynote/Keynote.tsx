@@ -1,4 +1,5 @@
 "use client";
+import { useAnalyticsEvent, useAnalyticsToggle } from "../../../analytics/src/react";
 // CubeTwin Keynote controller. Independently implemented (decision D1).
 //  - Ten chapters (the owner-approved titles), each a sequence of sub-slides with at most
 //    three text items. Detail lives in the speaker notes (Presenter view, P).
@@ -65,6 +66,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
   const [narration, setNarration] = useState(false);
   const [autoplay, setAutoplay] = useState(false);
   const [pausedByInteraction, setPausedByInteraction] = useState(false);
+  useAnalyticsToggle(autoplay && !pausedByInteraction, "animation_play", "animation_pause");
   const [idle, setIdle] = useState(false);
   const webgl = useWebGL();
   const reducedMotion = useReducedMotion();
@@ -196,6 +198,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
     return () => { window.removeEventListener("pointermove", wake); window.clearTimeout(id); };
   }, []);
 
+  useAnalyticsEvent("section_view", { section_name: `keynote-chapter-${pos.ch + 1}` });
   if (presenter) return <PresenterView pos={pos} facts={facts} dispatch={dispatch} links={links} />;
 
   const ctx: SlideCtx = { earth, webgl, reducedMotion, quality: "high", onInteract, links, narrow };
@@ -209,7 +212,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
     <div ref={rootRef} className={`ctk-keynote ctk-deck${siteNav ? " ctk-has-sitenav" : ""}${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
       aria-roledescription="presentation">
       <a className="ctk-skip" href="#ctk-transcript-anchor" onClick={(e) => { e.preventDefault(); setOverlay("transcript"); }}>Skip to the text transcript</a>
-      <section key={pos.ch} className="ctk-slide" aria-roledescription="slide" data-kind={scene.kind} data-scene={scene.id} data-steps={steps.length} data-ready={facts ? "" : undefined}
+      <section data-analytics-section="keynote-section-1" key={pos.ch} className="ctk-slide" aria-roledescription="slide" data-kind={scene.kind} data-scene={scene.id} data-steps={steps.length} data-ready={facts ? "" : undefined}
         aria-label={`Chapter ${pos.ch + 1} of 10: ${C.title}${/[.?!]$/.test(C.title) ? "" : "."} Part ${pos.step + 1} of ${steps.length}.`}
         onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY }; }} onClick={onSlideClick}>
         <div className="ctk-layer-visual" data-dim={dim ?? "none"} inert={dim !== undefined}>
@@ -224,28 +227,28 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
       <div className="ctk-chrome">
         {siteNav ? <div className="ctk-sitenav">{siteNav}</div> : <div className="ctk-brand">{brand ?? <><b>CubeTwin</b> Digital Twin Research Platform</>}</div>}
         <div className="ctk-tools" role="toolbar" aria-label="Presentation controls">
-          <button onClick={toggleAutoplay} aria-pressed={autoplay}>{autoplay ? (pausedByInteraction ? "Resume" : "Pause") : "Autoplay"}</button>
-          <button onClick={() => setCaptions((c) => !c)} aria-pressed={captions}>Captions</button>
-          <button onClick={() => setOverlay("overview")}>Overview</button>
+          <button data-analytics-id="keynote-button-1" data-analytics-event="feature_use" onClick={toggleAutoplay} aria-pressed={autoplay}>{autoplay ? (pausedByInteraction ? "Resume" : "Pause") : "Autoplay"}</button>
+          <button data-analytics-id="keynote-button-2" data-analytics-event="feature_use" onClick={() => setCaptions((c) => !c)} aria-pressed={captions}>Captions</button>
+          <button data-analytics-id="keynote-button-3" data-analytics-event="feature_use" onClick={() => setOverlay("overview")}>Overview</button>
           <div className="ctk-more">
-            <button aria-expanded={more} aria-controls="ctk-more-menu" onClick={() => setMore((m) => !m)}>More</button>
+            <button data-analytics-id="keynote-button-4" data-analytics-event="feature_use" aria-expanded={more} aria-controls="ctk-more-menu" onClick={() => setMore((m) => !m)}>More</button>
             {more && (
               <div id="ctk-more-menu" className="ctk-more-menu" role="group" aria-label="More presentation controls" onClick={() => setMore(false)}>
-                <button onClick={() => dispatch({ type: "goto", ch: pos.ch, step: 0 })}>Replay chapter</button>
-                <button onClick={toggleNarration} aria-pressed={narration}>{narration ? "Narration on" : "Narration"}</button>
-                <button onClick={() => setOverlay("transcript")}>Transcript</button>
-                <button onClick={() => setOverlay("details")}>Scientific details</button>
-                <button className="ctk-tool-presenter" onClick={openPresenter}>Presenter view</button>
-                <button onClick={() => setOverlay("help")}>Keyboard shortcuts</button>
+                <button data-analytics-id="keynote-button-5" data-analytics-event="feature_use" onClick={() => dispatch({ type: "goto", ch: pos.ch, step: 0 })}>Replay chapter</button>
+                <button data-analytics-id="keynote-button-6" data-analytics-event="feature_use" onClick={toggleNarration} aria-pressed={narration}>{narration ? "Narration on" : "Narration"}</button>
+                <button data-analytics-id="keynote-button-7" data-analytics-event="feature_use" onClick={() => setOverlay("transcript")}>Transcript</button>
+                <button data-analytics-id="keynote-button-8" data-analytics-event="feature_use" onClick={() => setOverlay("details")}>Scientific details</button>
+                <button data-analytics-id="keynote-button-9" data-analytics-event="feature_use" className="ctk-tool-presenter" onClick={openPresenter}>Presenter view</button>
+                <button data-analytics-id="keynote-button-10" data-analytics-event="feature_use" onClick={() => setOverlay("help")}>Keyboard shortcuts</button>
               </div>
             )}
           </div>
-          <button onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
+          <button data-analytics-id="keynote-button-11" data-analytics-event="feature_use" onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
           {links.exit && !siteNav && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
         </div>
         {captions && <div className="ctk-caption">{say}</div>}
         <nav className="ctk-nav" aria-label="Keynote navigation">
-          <button onClick={() => dispatch({ type: "prev" })} aria-label="Previous">‹</button>
+          <button data-analytics-id="keynote-button-12" data-analytics-event="feature_use" onClick={() => dispatch({ type: "prev" })} aria-label="Previous">‹</button>
           <div className="ctk-progress" aria-hidden="true">
             {CHAPTERS.map((c, i) => (
               <span key={c.id} title={`${i + 1}. ${c.title}`} className={i < pos.ch ? "done" : i === pos.ch ? "now" : ""} onClick={() => dispatch({ type: "goto", ch: i })}>
@@ -253,7 +256,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
               </span>
             ))}
           </div>
-          <button onClick={() => dispatch({ type: "next" })} aria-label="Next">›</button>
+          <button data-analytics-id="keynote-button-13" data-analytics-event="feature_use" onClick={() => dispatch({ type: "next" })} aria-label="Next">›</button>
         </nav>
         <p className="ctk-honest">Simulated data · Educational</p>
       </div>
@@ -261,11 +264,11 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
 
       {overlay && (
         <div className="ctk-overlay" role="dialog" aria-modal="true" aria-label={overlay}>
-          <button className="ctk-x" onClick={() => setOverlay(null)} aria-label="Close">×</button>
+          <button data-analytics-id="keynote-button-14" data-analytics-event="feature_use" className="ctk-x" onClick={() => setOverlay(null)} aria-label="Close">×</button>
           {overlay === "overview" && (
             <div className="ctk-overview">
               {CHAPTERS.map((c, i) => (
-                <button key={c.id} className={i === pos.ch ? "on" : ""} onClick={() => { dispatch({ type: "goto", ch: i }); setOverlay(null); }}>
+                <button data-analytics-id="keynote-button-15" data-analytics-event="feature_use" key={c.id} className={i === pos.ch ? "on" : ""} onClick={() => { dispatch({ type: "goto", ch: i }); setOverlay(null); }}>
                   <span>{String(i + 1).padStart(2, "0")} · {STEPS[i]!.length} parts</span>{c.title}
                 </button>
               ))}
@@ -362,7 +365,7 @@ function Transcript({ facts }: { facts: KeynoteFacts }) {
     <div className="ctk-transcript" id="ctk-transcript-anchor">
       <h2>Transcript</h2>
       {CHAPTERS.map((c, i) => (
-        <section key={c.id}>
+        <section data-analytics-section="keynote-section-2" key={c.id}>
           <h3>{i + 1}. {c.title}</h3>
           {c.scenes.map((s, j) => s.kind === "opener" ? null
             : s.kind === "points" ? <ul key={j}>{s.points.map((p, k) => <li key={k}>{words(p, facts)}</li>)}</ul>
@@ -380,7 +383,7 @@ function Details({ ch }: { ch: Chapter }) {
       <h2>Scientific details · {ch.title}</h2>
       {!cards.length && !ch.parameters.length && <p className="ctk-muted">This chapter makes no quantitative claim; see the notes.</p>}
       {cards.map((m) => (
-        <section key={m.id}>
+        <section data-analytics-section="keynote-section-3" key={m.id}>
           <h3>{m.name} <span className="ctk-mono ctk-small">{m.id} v{m.version}</span></h3>
           {m.equations.map((q) => <Tex key={q} block>{q}</Tex>)}
           <p><b>Intended use.</b> {m.intendedUse}</p>
@@ -390,7 +393,7 @@ function Details({ ch }: { ch: Chapter }) {
         </section>
       ))}
       {!!ch.parameters.length && (
-        <section>
+        <section data-analytics-section="keynote-section-4">
           <h3>Parameters and provenance</h3>
           <table className="ctk-table">
             <tbody>
@@ -441,7 +444,7 @@ function PresenterView({ pos, facts, dispatch, links }: { pos: Pos; facts: Keyno
       )}
       <h2>Next</h2>
       <p>{nextPos === pos ? "End of the keynote." : nextPos.ch !== pos.ch ? `Chapter ${nextPos.ch + 1}: ${nextC.title}` : say(nextC, nextStep)}</p>
-      <div className="ctk-row"><button onClick={() => dispatch({ type: "prev" })}>Previous</button><button onClick={() => dispatch({ type: "next" })}>Next</button></div>
+      <div className="ctk-row"><button data-analytics-id="keynote-button-16" data-analytics-event="feature_use" onClick={() => dispatch({ type: "prev" })}>Previous</button><button data-analytics-id="keynote-button-17" data-analytics-event="feature_use" onClick={() => dispatch({ type: "next" })}>Next</button></div>
       {facts && <p className="ctk-small ctk-muted">Reference run: {n(facts.runHours, 0)} h, {facts.runOrbits} orbits, computed in this browser.</p>}
     </div>
   );

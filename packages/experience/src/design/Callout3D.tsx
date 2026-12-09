@@ -51,7 +51,7 @@ export function CalloutLayer({ card, leader, icon, title, detail, onClose, child
       <div ref={card} className="ct-callout" style={{ opacity: 0 }} role="status" aria-live="polite">
         <span className="ct-callout-icon">{icon}</span>
         <span><b>{title}</b><span>{detail}</span>{children}</span>
-        <button type="button" onClick={onClose} aria-label={`Close ${title}`}>×</button>
+        <button data-analytics-id="callout3d-button-1" data-analytics-event="feature_use" type="button" onClick={onClose} aria-label={`Close ${title}`}>×</button>
       </div>
     </>
   );

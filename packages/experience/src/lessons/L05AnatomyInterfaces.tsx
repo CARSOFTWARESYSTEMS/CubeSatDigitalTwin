@@ -37,7 +37,7 @@ function N2Chart({ sel, onCell, onNode, effects }: { sel: { row: NodeId; col: No
               {NODES.map((c) => {
                 if (r.id === c.id) {
                   const e = effects?.get(r.id)?.effect;
-                  return <th key={c.id} scope="row"><button type="button" className={`l05-diag${e ? ` ${e}` : ""}${sel && (sel.row === r.id || sel.col === r.id) ? " on" : ""}`} onClick={() => onNode(r.id)} title={r.name} aria-label={`${r.name}${e ? `, ${e}` : ""}`}>{r.short}</button></th>;
+                  return <th key={c.id} scope="row"><button data-analytics-id="l05anatomy-interfaces-button-1" data-analytics-event="feature_use" type="button" className={`l05-diag${e ? ` ${e}` : ""}${sel && (sel.row === r.id || sel.col === r.id) ? " on" : ""}`} onClick={() => onNode(r.id)} title={r.name} aria-label={`${r.name}${e ? `, ${e}` : ""}`}>{r.short}</button></th>;
                 }
                 const links = n2(r.id, c.id);
                 if (!links.length) return <td key={c.id} />;
@@ -45,7 +45,7 @@ function N2Chart({ sel, onCell, onNode, effects }: { sel: { row: NodeId; col: No
                 const on = sel?.row === r.id && sel?.col === c.id;
                 return (
                   <td key={c.id}>
-                    <button type="button" className={`l05-cell${on ? " on" : ""}`} onClick={() => onCell(r.id, c.id)} aria-pressed={on}
+                    <button data-analytics-id="l05anatomy-interfaces-button-2" data-analytics-event="feature_use" type="button" className={`l05-cell${on ? " on" : ""}`} onClick={() => onCell(r.id, c.id)} aria-pressed={on}
                       aria-label={`${r.name} to ${c.name}: ${links.length} interface${links.length > 1 ? "s" : ""} (${kinds.map((k) => KIND[k].label).join(", ")})`}>
                       {kinds.map((k) => <i key={k} style={{ background: KIND[k].color }} />)}<span>{links.length}</span>
                     </button>
@@ -135,7 +135,7 @@ export default function L05AnatomyInterfaces({ info, links }: LessonModuleProps)
               {pickedRec ? <><b>{pickedRec.name}</b><span>{pickedRec.id}{pickedNode ? ` · ${node(pickedNode).name}` : ""}</span></> : <><b>{node(focusNode).name}</b><span>Click any part to inspect it</span></>}
             </div>
             <div className="l01-scrub ct-glass strong l02-tools l05-nodes" role="radiogroup" aria-label="Subsystem">
-              {NODES.filter((n) => n.id !== "tsensors" && n.id !== "sun-sensors" && n.id !== "mtq" && n.id !== "heater").map((n) => <button key={n.id} type="button" role="radio" aria-checked={focusNode === n.id} onClick={() => { setFocusNode(n.id); setPicked(null); }}>{n.short}</button>)}
+              {NODES.filter((n) => n.id !== "tsensors" && n.id !== "sun-sensors" && n.id !== "mtq" && n.id !== "heater").map((n) => <button data-analytics-id="l05anatomy-interfaces-button-3" data-analytics-event="feature_use" key={n.id} type="button" role="radio" aria-checked={focusNode === n.id} onClick={() => { setFocusNode(n.id); setPicked(null); }}>{n.short}</button>)}
             </div>
           </FullscreenFrame>
         </div>
@@ -210,13 +210,13 @@ for (const l of LINKS) {
         <div className="l05-fail">
           <p className="ct-eyebrow">Fail a subsystem</p>
           <div className="ct-seg wrap" role="group" aria-label="Fail subsystems">
-            {NODES.filter((n) => n.id !== "structure").map((n) => <button key={n.id} type="button" aria-pressed={failed.has(n.id)} onClick={() => setFailed((f) => toggleSet(f, n.id))}>{n.short}</button>)}
+            {NODES.filter((n) => n.id !== "structure").map((n) => <button data-analytics-id="l05anatomy-interfaces-button-4" data-analytics-event="feature_use" key={n.id} type="button" aria-pressed={failed.has(n.id)} onClick={() => setFailed((f) => toggleSet(f, n.id))}>{n.short}</button>)}
           </div>
           <p className="ct-eyebrow">Or cut an interface</p>
           <div className="ct-seg wrap" role="group" aria-label="Cut interfaces">
-            {LINKS.filter((l) => !(l.id in NOT_PROPAGATED) && l.from !== l.to).map((l) => <button key={l.id} type="button" aria-pressed={broken.has(l.id)} title={l.name} onClick={() => setBroken((b) => toggleSet(b, l.id))}>{l.id.replace("IF-", "")}</button>)}
+            {LINKS.filter((l) => !(l.id in NOT_PROPAGATED) && l.from !== l.to).map((l) => <button data-analytics-id="l05anatomy-interfaces-button-5" data-analytics-event="feature_use" key={l.id} type="button" aria-pressed={broken.has(l.id)} title={l.name} onClick={() => setBroken((b) => toggleSet(b, l.id))}>{l.id.replace("IF-", "")}</button>)}
           </div>
-          {(broken.size > 0 || failed.size > 0) && <button type="button" className="ct-btn small" onClick={() => { setBroken(new Set()); setFailed(new Set()); }}>Restore everything</button>}
+          {(broken.size > 0 || failed.size > 0) && <button data-analytics-id="l05anatomy-interfaces-button-6" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => { setBroken(new Set()); setFailed(new Set()); }}>Restore everything</button>}
         </div>
         <N2Chart sel={sel} onCell={(r, c) => setSel({ row: r, col: c })} onNode={(n) => setFailed((f) => toggleSet(f, n))} effects={effects} />
         <div className="ct-table-wrap">

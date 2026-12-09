@@ -91,7 +91,7 @@ function FrameTable({ run, clock }: { run: SimulationResult | null; clock: Clock
 function FrameChips({ frames, toggle }: { frames: Set<Frame>; toggle: (f: Frame) => void }) {
   return (
     <div className="l11-chips" role="group" aria-label="Frames shown">
-      {(Object.keys(FRAME_LABEL) as Frame[]).map((f) => <button key={f} type="button" aria-pressed={frames.has(f)} className={frames.has(f) ? "on" : undefined} onClick={() => toggle(f)}>{FRAME_LABEL[f]}</button>)}
+      {(Object.keys(FRAME_LABEL) as Frame[]).map((f) => <button data-analytics-id="l11frames-propagation-button-1" data-analytics-event="feature_use" key={f} type="button" aria-pressed={frames.has(f)} className={frames.has(f) ? "on" : undefined} onClick={() => toggle(f)}>{FRAME_LABEL[f]}</button>)}
     </div>
   );
 }
@@ -217,7 +217,7 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
 
       <Stage id="observe" title="Turn the frames on and off." lead="Use the chips on the view. Play the timeline: Earth turns under the inertial axes; the orbital frame turns once per orbit; the body frame follows the attitude.">
         <label className="ct-field"><span className="ct-field-head">Attitude (for the body frame)</span>
-          <select className="ct-select" value={att} onChange={(e) => setAtt(e.target.value as AttitudeMode)}>{(["nadir", "sun-face", "inertial"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
+          <select data-analytics-id="l11frames-propagation-select-1" data-analytics-event="parameter_change" className="ct-select" value={att} onChange={(e) => setAtt(e.target.value as AttitudeMode)}>{(["nadir", "sun-face", "inertial"] as AttitudeMode[]).map((a) => <option key={a} value={a}>{ATTITUDE_LABEL[a]}</option>)}</select>
         </label>
         <FrameTable run={run} clock={pb.clock} />
         <p className="ct-small">Nadir pointing: the body axes stay fixed in RSW and turn in ECI. Inertial: the body axes stay fixed in ECI. The yellow line on Earth is the last orbit's ground track.</p>
@@ -263,11 +263,11 @@ export default function L11FramesPropagation({ info, earth, links }: LessonModul
 
       <Stage id="experiment" title="Four integrators, one orbit." lead="Fly CT-REF-3U's orbit numerically. The view shows the chosen method (orange) against the exact orbit (blue).">
         <div className="ct-seg l11-methods" role="radiogroup" aria-label="Integrator">
-          {INTEGRATORS.map((m) => <button key={m.id} type="button" role="radio" aria-checked={method === m.id} onClick={() => setMethod(m.id)}>{m.label}</button>)}
+          {INTEGRATORS.map((m) => <button data-analytics-id="l11frames-propagation-button-2" data-analytics-event="feature_use" key={m.id} type="button" role="radio" aria-checked={method === m.id} onClick={() => setMethod(m.id)}>{m.label}</button>)}
         </div>
         <div className="l01-controls">
           <label className="ct-field"><span className="ct-field-head">Step<output>{h} s</output></span>
-            <select className="ct-select" value={h} onChange={(e) => setH(+e.target.value)}>{[5, 10, 30, 60, 120].map((x) => <option key={x} value={x}>{x} s</option>)}</select>
+            <select data-analytics-id="l11frames-propagation-select-2" data-analytics-event="parameter_change" className="ct-select" value={h} onChange={(e) => setH(+e.target.value)}>{[5, 10, 30, 60, 120].map((x) => <option key={x} value={x}>{x} s</option>)}</select>
           </label>
           <Slider label="Orbits" value={orbits} min={1} max={20} step={1} onChange={setOrbits} format={(v) => `${v}`} />
         </div>

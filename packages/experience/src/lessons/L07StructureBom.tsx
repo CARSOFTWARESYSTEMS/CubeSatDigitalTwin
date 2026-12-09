@@ -140,9 +140,9 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
             ) : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the steps and the BOM table carry the same information.</p></div>}
             <div className="l05-hud">{pickedRec ? <><b>{pickedRec.name}</b><span>{pickedRec.id} · {pickedRec.mass ? `${pickedRec.mass.valueG} g (${pickedRec.mass.basis})` : "no mass"}</span></> : <><b>{step === null ? "Assembled" : `Step ${step}: ${STEPS[step - 1]!.map((c) => c.name).join(", ")}`}</b><span>Click a part for its BOM line</span></>}</div>
             <div className="l01-scrub ct-glass strong l07-stepbar">
-              <button type="button" className="ct-icon-btn" aria-label="Previous step" onClick={() => setStep((s) => Math.max(1, (s ?? MAX_STEP + 1) - 1))}><Icon.Arrow /></button>
-              <input className="ct-range" type="range" min={1} max={MAX_STEP + 1} value={step ?? MAX_STEP + 1} aria-label="Assembly step" onChange={(e) => { const v = +e.target.value; setStep(v > MAX_STEP ? null : v); }} style={{ ["--ct-fill" as string]: `${(((step ?? MAX_STEP + 1) - 1) / MAX_STEP) * 100}%` }} />
-              <button type="button" className="ct-icon-btn" aria-label="Next step" onClick={() => setStep((s) => (s === null ? null : s >= MAX_STEP ? null : s + 1))}><Icon.Arrow /></button>
+              <button data-analytics-id="l07structure-bom-button-1" data-analytics-event="feature_use" type="button" className="ct-icon-btn" aria-label="Previous step" onClick={() => setStep((s) => Math.max(1, (s ?? MAX_STEP + 1) - 1))}><Icon.Arrow /></button>
+              <input data-analytics-id="l07structure-bom-input-1" data-analytics-event="parameter_change" className="ct-range" type="range" min={1} max={MAX_STEP + 1} value={step ?? MAX_STEP + 1} aria-label="Assembly step" onChange={(e) => { const v = +e.target.value; setStep(v > MAX_STEP ? null : v); }} style={{ ["--ct-fill" as string]: `${(((step ?? MAX_STEP + 1) - 1) / MAX_STEP) * 100}%` }} />
+              <button data-analytics-id="l07structure-bom-button-2" data-analytics-event="feature_use" type="button" className="ct-icon-btn" aria-label="Next step" onClick={() => setStep((s) => (s === null ? null : s >= MAX_STEP ? null : s + 1))}><Icon.Arrow /></button>
             </div>
           </FullscreenFrame>
         </div>
@@ -159,7 +159,7 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
         <ol className="l07-seq">
           {STEPS.map((cs, i) => (
             <li key={i} className={step === i + 1 ? "on" : step !== null && i + 1 > step ? "later" : ""}>
-              <button type="button" onClick={() => { setStep(i + 1); setPicked(null); }}><span>{String(i + 1).padStart(2, "0")}</span>{cs.map((c) => c.name).join(" · ")}</button>
+              <button data-analytics-id="l07structure-bom-button-3" data-analytics-event="feature_use" type="button" onClick={() => { setStep(i + 1); setPicked(null); }}><span>{String(i + 1).padStart(2, "0")}</span>{cs.map((c) => c.name).join(" · ")}</button>
               {step === i + 1 && cs.map((c) => (
                 <div key={c.id} className="l07-seq-detail ct-fade-in">
                   <p>{c.purpose}</p>
@@ -203,9 +203,9 @@ export default function L07StructureBom({ info, links }: LessonModuleProps) {
       <Stage id="implement" title="The bill of materials, generated from the registry." lead="Filter by assembly, inspect the lines, export the whole list.">
         <div className="ct-row">
           <label className="ct-field l07-filter"><span className="ct-field-head">Assembly</span>
-            <select className="ct-select" value={filter ?? ""} onChange={(e) => setFilter(e.target.value || null)}><option value="">All ({PARTS.length})</option>{asms.map((a) => <option key={a} value={a}>{a}</option>)}</select>
+            <select data-analytics-id="l07structure-bom-select-1" data-analytics-event="parameter_change" className="ct-select" value={filter ?? ""} onChange={(e) => setFilter(e.target.value || null)}><option value="">All ({PARTS.length})</option>{asms.map((a) => <option key={a} value={a}>{a}</option>)}</select>
           </label>
-          <button type="button" className="ct-btn small" onClick={download}><Icon.ArrowUpRight /> Export BOM (CSV)</button>
+          <button data-analytics-id="l07structure-bom-button-4" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={download}><Icon.ArrowUpRight /> Export BOM (CSV)</button>
         </div>
         <div className="ct-table-wrap l07-bom">
           <table className="ct-table" aria-label="Bill of materials">

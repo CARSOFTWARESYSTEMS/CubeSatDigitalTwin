@@ -97,7 +97,7 @@ export function Article({ meta, eyebrow, h1, lead, model, status, facts, figure,
           </nav>
           <div className="dx-prose">
             {sections.map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <section data-analytics-section="layout-section-1" key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
                 <h2 id={`${s.id}-h`}>{s.title}</h2>
                 {s.body}
               </section>

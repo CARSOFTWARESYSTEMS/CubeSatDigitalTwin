@@ -1,4 +1,7 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
+import { analyticsConfig } from "./src/analytics/config.ts";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { headContextFromEnv } from "./src/seo/env.ts";
@@ -26,7 +29,14 @@ function seo(): Plugin {
 
 // Standalone, offline-capable CubeTwin app. Assets (Earth textures) are served
 // from the repository's assets/ folder; nothing is fetched from a CDN.
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ isSsrBuild, mode, command }) => {
+  const env = { ...loadEnv(mode, r("."), ""), ...process.env };
+  const scan = (p: string): string[] => readdirSync(p, { withFileTypes: true }).flatMap(e => e.isDirectory() ? scan(join(p, e.name)) : /\.(tsx?|json)$/.test(e.name) ? [readFileSync(join(p, e.name), "utf8")] : []);
+  const source = [...scan(r("src")), ...scan(r("../../packages/experience/src"))].join("\n");
+  const ctas = [...source.matchAll(/data-cta="([a-zA-Z0-9_-]+)"/g)].map(m => m[1]!);
+  const hosts = [...source.matchAll(/https:\/\/([a-zA-Z0-9.-]+)/g)].map(m => m[1]!);
+  return ({
+  define: { __CT_ANALYTICS_CONFIG__: JSON.stringify(analyticsConfig(env, command === "build", ctas, hosts)) },
   plugins: [react(), seo()],
   publicDir: r("../../assets"),
   resolve: {
@@ -41,5 +51,6 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: isSsrBuild
     // Build-time renderer only (dist-ssr is deleted by prerender.mjs): no public assets, no source maps.
     ? { outDir: "dist-ssr", copyPublicDir: false, sourcemap: false, emptyOutDir: true }
-    : { outDir: "dist", sourcemap: true, chunkSizeWarningLimit: 2000 },
-}));
+    : { outDir: "dist", sourcemap: true, manifest: true, rollupOptions: { input: { main: r("index.html"), analytics: r("src/analytics-entry.ts") } }, chunkSizeWarningLimit: 2000 },
+});
+});

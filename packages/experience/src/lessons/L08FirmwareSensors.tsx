@@ -120,7 +120,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
             ) : <div className="ct-stage-fill l14-fallback"><p>3D is unavailable; the chain below carries the same information.</p></div>}
             <div className="l05-hud"><b>{CHAIN[link]!.name}</b><span>{focusId} · {CHAIN[link]!.what}</span></div>
             <div className="l01-scrub ct-glass strong l02-tools" role="radiogroup" aria-label="Chain element">
-              {CHAIN.map((c, i) => <button key={c.id} type="button" role="radio" aria-checked={link === i} onClick={() => setLink(i)}>{c.name.split(" ")[0]}</button>)}
+              {CHAIN.map((c, i) => <button data-analytics-id="l08firmware-sensors-button-1" data-analytics-event="feature_use" key={c.id} type="button" role="radio" aria-checked={link === i} onClick={() => setLink(i)}>{c.name.split(" ")[0]}</button>)}
             </div>
           </FullscreenFrame>
         </div>
@@ -144,7 +144,7 @@ export default function L08FirmwareSensors({ info, links }: LessonModuleProps) {
             { k: "Driver", v: `${(m.tqK - K).toFixed(3)} °C`, s: "eps:U801 · inverse model" },
             { k: "I²C → OBC", v: `${(i2c * 1000).toFixed(2)} ms`, s: `IF-DATA-001 · ${fscl} kHz` },
           ].map((x, i) => (
-            <button key={x.k} type="button" className={`l08-node${link === Math.min(3, Math.max(0, i - 1)) ? " on" : ""}`} onClick={() => setLink(Math.min(3, Math.max(0, i - 1)))}>
+            <button data-analytics-id="l08firmware-sensors-button-2" data-analytics-event="feature_use" key={x.k} type="button" className={`l08-node${link === Math.min(3, Math.max(0, i - 1)) ? " on" : ""}`} onClick={() => setLink(Math.min(3, Math.max(0, i - 1)))}>
               <span>{x.k}</span><b>{x.v}</b><small>{x.s}</small>
             </button>
           ))}

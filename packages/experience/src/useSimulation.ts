@@ -1,4 +1,5 @@
 "use client";
+import { trackOperation } from "../../analytics/src";
 // Runs the engine in a Web Worker (main thread fallback) and caches results by
 // their parameters, so slides and lessons share runs and never block rendering.
 // The cache is bounded by the number of stored samples (a 14-day run holds about
@@ -69,7 +70,7 @@ export function runSimulation(params: MissionParameters, stride = 1): Promise<Ru
   }
   const local = () => decimate(simulate(params), stride);
   const slot = typeof window !== "undefined" ? pickSlot() : null;
-  const p = slot
+  const p = trackOperation(() => slot
     ? new Promise<RunResult>((resolve, reject) => {
         const id = ++seq;
         const fallback = () => { try { resolve(local()); } catch (err) { reject(err); } };
@@ -80,7 +81,7 @@ export function runSimulation(params: MissionParameters, stride = 1): Promise<Ru
         const wait = 8000 + params.simulation.duration / 86400 * 4000;
         setTimeout(() => { if (pending.has(id)) { pending.delete(id); slot.jobs--; fallback(); } }, wait);
       })
-    : new Promise<RunResult>((resolve) => resolve(local()));
+    : new Promise<RunResult>((resolve) => resolve(local())), "mission-l1");
   const entry = { p, samples: Math.ceil(params.simulation.duration / params.simulation.step / Math.max(1, stride)) };
   cache.set(key, entry);
   p.then((r) => { entry.samples = r.samples.length; evict(); }, () => cache.delete(key));

@@ -168,7 +168,7 @@ export default function L17EcmEstimation({ info, links }: LessonModuleProps) {
           <Slider label="Time constant τ = R1 C1" value={tau} min={5} max={120} step={5} onChange={setTau} format={(v) => `${v} s`} />
           <Slider label="Radio transmit power" value={txW} min={1} max={10} step={0.5} onChange={setTxW} format={(v) => `${v.toFixed(1)} W`} />
         </div>
-        <label className="l09-toggle"><input type="checkbox" checked={payload} onChange={(e) => setPayload(e.target.checked)} /> payload on (+{L.payload} W)</label>
+        <label className="l09-toggle"><input data-analytics-id="l17ecm-estimation-input-1" data-analytics-event="parameter_change" type="checkbox" checked={payload} onChange={(e) => setPayload(e.target.checked)} /> payload on (+{L.payload} W)</label>
         <div className="l14-readouts">
           <Readout label="Step at transmit" value={(iTx - I_BASE) * r0 * 1000} unit="mV" d={1} tone="discharge" m="l17-jump" />
           <Readout label="Polarisation after 60 s" value={(iTx - I_BASE) * r1 * (1 - Math.exp(-60 / tau)) * 1000} unit="mV" d={1} tone="discharge" />

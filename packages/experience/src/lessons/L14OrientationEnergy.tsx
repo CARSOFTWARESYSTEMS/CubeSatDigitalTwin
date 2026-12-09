@@ -225,8 +225,8 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
         <div className="l14-hero-panel ct-glass">
           <p className="ct-panel-title"><Icon.Sun /> Two ways to fly the same orbit</p>
           <div className="ct-seg" role="radiogroup" aria-label="Attitude">
-            <button type="button" role="radio" aria-checked={heroAttitude === "sun-face"} onClick={() => setHeroAttitude("sun-face")}>Face the Sun</button>
-            <button type="button" role="radio" aria-checked={heroAttitude === "nadir"} onClick={() => setHeroAttitude("nadir")}>Face the Earth</button>
+            <button data-analytics-id="l14orientation-energy-button-1" data-analytics-event="feature_use" type="button" role="radio" aria-checked={heroAttitude === "sun-face"} onClick={() => setHeroAttitude("sun-face")}>Face the Sun</button>
+            <button data-analytics-id="l14orientation-energy-button-2" data-analytics-event="feature_use" type="button" role="radio" aria-checked={heroAttitude === "nadir"} onClick={() => setHeroAttitude("nadir")}>Face the Earth</button>
           </div>
           <div className="l14-hero-readouts">
             <HeroNow run={heroRun} clock={heroPb.clock} />
@@ -261,7 +261,7 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
         <p className="ct-body">Before you look at any number: over one orbit, how much less energy does the Earth-pointing spacecraft collect?</p>
         <div className="l14-predict" role="radiogroup" aria-label="Your prediction">
           {["About the same", "About a quarter less", "About half", "Almost nothing"].map((o, i) => (
-            <button key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => setGuess(i)}>{o}</button>
+            <button data-analytics-id="l14orientation-energy-button-3" data-analytics-event="feature_use" key={o} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : ""} onClick={() => setGuess(i)}>{o}</button>
           ))}
         </div>
         {guess !== null && both && (
@@ -280,7 +280,7 @@ export default function L14OrientationEnergy({ info, earth, links }: L14Props) {
       <Stage id="observe" title="Watch the light move across the faces." lead="Choose an attitude, play the orbit and watch each face's angle to the Sun, its power, and the power that reaches the bus.">
         <div className="l14-controls">
           <div className="ct-seg wrap" role="radiogroup" aria-label="Attitude">
-            {ATTITUDE_MODES.map((a) => <button key={a} type="button" role="radio" aria-checked={attitude === a} onClick={() => setAttitude(a)}>{ATTITUDE_LABEL[a]}</button>)}
+            {ATTITUDE_MODES.map((a) => <button data-analytics-id="l14orientation-energy-button-4" data-analytics-event="feature_use" key={a} type="button" role="radio" aria-checked={attitude === a} onClick={() => setAttitude(a)}>{ATTITUDE_LABEL[a]}</button>)}
           </div>
           <Slider label="β angle (Sun above the orbit plane)" value={beta} min={-80} max={80} step={5} onChange={setBeta} format={(v) => `${v}°`} />
         </div>
@@ -532,7 +532,7 @@ function RunPanel() {
   const reset = () => { setS(REF.environment.solarIrradiance); setA(REF.solar.cellAreaPerLongFace); setEc(REF.solar.cellEfficiency); setEv(REF.solar.conversionEfficiency); setTh(0); };
   return (
     <div className="l14-run ct-glass">
-      <div className="ct-panel-head"><p className="ct-panel-title"><Icon.Code /> Run <span className="ct-mono">solarArray()</span> in your browser</p><button type="button" className="ct-btn small" onClick={reset}>Reference inputs</button></div>
+      <div className="ct-panel-head"><p className="ct-panel-title"><Icon.Code /> Run <span className="ct-mono">solarArray()</span> in your browser</p><button data-analytics-id="l14orientation-energy-button-5" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={reset}>Reference inputs</button></div>
       <div className="l14-run-grid">
         <Slider label="S · irradiance" value={S} min={1300} max={1420} step={1} onChange={setS} format={(v) => `${v} W/m²`} />
         <Slider label="A · cell area" value={A} min={0.005} max={0.03} step={0.0005} onChange={setA} format={(v) => `${v.toFixed(4)} m²`} />
@@ -628,7 +628,7 @@ function BetaSweep() {
     })();
     return () => { alive = false; };
   }, [want, sweep]);
-  if (!want) return <button type="button" className="ct-btn small" onClick={() => setGo(true)}>Run the β sweep (68 one-orbit simulations)</button>;
+  if (!want) return <button data-analytics-id="l14orientation-energy-button-6" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={() => setGo(true)}>Run the β sweep (68 one-orbit simulations)</button>;
   if (!sweep) return <p className="ct-small" role="status">Running 68 one-orbit simulations…</p>;
   return (
     <>

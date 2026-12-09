@@ -1,3 +1,4 @@
+import { useAnalyticsToggle } from "../../../analytics/src/react";
 // Hardware Explorer: the CT-REF-3U registry as an interactive 3D model. Hierarchy on the
 // left, studio stage in the middle, the Component Engineering Inspector on the right.
 // One selection bus keeps the three in step; the URL hash holds the selected ID.
@@ -25,7 +26,7 @@ const STACK = new Set(["eps", "obc", "battery", "bms", "thermal-heater-battery",
 const PART_COUNT = HARDWARE.records.filter((r) => r.level >= 3 && !r.id.startsWith("phen:")).length;
 
 function Toggle({ on, set, children, disabled, title }: { on: boolean; set: (v: boolean) => void; children: string; disabled?: boolean; title?: string }) {
-  return <button type="button" className="ctk-hw-pill" aria-pressed={on} disabled={disabled} title={title} onClick={() => set(!on)}>{children}</button>;
+  return <button data-analytics-id="hardware-explorer-button-1" data-analytics-event="feature_use" type="button" className="ctk-hw-pill" aria-pressed={on} disabled={disabled} title={title} onClick={() => set(!on)}>{children}</button>;
 }
 
 export default function HardwareExplorer({ links = { home: "/", platform: "/platform", docs: "/docs" }, nav }: HardwareExplorerProps) {
@@ -36,7 +37,10 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
   const [explode, setExplode] = useState(0);
   const [lift, setLift] = useState(0);
   const [xray, setXray] = useState(false);
+  useAnalyticsToggle(explode > 0, "exploded_view_enable", "exploded_view_disable");
+  useAnalyticsToggle(xray, "view_mode_change", "view_mode_change");
   const [cutaway, setCutaway] = useState(false);
+  useAnalyticsToggle(cutaway, "cutaway_view_enable", "cutaway_view_disable");
   const [reveal, setReveal] = useState(false);
   const [isolate, setIsolate] = useState(false);
   const [harness, setHarness] = useState(true);
@@ -50,6 +54,8 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
   const [panel, setPanel] = useState<"tree" | "inspector">("inspector");
   const [t, setT] = useState(1500);
   const [playing, setPlaying] = useState(false);
+  useAnalyticsToggle(playing, "animation_play", "animation_pause");
+  useAnalyticsToggle(spin, "animation_play", "animation_pause");
   // Overlays on the stage: frame the model in the band between the HUD and the toolbar.
   const hudRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -172,7 +178,7 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
         <HardwareTree selected={selected} hovered={hovered} onSelect={select} onHover={hover} />
       </aside>
 
-      <section className="ctk-hw-stage" aria-label="3D hardware model">
+      <section data-analytics-section="hardware-explorer-section-1" className="ctk-hw-stage" aria-label="3D hardware model">
         {/* Full screen keeps the model, its hover read-out and the whole toolbar together. */}
         <FullscreenFrame label="hardware model" className="ctk-hw-fs">
         {webgl === false ? (
@@ -217,9 +223,9 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
           <div className="ctk-hw-tgroup" role="group" aria-label="Layout">
             <span className="ctk-hw-tlabel" aria-hidden="true">Layout</span>
             <span className="ctk-hw-tctl">
-              <label className="ctk-hw-slider">Explode<input type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => userExplode(+e.target.value)} /></label>
-              <label className="ctk-hw-slider" title="Lift the parts off the selected assembly's boards (all boards when nothing is selected)">Lift parts<input type="range" min={0} max={1} step={0.01} value={lift} onChange={(e) => setLift(+e.target.value)} /></label>
-              <button type="button" className="ctk-hw-pill" aria-pressed={step !== null} onClick={() => { userExplode(0); setStep((s) => (s === null ? 1 : null)); }}>{step === null ? "Assemble" : "Stop"}</button>
+              <label className="ctk-hw-slider">Explode<input data-analytics-id="hardware-explorer-input-1" data-analytics-event="parameter_change" type="range" min={0} max={1} step={0.01} value={explode} onChange={(e) => userExplode(+e.target.value)} /></label>
+              <label className="ctk-hw-slider" title="Lift the parts off the selected assembly's boards (all boards when nothing is selected)">Lift parts<input data-analytics-id="hardware-explorer-input-2" data-analytics-event="parameter_change" type="range" min={0} max={1} step={0.01} value={lift} onChange={(e) => setLift(+e.target.value)} /></label>
+              <button data-analytics-id="hardware-explorer-button-2" data-analytics-event="feature_use" type="button" className="ctk-hw-pill" aria-pressed={step !== null} onClick={() => { userExplode(0); setStep((s) => (s === null ? 1 : null)); }}>{step === null ? "Assemble" : "Stop"}</button>
               <Toggle on={cinematic} title="Spread the stack along the long axis, product-render lighting"
                 set={(v) => { setCinematic(v); select(null); setIsolate(false); userCutaway(false); setStep(null); userExplode(v ? 1 : 0); setSpin(false); setFocusNonce((n) => n + 1); }}>Cinematic</Toggle>
             </span>
@@ -244,19 +250,19 @@ export default function HardwareExplorer({ links = { home: "/", platform: "/plat
           <div className="ctk-hw-tgroup" role="group" aria-label="Motion">
             <span className="ctk-hw-tlabel" aria-hidden="true">Motion</span>
             <span className="ctk-hw-tctl">
-              <button type="button" className="ctk-hw-pill" aria-pressed={playing} onClick={() => setPlaying((p) => !p)} disabled={!result}>{playing ? "Pause orbit" : "Play orbit"}</button>
+              <button data-analytics-id="hardware-explorer-button-3" data-analytics-event="feature_use" type="button" className="ctk-hw-pill" aria-pressed={playing} onClick={() => setPlaying((p) => !p)} disabled={!result}>{playing ? "Pause orbit" : "Play orbit"}</button>
               <Toggle on={spin} set={setSpin}>Turntable</Toggle>
               <span className="ctk-hw-clock ctk-mono" title="Mission time of the L1 engine run (nominal scenario)">t = {Math.round(t / 60)} min</span>
             </span>
           </div>
-          <button type="button" className="ctk-hw-pill" onClick={() => { select(null); setIsolate(false); userExplode(0); setLift(0); userCutaway(false); setXray(false); setCinematic(false); setSpin(false); setFocusNonce((n) => n + 1); }}>Reset</button>
+          <button data-analytics-id="hardware-explorer-button-4" data-analytics-event="feature_use" type="button" className="ctk-hw-pill" onClick={() => { select(null); setIsolate(false); userExplode(0); setLift(0); userCutaway(false); setXray(false); setCinematic(false); setSpin(false); setFocusNonce((n) => n + 1); }}>Reset</button>
         </div>
         </FullscreenFrame>
       </section>
 
       <div className="ctk-hw-switch" role="tablist" aria-label="Panel">
-        <button type="button" role="tab" aria-selected={panel === "tree"} onClick={() => setPanel("tree")}>Parts</button>
-        <button type="button" role="tab" aria-selected={panel === "inspector"} onClick={() => setPanel("inspector")}>Inspector</button>
+        <button data-analytics-id="hardware-explorer-button-5" data-analytics-event="tab_select" type="button" role="tab" aria-selected={panel === "tree"} onClick={() => setPanel("tree")}>Parts</button>
+        <button data-analytics-id="hardware-explorer-button-6" data-analytics-event="tab_select" type="button" role="tab" aria-selected={panel === "inspector"} onClick={() => setPanel("inspector")}>Inspector</button>
       </div>
 
       <aside className="ctk-hw-inspector" aria-label="Component Engineering Inspector">

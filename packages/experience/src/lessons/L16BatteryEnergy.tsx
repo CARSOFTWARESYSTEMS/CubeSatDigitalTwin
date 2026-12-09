@@ -124,7 +124,7 @@ export default function L16BatteryEnergy({ info, links }: LessonModuleProps) {
       questions={questions}
     >
       <Stage id="wonder" title="“20 Wh, 80 % charged”" lead="Telemetry says exactly that. Before eclipse, operations asks: how much energy can the spacecraft actually use?">
-        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["20 Wh", "16 Wh", `About ${usable80.toFixed(0)} Wh`, "8 Wh"].map((x, i) => <button key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
+        <div className="l14-predict" role="radiogroup" aria-label="Your guess">{["20 Wh", "16 Wh", `About ${usable80.toFixed(0)} Wh`, "8 Wh"].map((x, i) => <button data-analytics-id="l16battery-energy-button-1" data-analytics-event="feature_use" key={x} type="button" role="radio" aria-checked={guess === i} className={guess === i ? "on" : undefined} onClick={() => setGuess(i)}>{x}</button>)}</div>
         {guess !== null && <p className="ct-body l09-reveal" role="status">{guess === 2 ? "Right." : "Not quite."} In the engine's bookkeeping, 80 % of 20 Wh is 16 Wh stored, the bottom 10 % is off-limits and drawing it costs 5 %: (0.8 − 0.1) × 20 × 0.95 = {usable80.toFixed(2)} Wh. And "80 %" itself has two meanings, as you will see.</p>}
       </Stage>
 
@@ -182,7 +182,7 @@ export default function L16BatteryEnergy({ info, links }: LessonModuleProps) {
       </Stage>
 
       <Stage id="experiment" title="Empty the cell four ways." lead="Constant-current discharges from full to 2.5 V. Pick one to overlay its terminal voltage on the OCV curve.">
-        <div className="ct-seg" role="radiogroup" aria-label="Discharge rate">{RATES.map((c, k) => <button key={c} type="button" role="radio" aria-checked={pick === k} onClick={() => setPick(k)}>{c} C</button>)}</div>
+        <div className="ct-seg" role="radiogroup" aria-label="Discharge rate">{RATES.map((c, k) => <button data-analytics-id="l16battery-energy-button-2" data-analytics-event="feature_use" key={c} type="button" role="radio" aria-checked={pick === k} onClick={() => setPick(k)}>{c} C</button>)}</div>
         <LineChart title="Terminal voltage against charge delivered" xLabel="charge delivered" yLabel="voltage" yUnit="V" xUnit="Ah" fluid table yMin={2.4} yMax={4.3} xMax={P.capacityAh}
           series={runs.map((x, k) => ({ id: `r${k}`, label: `${x.c} C`, color: RATE_COLORS[k]!, dash: k === pick ? undefined : "4 3", points: x.r.points.map((p) => ({ x: p.ah, y: p.v })) }))} />
         <div className="ct-table-wrap"><table className="ct-table">

@@ -163,7 +163,8 @@ export interface AuthUser {
 
 export type SessionCheck =
   | { kind: "anonymous" }
-  | { kind: "authenticated"; user: AuthUser; roles: string[] }
+  /** `approved`: an Admin has already approved this person somewhere in Intern2026 (it opens nothing there). */
+  | { kind: "authenticated"; user: AuthUser; roles: string[]; approved: boolean }
   /** No usable answer: the service is not deployed, refused this host, or failed. */
   | { kind: "unavailable" };
 
@@ -180,6 +181,7 @@ export function parseSession(body: unknown, host: string): SessionCheck {
     kind: "authenticated",
     user: { id: text(user.id), name: text(user.name), email: text(user.email) },
     roles: Array.isArray(value.roles) ? value.roles.filter((role): role is string => typeof role === "string") : [],
+    approved: value.approved === true,
   };
 }
 
@@ -193,9 +195,13 @@ export async function checkSession(host: string, signal?: AbortSignal): Promise<
   }
 }
 
-/** Whether the session's roles open the interactive pages: any role for this host's Partner. */
-export function hasDemoAccess(roles: readonly string[]): boolean {
-  return roles.length > 0;
+/**
+ * Whether the session opens the interactive pages without a request: any role for this host's Partner, or
+ * someone an Admin has already approved anywhere in Intern2026 (`approved`). The WhatsApp request is only
+ * for people the team doesn't know yet.
+ */
+export function hasDemoAccess(roles: readonly string[], approved: boolean): boolean {
+  return roles.length > 0 || approved;
 }
 
 // ── The WhatsApp demo-access request ───────────────────────────────────────

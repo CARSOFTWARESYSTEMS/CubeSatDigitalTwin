@@ -16,6 +16,8 @@ const site = SIGN_IN_SITES[0]!; // cubetwin.ev.engineer
 const user = { id: "u1", name: "Ada", email: "ada@example.com" };
 const NO_ROLE = { authenticated: true, user, roles: [], domain: site.host };
 const MEMBER = { ...NO_ROLE, roles: ["Viewer"] };
+/** No role for this host's Partner, but an Admin approved this email elsewhere in Intern2026. */
+const APPROVED_ELSEWHERE = { ...NO_ROLE, approved: true };
 const PAGE_URL = `https://${site.host}/platform?view=orbit#top`;
 const MESSAGE = `Hello Team,\n\nI would like to request demo access to the following platform.\n\nURL: ${PAGE_URL}\n\nRegistered Email: ada@example.com\n\nKindly provide me with demo access.\n\nThank you.`;
 
@@ -114,6 +116,17 @@ describe("signed in with a role", () => {
     expect(leafText("3D platform")).not.toBeNull();
     expect(document.querySelector("#ct-gate-title")).toBeNull();
     expect(dialog()).toBeNull();
+  });
+
+  test("an email approved anywhere in Intern2026: the page itself, no WhatsApp request, no greeting", async () => {
+    returningFromLogin();
+    answer(APPROVED_ELSEWHERE);
+    await gate();
+    expect(leafText("3D platform")).not.toBeNull();
+    expect(document.querySelector("#ct-gate-title")).toBeNull();
+    expect(dialog()).toBeNull();
+    expect(document.querySelector(".ct-demo-greeting")).toBeNull();
+    expect(events()).toEqual([{ name: "demo_login_success", params: expect.objectContaining({ access_status: "granted" }) }]);
   });
 
   test("back from Login with access: straight to the page", async () => {
@@ -272,7 +285,7 @@ describe("signed in without demo access", () => {
     expect(names().filter((n) => n === "demo_access_granted")).toHaveLength(1);
   });
 
-  test("a reload after WhatsApp counts as coming back, and doesn't reopen the dialog", async () => {
+  test("a reload while away in WhatsApp (phones) counts as coming back and reopens the dialog with Continue to Website", async () => {
     answer(NO_ROLE);
     allowNewTabs();
     await gate();
@@ -280,9 +293,29 @@ describe("signed in without demo access", () => {
     await unmount();
     (trackEvent as Mock).mockClear();
     await gate();
-    expect(dialog()).toBeNull();
+    // The status after WhatsApp, not the request again: no second "viewed".
     expect(names()).toEqual(["demo_website_returned"]);
+    expect(dialog()!.textContent).toContain("If you have sent your WhatsApp request, our team will review it.");
     expect(gateCard().querySelector(".ct-gate-status")!.textContent).toBe("If you have sent your WhatsApp request, our team will review it.");
+    await click(inDialog("button", "Continue to Website"));
+    expect(leafText("3D platform")).not.toBeNull();
+  });
+
+  test("closing the dialog after WhatsApp leaves Continue to Website on the card; a later load doesn't reopen it", async () => {
+    answer(NO_ROLE);
+    allowNewTabs();
+    await gate();
+    expect(named("button", "Continue to Website", gateCard())).toBeNull();
+    await click(inDialog("button", "Request Demo Access via WhatsApp"));
+    await leaveAndComeBack();
+    await click(document.querySelector<HTMLElement>(".ct-demo-close"));
+    expect(dialog()).toBeNull();
+    await unmount();
+    await gate();
+    expect(dialog()).toBeNull();
+    expect(leafText("3D platform")).toBeNull();
+    await click(named("button", "Continue to Website", gateCard()));
+    expect(leafText("3D platform")).not.toBeNull();
   });
 
   test("the dialog opens by itself once per page per tab; the card reopens it", async () => {

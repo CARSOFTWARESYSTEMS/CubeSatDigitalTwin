@@ -79,7 +79,7 @@ export function AccessGate({ site, path, children }: { site: SignInSite; path: s
       if (takeLoginPending(path, Date.now())) {
         if (result.kind === "authenticated") {
           setJustSignedIn(true);
-          trackDemo("demo_login_success", path, hasDemoAccess(result.roles) ? "granted" : "demo_required");
+          trackDemo("demo_login_success", path, hasDemoAccess(result.roles, result.approved) ? "granted" : "demo_required");
         } else if (result.kind === "anonymous") {
           setCancelled(true);
         }
@@ -101,7 +101,7 @@ export function AccessGate({ site, path, children }: { site: SignInSite; path: s
   const [, setContinuedAt] = useState(0);
   const accountId = view.kind === "authenticated" ? view.user.id : null;
   const continued = continuedFor(accountId, Date.now());
-  const approved = view.kind === "authenticated" && hasDemoAccess(view.roles);
+  const approved = view.kind === "authenticated" && hasDemoAccess(view.roles, view.approved);
   const granted = approved || (view.kind === "authenticated" && continued);
   const waiting = view.kind === "authenticated" && !approved;
   const continueToWebsite = useCallback(() => {
@@ -299,8 +299,13 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck,
   const pageName = `CubeTwin ${label}`;
   const request = useDemoRequest(path, href, recheck);
   const { visit, checking, notYet, openRequest, checkAgain } = request;
-  // Opens by itself once per page per tab: right after sign-in, usually.
-  const [open, setOpen] = useState(() => !dialogShownFor(path));
+  // Opens by itself once per page per tab (right after sign-in, usually), and again when this tab comes back from
+  // WhatsApp through a reload (phones often reload a background tab, and some in-app browsers open WhatsApp in this
+  // tab), so Continue to Website is in front of the visitor.
+  const [open, setOpen] = useState(() => {
+    const stored = whatsAppVisitFor(path);
+    return !dialogShownFor(path) || Boolean(stored && !stored.returned);
+  });
   useEffect(() => { if (open) markDialogShown(path); }, [open, path]);
 
   // Viewed: each time it opens offering the request (not the status after WhatsApp).
@@ -331,10 +336,16 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck,
       {/* Always present, so a status that appears is announced. */}
       <p className="ct-gate-status" role="status" aria-live="polite">{status}</p>
       <div className="ct-gate-actions">
+        {/* Once WhatsApp has been opened, the pages are the visitor's: the demo itself is arranged on WhatsApp. */}
+        {visit && (
+          <button type="button" className="ct-btn primary" onClick={onContinue} data-analytics-id="access-gate-continue" data-analytics-event="feature_use">
+            Continue to Website
+          </button>
+        )}
         {href && (
           <button
             type="button"
-            className="ct-btn primary"
+            className={visit ? "ct-btn" : "ct-btn primary"}
             aria-haspopup="dialog"
             onClick={(event) => {
               // Safari doesn't focus a clicked button; the dialog gives focus back to whatever had it.

@@ -29,6 +29,7 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 |---|---|
 | (while checking) | The site's dark background, with no flash of the gate for members |
 | `authenticated: false` | **Login**, which returns to the exact URL (query and `#hash` included) |
+| `authenticated: true`, `roles: []`, `approved: true` (an Admin approved this email anywhere in Intern2026) | The page itself: no WhatsApp request, which is only for new people (D33) |
 | `authenticated: true`, `roles: []`, requested and continued in this browser (30 days) | The page itself |
 | `authenticated: true`, `roles: []` | The **Request Demo Access** dialog (below), over a card with **Request Demo Access**, **Check access again**, **Use another account** |
 | `authenticated: true`, any role, `domain` = this host | The page itself. Its script loads only now. |

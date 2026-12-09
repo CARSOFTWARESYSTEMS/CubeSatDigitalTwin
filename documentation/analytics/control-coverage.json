@@ -324,10 +324,19 @@
     "annotated": true
   },
   {
+    "id": "access-gate-continue",
+    "event": "feature_use",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 341,
+    "tag": "button",
+    "label": "Continue to Website",
+    "annotated": true
+  },
+  {
     "id": "access-gate-demo-request",
     "event": "cta_click",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 335,
+    "line": 346,
     "tag": "button",
     "label": "Request Demo Access",
     "annotated": true
@@ -336,7 +345,7 @@
     "id": "access-gate-check-again",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 350,
+    "line": 361,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -345,7 +354,7 @@
     "id": "access-gate-other-account",
     "event": "logout",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 352,
+    "line": 363,
     "tag": "button",
     "label": "Use another account",
     "annotated": true
@@ -354,7 +363,7 @@
     "id": "access-gate-retry",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 384,
+    "line": 395,
     "tag": "button",
     "label": "",
     "annotated": true

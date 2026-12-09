@@ -12,7 +12,7 @@ const origin = origins[0];
 // hosts): a signed-in member by default, so the existing journeys open the pages as before.
 const TEST_USER = { id: 'test-account-0001', name: 'Test Visitor', email: 'visitor@example.com' };
 const sessionBody = (kind, host) => kind === 'anonymous' ? { authenticated: false }
-  : { authenticated: true, user: TEST_USER, roles: kind === 'member' ? ['Viewer'] : [], domain: host };
+  : { authenticated: true, user: TEST_USER, roles: kind === 'member' ? ['Viewer'] : [], approved: kind === 'member' || kind === 'approved-elsewhere', domain: host };
 const paths = [...readFileSync('apps/web/dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
 const report = { consoleErrors: [], scope: 'Local build; GTM stubbed; no production GA4 receipt verified', routes: [], browsers: [], checks: [] };
 const ev = (page, name) => page.evaluate(name => (window.dataLayer ?? []).filter(e => e?.event === 'ct_event' && (!name || e.ct_event_name === name)), name);
@@ -150,6 +150,31 @@ try {
   assert.equal((await ev(demo, 'page_view'))[0].ct_params.page_location, origin + '/research');
   report.checks.push('Second domain: page_location under its own hostname', 'Login → back → Authentication successful dialog', 'WhatsApp in a new tab with email and URL', 'Return re-reads access; Continue to Website opens the platform; approval greeted once', 'Six demo events, no email/URL/message in any data-layer entry', 'Opaque 32-hex User-ID, the same on both domains');
   await demoCtx.close();
+  // Phones often reload the tab while the visitor is in WhatsApp: the dialog comes back with Continue to Website.
+  const phoneCtx = await context(browser, 'granted', { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true }, 'no-role');
+  const phone = await phoneCtx.newPage(); phone.on('pageerror', error => report.consoleErrors.push(error.message));
+  await phone.goto(origin + '/platform');
+  const phoneDialog = phone.locator('dialog.ct-demo-dialog[open]'); await phoneDialog.waitFor();
+  const [phoneWhatsApp] = await Promise.all([phoneCtx.waitForEvent('page'), phoneDialog.getByRole('button', { name: 'Request Demo Access via WhatsApp' }).click()]);
+  await phoneWhatsApp.close();
+  await phone.reload();
+  await phoneDialog.getByText('If you have sent your WhatsApp request, our team will review it.', { exact: true }).waitFor();
+  await phoneDialog.getByRole('button', { name: 'Continue to Website' }).click();
+  await phone.getByRole('button', { name: 'Toggle x-ray', exact: true }).waitFor();
+  await phone.reload();
+  await phone.getByRole('button', { name: 'Toggle x-ray', exact: true }).waitFor();
+  assert.equal(await phone.locator('dialog.ct-demo-dialog[open]').count(), 0);
+  report.checks.push('Phone: a reload while in WhatsApp reopens the dialog; Continue to Website opens the platform and it stays open');
+  await phoneCtx.close();
+  // An email an Admin approved anywhere in Intern2026 (D33): straight to the platform, no WhatsApp request.
+  const knownCtx = await context(browser, 'granted', { viewport: { width: 1440, height: 900 } }, 'approved-elsewhere');
+  const known = await knownCtx.newPage(); known.on('pageerror', error => report.consoleErrors.push(error.message));
+  await known.goto(origins[1] + '/platform');
+  await known.getByRole('button', { name: 'Toggle x-ray', exact: true }).waitFor();
+  assert.equal(await known.locator('dialog.ct-demo-dialog[open]').count(), 0);
+  assert.equal((await ev(known)).filter(e => e.ct_event_name.startsWith('demo_')).length, 0);
+  report.checks.push('Approved elsewhere in Intern2026: the platform opens with no WhatsApp request');
+  await knownCtx.close();
 } finally { await browser.close(); }
 writeFileSync('documentation/analytics/evidence/browser-checks.json', JSON.stringify(report, null, 2) + '\n');
 for (const [name, engine, device] of [['Safari iPhone', webkit, devices['iPhone 13']], ['Firefox desktop', firefox, { viewport: { width: 1440, height: 900 } }], ['Chrome Android', chromium, devices['Pixel 7']]]) {

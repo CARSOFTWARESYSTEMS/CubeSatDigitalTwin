@@ -74,8 +74,11 @@ describe("session", () => {
 
   test("signed out, signed in with roles, signed in without a membership", () => {
     expect(parseSession({ authenticated: false }, EV)).toEqual({ kind: "anonymous" });
-    expect(parseSession({ authenticated: true, user, roles: ["Viewer"], domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: ["Viewer"] });
-    expect(parseSession({ authenticated: true, user, roles: [], domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: [] });
+    expect(parseSession({ authenticated: true, user, roles: ["Viewer"], approved: true, domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: ["Viewer"], approved: true });
+    expect(parseSession({ authenticated: true, user, roles: [], domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: [], approved: false });
+    // Approved elsewhere in Intern2026; only a literal true counts (a login host without the field means false).
+    expect(parseSession({ authenticated: true, user, roles: [], approved: true, domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: [], approved: true });
+    expect(parseSession({ authenticated: true, user, roles: [], approved: "true", domain: EV }, EV)).toEqual({ kind: "authenticated", user, roles: [], approved: false });
   });
 
   test("a session for another host, or any other shape, is no session", () => {
@@ -85,10 +88,11 @@ describe("session", () => {
     expect(parseSession("yes", EV)).toEqual({ kind: "unavailable" });
   });
 
-  test("demo access is any role for the host's Partner; no role is no access", () => {
-    expect(hasDemoAccess(["Viewer"])).toBe(true);
-    expect(hasDemoAccess(["Platform Admin"])).toBe(true);
-    expect(hasDemoAccess([])).toBe(false);
+  test("demo access is any role for the host's Partner, or approved anywhere in Intern2026; neither is no access", () => {
+    expect(hasDemoAccess(["Viewer"], true)).toBe(true);
+    expect(hasDemoAccess(["Platform Admin"], true)).toBe(true);
+    expect(hasDemoAccess([], true)).toBe(true);
+    expect(hasDemoAccess([], false)).toBe(false);
   });
 
   describe("checkSession", () => {

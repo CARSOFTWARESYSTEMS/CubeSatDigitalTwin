@@ -233,6 +233,8 @@
     "WhatsApp in a new tab with email and URL",
     "Return re-reads access; Continue to Website opens the platform; approval greeted once",
     "Six demo events, no email/URL/message in any data-layer entry",
-    "Opaque 32-hex User-ID, the same on both domains"
+    "Opaque 32-hex User-ID, the same on both domains",
+    "Phone: a reload while in WhatsApp reopens the dialog; Continue to Website opens the platform and it stays open",
+    "Approved elsewhere in Intern2026: the platform opens with no WhatsApp request"
   ]
 }

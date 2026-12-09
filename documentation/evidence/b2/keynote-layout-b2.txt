@@ -1,0 +1,31 @@
+✓ iPhone SE [webkit] 320×568
+✓ iPhone 15 [webkit] 393×659
+✓ iPhone 15 landscape [webkit] 734×343
+✓ iPad Pro 11 [webkit] 834×1194
+✓ iPad Pro 11 landscape [webkit] 1194×834
+✗ Galaxy S9+ [chromium] 320×658
+    site menu tap: locator.tap: Timeout 4000ms exceeded.
+✗ Pixel 7 [chromium] 412×839
+    site menu tap: locator.tap: Timeout 4000ms exceeded.
+    Captions tap: locator.tap: Timeout 4000ms exceeded.
+    Overview tap: locator.tap: Timeout 4000ms exceeded.
+    More tap: locator.tap: Timeout 4000ms exceeded.
+✗ Pixel 7 landscape [chromium] 863×360
+    site menu tap: locator.tap: Timeout 4000ms exceeded.
+✗ Galaxy Tab S4 [chromium] 712×1138
+    site menu tap: locator.tap: Timeout 4000ms exceeded.
+    Captions tap: locator.tap: Timeout 4000ms exceeded.
+    Overview tap: locator.tap: Timeout 4000ms exceeded.
+    More tap: locator.tap: Timeout 4000ms exceeded.
+✗ Galaxy Tab S4 landscape [chromium] 1138×712
+    site menu tap: locator.tap: Timeout 4000ms exceeded.
+    Captions tap: locator.tap: Timeout 4000ms exceeded.
+    Overview tap: locator.tap: Timeout 4000ms exceeded.
+    More tap: locator.tap: Timeout 4000ms exceeded.
+✗ Desktop 1440 [chromium] 1440×900
+    site menu tap: locator.click: Timeout 4000ms exceeded.
+    Captions tap: locator.click: Timeout 4000ms exceeded.
+    Overview tap: locator.click: Timeout 4000ms exceeded.
+    More tap: locator.click: Timeout 4000ms exceeded.
+✓ Desktop 1440 (WebKit) [webkit] 1440×900
+keynote=1

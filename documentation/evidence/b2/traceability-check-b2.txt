@@ -1,0 +1,14 @@
+traceability-autonomousev.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-autonomousev.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-autonomousev.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-stellrspace.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability-webkit.json · initial (WebKit): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · initial: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · degraded battery, 15 orbits: 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · degraded battery, 15 orbits, SOH 0.5 (slider): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+traceability.json · 14 days, four-scenario comparison (main run): 9/9 values bit-identical to Node; max relative difference 0.00e+0
+battery bench · 3 packs, default discharge: 1923/1942 exported values bit-identical to Node; max relative difference 2.46e-10 (values above 1e-9), max absolute 1.11e-16; 0 events in the same order
+battery bench · 3 packs, identical cells at 50 %, P3.B1 at 10 %, 6 A bus discharge (isolation): 1790/1990 exported values bit-identical to Node; max relative difference 2.67e-14 (values above 1e-9), max absolute 5.11e-15; 7 events in the same order
+      Tests  15 passed (15)

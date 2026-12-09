@@ -41,7 +41,7 @@ export function parseRunCsv(text: string): { meta: Record<string, string>; colum
   const lines = text.trimEnd().split("\n");
   const meta: Record<string, string> = {};
   let i = 0;
-  for (; i < lines.length && lines[i]!.startsWith("#"); i++) { const m = /^# ([a-z_]+): (.*)$/.exec(lines[i]!); if (m) meta[m[1]!] = m[2]!; }
+  for (; i < lines.length && lines[i]!.startsWith("#"); i++) { const m = /^# ([a-z0-9_]+): (.*)$/.exec(lines[i]!); if (m) meta[m[1]!] = m[2]!; }
   const columns = lines[i]!.split(",");
   const rows = lines.slice(i + 1).map((l) => l.split(",").map((v) => (v !== "" && Number.isFinite(Number(v)) ? Number(v) : v)));
   return { meta, columns, rows };

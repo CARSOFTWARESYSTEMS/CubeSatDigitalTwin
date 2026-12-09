@@ -1,0 +1,25 @@
+Keynote layout check (scripts/check-keynote-layout.mjs, unchanged since B1), run alternately against the B1 build (commit 26cddf6, port 4292) and the final B2 build (port 4291) on 9 December 2026.
+Each run waited for a 1-minute load average below 6. Playwright's default headless Chromium renders WebGL with SwiftShader (software); measured on /keynote#1: about 3 fps, a menu tap takes about 5 s against the check's 4 s timeout.
+
+== b1 run 1 load { 5.93 10.75 10.34 }
+b1 run 1 exit=1 pass=8/12
+   ✗ Galaxy S9+ [chromium] 320×658
+   ✗ Galaxy Tab S4 [chromium] 712×1138
+   ✗ Galaxy Tab S4 landscape [chromium] 1138×712
+   ✗ Desktop 1440 [chromium] 1440×900
+== b2 run 1 load { 5.21 8.81 9.64 }
+b2 run 1 exit=1 pass=9/12
+   ✗ Galaxy Tab S4 [chromium] 712×1138
+   ✗ Galaxy Tab S4 landscape [chromium] 1138×712
+   ✗ Desktop 1440 [chromium] 1440×900
+== b1 run 2 load { 5.97 8.53 9.31 }
+b1 run 2 exit=1 pass=9/12
+   ✗ Galaxy Tab S4 [chromium] 712×1138
+   ✗ Galaxy Tab S4 landscape [chromium] 1138×712
+   ✗ Desktop 1440 [chromium] 1440×900
+== b2 run 2 load { 5.68 8.05 8.91 }
+b2 run 2 exit=1 pass=10/12
+   ✗ Galaxy Tab S4 [chromium] 712×1138
+   ✗ Galaxy Tab S4 landscape [chromium] 1138×712
+
+Failure class on both builds: Chromium profiles only; 'locator.tap/click: Timeout 4000ms exceeded' or the site menu left open over the next control. WebKit profiles pass in every run.

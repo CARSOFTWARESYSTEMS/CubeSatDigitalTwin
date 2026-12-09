@@ -342,6 +342,94 @@ if (site === "standalone") {
   await page.context().close();
 }
 
+/* ------------------------------------------- Battery Digital Twin (B2) · multi-pack virtual laboratory bench */
+// The bench trace (re-run in Node by scripts/e2e-trace.test.ts): the configuration the page exported, the export's
+// events, ledgers and residuals, every 30th sample and the last, and values the page displayed.
+const benchTrace = { cases: [] };
+const benchSpot = (doc) => ({ samples: doc.samples.filter((_, i) => i % 30 === 0 || i === doc.samples.length - 1).map((s) => ({ i: doc.samples.indexOf(s), ...s })),
+  sampleCount: doc.samples.length, events: doc.events, ledgers: doc.ledgers, aggregate: doc.aggregate, bus: doc.bus, residuals: doc.residuals });
+if (site === "standalone") {
+  const page = await newPage("battery-bench");
+  const exportJson = async () => {
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export JSON", exact: true }).click()]);
+    return { doc: JSON.parse(readFileSync(await dl.path(), "utf8")) };
+  };
+  const circuitLabel = () => page.locator(".bt-bench").first().getAttribute("aria-label");
+  // Three packs, default discharge: unequal current sharing from the seeded spread, KCL/KVL residuals, exact ledgers.
+  await page.goto(`${base}/subsystems/battery?ws=operate&packs=3`);
+  await page.waitForSelector(".bt-packs .bt-pack", { timeout: 60000 });
+  await page.waitForFunction(() => /Run n2-/.test(document.querySelector(".bt-head")?.textContent ?? ""), null, { timeout: 30000 });
+  const cards = await page.locator(".bt-packs .bt-pack").count();
+  const busField = await page.getByLabel("Bus current (A)").inputValue();
+  const shared = await exportJson();
+  const label0 = await circuitLabel();
+  const kclOk = shared.doc.samples.every((s) => Math.abs(s.packs.filter((p) => p.connected).reduce((a, p) => a + p.iA, 0) - s.busA) <= 1e-9
+    && s.packs.every((p) => !p.connected || Math.abs(p.terminalV - s.busV) <= 1e-9));
+  const i0 = shared.doc.samples[1].packs.map((p) => p.iA);
+  const unequal = Math.max(...i0) - Math.min(...i0) > 1e-3;
+  const agg = shared.doc.aggregate, aggClosure = Math.abs(shared.doc.residuals.aggregateClosureJ) / Math.max(1, Math.abs(agg.chemicalJ));
+  check("battery bench: 3 packs in parallel, bus current scaled, unequal sharing, KCL/KVL within 1e-9 on every sample, closed aggregate ledger, versioned SIMULATED export",
+    cards === 3 && busField === "4.2" && shared.doc.schema === "cubetwin.battery-network-run/1" && shared.doc.record.provenance === "SIMULATED"
+      && shared.doc.record.topology.packs.join() === "P1,P2,P3" && shared.doc.config.packCount === 3 && kclOk && unequal
+      && shared.doc.residuals.maxKclA <= 1e-9 && shared.doc.residuals.maxKvlV <= 1e-9 && aggClosure < 1e-9 && /P1 [0-9.]+ A, P2 [0-9.]+ A, P3 [0-9.]+ A/.test(label0 ?? ""),
+    { cards, busField, schema: shared.doc.schema, kclOk, unequal, i0, residuals: shared.doc.residuals, aggClosure, label0 });
+  benchTrace.cases.push({ label: "3 packs, default discharge", config: shared.doc.config, runId: shared.doc.record.runId, spot: benchSpot(shared.doc), dom: { circuitAtStart: label0 } });
+
+  // A weak cell entered at 10 % beside packs at 90 %: the page warns before the run that the packs trip at connection.
+  await page.locator(".bt-overrides summary").click();
+  await page.getByLabel("P3.B1 initial SOC (%)").fill("10");
+  const inrushWarning = await page.locator(".bt-warn", { hasText: "At connection" }).innerText({ timeout: 10000 }).catch(() => "");
+  // Pack isolation: identical cells at 50 %, the weak P3.B1 at 10 % (research input), 6 A bus discharge.
+  await page.locator(".bt-config label.wide", { hasText: "Cells" }).locator("select").selectOption("identical");
+  await page.getByLabel("Initial SOC (%)", { exact: true }).fill("50");
+  await page.getByLabel("Bus current (A)").fill("6");
+  const inrushAfter = await page.locator(".bt-warn", { hasText: "trip at t = 0" }).count();
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll(".bt-events li")].some((li) => /P3.*Isolated from the bench bus/.test(li.textContent ?? "")), null, { timeout: 30000 });
+  const iso = await exportJson();
+  const evIso = iso.doc.events.find((e) => e.pack === "P3" && e.kind === "isolated");
+  const after = iso.doc.samples.find((s) => s.tS > evIso.tS + 1);
+  const isoOk = !!evIso && after && !after.packs[2].connected && after.packs[2].iA === 0 && after.packs[0].connected && after.packs[1].connected
+    && Math.abs(after.packs[0].iA + after.packs[1].iA - after.busA) <= 1e-9 && !iso.doc.events.some((e) => e.pack === "P3" && e.kind === "reconnected");
+  const csv = await download(page, "Export CSV");
+  const csvOk = csv.text.startsWith("# schema: cubetwin.battery-network-run/1") && /\n# topology: /.test(csv.text) && /P3_current_A/.test(csv.text);
+  check("battery bench: connection-trip warning before the run; under-voltage in P3 isolates that pack only, currents redistribute, no automatic reconnection, CSV export",
+    isoOk && csvOk && iso.doc.config.overrides["P3.B1"].initialSoc === 0.1 && /trip at t = 0/.test(inrushWarning) && inrushAfter === 0,
+    { inrushWarning: inrushWarning.slice(0, 160), inrushAfter, evIso, after: after && after.packs.map((p) => [p.id, p.connected, p.iA]), csvHead: csv.text.slice(0, 80) });
+  benchTrace.cases.push({ label: "3 packs, identical cells at 50 %, P3.B1 at 10 %, 6 A bus discharge (isolation)", config: iso.doc.config, runId: iso.doc.record.runId, spot: benchSpot(iso.doc), dom: { circuitAtStart: await circuitLabel() } });
+
+  // Instance-qualified deep link, instance selection, and back to the one-pack (B1) twin.
+  await page.goto(`${base}/subsystems/battery?ws=hardware&packs=2#battery%3AU1%40P2`);
+  await page.waitForSelector(".bt-stage canvas, .bt-stage .ctk-fallback", { timeout: 60000 });
+  await page.waitForFunction(() => /P2/.test(document.querySelector(".bt-side .bt-state")?.textContent ?? ""), null, { timeout: 30000 });
+  const side = await page.locator(".bt-side .bt-state").first().innerText();
+  const p2 = await page.getByRole("radiogroup", { name: "Pack instance" }).getByRole("radio", { checked: true }).innerText();
+  await page.getByRole("radiogroup", { name: "Pack instance" }).getByRole("radio").first().click();
+  await sleep(300);
+  const p1Url = await page.evaluate(() => location.search + location.hash);
+  // The bench keeps the stage's full-screen control: the canvas fills the screen and returns.
+  const canvasW = () => page.locator(".bt-stage canvas").first().evaluate((c) => c.getBoundingClientRect().width);
+  const w0 = await canvasW();
+  await page.getByRole("button", { name: "Full screen: battery bench model" }).click();
+  await page.waitForFunction(() => !!document.fullscreenElement, null, { timeout: 5000 }).catch(() => {});
+  await sleep(600);
+  const wFs = await canvasW(), fsOn = await page.evaluate(() => !!document.fullscreenElement);
+  await page.getByRole("button", { name: "Exit full screen: battery bench model" }).click();
+  await sleep(600);
+  const fsOff = await page.evaluate(() => !document.fullscreenElement), w1 = await canvasW();
+  await page.getByRole("radiogroup", { name: "Battery packs" }).getByRole("radio", { name: "1 pack", exact: true }).click();
+  await page.waitForFunction(() => !/packs=/.test(location.search), null, { timeout: 15000 });
+  const oneUrl = await page.evaluate(() => location.search + location.hash);
+  const chip = await page.locator(".bt-head .bt-chips").innerText();
+  check("battery bench: deep link #battery:U1@P2 opens the bench with P2 inspected; P1 keeps the unqualified ID; full screen works; one pack restores the B1 twin and URL",
+    /P2/.test(side) && /bench instance/.test(side) && /BMS mode/.test(side) && /P2/.test(p2) && p1Url === "?ws=hardware&packs=2#battery%3AU1"
+      && fsOn && fsOff && wFs > w0 && Math.abs(w1 - w0) < 2
+      && oneUrl === "?ws=hardware#battery%3AU1" && /CUBETWIN CIRCUIT AND BMS MODEL/i.test(chip) && !/MULTI-PACK/i.test(chip) && (await page.locator(".bt-stage canvas").count()) >= 1,
+    { side: side.slice(0, 120), p2, p1Url, fullScreen: { w0, wFs, w1, fsOn, fsOff }, oneUrl, chip: chip.slice(0, 80) });
+  await page.context().close();
+  writeFileSync(`${OUT}battery-bench-trace${tag ? `-${tag}` : ""}.json`, JSON.stringify(benchTrace, null, 1) + "\n");
+}
+
 await browser.close();
 const errorsTotal = Object.values(consoleErrors).reduce((a, e) => a + e.length, 0);
 check("console: no errors or page errors on any page", errorsTotal === 0, { consoleErrors });

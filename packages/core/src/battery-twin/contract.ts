@@ -25,7 +25,7 @@ export interface ModelDescriptor {
   version: string;
   label: string;
   class: ModelClass;
-  scope: "pack" | "cell";
+  scope: "pack" | "cell" | "bench";
   runsIn: "browser" | "research-service";
   provides: readonly QuantityId[];
   protocols: readonly string[];

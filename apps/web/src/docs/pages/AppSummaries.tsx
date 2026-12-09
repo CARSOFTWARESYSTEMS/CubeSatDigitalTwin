@@ -103,6 +103,7 @@ export function BatteryTwinSummary() {
       "Hardware: the pack's registry geometry, hierarchy and Engineering Inspector, with each component's simulated operating state",
       "Operate: constant-current discharge, CC/CV charge and pulse-load experiments on one pack, with per-cell voltage and state of charge, BMS state, events, an exact energy ledger and CSV/JSON export",
       "The corrected pack circuit (documented, inferred and unspecified connections); current is drawn only on conducting branches",
+      "Virtual laboratory bench: one to four complete packs in parallel (P1 the spacecraft pack, P2–P4 further instances of the same design, not approved wiring), with unequal current sharing, per-pack protection and isolation, aggregate and per-pack energy ledgers, and network residuals",
       "PyBaMM reference-cell experiments (equivalent circuit, single particle, single particle with electrolyte, Doyle–Fuller–Newman) from a local research service, clearly marked as a published reference cell",
     ]}
     related={[["/hardware", "Hardware Explorer"], ["/docs/battery", "Battery model"], ["/experiment/eclipse-survival", "Eclipse Survival"]]} />;

@@ -1,0 +1,8 @@
+JavaScript heap after forced GC (MB), Chromium 151 headless (ANGLE Metal, --expose-gc, precise memory info), production build, 1440 x 900, 9 December 2026.
+b1:    /subsystems/battery?ws=hardware (one pack); per cycle: Operate workspace (canvas unmounted) -> Hardware workspace (canvas remounted); reading 1.5 s after the switch.
+bench: same page; per cycle: 4 packs -> 2 packs -> 4 packs in the Hardware workspace (same canvas, clones rebuilt).
+
+b1 18.51  18.73  19.67  20.06  20.32  20.38  20.62  21.29  21.33  21.37
+bench 21.37  18.98  19.12  19.16  19.2  19.23  19.25  19.27  19.29  19.35
+
+b1: +0.33 MB per remount (least-squares slope over 10 cycles). bench: +0.05 MB per cycle from cycle 2 (the first cycle also mounts the bench in place of the one-pack stage, a remount).

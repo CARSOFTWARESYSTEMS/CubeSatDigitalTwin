@@ -1,6 +1,7 @@
 // @cubetwin/three — rendering only. Reads engine state; computes no physics.
 export { default as CubeSat, COMPONENT_ANCHORS, assemblyOf, withinPart, computeTargetBox, thermalNodeOf, THERMAL_NODE_KEYS, type CubeSatProps, type PowerFlows, type FaceKey, type ThermalNodeKey } from "./CubeSat";
 export { default as HardwareStage, type HardwareStageProps } from "./HardwareStage";
+export { default as BatteryBench, type BatteryBenchProps, type BenchPackState } from "./BatteryBench";
 export { default as Earth, type EarthTextures } from "./Earth";
 export { Stars, SunGlow } from "./Space";
 export { default as SpacecraftStage, flowsAt, type StageProps, type ViewPreset } from "./SpacecraftStage";

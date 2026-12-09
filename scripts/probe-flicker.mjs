@@ -167,6 +167,11 @@ const SCENES = [
   // Battery Digital Twin (B1): the pack isolated in the twin's hardware workspace, static and orbit-dragged.
   { name: "battery-twin-static", path: "/subsystems/battery#battery", canvas: ".bt-canvas canvas", motion: "none" },
   { name: "battery-twin-drag", path: "/subsystems/battery#battery%3AB1", canvas: ".bt-canvas canvas", motion: "drag" },
+  // B2 virtual laboratory bench (two to four pack instances), static, orbit-dragged and resized.
+  { name: "battery-bench-2-static", path: "/subsystems/battery?ws=hardware&packs=2#battery", canvas: ".bt-canvas canvas", motion: "none" },
+  { name: "battery-bench-4-static", path: "/subsystems/battery?ws=hardware&packs=4#battery", canvas: ".bt-canvas canvas", motion: "none" },
+  { name: "battery-bench-4-drag", path: "/subsystems/battery?ws=hardware&packs=4#battery%3AB1%40P3", canvas: ".bt-canvas canvas", motion: "drag" },
+  { name: "battery-bench-4-resize", path: "/subsystems/battery?ws=hardware&packs=4#battery", canvas: ".bt-canvas canvas", motion: "resize" },
 ].filter((s) => !only || s.name.includes(only));
 
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });

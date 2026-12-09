@@ -1,9 +1,9 @@
 {
- "run": "2026-12-05T12:24:45.908Z",
- "base": "http://localhost:4173",
+ "run": "2026-12-09T03:55:12.187Z",
+ "base": "http://127.0.0.1:4291",
  "site": "standalone",
  "browser": "Playwright Chromium 151.0.7922.34",
- "passed": 20,
+ "passed": 24,
  "failed": 0,
  "results": [
   {
@@ -131,7 +131,7 @@
   {
    "name": "keynote: autoplay (K) advances to the next sub-slide",
    "pass": true,
-   "advancedAfterMs": 4815,
+   "advancedAfterMs": 4813,
    "hash": "#1.2"
   },
   {
@@ -152,9 +152,9 @@
    "pass": true,
    "href": "/downloads/cubetwin-lab-01-orientation-energy.zip",
    "status": 200,
-   "bytes": 6168397,
-   "sha256": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672",
-   "expected": "c21f603b27dce92b58e4e4552b395441815398b373d415196117c124e9ae0672"
+   "bytes": 7047486,
+   "sha256": "863c123d8ebca2c4303d8ffff6f2634cc1c3e23bc399756c4ac6ab204453e7c1",
+   "expected": "863c123d8ebca2c4303d8ffff6f2634cc1c3e23bc399756c4ac6ab204453e7c1"
   },
   {
    "name": "keynote: GitHub links in the UI",
@@ -169,7 +169,7 @@
    "name": "no WebGL: keynote, lesson and experiment fall back to schematics with engine values",
    "pass": true,
    "keynoteFallback": "3D is unavailable in this browser. The numbers and charts on this slide come fro",
-   "lessonFallback": "3D is unavailable; the tables and charts below show the same engine values.",
+   "lessonFallback": "3D is unavailable on this device. The tables and charts show the same engine val",
    "orbitSchematic": 1,
    "canvases": 0
   },
@@ -225,7 +225,7 @@
    "name": "flagship: 14-day run with a four-scenario comparison completes",
    "pass": true,
    "rows": 4,
-   "ms": 3209
+   "ms": 8201
   },
   {
    "name": "flagship: 3D orbit view, per-face table and full-screen control are present",
@@ -242,6 +242,91 @@
    "legend": "Thermal view · L1 one-node model\nOne uniform temperature for the whole spacecraf"
   },
   {
+   "name": "battery twin: CTA from the Battery Pack, CC/CV run with BMS events, SIMULATED JSON export with a closed ledger, research service not contacted, hardware stage",
+   "pass": true,
+   "cta": "/subsystems/battery#battery",
+   "provenance": "SIMULATED",
+   "residual": 3.4807961017982434e-16,
+   "charged": true,
+   "research": "PyBaMM reference-cell experiments run in a local research service (python -m bat",
+   "deepLink": "SIMULATED\nt = 0.0 min · U1 · TSSOP-16\nBMS mode\ndischarging\nCharge FET (Q1)\non\nDi"
+  },
+  {
+   "name": "battery bench: 3 packs in parallel, bus current scaled, unequal sharing, KCL/KVL within 1e-9 on every sample, closed aggregate ledger, versioned SIMULATED export",
+   "pass": true,
+   "cards": 3,
+   "busField": "4.2",
+   "schema": "cubetwin.battery-network-run/1",
+   "kclOk": true,
+   "unequal": true,
+   "i0": [
+    1.3870154362086595,
+    1.4295903528614282,
+    1.3833942109298525
+   ],
+   "residuals": {
+    "maxKclA": 1.1102230246251565e-13,
+    "maxKvlV": 9.876544027065393e-13,
+    "maxNewtonIterations": 3,
+    "maxInstantDeviationV": 0.004656208754530766,
+    "packClosureJ": {
+     "P1": -6.548361852765083e-11,
+     "P2": 3.637978807091713e-11,
+     "P3": -8.003553375601768e-11
+    },
+    "aggregateClosureJ": -8.731149137020111e-11,
+    "busClosureJ": 5.820766091346741e-11,
+    "transferClosureJ": 1.0894396496041736e-10
+   },
+   "aggClosure": 7.414752999269448e-16,
+   "label0": "Bench circuit: 3 packs in parallel on a virtual bus at 8.079 V; bus current 4.20 A. P1 1.39 A, P2 1.43 A, P3 1.38 A."
+  },
+  {
+   "name": "battery bench: connection-trip warning before the run; under-voltage in P3 isolates that pack only, currents redistribute, no automatic reconnection, CSV export",
+   "pass": true,
+   "inrushWarning": "At connection the packs' open-circuit voltages differ by 0.801 V (P1 highest, P3 lowest). With only the cells' ohmic resistance in each branch, P3 is estimated ",
+   "inrushAfter": 0,
+   "evIso": {
+    "tS": 1406.5922898054123,
+    "pack": "P3",
+    "kind": "isolated"
+   },
+   "after": [
+    [
+     "P1",
+     true,
+     2.9999999999999987
+    ],
+    [
+     "P2",
+     true,
+     2.9999999999999987
+    ],
+    [
+     "P3",
+     false,
+     0
+    ]
+   ],
+   "csvHead": "# schema: cubetwin.battery-network-run/1\n# run_id: n2-0993a1b6\n# provenance: SIM"
+  },
+  {
+   "name": "battery bench: deep link #battery:U1@P2 opens the bench with P2 inspected; P1 keeps the unqualified ID; full screen works; one pack restores the B1 twin and URL",
+   "pass": true,
+   "side": "SIMULATED\nt = 0.0 min · P2 bench instance · U1 · TSSOP-16\n\nBench instance of the same reference design (registry record ",
+   "p2": "P2\n1.42 A",
+   "p1Url": "?ws=hardware&packs=2#battery%3AU1",
+   "fullScreen": {
+    "w0": 760,
+    "wFs": 1440,
+    "w1": 760,
+    "fsOn": true,
+    "fsOff": true
+   },
+   "oneUrl": "?ws=hardware#battery%3AU1",
+   "chip": "CUBETWIN CIRCUIT AND BMS MODEL\nMODE · SIMULATION\nPHYSICAL BATTERY · NOT CONNECTE"
+  },
+  {
    "name": "console: no errors or page errors on any page",
    "pass": true,
    "consoleErrors": {
@@ -249,7 +334,9 @@
     "reduced-motion": [],
     "no-webgl": [],
     "experiment": [],
-    "lesson": []
+    "lesson": [],
+    "battery-twin": [],
+    "battery-bench": []
    }
   }
  ],
@@ -258,6 +345,8 @@
   "reduced-motion": [],
   "no-webgl": [],
   "experiment": [],
-  "lesson": []
+  "lesson": [],
+  "battery-twin": [],
+  "battery-bench": []
  }
 }

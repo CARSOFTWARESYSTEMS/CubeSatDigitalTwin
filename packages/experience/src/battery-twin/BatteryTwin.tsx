@@ -1,15 +1,18 @@
-// CubeTwin — Battery Digital Twin, B1 workspace: the existing CT-REF-3U Battery Pack (registry geometry, tree and
+// CubeTwin — Battery Digital Twin workspace: the existing CT-REF-3U Battery Pack (registry geometry, tree and
 // Engineering Inspector, reused unchanged) operated by the CubeTwin circuit and BMS model, with an optional PyBaMM
 // reference-cell experiment from a local research service. One run is the single authoritative state: the 3D
 // selection, the component state, the circuit view, the charts, the events, the ledger and the export all read
 // the same sample at the same time t. Nothing is shown that a model did not compute.
+// One pack (B1): the single-pack runner and layout, unchanged. Two to four packs (B2): the same packs in parallel on
+// a virtual laboratory bench (network solver), with aggregate and per-pack views and instance-qualified selection.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  BALANCING_OHM, CIRCUIT_BMS_MODEL, CLOSED, DEFAULT_CONFIG, REFERENCE_BMS, UNSPECIFIED, configWarnings, hardwareById, probeResearchService,
-  quantityDefinitions, researchServiceUrl, runPackTwin, runResearchExperiment, runToCsv, runToJson, validateConfig,
-  type PackTwinConfig, type ProtocolStep, type ResearchResult, type ServiceStatus, type SwitchState, type TwinRun, type TwinSample,
+  BALANCING_OHM, CIRCUIT_BMS_MODEL, CLOSED, DEFAULT_CONFIG, DEFAULT_NETWORK_CONFIG, MAX_PACKS, NETWORK_MODEL, REFERENCE_BMS, UNSPECIFIED, configWarnings, hardwareById,
+  networkToCsv, networkToJson, networkWarnings, probeResearchService, quantityDefinitions, researchServiceUrl, resolvePacks, runNetwork, runPackTwin, runResearchExperiment,
+  runToCsv, runToJson, validateConfig, validateNetworkConfig,
+  type CellOverride, type MultiPackConfig, type NetworkRun, type PackTwinConfig, type ProtocolStep, type ResearchResult, type ServiceStatus, type SwitchState, type TwinRun, type TwinSample,
 } from "@cubetwin/core";
-import { HardwareStage } from "@cubetwin/three";
+import { BatteryBench, HardwareStage } from "@cubetwin/three";
 import HardwareTree from "../hardware/HardwareTree";
 import Inspector, { type Tab } from "../hardware/Inspector";
 import { useReducedMotion, useWebGL } from "../ui/capabilities";
@@ -17,6 +20,10 @@ import { FullscreenFrame, LineChart } from "../ui/primitives";
 import { Gauge } from "../design/widgets";
 import { ClockTimeline, useClockTime, usePlaybackClock } from "../learn/lab";
 import CircuitView from "./CircuitView";
+import {
+  BENCH_EVENT_LABEL, BenchCharts, BenchCircuitView, BenchComponentState, BenchDefinitions, BenchLedger, BenchReadout, OverridesEditor, PACK_COLORS, PackComparison,
+  packRole, sampleAtN, switchOf,
+} from "./BenchViews";
 import "./battery-twin.css";
 
 type Workspace = "hardware" | "operate";
@@ -26,10 +33,20 @@ const inBattery = (id: string | null): boolean => {
   for (let r = id ? hardwareById(id) : null, k = 0; r && k < 8; r = hardwareById(r.parent ?? ""), k++) if (r.id === "battery") return true;
   return false;
 };
-const initialSelection = () => {
-  if (typeof window === "undefined") return "battery";
-  const id = decodeURIComponent(window.location.hash.slice(1));
-  return inBattery(id) ? id : "battery";
+/** Packs from ?packs= (1 when absent: the B1 twin). */
+const initialPacks = () => {
+  if (typeof window === "undefined") return 1;
+  const n = Number(new URLSearchParams(window.location.search).get("packs"));
+  return Number.isInteger(n) && n >= 1 && n <= MAX_PACKS ? n : 1;
+};
+/** The hash names a registry part, qualified by its bench instance for P2–P4 ("battery:B1@P2"); P1 keeps the
+ *  unqualified registry ID, so every existing deep link selects the same record. */
+const initialSelection = (): { part: string; pack: string } => {
+  if (typeof window === "undefined") return { part: "battery", pack: "P1" };
+  const raw = decodeURIComponent(window.location.hash.slice(1));
+  const m = /^(.*)@(P[1-4])$/.exec(raw);
+  const part = m ? m[1]! : raw, pack = m && Number(m[2]!.slice(1)) <= initialPacks() ? m[2]! : "P1";
+  return inBattery(part) ? { part, pack } : { part: "battery", pack: "P1" };
 };
 const EVENT_LABEL: Record<string, string> = {
   overVoltage: "Over-voltage fault", underVoltage: "Under-voltage fault", overCurrentDischarge: "Discharge over-current (latched)", overCurrentCharge: "Charge over-current (latched)",
@@ -162,35 +179,69 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
     const q = new URLSearchParams(window.location.search).get("ws");
     return q === "hardware" || q === "operate" ? q : window.location.hash.length > 1 ? "hardware" : "operate";
   });
-  const [selected, setSelected] = useState<string>(initialSelection);
+  const [initialSel] = useState(initialSelection);
+  const [selected, setSelected] = useState<string>(initialSel.part);
+  const [selectedPack, setSelectedPack] = useState<string>(initialSel.pack);
+  const [packCount, setPackCountState] = useState<number>(initialPacks);
+  const [overrides, setOverrides] = useState<Record<string, CellOverride>>({});
+  const [benchSoc, setBenchSoc] = useState(DEFAULT_NETWORK_CONFIG.common.initialSoc);
+  const bench = packCount > 1;
   const [tab, setTab] = useState<Tab>("Overview");
   const [focusNonce, setFocusNonce] = useState(0);
   const [isolate, setIsolate] = useState(true);
   const [reveal, setReveal] = useState(false);
   const [preset, setPreset] = useState<Preset>("discharge");
-  const [form, setForm] = useState({ currentA: 1.4, minutes: 60, restMin: 15, pulseA: 2.8, pulseS: 60, pulseRestS: 120, pulses: 10, hours: 3 });
+  // Bus currents scale with the bench size so each pack starts at the single-pack defaults (1.4 A, 2.8 A pulses).
+  const [form, setForm] = useState(() => ({ currentA: (14 * packCount) / 10, minutes: 60, restMin: 15, pulseA: (28 * packCount) / 10, pulseS: 60, pulseRestS: 120, pulses: 10, hours: 3 }));
   const [soc, setSoc] = useState<[number, number]>([0.9, 0.9]);
   const [temperatureC, setTemperatureC] = useState(20);
   const [cells, setCells] = useState<PackTwinConfig["cells"]>("reference");
   const [balancingOhm, setBalancingOhm] = useState<number>(BALANCING_OHM.model);
   const config: PackTwinConfig = useMemo(() => ({ ...DEFAULT_CONFIG, initialSoc: soc, temperatureC, cells, balancingOhm, steps: stepsFor(preset, form) }), [soc, temperatureC, cells, balancingOhm, preset, form]);
-  const errors = validateConfig(config);
-  const warnings = configWarnings(config);
+  const netConfig: MultiPackConfig = useMemo(() => ({
+    ...DEFAULT_NETWORK_CONFIG, packCount, common: { initialSoc: benchSoc, temperatureC, cells, balancingOhm }, steps: stepsFor(preset, form),
+    overrides: Object.fromEntries(Object.entries(overrides).filter(([k]) => Number(k.slice(1, 2)) <= packCount)),
+  }), [packCount, benchSoc, temperatureC, cells, balancingOhm, preset, form, overrides]);
+  const errors = bench ? validateNetworkConfig(netConfig) : validateConfig(config);
+  const warnings = bench ? networkWarnings(netConfig) : configWarnings(config);
   const [run, setRun] = useState<TwinRun | null>(null);
+  const [net, setNet] = useState<NetworkRun | null>(null);
   const [ranWith, setRanWith] = useState<string>("");
-  const stale = !!run && ranWith !== JSON.stringify(config);
-  const end = run?.samples.at(-1)?.tS ?? 0;
+  const configKey = bench ? JSON.stringify(netConfig) : JSON.stringify(config);
+  const active = bench ? net : run;
+  const stale = !!active && ranWith !== configKey;
+  const end = (bench ? net?.samples.at(-1)?.tS : run?.samples.at(-1)?.tS) ?? 0;
   const pb = usePlaybackClock(end, { speed: 60 });
   const t = useClockTime(pb.clock);
   const s = run ? sampleAt(run.samples, t) : undefined;
   const sw: SwitchState = s ? { ...CLOSED, chargeFet: s.chargeFet, dischargeFet: s.dischargeFet, balance1: s.balancing[0]!, balance2: s.balancing[1]! } : CLOSED;
+  const ns = net && net.samples.length ? sampleAtN(net.samples, t) : undefined;
+  const nsPack = ns?.packs.find((p) => p.id === selectedPack) ?? ns?.packs[0];
 
-  useEffect(() => { // the selected component is the URL hash, as in the Hardware Explorer; the workspace is ?ws=
-    const want = `${window.location.pathname}?ws=${ws}#${encodeURIComponent(selected)}`;
+  useEffect(() => { // the selected component is the URL hash, as in the Hardware Explorer; the workspace is ?ws=, the bench size ?packs=
+    const hash = bench && selectedPack !== "P1" ? `${selected}@${selectedPack}` : selected;
+    const want = `${window.location.pathname}?ws=${ws}${bench ? `&packs=${packCount}` : ""}#${encodeURIComponent(hash)}`;
     if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== want) window.history.replaceState(null, "", want);
-  }, [selected, ws]);
-  const go = () => { const r = runPackTwin(config); setRun(r); setRanWith(JSON.stringify(config)); pb.clock.set(0); };
-  useEffect(() => { go(); /* first run with the defaults */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [selected, selectedPack, ws, bench, packCount]);
+  const go = () => {
+    if (bench) { const r = runNetwork(netConfig); setNet(r); }
+    else { const r = runPackTwin(config); setRun(r); }
+    setRanWith(configKey); pb.clock.set(0);
+  };
+  useEffect(() => { go(); /* first run with the defaults, and a new run when the bench size changes */ }, [packCount]); // eslint-disable-line react-hooks/exhaustive-deps
+  const setPackCount = (n: number) => {
+    if (n === packCount) return;
+    // Keep the load per pack: bus currents scale with the number of packs (1.4 A per pack stays 1.4 A per pack).
+    const k = n / packCount, r1 = (x: number) => Math.round(x * k * 10) / 10;
+    setForm((f) => ({ ...f, currentA: r1(f.currentA), pulseA: r1(f.pulseA) }));
+    if (Number(selectedPack.slice(1)) > n) setSelectedPack("P1");
+    setPackCountState(n);
+  };
+  const cellDefaults = useMemo(() => {
+    const packs = resolvePacks({ ...netConfig, packCount: MAX_PACKS, overrides: {} });
+    return (cell: string) => { const [p, c] = cell.split("."); const x = packs[Number(p!.slice(1)) - 1]!.cells[Number(c!.slice(1)) - 1]!; return x; };
+  }, [netConfig]);
+  const selectPart = (pack: string, part: string | null) => { setSelectedPack(pack); if (part && inBattery(part)) setSelected(part); };
   const series = (pick: (x: TwinSample) => number, id: string, label: string, color: string, dashed?: boolean) =>
     ({ id, label, color, dashed, points: (run?.samples ?? []).filter((_, i, a) => a.length < 1500 || i % Math.ceil(a.length / 1500) === 0).map((x) => ({ x: x.tS / 60, y: pick(x) })) });
   const L = run?.ledger;
@@ -202,18 +253,24 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
       {nav}
       <header className="bt-head">
         <div className="bt-head-main">
-          <p className="ct-eyebrow">Subsystem 01 · CT-REF-3U battery pack · two cells in series, one BMS</p>
+          <p className="ct-eyebrow">{bench ? `Subsystem 01 · ${packCount} CT-REF-3U packs in parallel · virtual laboratory bench` : "Subsystem 01 · CT-REF-3U battery pack · two cells in series, one BMS"}</p>
           <h1 className="bt-title">Battery Digital Twin</h1>
           <p className="bt-sub">Physics-Based Battery Engineering, Simulation &amp; Experimental Research</p>
           <div className="bt-chips">
-            <span className="ct-chip data"><i />{CIRCUIT_BMS_MODEL.label}</span>
+            <span className="ct-chip data"><i />{bench ? NETWORK_MODEL.label : CIRCUIT_BMS_MODEL.label}</span>
             <span className="ct-chip"><i />Mode · Simulation</span>
             <span className="ct-chip"><i />Physical battery · not connected</span>
-            <span className={`ct-chip ${stale ? "warning" : run?.record.status === "completed" ? "nominal" : ""}`}><i />{run ? (stale ? "Inputs changed · run to update" : `Run ${run.record.runId}`) : "No run yet"}</span>
+            {(() => { const rec = bench ? net?.record : run?.record; return <span className={`ct-chip ${stale ? "warning" : rec?.status === "completed" ? "nominal" : rec ? "fault" : ""}`}><i />{rec ? (stale ? "Inputs changed · run to update" : `Run ${rec.runId}`) : "No run yet"}</span>; })()}
           </div>
         </div>
-        <div className="ct-seg bt-ws" role="radiogroup" aria-label="Workspace">
-          {(["hardware", "operate"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
+        <div className="bt-head-ctl">
+          <div className="ct-seg bt-packs-seg" role="radiogroup" aria-label="Battery packs">
+            <span className="bt-seg-label" aria-hidden="true">Packs</span>
+            {Array.from({ length: MAX_PACKS }, (_, i) => i + 1).map((n) => <button key={n} type="button" role="radio" aria-checked={packCount === n} aria-label={`${n} pack${n > 1 ? "s" : ""}${n > 1 ? " in parallel" : ""}`} onClick={() => setPackCount(n)}>{n}</button>)}
+          </div>
+          <div className="ct-seg bt-ws" role="radiogroup" aria-label="Workspace">
+            {(["hardware", "operate"] as const).map((w) => <button key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
+          </div>
         </div>
       </header>
 
@@ -221,18 +278,32 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
         <div className="bt-hw">
           <aside className="bt-tree" aria-label="Hardware hierarchy"><HardwareTree selected={selected} hovered={null} onSelect={setSelected} onHover={() => {}} /></aside>
           <section className="bt-stage" aria-label="3D battery pack">
-            <FullscreenFrame label="battery pack model" className="bt-fs">
-              {webgl ? (
+            <FullscreenFrame label={bench ? "battery bench model" : "battery pack model"} className="bt-fs">
+              {webgl ? (bench ? (
+                <BatteryBench label={`Virtual laboratory bench with ${packCount} CT-REF-3U battery packs; ${selectedPack} ${selectedName} selected.`} className="bt-canvas"
+                  packs={(ns?.packs ?? Array.from({ length: packCount }, (_, i) => ({ id: `P${i + 1}`, connected: true }))).map((p) => ({ id: p.id, connected: p.connected }))}
+                  selectedPack={selectedPack} selectedPart={selected} onSelect={selectPart} reducedMotion={reducedMotion} />
+              ) : (
                 <HardwareStage label={`CT-REF-3U battery pack, ${selectedName} selected.`} className="bt-canvas" focus={selected} focusNonce={focusNonce}
                   isolate={isolate ? "battery" : null} isolateMode="hide" revealInternals={reveal} reducedMotion={reducedMotion} selected={null} selectedPart={selected}
                   onSelectPart={(id) => { if (id && inBattery(id)) setSelected(id); }} onHoverPart={() => {}} showHarness={false} />
-              ) : <div className="ctk-fallback"><p>3D needs WebGL, which this browser has turned off. The hierarchy, state and inspector still work.</p></div>}
-              {run && run.samples.length > 0 && <div className="bt-dock"><ClockTimeline pb={pb} label="Simulation time" step={run.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} /></div>}
+              )) : <div className="ctk-fallback"><p>3D needs WebGL, which this browser has turned off. The hierarchy, state and inspector still work.</p></div>}
+              {bench && (
+                <div className="bt-bench-bar" role="radiogroup" aria-label="Pack instance">
+                  {(ns?.packs ?? []).map((p, k) => (
+                    <button key={p.id} type="button" role="radio" aria-checked={selectedPack === p.id} className={`bt-inst${p.connected ? "" : " iso"}`} onClick={() => setSelectedPack(p.id)}>
+                      <i style={{ background: PACK_COLORS[k] }} /><b>{p.id}</b><span>{p.connected ? `${p.iA.toFixed(2)} A` : "isolated"}</span>
+                    </button>
+                  ))}
+                  <span className="bt-bench-note">Bench instances · no wiring shown · bus is virtual</span>
+                </div>
+              )}
+              {(bench ? net : run) && (bench ? net!.samples.length : run!.samples.length) > 0 && <div className="bt-dock"><ClockTimeline pb={pb} label="Simulation time" step={bench ? net!.record.solver.dtS : run!.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} /></div>}
             </FullscreenFrame>
           </section>
           <aside className="bt-side" aria-label="Component state and engineering inspector">
             <h2 className="bt-h">Operating state</h2>
-            <ComponentState id={selected} s={s} run={run} />
+            {bench ? <BenchComponentState pack={selectedPack} id={selected} s={ns} run={net} /> : <ComponentState id={selected} s={s} run={run} />}
             <Inspector id={selected} tab={tab} onTab={setTab} onSelect={setSelected} onHover={() => {}} result={null} params={null} t={0}
               actions={{ focus: () => setFocusNonce((n) => n + 1), isolate: () => setIsolate((v) => !v), isolated: isolate, reveal: () => setReveal((v) => !v), revealed: reveal, cutaway: () => {}, cut: false }} />
           </aside>
@@ -246,26 +317,33 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
             </div>
             <div className="bt-fields">
               {preset === "discharge" && <>
-                <label>Current (A)<input type="number" min={0.1} max={6} step={0.1} value={form.currentA} onChange={(e) => setForm({ ...form, currentA: +e.target.value })} /></label>
+                <label>{bench ? "Bus current (A)" : "Current (A)"}<input type="number" min={0.1} max={bench ? 10 * packCount : 6} step={0.1} value={form.currentA} onChange={(e) => setForm({ ...form, currentA: +e.target.value })} /></label>
                 <label>Duration (min)<input type="number" min={1} max={1440} value={form.minutes} onChange={(e) => setForm({ ...form, minutes: +e.target.value })} /></label>
                 <label>Rest after (min)<input type="number" min={0} max={600} value={form.restMin} onChange={(e) => setForm({ ...form, restMin: +e.target.value })} /></label>
               </>}
               {preset === "cccv" && <label>Duration (h)<input type="number" min={0.25} max={12} step={0.25} value={form.hours} onChange={(e) => setForm({ ...form, hours: +e.target.value })} /></label>}
               {preset === "pulse" && <>
-                <label>Pulse current (A)<input type="number" min={0.1} max={6} step={0.1} value={form.pulseA} onChange={(e) => setForm({ ...form, pulseA: +e.target.value })} /></label>
+                <label>{bench ? "Bus pulse (A)" : "Pulse current (A)"}<input type="number" min={0.1} max={bench ? 10 * packCount : 6} step={0.1} value={form.pulseA} onChange={(e) => setForm({ ...form, pulseA: +e.target.value })} /></label>
                 <label>Pulse (s)<input type="number" min={5} step={5} value={form.pulseS} onChange={(e) => setForm({ ...form, pulseS: +e.target.value })} /></label>
                 <label>Rest (s)<input type="number" min={5} step={5} value={form.pulseRestS} onChange={(e) => setForm({ ...form, pulseRestS: +e.target.value })} /></label>
                 <label>Pulses<input type="number" min={1} max={200} value={form.pulses} onChange={(e) => setForm({ ...form, pulses: +e.target.value })} /></label>
               </>}
-              <p className="bt-group">Initial conditions</p>
-              <label>Initial SOC B1 (%)<input type="number" min={0} max={100} value={Math.round(soc[0] * 100)} onChange={(e) => setSoc([+e.target.value / 100, soc[1]])} /></label>
-              <label>Initial SOC B2 (%)<input type="number" min={0} max={100} value={Math.round(soc[1] * 100)} onChange={(e) => setSoc([soc[0], +e.target.value / 100])} /></label>
+              {preset === "cccv" && bench && <p className="ct-small wide bt-fields-note">Bench charger: {REFERENCE_BMS.chargeCurrentA} A per connected pack, then the highest cell of any pack held at {REFERENCE_BMS.chargeVoltageV} V.</p>}
+              <p className="bt-group">{bench ? "Common settings · every cell" : "Initial conditions"}</p>
+              {bench ? (
+                <label>Initial SOC (%)<input type="number" min={0} max={100} value={Math.round(benchSoc * 100)} onChange={(e) => setBenchSoc(+e.target.value / 100)} /></label>
+              ) : <>
+                <label>Initial SOC B1 (%)<input type="number" min={0} max={100} value={Math.round(soc[0] * 100)} onChange={(e) => setSoc([+e.target.value / 100, soc[1]])} /></label>
+                <label>Initial SOC B2 (%)<input type="number" min={0} max={100} value={Math.round(soc[1] * 100)} onChange={(e) => setSoc([soc[0], +e.target.value / 100])} /></label>
+              </>}
               <label>Cell temperature (°C, input)<input type="number" min={-40} max={85} value={temperatureC} onChange={(e) => setTemperatureC(+e.target.value)} /></label>
               <p className="bt-group">Model configuration</p>
               <label className="wide">Cells<select value={cells} onChange={(e) => setCells(e.target.value as PackTwinConfig["cells"])}><option value="reference">Reference spread (seeded)</option><option value="identical">Identical</option></select></label>
               <label className="wide">Balancing resistor<select value={balancingOhm} onChange={(e) => setBalancingOhm(+e.target.value)}>
                 <option value={BALANCING_OHM.model}>{BALANCING_OHM.model} Ω · circuit model (legacy)</option><option value={BALANCING_OHM.hardwareRecord}>{BALANCING_OHM.hardwareRecord} Ω · hardware record</option></select></label>
             </div>
+            {bench && <OverridesEditor packCount={packCount} overrides={overrides} onChange={setOverrides} defaults={cellDefaults} />}
+            {bench && <p className="ct-small bt-bench-disclose">Virtual laboratory bench: P1 is the spacecraft pack; {packCount === 2 ? "P2 is a further instance" : `P2–P${packCount} are further instances`} of the same reference design, connected in parallel on a virtual bus. Not an approved wiring design. Series connection is disabled.</p>}
             {errors.map((e) => <p key={e} className="ct-small bt-error" role="alert">{e}</p>)}
             {warnings.map((w) => <p key={w} className="ct-small bt-warn">{w}</p>)}
             <button type="button" className="ct-btn primary bt-runbtn" disabled={errors.length > 0} onClick={go}>{stale ? "Run simulation · inputs changed" : "Run simulation"}</button>
@@ -273,7 +351,24 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
           </section>
 
           <section className="bt-results" aria-label="Simulation results">
-            {run && run.samples.length > 0 && s ? (
+            {bench ? (net && ns && nsPack ? (
+              <>
+                {stale && <p className="bt-stale" role="status">These results are for the previous inputs. Run the simulation to update them.</p>}
+                {net.record.status !== "completed" && <p className="bt-stale" role="alert">{net.record.termination}</p>}
+                <BenchReadout s={ns} end={end} />
+                <PackComparison s={ns} run={net} selected={selectedPack} onSelect={setSelectedPack} />
+                <div className="bt-card ct-glass">
+                  <div className="bt-card-head"><h3 className="bt-card-title">Bench circuit</h3>
+                    <p className="bt-legend"><i className="dis" />discharge <i className="chg" />charge <i className="open" />isolated <i className="virt" />virtual bench bus</p></div>
+                  <BenchCircuitView s={ns} selected={selectedPack} onSelect={setSelectedPack} />
+                  <div className="bt-card-head bt-sub-head"><h3 className="bt-card-title">{selectedPack} pack circuit · {packRole(selectedPack)}</h3>
+                    <p className="bt-legend"><i className="bal" />balancing <i className="inf" />inferred connection</p></div>
+                  <CircuitView state={switchOf(nsPack)} currentA={nsPack.iA} selected={selected} onSelect={(id) => { setSelected(id); }} />
+                  <ClockTimeline pb={pb} label="Simulation time" step={net.record.solver.dtS} reducedMotion={reducedMotion} format={(x) => `${(x / 60).toFixed(1)} min`} />
+                </div>
+                <BenchCharts run={net} t={t} selected={selectedPack} />
+              </>
+            ) : <p className="ct-small" role="status">{net && net.record.status !== "completed" ? net.record.termination : "Computing…"}</p>) : run && run.samples.length > 0 && s ? (
               <>
                 {stale && <p className="bt-stale" role="status">These results are for the previous inputs. Run the simulation to update them.</p>}
                 <div className="bt-card bt-readout ct-glass">
@@ -319,6 +414,29 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
           </section>
 
           <aside className="bt-run" aria-label="Run record, energy ledger and export">
+            {bench ? (
+            <div className="bt-card ct-glass">
+            <h2 className="bt-h">Run record</h2>
+            {net && <dl className="bt-state">
+              <div><dt>Model</dt><dd className="ct-mono">{net.record.model.id} {net.record.model.version} · per pack {net.record.cellModel.id}</dd></div>
+              <div><dt>Topology</dt><dd>{net.packs.length} packs in parallel · virtual laboratory bench · seeds {net.record.packs.map((p) => p.seed ?? "none").join(", ")}</dd></div>
+              <div><dt>Solver</dt><dd className="ct-mono">step {net.record.solver.dtS} s · KVL ≤ {net.record.solver.kvlToleranceV} V · events ±{net.record.solver.eventToleranceS} s</dd></div>
+              <div><dt>Residuals</dt><dd className="ct-mono">KCL {net.residuals.maxKclA.toExponential(1)} A · KVL {net.residuals.maxKvlV.toExponential(1)} V · Newton ≤ {net.residuals.maxNewtonIterations}</dd></div>
+              <div><dt>Termination</dt><dd>{net.record.termination}</dd></div>
+              <div><dt>Runtime</dt><dd className="ct-mono">{net.record.runtimeMs} ms</dd></div>
+            </dl>}
+            {net && net.record.status !== "invalid" && <BenchLedger run={net} selected={selectedPack} />}
+            {net && net.events.length > 0 && <>
+              <h3 className="bt-h">Events</h3>
+              <ul className="bt-events">{net.events.map((e, i) => <li key={i}><button type="button" onClick={() => { pb.clock.set(e.tS); if (e.pack !== "bus") setSelectedPack(e.pack); }} className="ct-mono">{(e.tS / 60).toFixed(2)} min</button> <b className="ct-mono">{e.pack === "bus" ? "bench" : e.pack}</b> {BENCH_EVENT_LABEL[e.kind] ?? e.kind}</li>)}</ul>
+            </>}
+            {net && net.samples.length > 0 && <div className="bt-row bt-export">
+              <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-bench-${net.record.runId}.csv`, networkToCsv(net), "text/csv")}>Export CSV</button>
+              <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-bench-${net.record.runId}.json`, networkToJson(net), "application/json")}>Export JSON</button>
+            </div>}
+            <BenchDefinitions />
+            </div>
+            ) : (
             <div className="bt-card ct-glass">
             <h2 className="bt-h">Run record</h2>
             {run && <dl className="bt-state">
@@ -347,6 +465,7 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
               <button type="button" className="ct-btn small" onClick={() => download(`cubetwin-battery-${run.record.runId}.json`, runToJson(run), "application/json")}>Export JSON</button>
             </div>}
             </div>
+            )}
             <div className="bt-card ct-glass">
             <h2 className="bt-h">Reference electrochemical cell · PyBaMM</h2>
             <ResearchPanel />

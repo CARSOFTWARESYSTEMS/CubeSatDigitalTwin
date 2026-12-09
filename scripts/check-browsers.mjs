@@ -22,8 +22,11 @@ const shots = opt("shots");
 if (shots) mkdirSync(shots, { recursive: true });
 
 const PAGES = ["/", "/platform", "/hardware", "/keynote", "/research", "/research/orientation-energy-autonomy",
-  "/experiment/eclipse-survival", "/docs/battery", "/about", "/contact", "/subsystems/battery"];
-const THREE_D = new Set(["/", "/platform", "/hardware", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival"]);
+  "/experiment/eclipse-survival", "/docs/battery", "/about", "/contact", "/subsystems/battery",
+  // Battery Digital Twin B2: the four-pack virtual laboratory bench, results and 3D bench.
+  "/subsystems/battery?ws=operate&packs=4", "/subsystems/battery?ws=hardware&packs=4"];
+const THREE_D = new Set(["/", "/platform", "/hardware", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival",
+  "/subsystems/battery?ws=hardware&packs=4"]);
 
 const PROFILES = [
   { name: "iPhone 15 (iOS)", engine: "webkit", device: devices["iPhone 15"] },
@@ -85,7 +88,7 @@ for (const profile of PROFILES) {
         if (!(await page.locator(".ct-nav-sheet").first().isVisible())) problems.push("menu does not open on tap");
         await page.locator(".ct-nav-menu > summary").first().tap();
       }
-      if (shots && (path === "/" || path === "/docs/battery")) {
+      if (shots && (path === "/" || path === "/docs/battery" || path.includes("packs="))) {
         await page.screenshot({ path: join(shots, `${profile.name.replace(/\W+/g, "-")}${path.replace(/\W+/g, "-")}.jpg`), type: "jpeg", quality: 70 });
       }
       row.pages[path] = { logo: state.logo, canvas: state.canvas };

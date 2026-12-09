@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cubetwin.app/schemas/battery-network-run.schema.json",
+  "title": "CubeTwin Battery Digital Twin multi-pack bench run (cubetwin.battery-network-run/1)",
+  "description": "JSON export of one bench run of one to four complete packs in parallel on a virtual laboratory bench (packages/core/src/battery-twin/network-export.ts). Simulated data, never a measurement. Current and power are positive in discharge; branch current is positive out of a pack into the bus. A one-pack run of the interface uses cubetwin.battery-run/1 instead.",
+  "type": "object",
+  "required": ["schema", "contract", "signConvention", "units", "quantities", "record", "config", "initialConditions", "samples", "events", "ledgers", "aggregate", "bus", "residuals", "tolerances"],
+  "$defs": {
+    "ledger": { "type": "object", "required": ["chemicalJ", "terminalJ", "heatR0J", "heatR1J", "rcStoredJ", "balanceJ", "chargeC"] }
+  },
+  "properties": {
+    "schema": { "const": "cubetwin.battery-network-run/1" },
+    "contract": { "type": "string" },
+    "signConvention": { "type": "string" },
+    "units": { "type": "object", "required": ["time", "current", "voltage", "power", "energy", "soc"] },
+    "quantities": { "type": "array", "items": { "type": "object", "required": ["id", "label", "unit", "meaning"] } },
+    "record": {
+      "type": "object",
+      "required": ["runId", "provenance", "model", "cellModel", "parameterSet", "topology", "packs", "bms", "protocol", "assumptions", "solver", "termination", "status", "runtimeMs", "contractVersion"],
+      "properties": {
+        "provenance": { "enum": ["SIMULATED", "EMULATED", "MEASURED", "ESTIMATED", "REPLAYED"] },
+        "model": { "type": "object", "required": ["id", "version", "class", "limitations"] },
+        "cellModel": { "type": "object", "required": ["id", "version"] },
+        "topology": {
+          "type": "object", "required": ["kind", "bus", "packs", "spacecraftPack"],
+          "properties": { "kind": { "const": "parallel" }, "bus": { "const": "virtual laboratory bench" }, "packs": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "pattern": "^P[1-4]$" } } }
+        },
+        "packs": {
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": { "type": "object", "required": ["id", "seed", "spread", "overridden", "cells", "balancingOhm"], "properties": { "cells": { "type": "array", "items": { "type": "object", "required": ["id", "capacityAh", "r0Ohm", "r1Ohm", "c1F", "initialSoc", "temperatureC"] } } } }
+        },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "status": { "enum": ["completed", "invalid", "solver-failure"] }
+      }
+    },
+    "config": {
+      "description": "The configuration as run: re-running it with the same model version reproduces the samples (runNetwork in packages/core/src/battery-twin/network.ts).",
+      "type": "object", "required": ["packCount", "topology", "common", "overrides", "steps", "dtS"],
+      "properties": {
+        "packCount": { "type": "integer", "description": "1 to 4; a run outside the range is recorded with status invalid." },
+        "topology": { "enum": ["parallel", "series"], "description": "Series is rejected (decision D28): such a run is recorded with status invalid and no samples." },
+        "common": { "type": "object", "required": ["initialSoc", "temperatureC", "cells", "balancingOhm"] },
+        "overrides": { "type": "object", "propertyNames": { "pattern": "^P[1-4]\\.B[1-9]$" } },
+        "steps": { "type": "array", "minItems": 1 },
+        "dtS": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "initialConditions": { "type": "array", "items": { "type": "object", "required": ["pack", "cells", "bms"] } },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tS", "busV", "busA", "requestA", "unservedA", "busPowerW", "packs", "activePacks", "isolatedPacks", "socBench", "socLowest", "storedWh", "connectedStoredWh", "energySocBench", "state"],
+        "properties": {
+          "busV": { "type": ["number", "null"] },
+          "packs": { "type": "array", "items": { "type": "object", "required": ["id", "connected", "iA", "terminalV", "powerW", "cellV", "cellA", "soc", "socEnergy", "v1V", "balancing", "socLimiting", "mode", "chargeFet", "dischargeFet", "faults", "heatW", "storedWh"] } }
+        }
+      }
+    },
+    "events": { "type": "array", "items": { "type": "object", "required": ["tS", "pack", "kind"] } },
+    "ledgers": { "type": "object", "additionalProperties": { "$ref": "#/$defs/ledger" } },
+    "aggregate": { "$ref": "#/$defs/ledger" },
+    "bus": { "type": "object", "required": ["deliveredJ", "receivedJ", "packOutJ", "packInJ", "internalTransferJ"] },
+    "residuals": { "type": "object", "required": ["maxKclA", "maxKvlV", "maxNewtonIterations", "maxInstantDeviationV", "packClosureJ", "aggregateClosureJ", "busClosureJ", "transferClosureJ"] },
+    "tolerances": { "type": "object", "required": ["kclA", "kvlV"] }
+  }
+}

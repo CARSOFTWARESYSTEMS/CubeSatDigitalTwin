@@ -14,6 +14,11 @@ const SCENES_ALL = [
   { name: "Lab view, normals + thermal", path: "/platform", dpr: 1, setup: async (page) => { await page.evaluate(() => document.querySelector(".pf-model")?.setAttribute("open", "")); for (const t of ["Face normals", "Thermal view"]) await page.locator("label", { hasText: t }).locator("input").first().check(); } },
   { name: "Hardware Explorer, assembled (/hardware)", path: "/hardware", dpr: 1 },
   { name: "Battery Digital Twin, hardware workspace (pack only)", path: "/subsystems/battery#battery", dpr: 1 },
+  // B2 virtual laboratory bench: P1 rendered once, P2–P4 clones sharing its geometry and materials.
+  { name: "Battery bench, 2 packs", path: "/subsystems/battery?ws=hardware&packs=2#battery", dpr: 1 },
+  { name: "Battery bench, 3 packs", path: "/subsystems/battery?ws=hardware&packs=3#battery", dpr: 1 },
+  { name: "Battery bench, 4 packs", path: "/subsystems/battery?ws=hardware&packs=4#battery", dpr: 1 },
+  { name: "Battery bench, 4 packs, DPR 2", path: "/subsystems/battery?ws=hardware&packs=4#battery", dpr: 2 },
   { name: "Hardware Explorer, EPS MCU selected (exploded + cutaway)", path: "/hardware#eps%3AU801", dpr: 1 },
   { name: "Hardware Explorer, x-ray + internals + power flow", path: "/hardware", dpr: 1, setup: async (page) => { for (const t of ["X-ray", "Internals"]) await page.getByRole("toolbar", { name: "3D view" }).getByRole("button", { name: t, exact: true }).click(); } },
   { name: "Keynote slide 1 orbit opening", path: "/keynote#1", dpr: 1 },

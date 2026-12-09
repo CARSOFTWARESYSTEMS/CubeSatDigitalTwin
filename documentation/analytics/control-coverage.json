@@ -315,6 +315,51 @@
     "annotated": true
   },
   {
+    "id": "access-gate",
+    "event": "section_view",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 111,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "access-gate-demo-request",
+    "event": "cta_click",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 169,
+    "tag": "button",
+    "label": "Request Demo Access via WhatsApp",
+    "annotated": true
+  },
+  {
+    "id": "access-gate-check-again",
+    "event": "feature_use",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 170,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "access-gate-other-account",
+    "event": "logout",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 172,
+    "tag": "button",
+    "label": "Use another account",
+    "annotated": true
+  },
+  {
+    "id": "access-gate-retry",
+    "event": "feature_use",
+    "file": "apps/web/src/auth/AccessGate.tsx",
+    "line": 190,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
     "id": "layout-section-1",
     "event": "section_view",
     "file": "apps/web/src/docs/Layout.tsx",

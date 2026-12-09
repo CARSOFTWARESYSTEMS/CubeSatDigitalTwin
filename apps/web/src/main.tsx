@@ -11,6 +11,8 @@ import "./docs/docs.css";
 // The Contact Us page is static HTML too: its styles must be in the main stylesheet.
 import "./contact/contact.css";
 import LandingPage from "./landing/LandingPage";
+import { AccessGate } from "./auth/AccessGate";
+import { gateFor } from "./auth/access";
 import { Root } from "./root";
 import { legacyRedirect, routeMeta } from "./seo/routes";
 
@@ -55,8 +57,11 @@ if (title) document.title = title;
 // every other page renders in the browser as before. Hydrate only the route that was prerendered:
 // a server that falls back to the root index.html for other paths (vite preview) must not make
 // React hydrate one page over another's markup.
+// On a host with sign-in (auth/access.ts), the interactive pages open with demo access only; the
+// public pages, previews, localhost and lab packages are unchanged. The gate never wraps a hydrated page.
+const gate = IN_PACKAGE ? null : gateFor(window.location.hostname, path);
 const container = document.getElementById("root")!;
-const tree = <Root><Page /></Root>;
+const tree = <Root>{gate ? <AccessGate site={gate} path={path}><Page /></AccessGate> : <Page />}</Root>;
 if (container.dataset.prerender === "hydrate" && container.dataset.path === (path || "/")) hydrateRoot(container, tree);
 else {
   if (container.dataset.prerender) container.replaceChildren();

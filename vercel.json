@@ -11,6 +11,8 @@
     { "source": "/lesson/:slug", "destination": "/research/:slug", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/auth/:action(login|callback|session|logout)", "has": [{ "type": "host", "value": { "eq": "cubetwin.ev.engineer" } }], "destination": "https://login.autonomous.ev.engineer/api/auth/app/cubetwin.ev.engineer/:action" },
+    { "source": "/api/auth/:action(login|callback|session|logout)", "has": [{ "type": "host", "value": { "eq": "cubetwin.gamyaa.in" } }], "destination": "https://login.gamyaa.in/api/auth/app/cubetwin.gamyaa.in/:action" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/platform", "destination": "/platform/index.html" },
     { "source": "/hardware", "destination": "/hardware/index.html" },

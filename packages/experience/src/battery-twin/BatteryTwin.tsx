@@ -10,9 +10,9 @@ import { trackEvent, trackOperation } from "../../../analytics/src";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   BALANCING_OHM, CIRCUIT_BMS_MODEL, CLOSED, DEFAULT_CONFIG, DEFAULT_NETWORK_CONFIG, MAX_PACKS, NETWORK_MODEL, REFERENCE_BMS, UNSPECIFIED, configWarnings, hardwareById,
-  networkToCsv, networkToJson, networkWarnings, probeResearchService, quantityDefinitions, researchServiceUrl, resolvePacks, runNetwork, runPackTwin, runResearchExperiment,
+  networkToCsv, networkToJson, networkWarnings, quantityDefinitions, resolvePacks, runNetwork, runPackTwin,
   runToCsv, runToJson, validateConfig, validateNetworkConfig,
-  type CellOverride, type MultiPackConfig, type NetworkRun, type PackTwinConfig, type ProtocolStep, type ResearchResult, type ServiceStatus, type SwitchState, type TwinRun, type TwinSample,
+  type CellOverride, type MultiPackConfig, type NetworkRun, type PackTwinConfig, type ProtocolStep, type SwitchState, type TwinRun, type TwinSample,
 } from "@cubetwin/core";
 import { BatteryBench, HardwareStage } from "@cubetwin/three";
 import HardwareTree from "../hardware/HardwareTree";
@@ -22,6 +22,9 @@ import { FullscreenFrame, LineChart } from "../ui/primitives";
 import { Gauge } from "../design/widgets";
 import { ClockTimeline, useClockTime, usePlaybackClock } from "../learn/lab";
 import CircuitView from "./CircuitView";
+import { ResearchPanel } from "./ResearchPanel";
+import { ReleaseButton } from "./ReleaseDialog";
+import { GUIDE_PATH } from "../battery-guide/curriculum";
 import {
   BENCH_EVENT_LABEL, BenchCharts, BenchCircuitView, BenchComponentState, BenchDefinitions, BenchLedger, BenchReadout, OverridesEditor, PACK_COLORS, PackComparison,
   packRole, sampleAtN, switchOf,
@@ -100,62 +103,6 @@ function ComponentState({ id, s, run }: { id: string; s: TwinSample | undefined;
       <div className="bt-state-head"><span className="ct-chip data"><i />SIMULATED</span><span className="ct-small">t = {fmt(s.tS / 60, 1)} min · {r?.name ?? id}</span></div>
       {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="ct-mono">{v}</dd></div>)}
     </dl>
-  );
-}
-
-function ResearchPanel() {
-  const url = useMemo(() => (typeof window === "undefined" ? null : researchServiceUrl(window.location)), []);
-  // Contacted only when the researcher asks (no request, and no console error, on an ordinary page load).
-  const [status, setStatus] = useState<ServiceStatus | { state: "checking" } | { state: "idle" }>(() => (url ? { state: "idle" } : { state: "unavailable", reason: "The research service runs only next to a locally served page." }));
-  const [model, setModel] = useState<"ecm" | "spm" | "spme" | "dfn">("spm");
-  const [cRate, setCRate] = useState(1);
-  const [busy, setBusy] = useState(false);
-  const [out, setOut] = useState<{ result?: ResearchResult; error?: string } | null>(null);
-  const check = () => { setStatus({ state: "checking" }); void probeResearchService(url).then(setStatus); };
-  if (status.state === "checking") return <p className="ct-small" role="status">Looking for the local research service…</p>;
-  if (status.state === "idle") return (
-    <div className="bt-research">
-      <p className="ct-small">PyBaMM reference-cell experiments run in a local research service (<span className="ct-mono">python -m battery_service</span>).</p>
-      <button data-analytics-id="battery-twin-button-1" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={check}>Connect to the local research service</button>
-    </div>
-  );
-  if (status.state !== "connected") {
-    return (
-      <div className="bt-research off">
-        <p><span className="ct-chip"><i />Research service not connected</span></p>
-        <p className="ct-small">{status.reason} {url && <button data-analytics-id="battery-twin-button-2" data-analytics-event="feature_use" type="button" className="ct-btn small" onClick={check}>Try again</button>} PyBaMM electrochemical experiments (equivalent circuit, single particle, single particle with electrolyte, Doyle–Fuller–Newman) run on a published reference cell in a local service: start <span className="ct-mono">python -m battery_service</span> next to a locally served CubeTwin (the Mac app or <span className="ct-mono">npm run dev</span>). No result is shown without it.</p>
-      </div>
-    );
-  }
-  const caps = status.capabilities;
-  const m = caps.models.find((x) => x.id === model) ?? caps.models[0]!;
-  const set = caps.parameterSets.find((p) => p.id === m.parameterSets[0]);
-  const until = set?.lowerCutoffV ?? 3;
-  const run = async () => {
-    setBusy(true); setOut(null);
-    const r = await runResearchExperiment(status.url, { model: m.id, parameterSet: m.parameterSets[0]!, initialSoc: 1, steps: [{ kind: "discharge", cRate, untilV: until }] });
-    setOut(r.ok ? { result: r.result } : { error: `${r.kind}: ${r.message}` });
-    setBusy(false);
-  };
-  const res = out?.result;
-  return (
-    <div className="bt-research">
-      <p><span className="ct-chip nominal"><i />Research service connected</span> <span className="ct-small ct-mono">PyBaMM {caps.versions.pybamm} · Python {caps.versions.python}</span></p>
-      <div className="bt-row">
-        <label>Model<select data-analytics-id="battery-twin-select-1" data-analytics-event="parameter_change" value={model} onChange={(e) => setModel(e.target.value as typeof model)}>{caps.models.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></label>
-        <label>Discharge rate (C)<input data-analytics-id="battery-twin-input-1" data-analytics-event="parameter_change" type="number" min={0.1} max={5} step={0.1} value={cRate} onChange={(e) => setCRate(+e.target.value)} /></label>
-        <button data-analytics-id="battery-twin-button-3" data-analytics-event="feature_use" type="button" className="ct-btn small" disabled={busy} onClick={() => void run()}>{busy ? "Solving…" : "Run reference cell"}</button>
-      </div>
-      <p className="bt-disclose ct-small"><b>Reference electrochemical cell, not the CubeTwin battery.</b> Parameter set <span className="ct-mono">{set?.id}</span> ({set?.nominalCapacityAh} Ah nominal, {set?.lowerCutoffV}–{set?.upperCutoffV} V): {set?.relationToHardware}</p>
-      {out?.error && <p className="ct-small bt-error" role="alert">{out.error}. No result is shown.</p>}
-      {res && (
-        <>
-          <LineChart title={`PyBaMM ${m.label}, ${set?.id}: voltage`} xLabel="time (min)" yLabel="V" yUnit="V" xUnit="min" fluid height={200}
-            series={[{ id: "v", label: "cell voltage (reference cell)", color: "var(--ct-data)", points: res.series.time_s.map((t, i) => ({ x: t / 60, y: res.series.voltage_V[i]! })) }]} />
-          <p className="ct-small ct-mono">Run {res.record.runId} · {res.record.termination} · solved in {res.record.runtimeS} s · IDAKLU rtol {caps.tolerances.rtol}, atol {caps.tolerances.atol} · SIMULATED</p>
-        </>
-      )}
-    </div>
   );
 }
 
@@ -269,6 +216,12 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
             <span className="ct-chip"><i />Physical battery · not connected</span>
             {(() => { const rec = bench ? net?.record : run?.record; return <span className={`ct-chip ${stale ? "warning" : rec?.status === "completed" ? "nominal" : rec ? "fault" : ""}`}><i />{rec ? (stale ? "Inputs changed · run to update" : `Run ${rec.runId}`) : "No run yet"}</span>; })()}
           </div>
+          <div className="bt-head-links">
+            <a className="ct-btn small bt-guide-link" href={`${GUIDE_PATH}${bench ? `?packs=${packCount}` : ""}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" /></svg>
+              How to build Battery Digital Twin for Satellite
+            </a>
+          </div>
         </div>
         <div className="bt-head-ctl">
           <div className="ct-seg bt-packs-seg" role="radiogroup" aria-label="Battery packs">
@@ -278,6 +231,7 @@ export default function BatteryTwin({ nav }: { nav?: ReactNode }) {
           <div className="ct-seg bt-ws" role="radiogroup" aria-label="Workspace">
             {(["hardware", "operate"] as const).map((w) => <button data-analytics-id="battery-twin-button-5" data-analytics-event="view_mode_change" key={w} type="button" role="radio" aria-checked={ws === w} aria-label={`${w === "hardware" ? "Hardware" : "Operate"} workspace`} onClick={() => setWs(w)}>{w === "hardware" ? "Hardware" : "Operate"}</button>)}
           </div>
+          <ReleaseButton />
         </div>
       </header>
 

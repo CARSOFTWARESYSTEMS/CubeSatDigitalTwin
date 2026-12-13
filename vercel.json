@@ -17,6 +17,8 @@
     { "source": "/platform", "destination": "/platform/index.html" },
     { "source": "/hardware", "destination": "/hardware/index.html" },
     { "source": "/subsystems/battery", "destination": "/subsystems/battery/index.html" },
+    { "source": "/subsystems/battery/build", "destination": "/subsystems/battery/build/index.html" },
+    { "source": "/subsystems/battery/build/:lesson", "destination": "/subsystems/battery/build/index.html" },
     { "source": "/keynote", "destination": "/keynote/index.html" },
     { "source": "/research", "destination": "/research/index.html" },
     { "source": "/research/:slug", "destination": "/research/:slug/index.html" },

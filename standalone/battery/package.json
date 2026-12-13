@@ -1,0 +1,68 @@
+{
+  "name": "cubetwin-battery-digital-twin",
+  "version": "1.1.0",
+  "private": true,
+  "description": "CubeTwin — Battery Digital Twin: a satellite battery engineering simulation and educational platform. The CT-REF-3U battery pack (Hardware and Operate workspaces, one to four packs), its interactive engineering guide, experiments, sample datasets and tests. Runs offline; simulation only. For educational, non-commercial use (see LICENSE).",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Sudarshana Karkala",
+    "url": "https://aerospace.gamyaa.in/about/sudarshana-karkala"
+  },
+  "homepage": "https://cubetwin.gamyaa.in/hardware#battery",
+  "bugs": {
+    "url": "https://cubetwin.gamyaa.in/contact"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check": "npm run typecheck && npm test && npm run build",
+    "research:battery": "cd python && PYBAMM_DISABLE_TELEMETRY=true .venv-solvers/bin/python -m battery_service"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "katex": "0.16.47",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "4.1.10"
+  },
+  "cubetwin": {
+    "organisation": {
+      "name": "Gamyaa Aero Systems Private Limited",
+      "location": "Bangalore, India",
+      "url": "https://www.gamyaa.in/"
+    },
+    "researcher": {
+      "name": "Sudarshana Karkala",
+      "designation": "Co-Founder, CTO",
+      "organisation": "Gamyaa Aero Systems Private Limited"
+    },
+    "licence": {
+      "name": "CubeTwin Educational Use Licence (Non-Commercial)",
+      "version": "1.0",
+      "file": "LICENSE",
+      "status": "draft",
+      "copyrightVerified": true,
+      "publicDistribution": false,
+      "commercialEnquiries": "https://cubetwin.gamyaa.in/contact"
+    }
+  }
+}

@@ -396,6 +396,7 @@ export interface BusSolution { busV: number; currents: number[]; iterations: num
  * (V = (iA + Σ c_k/s_k) / Σ 1/s_k, I_k = (V − c_k)/s_k), repeat until max_k |V̄_k(I_k) − V| ≤ kvlToleranceV.
  * KCL holds by construction in every iteration. Throws if the residual stalls above kvlAcceptV.
  */
+// #region excerpt:network-solve
 export function solveParallel(br: readonly BranchModel[], mode: BusMode): BusSolution {
   const n = br.length;
   if (!n) throw new Error("No connected branch.");
@@ -415,6 +416,7 @@ export function solveParallel(br: readonly BranchModel[], mode: BusMode): BusSol
   }
   throw new Error(`The bus did not converge in ${NETWORK_SOLVER.maxIterations} Newton iterations (KVL residual ${best.toExponential(2)} V).`);
 }
+// #endregion excerpt:network-solve
 
 // ------------------------------------------------------------------------------------------- pack helpers
 

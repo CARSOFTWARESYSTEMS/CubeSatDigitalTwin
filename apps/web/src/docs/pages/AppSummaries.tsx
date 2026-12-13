@@ -9,6 +9,7 @@ import { routeMeta } from "../../seo/routes";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
 import { chapterOf, lessonBySlug, lessonHref, moduleLabel, RESEARCH_HREF, studyLabel } from "../../../../../packages/experience/src/learn/curriculum";
+import { LESSONS as GUIDE_LESSONS, STAGES as GUIDE_STAGES, lessonsOf as guideLessonsOf } from "../../../../../packages/experience/src/battery-guide/curriculum";
 
 const NEEDS = "This interactive page needs JavaScript; its 3D views also need WebGL.";
 
@@ -109,8 +110,16 @@ export function BatteryTwinSummary() {
     related={[["/hardware", "Hardware Explorer"], ["/docs/battery", "Battery model"], ["/experiment/eclipse-survival", "Eclipse Survival"]]} />;
 }
 
+export function BatteryGuideSummary() {
+  return <Summary path="/subsystems/battery/build" h1="How to build a Battery Digital Twin for a satellite"
+    intro={`The interactive engineering guide of the CubeTwin Battery Digital Twin: ${GUIDE_LESSONS.length} lessons in ${GUIDE_STAGES.length} stages, from the cells of the CT-REF-3U battery pack to a working digital twin. Every lesson explains the hardware, the physical principle, the equations and the real implementation, and runs an experiment with the same engine as the twin. Simulated data; no physical battery is connected and nothing is experimentally validated.`}
+    items={GUIDE_STAGES.map((st) => `Stage ${st.n}, ${st.title}: ${st.question} (${guideLessonsOf(st.id).map((l) => l.title).join("; ")})`)}
+    related={[["/subsystems/battery", "Battery Digital Twin"], ["/hardware", "Hardware Explorer"], ["/docs/battery", "Battery model"]]} />;
+}
+
 export const APP_SUMMARIES: Record<string, () => ReactElement> = {
   "/subsystems/battery": BatteryTwinSummary,
+  "/subsystems/battery/build": BatteryGuideSummary,
   "/platform": PlatformSummary,
   "/hardware": HardwareSummary,
   "/keynote": KeynoteSummary,

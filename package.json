@@ -27,6 +27,9 @@
     "test:battery-service": "cd python && PYBAMM_DISABLE_TELEMETRY=true .venv-solvers/bin/python -m unittest discover -s battery_service/tests -t .",
     "research:battery": "cd python && PYBAMM_DISABLE_TELEMETRY=true .venv-solvers/bin/python -m battery_service",
     "fixtures": "python3 -I scripts/generate_fixtures.py",
+    "release:battery": "node scripts/build-battery-release.mjs",
+    "release:battery:verify": "node scripts/build-battery-release.mjs --verify",
+    "typecheck:battery": "tsc --noEmit -p standalone/battery/tsconfig.json",
     "sync:autonomousev": "node scripts/sync-to-autonomousev.mjs"
   },
   "devDependencies": {

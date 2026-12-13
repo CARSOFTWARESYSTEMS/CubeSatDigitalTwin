@@ -1,0 +1,18 @@
+/* DocText: the licence documents on the package's /licence page and in the site's download dialog. Existing tokens
+   only. Imported by DocText.tsx, so the styles arrive wherever the renderer does. */
+.ct-doc { color: var(--ct-ink-2); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.ct-doc > * { margin: 0 0 12px; }
+.ct-doc .ct-doc-h { margin: 22px 0 8px; color: var(--ct-ink); font: 500 17px/1.3 var(--ct-display); letter-spacing: -0.01em; }
+.ct-doc h4.ct-doc-h { font-size: 15px; }
+.ct-doc > .ct-doc-h:first-child { margin-top: 0; }
+.ct-doc b { color: var(--ct-ink); font-weight: 600; }
+.ct-doc code { font-size: 0.9em; color: var(--ct-ink); }
+.ct-doc ul { padding-left: 20px; display: grid; gap: 4px; }
+.ct-doc .ct-doc-note { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255, 197, 61, 0.35); color: var(--ct-ink); font-size: 14px; }
+.ct-doc-table { overflow-x: auto; border: 1px solid var(--ct-hair); border-radius: 12px; }
+.ct-doc-table:focus-visible { outline: 2px solid var(--ct-ink); outline-offset: 2px; }
+.ct-doc table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
+.ct-doc th, .ct-doc td { padding: 7px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ct-hair); overflow-wrap: normal; word-break: normal; }
+.ct-doc th { color: var(--ct-ink-3); font: 500 11px/1.5 var(--ct-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.ct-doc tr:last-child td { border-bottom: 0; }
+.ct-doc td:first-child { white-space: nowrap; color: var(--ct-ink); }

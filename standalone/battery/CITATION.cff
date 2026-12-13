@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CubeTwin — Battery Digital Twin or its simulation results in academic work, please cite it as below. Educational, non-commercial use only: see LICENSE."
+title: "CubeTwin — Battery Digital Twin"
+type: software
+version: 1.1.0
+authors:
+  - given-names: Sudarshana
+    family-names: Karkala
+    affiliation: "Gamyaa Aero Systems Private Limited, Bangalore, India"
+url: "https://cubetwin.gamyaa.in/hardware#battery"
+abstract: "A physics-, mathematics- and data-driven satellite battery engineering simulation and educational platform: the CT-REF-3U reference CubeSat battery pack in 3D, an equivalent-circuit cell model with a battery management system, one to four packs in parallel on a virtual laboratory bench, and a 39-lesson guide to building a battery digital twin. Simulation only; the CT-REF-3U is a fictional reference design."
+keywords:
+  - digital twin
+  - satellite battery
+  - CubeSat
+  - lithium-ion
+  - equivalent circuit model
+  - battery management system
+  - engineering education

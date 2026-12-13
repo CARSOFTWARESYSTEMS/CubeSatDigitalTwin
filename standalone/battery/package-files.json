@@ -1,0 +1,42 @@
+{
+  "$comment": "What the standalone Battery Digital Twin package contains besides the import closure of its entry (src/main.tsx): the tests it runs, the documentation it carries and the optional Python service. \"preserve\" copies repository files unchanged to another path in the package (the repository's own licence, kept under licenses/ next to the package's LICENSE). Read by vitest.config.ts and by scripts/build-battery-release.mjs. Paths are repository paths; in the package they keep the same paths. \"data\" lists files the tests read at run time through a computed path, which the import trace cannot see.",
+  "tests": [
+    "packages/core/src/battery-twin/battery-twin.test.ts",
+    "packages/core/src/battery-twin/circuit.test.ts",
+    "packages/core/src/battery-twin/export.test.ts",
+    "packages/core/src/battery-twin/network.test.ts",
+    "packages/core/src/battery-twin/network-export.test.ts",
+    "packages/core/src/battery-twin/research-client.test.ts",
+    "packages/core/src/eps/battery-ecm.test.ts",
+    "packages/core/src/battery-ageing.test.ts",
+    "packages/core/src/battery-lab.test.ts",
+    "packages/core/src/ecm-estimation.test.ts",
+    "packages/core/src/fit.test.ts",
+    "packages/experience/src/battery-guide/battery-guide.test.ts",
+    "standalone/battery/src/examples.test.ts",
+    "standalone/battery/src/licence.test.ts"
+  ],
+  "data": [
+    "spec/datasets/battery-dataset.schema.json",
+    "spec/datasets/battery-network-run.schema.json",
+    "spec/datasets/battery-run.schema.json"
+  ],
+  "docs": [
+    "documentation/B0-ASSUMPTIONS-AND-LIMITATIONS.md",
+    "documentation/B0-BATTERY-PHYSICS-AUDIT.md",
+    "documentation/B0-BATTERY-HARDWARE-INVENTORY.md",
+    "documentation/B0-BATTERY-COMPONENT-TRACEABILITY.md",
+    "documentation/B1-BATTERY-MODEL-COMPARISON.md",
+    "documentation/B1-ELECTRICAL-CONNECTIVITY.md",
+    "documentation/B1-MODEL-CAPABILITY-MATRIX.md",
+    "documentation/B1-PARAMETER-PROVENANCE-AND-DISCREPANCIES.md",
+    "documentation/B1-PYBAMM-RESEARCH-SERVICE.md",
+    "documentation/B2-IMPLEMENTATION-REPORT.md",
+    "documentation/B2.1-REMEDIATION-REPORT.md"
+  ],
+  "python": "python/battery_service",
+  "root": [],
+  "preserve": {
+    "LICENSE": "licenses/REPOSITORY-LICENSE-MIT.txt"
+  }
+}

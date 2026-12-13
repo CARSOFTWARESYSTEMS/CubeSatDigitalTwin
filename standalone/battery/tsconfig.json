@@ -1,0 +1,17 @@
+{
+  "$comment": "Type-checks the standalone package's own files in the CubeTwin repository (the repository's tsconfig.json checks packages/). The downloaded package has its own tsconfig.json, written by scripts/build-battery-release.mjs, that checks everything it contains.",
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@repo/*": ["*"],
+      "@cubetwin/core": ["packages/core/src/index.ts"],
+      "@cubetwin/core/*": ["packages/core/src/*"],
+      "@cubetwin/three": ["packages/three/src/index.ts"],
+      "@cubetwin/experience": ["packages/experience/src/index.ts"],
+      "@cubetwin/spec/*": ["spec/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "vitest.config.ts"]
+}

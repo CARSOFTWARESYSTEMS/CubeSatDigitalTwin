@@ -684,46 +684,460 @@
     "annotated": true
   },
   {
-    "id": "battery-twin-button-1",
+    "id": "battery-guide-button-1",
     "event": "feature_use",
-    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 119,
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 135,
     "tag": "button",
-    "label": "Connect to the local research service",
+    "label": "",
     "annotated": true
   },
   {
-    "id": "battery-twin-button-2",
+    "id": "battery-guide-button-2",
     "event": "feature_use",
-    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 141,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 153,
+    "tag": "button",
+    "label": "Reset",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 154,
+    "tag": "button",
+    "label": "Keep",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 156,
+    "tag": "button",
+    "label": "Reset progress",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 165,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 196,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 223,
+    "tag": "section",
+    "label": "How every lesson works",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 253,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 281,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-5",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 286,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-6",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 296,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-7",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 302,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-8",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 307,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-9",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 321,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-7",
+    "event": "study_complete",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 371,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-8",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 372,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-10",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 378,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-11",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 382,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-section-12",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 396,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-9",
+    "event": "study_complete",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 398,
+    "tag": "button",
+    "label": "Mark this lesson as done",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-10",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 406,
+    "tag": "button",
+    "label": "Close lesson facts",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-button-11",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/BatteryGuide.tsx",
+    "line": 409,
+    "tag": "button",
+    "label": "Close",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-build-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/build.tsx",
+    "line": 41,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-build-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/build.tsx",
+    "line": 76,
+    "tag": "button",
+    "label": "Take this step",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-build-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/build.tsx",
     "line": 126,
+    "tag": "button",
+    "label": "Evaluate the BMS",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-build-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/build.tsx",
+    "line": 127,
+    "tag": "button",
+    "label": "Send reset",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-build-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-guide/labs/build.tsx",
+    "line": 250,
+    "tag": "summary",
+    "label": "The first message as JSON",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-hardware-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/hardware.tsx",
+    "line": 124,
+    "tag": "button",
+    "label": "Frame selection",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-hardware-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/hardware.tsx",
+    "line": 131,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-hardware-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/hardware.tsx",
+    "line": 203,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-hardware-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-guide/labs/hardware.tsx",
+    "line": 222,
+    "tag": "summary",
+    "label": "Connection evidence ( documented · inferred · unspecified power branches; signal links)",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-index-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/index.tsx",
+    "line": 18,
     "tag": "button",
     "label": "Try again",
     "annotated": true
   },
   {
-    "id": "battery-twin-select-1",
-    "event": "parameter_change",
-    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 145,
-    "tag": "select",
+    "id": "battery-guide-kit-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 28,
+    "tag": "section",
     "label": "",
     "annotated": true
   },
   {
-    "id": "battery-twin-input-1",
+    "id": "battery-guide-kit-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 42,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-kit-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 43,
+    "tag": "button",
+    "label": "Reset to defaults",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-kit-input-1",
     "event": "parameter_change",
-    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 146,
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 66,
     "tag": "input",
     "label": "",
     "annotated": true
   },
   {
-    "id": "battery-twin-button-3",
+    "id": "battery-guide-kit-input-2",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 79,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-kit-button-3",
     "event": "feature_use",
-    "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 147,
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 91,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-kit-button-4",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/kit.tsx",
+    "line": 100,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-model-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/model.tsx",
+    "line": 72,
+    "tag": "button",
+    "label": "Download this synthetic dataset (CSV)",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-model-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-guide/labs/model.tsx",
+    "line": 254,
+    "tag": "summary",
+    "label": "Run the research service locally",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-validate-input-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/validate.tsx",
+    "line": 108,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-validate-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/validate.tsx",
+    "line": 109,
+    "tag": "button",
+    "label": "Back to the synthetic recording",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-validate-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/validate.tsx",
+    "line": 110,
+    "tag": "button",
+    "label": "Download the synthetic recording (CSV)",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-validate-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/labs/validate.tsx",
+    "line": 213,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-parts-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/parts.tsx",
+    "line": 49,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-parts-summary-1",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-guide/parts.tsx",
+    "line": 51,
+    "tag": "summary",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-parts-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/battery-guide/parts.tsx",
+    "line": 58,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-parts-summary-2",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-guide/parts.tsx",
+    "line": 63,
+    "tag": "summary",
+    "label": "Show the",
+    "annotated": true
+  },
+  {
+    "id": "battery-guide-parts-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-guide/parts.tsx",
+    "line": 155,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -732,7 +1146,7 @@
     "id": "battery-twin-section-1",
     "event": "section_view",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 173,
+    "line": 120,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -741,7 +1155,7 @@
     "id": "battery-twin-button-4",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 276,
+    "line": 229,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -750,7 +1164,7 @@
     "id": "battery-twin-button-5",
     "event": "view_mode_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 279,
+    "line": 232,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -759,7 +1173,7 @@
     "id": "battery-twin-section-2",
     "event": "section_view",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 287,
+    "line": 241,
     "tag": "section",
     "label": "3D battery pack",
     "annotated": true
@@ -768,7 +1182,7 @@
     "id": "battery-twin-button-6",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 301,
+    "line": 255,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -777,7 +1191,7 @@
     "id": "battery-twin-section-3",
     "event": "section_view",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 320,
+    "line": 274,
     "tag": "section",
     "label": "Experiment configuration",
     "annotated": true
@@ -786,7 +1200,7 @@
     "id": "battery-twin-button-7",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 323,
+    "line": 277,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -795,7 +1209,7 @@
     "id": "battery-twin-input-2",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 327,
+    "line": 281,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -804,7 +1218,7 @@
     "id": "battery-twin-input-3",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 328,
+    "line": 282,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -813,7 +1227,7 @@
     "id": "battery-twin-input-4",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 329,
+    "line": 283,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -822,7 +1236,7 @@
     "id": "battery-twin-input-5",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 331,
+    "line": 285,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -831,7 +1245,7 @@
     "id": "battery-twin-input-6",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 333,
+    "line": 287,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -840,7 +1254,7 @@
     "id": "battery-twin-input-7",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 334,
+    "line": 288,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -849,7 +1263,7 @@
     "id": "battery-twin-input-8",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 335,
+    "line": 289,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -858,7 +1272,7 @@
     "id": "battery-twin-input-9",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 336,
+    "line": 290,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -867,7 +1281,7 @@
     "id": "battery-twin-input-10",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 341,
+    "line": 295,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -876,7 +1290,7 @@
     "id": "battery-twin-input-11",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 343,
+    "line": 297,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -885,7 +1299,7 @@
     "id": "battery-twin-input-12",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 344,
+    "line": 298,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -894,7 +1308,7 @@
     "id": "battery-twin-input-13",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 346,
+    "line": 300,
     "tag": "input",
     "label": "",
     "annotated": true
@@ -903,7 +1317,7 @@
     "id": "battery-twin-select-2",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 348,
+    "line": 302,
     "tag": "select",
     "label": "",
     "annotated": true
@@ -912,7 +1326,7 @@
     "id": "battery-twin-select-3",
     "event": "parameter_change",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 349,
+    "line": 303,
     "tag": "select",
     "label": "",
     "annotated": true
@@ -921,7 +1335,7 @@
     "id": "battery-twin-button-8",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 356,
+    "line": 310,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -930,7 +1344,7 @@
     "id": "battery-twin-section-4",
     "event": "section_view",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 360,
+    "line": 314,
     "tag": "section",
     "label": "Simulation results",
     "annotated": true
@@ -939,7 +1353,7 @@
     "id": "battery-twin-button-9",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 438,
+    "line": 392,
     "tag": "button",
     "label": "min",
     "annotated": true
@@ -948,7 +1362,7 @@
     "id": "battery-twin-button-10",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 441,
+    "line": 395,
     "tag": "button",
     "label": "Export CSV",
     "annotated": true
@@ -957,7 +1371,7 @@
     "id": "battery-twin-button-11",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 442,
+    "line": 396,
     "tag": "button",
     "label": "Export JSON",
     "annotated": true
@@ -966,7 +1380,7 @@
     "id": "battery-twin-button-12",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 468,
+    "line": 422,
     "tag": "button",
     "label": "min",
     "annotated": true
@@ -975,7 +1389,7 @@
     "id": "battery-twin-button-13",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 471,
+    "line": 425,
     "tag": "button",
     "label": "Export CSV",
     "annotated": true
@@ -984,7 +1398,7 @@
     "id": "battery-twin-button-14",
     "event": "feature_use",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 472,
+    "line": 426,
     "tag": "button",
     "label": "Export JSON",
     "annotated": true
@@ -993,7 +1407,7 @@
     "id": "battery-twin-summary-1",
     "event": "feature_open",
     "file": "packages/experience/src/battery-twin/BatteryTwin.tsx",
-    "line": 479,
+    "line": 433,
     "tag": "summary",
     "label": "Canonical quantities and what is not specified",
     "annotated": true
@@ -1077,6 +1491,132 @@
     "line": 251,
     "tag": "button",
     "label": "Clear research inputs",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-open",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 103,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-doc-back",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 119,
+    "tag": "button",
+    "label": "Back to the download",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-close",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 203,
+    "tag": "button",
+    "label": "Close",
+    "annotated": true
+  },
+  {
+    "id": "release-dialog-button-4",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 238,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-details",
+    "event": "feature_open",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 244,
+    "tag": "summary",
+    "label": "Package details · version ·",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-copy-sha",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 253,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-accept",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 258,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-cancel",
+    "event": "feature_close",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 266,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-release-download",
+    "event": "file_download",
+    "file": "packages/experience/src/battery-twin/ReleaseDialog.tsx",
+    "line": 268,
+    "tag": "button",
+    "label": "Accept &amp; Download",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-1",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ResearchPanel.tsx",
+    "line": 22,
+    "tag": "button",
+    "label": "Connect to the local research service",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-2",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ResearchPanel.tsx",
+    "line": 29,
+    "tag": "button",
+    "label": "Try again",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-select-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/ResearchPanel.tsx",
+    "line": 48,
+    "tag": "select",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-input-1",
+    "event": "parameter_change",
+    "file": "packages/experience/src/battery-twin/ResearchPanel.tsx",
+    "line": 49,
+    "tag": "input",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "battery-twin-button-3",
+    "event": "feature_use",
+    "file": "packages/experience/src/battery-twin/ResearchPanel.tsx",
+    "line": 50,
+    "tag": "button",
+    "label": "",
     "annotated": true
   },
   {

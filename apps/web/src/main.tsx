@@ -25,6 +25,7 @@ const LessonPage = lazy(() => import("./LessonPage"));
 const TutorialPage = lazy(() => import("./TutorialPage"));
 const HardwarePage = lazy(() => import("./HardwarePage"));
 const BatteryTwinPage = lazy(() => import("./BatteryTwinPage"));
+const BatteryGuidePage = lazy(() => import("./BatteryGuidePage"));
 
 // Inside a downloaded lab package the root opens the platform directly (the landing
 // page, its images and the documentation are not part of the package).
@@ -42,6 +43,7 @@ const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/platform" ? App
   : path === "/hardware" ? HardwarePage
   : path === "/subsystems/battery" ? BatteryTwinPage
+  : path === "/subsystems/battery/build" || path.startsWith("/subsystems/battery/build/") ? BatteryGuidePage
   : path === "/keynote" ? KeynotePage
   : path === "/research" ? TutorialPage
   : path.startsWith("/research/") ? LessonPage

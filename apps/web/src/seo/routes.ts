@@ -63,6 +63,11 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "The CT-REF-3U battery pack (two cells in series, one BMS) as a Digital Twin subsystem: circuit and BMS simulation, energy ledger, export and PyBaMM experiments.",
   },
   {
+    path: "/subsystems/battery/build", kind: "learning", render: "client", label: "Battery Digital Twin guide", image: "exploded", images: ["subsystems"], updated: D,
+    title: "How to Build a Battery Digital Twin for a Satellite | CubeTwin",
+    description: "39 interactive lessons in six stages: the CT-REF-3U battery pack in 3D, cell and pack equations, the engine's code, experiments and how a battery twin is validated.",
+  },
+  {
     path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", updated: D,
     title: "Digital Twin Keynote: Orbit, Eclipse & Energy | CubeTwin",
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",

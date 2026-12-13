@@ -10,10 +10,11 @@ export default defineConfig({
       "@cubetwin/three": r("./packages/three/src/index.ts"),
       "@cubetwin/experience": r("./packages/experience/src/index.ts"),
       "@cubetwin/spec": r("./spec"),
+      "@repo": r("."),
     },
   },
   test: {
-    include: ["packages/*/src/**/*.test.{ts,tsx}", "apps/web/src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
+    include: ["packages/*/src/**/*.test.{ts,tsx}", "apps/web/src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "standalone/*/src/**/*.test.ts"],
     environment: "node",
     testTimeout: 30_000,
   },

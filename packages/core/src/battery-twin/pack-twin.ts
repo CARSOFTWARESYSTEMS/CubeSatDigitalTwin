@@ -127,6 +127,7 @@ export function packFor(c: PackTwinConfig): { params: PackParams; seed: number |
 }
 
 /** Runs one complete pack through the protocol with the circuit and BMS model. */
+// #region excerpt:pack-twin
 export function runPackTwin(c: PackTwinConfig, now: () => number = () => Date.now()): TwinRun {
   const t0 = now();
   const errors = validateConfig(c);
@@ -172,6 +173,7 @@ export function runPackTwin(c: PackTwinConfig, now: () => number = () => Date.no
     samples, events: run.events, ledger: L, ledgerResidualJ: residual,
   };
 }
+// #endregion excerpt:pack-twin
 
 /** The mission energy model (L1) through the same contract: a constant bus power request per step (positive =
  *  discharge). Voltage and current are not provided by this model and are not reported. */

@@ -1,0 +1,20 @@
+/* The two document-level rules the CubeTwin site sets in apps/web/src/app.css (not part of this package, which has
+   none of the other pages that file styles). The twin and the guide are laid out against them: without them the
+   browser's 8 px body margin and content-box sizing widen the pages. Colours are the design system's tokens. */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; background: var(--ct-bg); color: var(--ct-ink); font-family: var(--ct-text); }
+
+/* The package's footer (Footer.tsx), after the content of every page. */
+.pkg-foot {
+  padding: 20px var(--ct-pad) calc(24px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ct-hair); background: var(--ct-bg);
+  color: var(--ct-ink-3); font-size: var(--ct-fs-micro); line-height: 1.6; text-align: center;
+}
+.pkg-foot p { margin: 0; }
+.pkg-foot a { color: var(--ct-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.pkg-foot a:hover { color: var(--ct-ink); }
+.pkg-foot a:focus-visible { outline: 2px solid var(--ct-ink); outline-offset: 3px; border-radius: 4px; }
+/* Phrases never break inside; on narrow screens each goes on its own line instead of wrapping around a "·". */
+.pkg-foot-use > span { white-space: nowrap; }
+@media (max-width: 640px) { .pkg-foot-use > span { display: block; } .pkg-foot .pkg-foot-dot { display: none; } }
+@media (pointer: coarse) { .pkg-foot a { display: inline-flex; align-items: center; min-height: 44px; } }

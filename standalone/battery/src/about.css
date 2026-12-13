@@ -1,0 +1,46 @@
+/* About / Contact Us (the package's own page). Existing design-system tokens and classes only. */
+.ab-page { min-height: 100vh; background: var(--ct-bg); color: var(--ct-ink); font-family: var(--ct-text); }
+.ab {
+  max-width: 1120px; margin: 0 auto;
+  padding: calc(var(--ct-nav-h) + 48px) var(--ct-pad) calc(56px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+.ab *, .ab *::before, .ab *::after { box-sizing: border-box; }
+.ab-head { display: grid; gap: 12px; margin-bottom: 32px; }
+.ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ab-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--ct-r-lg); min-width: 0; }
+.ab-card .ct-small { margin: 0; }
+.ab-links, .ab-actions { margin: auto 0 0; padding-top: 6px; }
+.ab-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ab-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ct-target); min-width: 0; }
+.ab-addr { min-width: 0; }
+.ab-out { width: 15px; height: 15px; flex: none; opacity: 0.7; }
+.ct-btn .ab-out { width: 15px; height: 15px; }
+.ab-note { margin: 28px 0 0; max-width: 72ch; }
+.ab :focus-visible { outline: 2px solid var(--ct-ink); outline-offset: 3px; border-radius: 6px; }
+.ab-card .ab-host { margin-top: -2px; }
+.ab-head .ab-purpose { margin: 0; max-width: 72ch; color: var(--ct-ink); }
+
+/* The Licence section under the cards, and the /licence page. */
+.ab-licence {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
+  margin-top: 16px; padding: 24px; border-radius: var(--ct-r-lg);
+}
+.ab-licence-text { display: grid; gap: 8px; flex: 1 1 420px; min-width: 0; }
+.ab-licence-text > * { margin: 0; }
+.ab-licence .ab-actions { margin: 0; padding: 0; }
+.ab-licence-tag { margin: 0; font: 500 12px/1.5 var(--ct-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink); }
+.ab-status { margin: 0; max-width: 72ch; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255, 197, 61, 0.35); color: var(--ct-ink-2); }
+.ab-doc-page .ab-head { margin-bottom: 20px; }
+.ab-doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ab-doc { padding: clamp(20px, 3vw, 36px); border-radius: var(--ct-r-lg); min-width: 0; }
+.ab-doc .ct-doc { max-width: 84ch; }
+.ab-doc-file { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--ct-hair); }
+@media (max-width: 760px) { .ab-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .ab { padding-top: calc(var(--ct-nav-h) + 28px); }
+  .ab-card, .ab-licence { padding: 20px; }
+  .ab-licence .ab-actions { width: 100%; }
+  .ab-actions .ct-btn { flex: 1 1 auto; }
+}
+@media (pointer: coarse) { .ab-link, .ab .ct-btn { min-height: 44px; } }

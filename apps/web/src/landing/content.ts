@@ -4,6 +4,7 @@
 
 export const PLATFORM_HREF = "/platform";
 export const KEYNOTE_HREF = "/keynote";
+export const PRESENTATION_HREF = "/presentation";
 
 export const HERO = {
   eyebrow: "Spacecraft Engineering & Digital Twin Research",

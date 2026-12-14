@@ -98,7 +98,7 @@ run("npx", ["vite", "build", "--outDir", webTmp, "--emptyOutDir"], { cwd: join(r
 // the social share image (og/) serves only the hosted site, so it stays out too;
 // inside the package "/" opens the platform. The build manifest (.vite/) is read only by prerender.mjs at build time,
 // and Vite does not write its entries in a fixed order, so it stays out of the package to keep the ZIP byte-identical.
-cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !/\/og(\/|$)/.test(s) && !/\/\.vite(\/|$)/.test(s) });
+cpSync(webTmp, join(out, "web"), { recursive: true, filter: (s) => !s.endsWith(".map") && !s.includes("/downloads") && !s.includes("/landing") && !s.includes("/earth/presentation") && !/\/og(\/|$)/.test(s) && !/\/\.vite(\/|$)/.test(s) });
 for (const r of ["platform", "research/orientation-energy-autonomy", "keynote", "research", "experiment/eclipse-survival"]) {
   mkdirSync(join(out, "web", r), { recursive: true });
   cpSync(join(out, "web/index.html"), join(out, "web", r, "index.html"));

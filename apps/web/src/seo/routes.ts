@@ -73,6 +73,11 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",
   },
   {
+    path: "/presentation", kind: "learning", render: "client", label: "Presentation", image: "cover", updated: "2026-12-14",
+    title: "Satellite Digital Engineering: From First Principles to Orbit",
+    description: "A 49-slide presentation on CubeSat engineering, from mission and orbit to testing and launch, with 16 animated 3D scenes driven by the CubeTwin simulation engine.",
+  },
+  {
     path: `${RESEARCH_HREF}/orientation-energy-autonomy`, kind: "learning", render: "client", label: "Research Study 14: orientation and energy", image: "faceNormals", updated: D,
     title: "Why Spacecraft Orientation Determines Energy | CubeTwin",
     description: "Research Study 14: incidence angle, face geometry and orbit averages. Why a CubeSat's attitude sets its energy budget, from governing equations to verified code.",

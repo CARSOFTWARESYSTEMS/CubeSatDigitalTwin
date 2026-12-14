@@ -633,7 +633,7 @@
     "id": "landing-page-section-2",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 139,
+    "line": 140,
     "tag": "section",
     "label": "Project introduction",
     "annotated": true
@@ -642,7 +642,7 @@
     "id": "landing-page-section-3",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 166,
+    "line": 167,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -651,7 +651,7 @@
     "id": "landing-page-section-4",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 231,
+    "line": 232,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -660,7 +660,7 @@
     "id": "landing-page-section-5",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 278,
+    "line": 279,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -3849,6 +3849,132 @@
     "line": 71,
     "tag": "button",
     "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/presentation/Panels.tsx",
+    "line": 72,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-10",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 276,
+    "tag": "button",
+    "label": "Close",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-11",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 282,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-12",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 292,
+    "tag": "button",
+    "label": "Open presenter window",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-13",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 293,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-14",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 315,
+    "tag": "button",
+    "label": "Return to presentation",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-6",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/Presentation.tsx",
+    "line": 324,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-15",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 32,
+    "tag": "button",
+    "label": "Restart the clock",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-16",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 34,
+    "tag": "button",
+    "label": "Previous",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-17",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 35,
+    "tag": "button",
+    "label": "Next",
+    "annotated": true
+  },
+  {
+    "id": "presentation-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 38,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-section-3",
+    "event": "section_view",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 42,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-18",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 44,
+    "tag": "button",
+    "label": "Notes",
+    "annotated": true
+  },
+  {
+    "id": "presentation-button-19",
+    "event": "feature_use",
+    "file": "packages/experience/src/presentation/PresenterView.tsx",
+    "line": 45,
+    "tag": "button",
+    "label": "Scientific details",
     "annotated": true
   },
   {

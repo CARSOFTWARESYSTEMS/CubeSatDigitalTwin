@@ -5,6 +5,7 @@
 import type { ReactElement } from "react";
 import { COMPONENTS, HARDWARE, REFERENCE_SCENARIOS } from "@cubetwin/core";
 import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
+import { CHAPTERS as TALK } from "../../../../../packages/experience/src/presentation/slides";
 import { routeMeta } from "../../seo/routes";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
@@ -58,6 +59,16 @@ export function KeynoteSummary() {
       "Keyboard, click and touch navigation, deep links to any chapter and sub-slide, captions, transcript, optional narration, Scientific Details and a presenter view with speaker notes",
     ]}
     related={[["/docs/orbit-and-eclipse", "Orbit and eclipse"], ["/docs/solar-array", "Solar array"], ["/docs/verification-and-validation", "Verification and validation"], [RESEARCH_HREF, "Research"]]} />;
+}
+
+export function PresentationSummary() {
+  return <Summary path="/presentation" h1="Satellite Digital Engineering: From First Principles to Orbit"
+    intro="A 49-slide presentation on how a CubeSat is engineered, in 15 chapters. Sixteen animated 3D scenes show the CT-REF-3U reference spacecraft; orbit, sunlight, attitude, power, temperature and the computer's schedule come from the CubeTwin simulation engine. Each scene states what is computed and what is only an illustration. Simulated data; no physical spacecraft is connected and nothing is experimentally validated."
+    items={[
+      ...TALK.map((c) => `Chapter ${c.n}: ${c.title}`),
+      "Keyboard, click and touch navigation, a link to every slide, presenter notes, scientific details and full screen",
+    ]}
+    related={[["/keynote", "Keynote"], ["/hardware", "Hardware Explorer"], ["/docs/verification-and-validation", "Verification and validation"], [RESEARCH_HREF, "Research"]]} />;
 }
 
 export function LessonSummary() {
@@ -123,6 +134,7 @@ export const APP_SUMMARIES: Record<string, () => ReactElement> = {
   "/platform": PlatformSummary,
   "/hardware": HardwareSummary,
   "/keynote": KeynoteSummary,
+  "/presentation": PresentationSummary,
   "/research/orientation-energy-autonomy": LessonSummary,
   "/experiment/eclipse-survival": ExperimentSummary,
 };

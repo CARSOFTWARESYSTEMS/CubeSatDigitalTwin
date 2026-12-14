@@ -20,6 +20,7 @@
     { "source": "/subsystems/battery/build", "destination": "/subsystems/battery/build/index.html" },
     { "source": "/subsystems/battery/build/:lesson", "destination": "/subsystems/battery/build/index.html" },
     { "source": "/keynote", "destination": "/keynote/index.html" },
+    { "source": "/presentation", "destination": "/presentation/index.html" },
     { "source": "/research", "destination": "/research/index.html" },
     { "source": "/research/:slug", "destination": "/research/:slug/index.html" },
     { "source": "/experiment/eclipse-survival", "destination": "/experiment/eclipse-survival/index.html" },

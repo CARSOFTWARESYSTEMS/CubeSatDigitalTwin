@@ -9,7 +9,8 @@ import { ABOUT } from "./About";
 import { COPYRIGHT_LINE, LICENCE, LICENCE_IN_FORCE, ORGANISATION, RESEARCHER, VERSION } from "./package-info";
 
 const at = (p: string) => new URL(`../${p}`, import.meta.url);
-const read = (p: string) => readFileSync(at(p), "utf8");
+/** Text files compare by content: a Windows checkout may have CRLF line ends. */
+const read = (p: string) => readFileSync(at(p), "utf8").replace(/\r\n/g, "\n");
 const pkg = JSON.parse(read("package.json"));
 const lock = JSON.parse(read("package-lock.json"));
 

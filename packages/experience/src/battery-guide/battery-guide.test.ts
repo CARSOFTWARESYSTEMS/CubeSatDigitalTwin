@@ -105,7 +105,7 @@ describe("lesson bodies", () => {
 
   it("show code excerpts that are still the current source", () => {
     for (const [k, e] of Object.entries(excerpts)) {
-      const src = readFileSync(resolve(ROOT, e.ts.path), "utf8").split("\n");
+      const src = readFileSync(resolve(ROOT, e.ts.path), "utf8").split(/\r?\n/); // a Windows checkout may have CRLF line ends
       const n = e.ts.code.split("\n").length;
       expect(src.slice(e.ts.firstLine - 1, e.ts.firstLine - 1 + n).join("\n"), k).toBe(e.ts.code);
     }

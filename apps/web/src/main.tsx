@@ -21,6 +21,7 @@ import { legacyRedirect, routeMeta } from "./seo/routes";
 const App = lazy(() => import("./App"));
 const ExperimentPage = lazy(() => import("./ExperimentPage"));
 const KeynotePage = lazy(() => import("./KeynotePage"));
+const PresentationPage = lazy(() => import("./PresentationPage"));
 const LessonPage = lazy(() => import("./LessonPage"));
 const TutorialPage = lazy(() => import("./TutorialPage"));
 const HardwarePage = lazy(() => import("./HardwarePage"));
@@ -45,6 +46,7 @@ const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/subsystems/battery" ? BatteryTwinPage
   : path === "/subsystems/battery/build" || path.startsWith("/subsystems/battery/build/") ? BatteryGuidePage
   : path === "/keynote" ? KeynotePage
+  : path === "/presentation" ? PresentationPage
   : path === "/research" ? TutorialPage
   : path.startsWith("/research/") ? LessonPage
   : path === "/experiment/eclipse-survival" ? ExperimentPage

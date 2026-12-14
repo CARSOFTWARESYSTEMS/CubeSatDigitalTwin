@@ -9,7 +9,7 @@ import { IMAGES } from "../seo/images";
 import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
-  APPROACHES, BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PROJECTS,
+  APPROACHES, BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
   PROJECTS_SOURCE, RESEARCHER,
 } from "./content";
 import "./landing.css";
@@ -126,6 +126,7 @@ function Hero() {
         <div className="lp-ctas">
           <a className="lp-btn primary" href={PLATFORM_HREF} data-cta="hero_platform">Explore Platform <Arrow /></a>
           <a className="lp-btn ghost" href={KEYNOTE_HREF} data-cta="hero_keynote">Keynote</a>
+          <a className="lp-btn ghost" href={PRESENTATION_HREF} data-cta="hero_presentation">Presentation</a>
         </div>
       </div>
       <p className="lp-hero-note">CT-REF-3U reference spacecraft, rendered live from the CubeTwin engine · Earth imagery: NASA</p>

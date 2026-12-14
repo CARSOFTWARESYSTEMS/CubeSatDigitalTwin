@@ -1,4 +1,5 @@
 import ConceptDesign from "../../../packages/experience/src/concept/ConceptDesign";
+import { shareInfo } from "./share";
 
 // NASA imagery served by this site, shared with the Presentation (scripts/build-presentation-earth.py; THIRD_PARTY_NOTICES.md).
 const at = (name: string) => `/earth/presentation/${name}.webp`;
@@ -8,5 +9,5 @@ const EARTH = {
 };
 
 export default function ConceptDesignPage() {
-  return <ConceptDesign earth={EARTH} audio="/concept-design/audio" stills="/concept-design/stills" />;
+  return <ConceptDesign earth={EARTH} audio="/concept-design/audio" stills="/concept-design/stills" pictures="/concept-design/plates" share={shareInfo("/concept-design", window.location.hostname)} />;
 }

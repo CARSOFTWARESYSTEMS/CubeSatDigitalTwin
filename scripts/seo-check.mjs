@@ -75,7 +75,9 @@ check("pages: JSON-LD present and parses", P.every(([, p]) => p.ld.length === 1 
 check("pages: h1 in the HTML before JavaScript (content or <noscript>)", P.every(([, p]) => p.h1), P.filter(([, p]) => !p.h1).map(([k]) => k));
 check("pages: crawlable text before JavaScript (≥ 150 words)", P.every(([, p]) => p.words >= 150), Object.fromEntries(P.map(([k, p]) => [k, p.words])));
 check("pages: at most one analytics loader per page", P.every(([, p]) => p.gtag <= 1));
-check("pages: static pages ship no JavaScript bundle", P.filter(([, p]) => p.prerender === "static").every(([, p]) => !/<script type="module"/.test(p.html)));
+// Static pages carry the small analytics script only, never the app.
+const appScripts = (p) => [...p.html.matchAll(/<script type="module"[^>]*src="([^"]*)"/g)].map((m) => m[1]).filter((src) => !/\/analytics-[^/]*\.js$/.test(src));
+check("pages: static pages ship no app bundle", P.filter(([, p]) => p.prerender === "static").every(([, p]) => appScripts(p).length === 0), P.filter(([, p]) => p.prerender === "static" && appScripts(p).length).map(([k, p]) => [k, appScripts(p)]));
 
 // ---------------------------------------------------------------- 404s and redirects
 for (const p of ["/does-not-exist", "/research/unknown-slug", "/experiment/unknown", "/docs/unknown-page", "/assets/missing.js", "/platform/extra"]) {

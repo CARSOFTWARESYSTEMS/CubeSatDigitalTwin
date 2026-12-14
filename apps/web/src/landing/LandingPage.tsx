@@ -10,13 +10,13 @@ import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
   APPROACHES, BRAND, CONCEPT_HREF, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
-  PROJECTS_SOURCE, RESEARCHER,
+  PROJECTS_SOURCE,
 } from "./content";
 import "./landing.css";
-import { CONTACT_PATH, CONTACT_RESEARCHER, WHATSAPP, WHATSAPP_MESSAGES, whatsappHref } from "../contact/contact";
-import { WhatsAppIcon } from "../contact/WhatsApp";
 import { BrandName } from "../../../../packages/experience/src/design/BrandName";
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
+import { Arrow, External, Reveal, useInView } from "./parts";
+import Researcher from "./Researcher";
 import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
 const HeroStage = lazy(() => import("./HeroStage"));
@@ -29,47 +29,6 @@ const HeroStage = lazy(() => import("./HeroStage"));
  */
 const noop = () => () => {};
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
-
-/** Adds "in" once the element enters the viewport (state is set only in the observer callback). */
-function useInView<T extends Element>(once = true, rootMargin = "0px 0px -12% 0px") {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e) return;
-      if (e.isIntersecting) { setInView(true); if (once) io.disconnect(); }
-      else if (!once) setInView(false);
-    }, { rootMargin });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [once, rootMargin]);
-  return [ref, inView] as const;
-}
-
-function Reveal({ children, className = "", as: Tag = "div", delay = 0 }: { children: ReactNode; className?: string; as?: "div" | "section" | "li" | "header"; delay?: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  return (
-    <Tag ref={ref as never} className={`lp-reveal${inView ? " in" : ""}${className ? ` ${className}` : ""}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
-      {children}
-    </Tag>
-  );
-}
-
-function External({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}<span className="lp-sr"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
-const Arrow = ({ external }: { external?: boolean }) => (
-  <svg className="lp-arrow" viewBox="0 0 16 16" aria-hidden="true">
-    {external ? <path d="M5 11 11 5M6 5h5v5" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
-  </svg>
-);
 
 /** The section currently in view, for the header's active link (state set only in the observer callback). */
 function useActiveSection(ids: string[]) {
@@ -158,38 +117,6 @@ function Introduction() {
           <p aria-label={`Scientific foundation: ${FOUNDATION.join(", ")}`}>
             {FOUNDATION.flatMap((f, i) => (i > 0 ? [<b key={`dot-${f}`} aria-hidden="true">·</b>, <span key={f}>{f}</span>] : [<span key={f}>{f}</span>]))}
           </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Researcher() {
-  return (
-    <section data-analytics-section="landing-page-section-3" id="researcher" className="lp-section lp-researcher" aria-labelledby="lp-researcher-title">
-      <div className="lp-wrap lp-researcher-grid">
-        <Reveal className="lp-portrait">
-          <img src={RESEARCHER.photo} alt={`Portrait of ${RESEARCHER.name}`} width={960} height={1200} loading="lazy" decoding="async" />
-        </Reveal>
-        <Reveal className="lp-researcher-copy" delay={120}>
-          <p className="lp-index">04 <span id="lp-researcher-title">Meet the Researcher</span></p>
-          <h2 className="lp-name">{RESEARCHER.name}</h2>
-          <p className="lp-designation">
-            <span><External href={RESEARCHER.identity.url} className="lp-identity">{RESEARCHER.identity.label}</External></span>
-            {RESEARCHER.designation.map((d) => <span key={d}><b aria-hidden="true">|</b>{d}</span>)}
-          </p>
-          <p className="lp-researcher-pitch">{CONTACT_RESEARCHER.pitch}</p>
-          <p className="lp-researcher-wa">
-            <span className="lp-researcher-wa-k">WhatsApp</span>
-            <External href={whatsappHref(WHATSAPP_MESSAGES.researcher)} className="lp-researcher-wa-n">{WHATSAPP.display}</External>
-          </p>
-          <div className="lp-ctas lp-researcher-ctas">
-            <a className="lp-btn primary lp-wa" href={whatsappHref(WHATSAPP_MESSAGES.researcher)} target="_blank" rel="noopener noreferrer" data-cta="researcher_whatsapp">
-              <WhatsAppIcon className="lp-wa-icon" />Contact Researcher on WhatsApp<span className="lp-sr"> (opens WhatsApp in a new tab)</span>
-            </a>
-            <External href={RESEARCHER.profileUrl} className="lp-btn ghost">View Researcher Profile <Arrow external /></External>
-          </div>
-          <p className="lp-researcher-more">More ways to work together: <a href={CONTACT_PATH} className="lp-link small" data-cta="researcher_contact_page">Contact Us</a></p>
         </Reveal>
       </div>
     </section>
@@ -328,7 +255,7 @@ function Footer() {
         <p className="lp-footer-mark">EV.ENGINEER™</p>
       </div>
       <nav className="lp-wrap lp-footer-nav" aria-label="Site">
-        <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/research">Research</a>
+        <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/quantum">Quantum Lab</a><a href="/research">Research</a>
         <a href={DOCS_PATH}>Documentation</a><a href={`${DOCS_PATH}/references`}>References</a><a href="/about">About</a><a href="/contact">Contact Us</a>
       </nav>
       <div className="lp-wrap lp-footer-fine">
@@ -354,7 +281,7 @@ export default function LandingPage() {
         <Introduction />
         <Projects />
         <Ecosystem />
-        <Researcher />
+        <Researcher index="04" />
       </main>
       <Footer />
     </div>

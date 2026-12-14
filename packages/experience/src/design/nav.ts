@@ -1,10 +1,10 @@
 // The one list of product destinations. Every page's navigation (landing, platform, hardware,
-// research framework and studies, experiment, Keynote, documentation, contact) renders from this
+// research framework and studies, experiment, Keynote, Quantum Lab, documentation, contact) renders from this
 // table, so a link can never exist on one page and be missing or different on another.
 // Individual Research Studies are reached through Research (/research), not from the bar.
 // Hosts that embed the experience package (AutonomousEV) pass their own links and do not use it.
 
-export type NavKey = "platform" | "hardware" | "research" | "experiment" | "keynote" | "docs" | "contact";
+export type NavKey = "platform" | "hardware" | "research" | "experiment" | "keynote" | "quantum" | "docs" | "contact";
 
 export interface NavLink {
   key: NavKey;
@@ -25,6 +25,7 @@ export const SITE_LINKS: readonly NavLink[] = [
   { key: "research", label: "Research", href: "/research", title: "Research Framework: 12 Research Modules and 36 Research Studies, from first principles to Digital Twins", cta: "nav_research" },
   { key: "experiment", label: "Experiments", href: "/experiment/eclipse-survival", title: "Engineering experiment: will the spacecraft survive its next eclipse, and the next fifty?", cta: "nav_experiment" },
   { key: "keynote", label: "Keynote", href: "/keynote", title: "From First Principles to Digital Twins: the 10-chapter keynote", cta: "nav_keynote" },
+  { key: "quantum", label: "Quantum Lab", href: "/quantum", title: "Quantum-assisted satellite engineering: ten proposed research projects, architecture and roadmap", cta: "nav_quantum" },
   { key: "docs", label: "Docs", href: "/docs", title: "Models, equations, verification and references", cta: "nav_docs" },
   { key: "contact", label: "Contact Us", href: "/contact", title: "Satellite Digital Twin consultation and collaboration with the researcher", cta: "nav_contact" },
 ];
@@ -38,6 +39,7 @@ export function navKeyFor(pathname: string): NavKey | null {
   if (p === "/research" || p.startsWith("/research/") || p === "/tutorial" || p.startsWith("/lesson/")) return "research";
   if (p.startsWith("/experiment/")) return "experiment";
   if (p === "/keynote") return "keynote";
+  if (p === "/quantum") return "quantum";
   if (p === "/docs" || p.startsWith("/docs/") || p === "/about") return "docs";
   if (p === "/contact") return "contact";
   return null;

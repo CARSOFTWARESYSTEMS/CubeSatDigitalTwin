@@ -98,7 +98,7 @@
 
 /* References and links to interactive pages */
 .dx-refs { padding-left: 22px; }
-.dx-refs li { margin-bottom: 12px; font-size: 15px; line-height: 1.6; }
+.dx-refs li { margin-bottom: 12px; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
 .dx-ref-key { font: 500 12px/1 var(--mono); color: var(--accent); margin-right: 6px; }
 .dx-ref-use { display: block; font-size: 13.5px; color: var(--muted); }
 .dx-ref-use em { font-style: normal; color: var(--ink-2); }

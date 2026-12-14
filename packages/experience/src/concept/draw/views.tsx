@@ -4,7 +4,7 @@
 import { useRef } from "react";
 import { Vector3 } from "three";
 import { cues } from "../../../../three/src/concept/cues";
-import { LAYERS, PIXEL, REACH, TRADE } from "../../../../three/src/concept/reach";
+import { LAYERS, PIXEL, REACH, ROAD, TRADE, WATER } from "../../../../three/src/concept/reach";
 import { valueAt } from "../../../../three/src/concept/story";
 import { clamp01, lerp } from "../../../../three/src/cinema/timeline";
 import { Tex } from "../../ui/primitives";
@@ -19,8 +19,8 @@ const ICE = "#9cc9ea", WARM = "#ffc776", INK = "#f6f9fd", fixed = (x: number, y:
 export const Operations = ({ n }: P) => { const c = cues(n); return <><Steps n={n} a={1.2} items={[["Observe", c(1)], ["Store", c(1, 0.7)], ["Contact", c(2)], ["Downlink", c(2, 0.6)], ["Map", c(3)]]} /><MapNames n={n} a={c(3, 0.4)} /></>; };
 const MapNames = ({ n, a }: P & { a: number }) => (
   <>
-    <Label n={n} a={a} x={-420} y={-20} tx={-112} ty={-140} at={fixed(1.6, 0.05, 2)} side="right" tside="mid">Water</Label>
-    <Label n={n} a={a + 0.9} x={470} y={-40} tx={136} ty={-92} at={fixed(15.4, 0.05, 1)} side="left" tside="mid" colour={WARM}>Dry road</Label>
+    <Label n={n} a={a} x={-420} y={-20} tx={-112} ty={-140} at={fixed(WATER[0], 0, WATER[1])} side="right" tside="mid">Water</Label>
+    <Label n={n} a={a + 0.9} x={425} y={-40} tx={136} ty={-92} at={fixed(ROAD[0], 0, ROAD[1])} side="left" tside="mid" colour={WARM}>Road above the water</Label>
   </>
 );
 
@@ -167,6 +167,7 @@ export function Hello({ n }: P) {
   const s = useStory(), c = cues(n), text = (v: number, d: number, u: string) => `${v.toFixed(d).replace("-", "−")} ${u}`.replace(" °", u === "°" ? "°" : " °");
   return (
     <div className="cd-hello">
+      <At n={n} a={c(2) - 0.2} className="ground"><span /></At>
       <At n={n} a={c(2)} className="row head"><span /><span>Received</span></At>
       <At n={n} a={c(3)} className="row head model"><span /><span>Predicted</span></At>
       {s.hello.map((h, i) => <div className="row" key={h.name}><At n={n} a={c(2, 0.3 + 0.22 * i)} as="span">{h.name}</At><At n={n} a={c(2, 0.3 + 0.22 * i) + 0.15} as="span" className="v">{text(h.received, h.digits, h.unit)}</At><At n={n} a={c(3, 0.15 + 0.1 * i)} as="span" className="v m">{text(h.predicted, h.digits, h.unit)}</At></div>)}

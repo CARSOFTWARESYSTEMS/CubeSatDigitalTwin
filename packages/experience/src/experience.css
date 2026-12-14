@@ -681,3 +681,31 @@ label.ctk-toggle:hover { color: var(--ctk-text); }
 .ctk-chart-table { margin-top: 10px; }
 .ctk-chart-table summary { cursor: pointer; font: 500 13px var(--ct-text, system-ui); color: var(--ct-ink-2, #b9bfc9); min-height: 32px; display: inline-flex; align-items: center; }
 .ctk-chart .ctk-legend svg { width: 18px; height: 6px; display: inline-block; flex: none; }
+
+/* Keynote: Share and full screen, the two controls that stay in the bottom-right corner beside the contact button
+   (which never moves), as on the Presentation and Concept Design. On phones and portrait tablets the slide navigation
+   fills that row, so they stand at the top right, beside the site's menu. */
+.ctk-view { position: absolute; z-index: 1; right: 18px; bottom: 20px; display: flex; gap: 6px; transition: opacity 0.5s; }
+.ctk-has-sitenav:not([data-full]) .ctk-view { right: calc(max(18px, calc(env(safe-area-inset-right, 0px) + 12px)) + 68px); }
+.ctk-view button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.42); color: #d6dde6; cursor: pointer; backdrop-filter: blur(8px); }
+.ctk-view button:hover, .ctk-view button[aria-pressed="true"] { color: #fff; border-color: rgba(255, 255, 255, 0.42); }
+.ctk-view svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ctk-keynote.idle .ctk-view:not(:focus-within) { opacity: 0; }
+/* What cannot be seen cannot be pressed by accident. */
+.ctk-keynote.idle :is(.ctk-tools, .ctk-nav, .ctk-view, .ctk-sitenav):not(:focus-within):not(:hover) { pointer-events: none; }
+.ctk-keynote.idle .ctk-sitenav:not(:focus-within):not(:hover) .ct-nav > * { pointer-events: none; }
+.ctk-notice { position: absolute; z-index: 8; left: 50%; bottom: 84px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); margin: 0; padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(8, 12, 18, 0.95); font: 400 15px/1.45 var(--ctk-sans-f); color: #eef2f7; text-align: center; }
+.ctk-notice a { color: #fff; text-underline-offset: 3px; }
+.ctk-share { width: min(480px, 100%); margin: 0 auto; }
+@media (max-width: 900px) {
+  .ctk-view, .ctk-has-sitenav:not([data-full]) .ctk-view { right: 12px; bottom: auto; top: calc(14px + env(safe-area-inset-top, 0px)); }
+}
+/* Between a tablet and a laptop the chapter strokes are shorter, so that they stay clear of the note at the left. */
+@media (min-width: 901px) and (max-width: 1180px) { .ctk-deck .ctk-progress span, .ctk-deck .ctk-progress span.now { width: 2vw; } .ctk-deck .ctk-nav { gap: 12px; } }
+/* Phones and tablets: with full screen beside the menu, the toolbar fits and no longer scrolls. A scrolling box cut off
+   everything below it, so the More menu opened out of sight. */
+@media (max-width: 900px) {
+  .ctk-deck .ctk-tools { overflow: visible; flex-wrap: wrap; padding-right: 0; -webkit-mask-image: none; mask-image: none; right: 12px; }
+  .ctk-deck .ctk-tools button { min-height: 32px; }
+}
+@media (max-width: 360px) { .ctk-deck .ctk-tools { gap: 4px; } .ctk-deck .ctk-tools button { padding: 6px 9px; } }

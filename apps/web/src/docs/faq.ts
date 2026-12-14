@@ -29,7 +29,15 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     q: "Who is behind CubeTwin?",
-    a: "CubeTwin is the research project of Sudarshana Karkala (EV.ENGINEER™; Satellite & Space Systems, Digital Twins, Cybersecurity). The researcher profile is at aerospace.ishavasyam.org.",
+    a: "CubeTwin is the research project of Sudarshana Karkala (EV.ENGINEER™; Satellite & Space Systems, Digital Twins, Cybersecurity), Co-Founder and CTO of Gamyaa Aero Systems Private Limited in Bengaluru, India. The researcher profile is at aerospace.ishavasyam.org.",
+  },
+  {
+    q: "Who is Sudarshana Karkala?",
+    a: "Sudarshana Karkala is a researcher in Satellite Digital Engineering, spacecraft digital twins and cybersecurity, and Co-Founder and CTO of Gamyaa Aero Systems Private Limited. The research on this site includes CubeTwin, the CubeTwin Quantum Lab, and the Satellite Digital Engineering presentation and film.",
+  },
+  {
+    q: "What does the CubeTwin Quantum Lab study?",
+    a: "Where quantum computing could help satellite engineering. Ten research projects are proposed, the first on satellite power and energy. Each one starts from a classical baseline. No quantum experiment has been run yet.",
   },
   {
     q: "Can I download CubeTwin's lab package?",

@@ -7,10 +7,10 @@ import type { ImageKey } from "./images.ts";
 import { AVAILABLE_LESSONS, chapterOf, lessonHref, moduleLabel, RESEARCH_HREF, studyLabel } from "../../../../packages/experience/src/learn/curriculum.ts";
 
 /**
- * home: landing page · app: interactive tool · learning: Keynote, research study, experiment · research: the Research Framework
+ * home: landing page · app: interactive tool · learning: Keynote, research study, experiment · research: the Research Framework · initiative: a proposed research initiative (Quantum Lab)
  * docs-hub / doc: technical documentation · about: project and researcher · contact: consultation and contact.
  */
-export type PageKind = "home" | "app" | "learning" | "research" | "docs-hub" | "doc" | "about" | "contact";
+export type PageKind = "home" | "app" | "learning" | "research" | "initiative" | "docs-hub" | "doc" | "about" | "contact";
 
 /**
  * hydrate: prerendered HTML that React hydrates · static: prerendered HTML, no JavaScript ·
@@ -31,6 +31,8 @@ export interface RouteMeta {
   image: ImageKey;
   /** Further images of the page, for the image sitemap. */
   images?: readonly ImageKey[];
+  /** The picture a chat or a post shows for a shared link; the site's cover when absent. */
+  share?: ImageKey;
   /** Last content review, ISO 8601 (sitemap lastmod, dateModified). */
   updated: string;
   /** Subject of a documentation page (schema.org about). */
@@ -43,7 +45,7 @@ export const DOCS_PATH = "/docs";
 
 export const ROUTES: readonly RouteMeta[] = [
   {
-    path: "/", kind: "home", render: "hydrate", label: "Home", image: "cover", images: ["heroPoster", "portrait"], updated: D,
+    path: "/", kind: "home", render: "hydrate", label: "Home", image: "cover", images: ["heroPoster", "portrait"], updated: "2026-12-14",
     title: "CubeTwin | CubeSat Digital Twin Research & Engineering",
     description: "CubeSat Digital Twin research: physics-based spacecraft simulation, satellite systems engineering and computational models of a reference 3U CubeSat, in 3D.",
   },
@@ -68,19 +70,19 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "39 interactive lessons in six stages: the CT-REF-3U battery pack in 3D, cell and pack equations, the engine's code, experiments and how a battery twin is validated.",
   },
   {
-    path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", updated: D,
+    path: "/keynote", kind: "learning", render: "client", label: "Keynote", image: "cover", share: "shareKeynote", updated: D,
     title: "Digital Twin Keynote: Orbit, Eclipse & Energy | CubeTwin",
     description: "Can we understand a spacecraft without touching it? A 10-chapter interactive keynote on orbit, sunlight, eclipse and CubeSat energy, with live engine values.",
   },
   {
-    path: "/presentation", kind: "learning", render: "client", label: "Presentation", image: "cover", updated: "2026-12-14",
+    path: "/presentation", kind: "learning", render: "client", label: "Presentation", image: "cover", share: "sharePresentation", updated: "2026-12-14",
     title: "Satellite Digital Engineering: From First Principles to Orbit",
-    description: "A 49-slide presentation on CubeSat engineering, from mission and orbit to testing and launch, with 16 animated 3D scenes driven by the CubeTwin simulation engine.",
+    description: "Satellite Digital Engineering in 49 slides by Sudarshana Karkala: CubeSat mission, orbit, power, testing and launch, with 16 animated 3D scenes.",
   },
   {
-    path: "/concept-design", kind: "learning", render: "client", label: "Concept Design", image: "cover", updated: "2026-12-14",
+    path: "/concept-design", kind: "learning", render: "client", label: "Concept Design", image: "cover", share: "shareConcept", updated: "2026-12-14",
     title: "Concept Design: From an Idea on Earth to a Mission in Space",
-    description: "A narrated 3D film in 49 scenes: how a need on Earth becomes a CubeSat mission, from concept design to orbit and a simulated recovery. Pause and explore any scene.",
+    description: "A narrated 3D film by Sudarshana Karkala: how a need on Earth becomes a CubeSat mission, from concept design to orbit, in 49 scenes you can pause and explore.",
   },
   {
     path: `${RESEARCH_HREF}/orientation-energy-autonomy`, kind: "learning", render: "client", label: "Research Study 14: orientation and energy", image: "faceNormals", updated: D,
@@ -96,6 +98,12 @@ export const ROUTES: readonly RouteMeta[] = [
     path: RESEARCH_HREF, kind: "research", render: "hydrate", label: "Research", image: "cover", updated: D,
     title: "Spacecraft Engineering & Digital Twin Research | CubeTwin",
     description: "Satellite Digital Twin research in 12 Research Modules and 36 Research Studies: physics-based simulation, computational models and each study's verification status.",
+  },
+  {
+    path: "/quantum", kind: "initiative", render: "hydrate", label: "Quantum Lab", image: "quantum", share: "shareQuantum", images: ["subsystems"], updated: "2026-12-14",
+    // The owner's exact title (brief of 14 Dec 2026); longer than the others on purpose.
+    title: "CubeTwin Quantum Lab | Quantum Computing for Satellite Engineering | Gamyaa",
+    description: "Quantum computing for satellite engineering: ten proposed CubeSat projects on energy, mission planning and security. Research led by Sudarshana Karkala.",
   },
   {
     path: DOCS_PATH, kind: "docs-hub", render: "static", label: "Documentation", image: "subsystems", updated: D,
@@ -175,9 +183,9 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "The standards and scientific sources behind CubeTwin's models, what each supports and its verification status: NASA standards, CDS, WGS 84, USNO and more.",
   },
   {
-    path: "/about", kind: "about", render: "static", label: "About", image: "cover", images: ["portrait", "logo"], updated: D,
+    path: "/about", kind: "about", render: "static", label: "About", image: "cover", images: ["portrait", "logo"], updated: "2026-12-14",
     title: "About CubeTwin and Researcher Sudarshana Karkala",
-    description: "Who builds CubeTwin, what it is and is not, how its models are verified, and answers to common questions. Research by Sudarshana Karkala, EV.ENGINEER™.",
+    description: "Sudarshana Karkala, Co-Founder and CTO of Gamyaa Aero Systems, researches Satellite Digital Engineering. Who builds CubeTwin, and how its models are verified.",
   },
   {
     path: "/contact", kind: "contact", render: "static", label: "Contact Us", image: "cover", images: ["portrait"], updated: D,

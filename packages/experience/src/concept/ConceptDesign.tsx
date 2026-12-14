@@ -3,7 +3,7 @@
 //  - Film: plays by itself with narration and captions. Pause it, turn the spacecraft, open the live tool, go on at the same moment.
 //  - Presenter: the same scenes, one step at a time. The address (#1 … #49) is the position in both.
 //  - Keys: → next · ← back · Home End · 14 ⏎ go to scene 14 · Space pause (film) or next (presenter) · M film or presenter ·
-//    P pause · R replay · F full screen · C scenes · N notes · D details · T captions · V narration · E explore · W presenter window · ? keys.
+//    P pause · R replay · F full screen · S share · C scenes · N notes · D details · T captions · V narration · E explore · W presenter window · ? keys.
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useAnalyticsEvent } from "../../../analytics/src/react";
 import type { CinemaEarth } from "../../../three/src/cinema/sky";
@@ -17,6 +17,9 @@ import { StoryContext } from "./draw/story";
 import Overlays from "./Overlays";
 import { DetailsPanel, NotesPanel } from "./Panels";
 import { useOneVoice } from "../ui/one-voice";
+import { FULLSCREEN_ICON, usePageFullscreen } from "../ui/page-fullscreen";
+import type { ShareInfo } from "../ui/share";
+import ShareSheet, { SHARE_ICON } from "../ui/ShareSheet";
 import { Sound } from "./sound";
 import { useFilmData } from "./useFilmData";
 import "./concept.css";
@@ -29,16 +32,17 @@ export interface ConceptDesignProps {
   /** Folder of the narration and the score, and of the stills shown when WebGL is not available. */
   audio: string;
   stills: string;
+  /** Folder of the film's own pictures: rendered landscapes and satellite images. */
+  pictures: string;
+  /** The public address and preview for the Share button; without it there is none. */
+  share?: ShareInfo;
 }
-type Panel = "notes" | "details" | "scenes" | "keys";
+type Panel = "notes" | "details" | "scenes" | "keys" | "share";
 export type Mode = "presenter" | "movie";
 const IDLE_MS = 2600, CHANNEL = "cubetwin-concept-design";
 /** Scenes whose camera stands on the ground or far above it: it turns a little, not all the way round. */
 const FIXED = new Set([1, 3, 4, 5, 8, 34, 47, 48, 49]);
 
-type FullscreenElement = HTMLElement & { webkitRequestFullscreen?: () => void };
-type FullscreenDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
-const fullElement = () => document.fullscreenElement ?? (document as FullscreenDocument).webkitFullscreenElement ?? null;
 function deviceTier(): "high" | "medium" | "low" {
   if (!window.matchMedia("(pointer: coarse)").matches) return "high";
   return Math.min(window.innerWidth, window.innerHeight) < 560 ? "low" : "medium";
@@ -70,13 +74,13 @@ export default function ConceptDesign(props: ConceptDesignProps) {
   return <Show n={n} go={go} {...props} />;
 }
 
-function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => void } & ConceptDesignProps) {
+function Show({ n, go, earth, audio, stills, pictures, share }: { n: number; go: (n: number) => void } & ConceptDesignProps) {
   const info = sceneOf(n), chapter = chapterOf(n), act = actOf(n);
   const webgl = useWebGL(), reducedMotion = useReducedMotion(), root = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>("presenter"), [playing, setPlaying] = useState(true), [voice, setVoice] = useState(false), [captions, setCaptions] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null), [live, setLive] = useState<readonly [string, string] | null>(null);
-  const [idle, setIdle] = useState(false), [full, setFull] = useState(false), [immersive, setImmersive] = useState(false), [lost, setLost] = useState(false), [turning, setTurning] = useState(false);
-  const [notice, setNotice] = useState<"window" | "hidden" | "look" | "sound" | "elsewhere" | null>(null);
+  const [idle, setIdle] = useState(false), [lost, setLost] = useState(false), [turning, setTurning] = useState(false);
+  const [notice, setNotice] = useState<"look" | "sound" | "elsewhere" | null>(null);
   const [ready, setReady] = useState<ReadonlySet<number>>(() => new Set());
   const [tier] = useState(deviceTier);
   const [still, setStill] = useState(() => { const v = new URLSearchParams(window.location.search).get("still"); return v === null || v === "" ? null : Math.max(0, +v || 0); });
@@ -140,24 +144,8 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
     id = requestAnimationFrame(f); return () => cancelAnimationFrame(id);
   }, [drawn, reducedMotion, clock, advance]);
 
-  const toggleFull = useCallback(() => {
-    const el = root.current as FullscreenElement | null, doc = document as FullscreenDocument; if (!el) return;
-    setNotice(null);
-    if (fullElement()) { void (doc.exitFullscreen ?? doc.webkitExitFullscreen)?.call(doc); return; }
-    if (immersive) { setImmersive(false); return; }
-    let done = false;
-    const refused = () => { if (done || fullElement()) return; done = true; if (window.matchMedia("(pointer: coarse)").matches) { setImmersive(true); setIdle(true); setNotice("hidden"); } else setNotice("window"); };
-    const ask = el.requestFullscreen ?? el.webkitRequestFullscreen;
-    if (!ask || doc.fullscreenEnabled === false) { refused(); return; }
-    window.setTimeout(refused, 900);
-    try { (ask.call(el) as Promise<void> | undefined)?.catch?.(refused); } catch { refused(); }
-  }, [immersive]);
-  useEffect(() => { if (!notice) return; const id = window.setTimeout(() => setNotice(null), notice === "window" ? 9000 : 3600); return () => window.clearTimeout(id); }, [notice]);
-  useEffect(() => {
-    const f = () => { setFull(!!fullElement()); if (fullElement()) setNotice(null); };
-    document.addEventListener("fullscreenchange", f); document.addEventListener("webkitfullscreenchange", f);
-    return () => { document.removeEventListener("fullscreenchange", f); document.removeEventListener("webkitfullscreenchange", f); };
-  }, []);
+  const { on: full, native: fullNative, notice: refusal, toggle: toggleFull, leave: leaveFull } = usePageFullscreen(root);
+  useEffect(() => { if (!notice) return; const id = window.setTimeout(() => setNotice(null), 3600); return () => window.clearTimeout(id); }, [notice]);
   const openPresenter = useCallback(() => { window.open(`${window.location.pathname}?presenter=1${window.location.hash || "#1"}`, "cubetwin-concept-design-presenter", "width=1180,height=820"); }, []);
 
   const timer = useRef(0);
@@ -168,6 +156,8 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
     window.addEventListener("pointermove", move);
     return () => { window.removeEventListener("pointermove", move); window.clearTimeout(timer.current); };
   }, [wake]);
+  // After a change the controls show for a moment, so that the way out is seen; a phone without full screen hides them instead.
+  useEffect(() => { if (full && !fullNative) setIdle(true); else wake(); }, [full, fullNative, wake]);
 
   const digits = useRef("");
   useEffect(() => {
@@ -183,14 +173,14 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
       else if (["ArrowRight", "ArrowDown", "PageDown", "Enter"].includes(k)) { e.preventDefault(); step(1); }
       else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(k)) { e.preventDefault(); step(-1); }
       else if (k === "Home") { e.preventDefault(); go(1); } else if (k === "End") { e.preventDefault(); go(LAST); }
-      else if (k === "Escape") { setPanel(null); setImmersive(false); }
+      else if (k === "Escape") { setPanel(null); leaveFull(); }
       else if (l === "f") toggleFull(); else if (l === "p" || l === "k") pause(); else if (l === "r") replay(); else if (l === "m") { if (movie) present(); else watch(); }
       else if (l === "n") toggle("notes"); else if (l === "d") toggle("details"); else if (l === "c") toggle("scenes"); else if (l === "t") setCaptions((x) => !x);
-      else if (l === "v") toggleVoice(); else if (l === "e") explore(); else if (l === "w") openPresenter(); else if (k === "?") toggle("keys"); else return;
+      else if (l === "v") toggleVoice(); else if (l === "e") explore(); else if (l === "w") openPresenter(); else if (l === "s" && share) toggle("share"); else if (k === "?") toggle("keys"); else return;
       if (idle && !movie) return; if (l === "p" || k === " ") wake();
     };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
-  }, [live, movie, idle, go, step, pause, replay, present, watch, toggleFull, toggleVoice, explore, openPresenter, wake]);
+  }, [live, movie, idle, go, step, pause, replay, present, watch, toggleFull, leaveFull, toggleVoice, explore, openPresenter, wake, share]);
 
   // Reading stops the film; closing the page of notes lets it go on.
   const before = useRef(false);
@@ -243,9 +233,10 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
           <Btn id={8} label="Scenes" pressed={panel === "scenes"} onClick={() => setPanel((p) => (p === "scenes" ? null : "scenes"))} d="M5 7h14M5 12h14M5 17h9" />
           <Btn id={9} label={info.explore ? `Explore live: ${info.explore[1]}` : "Explore live"} onClick={() => explore()} disabled={!info.explore} d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" wide />
           <Btn id={10} label="Presenter notes" pressed={panel === "notes"} onClick={() => setPanel((p) => (p === "notes" ? null : "notes"))} d="M6 4h9l4 4v12H6zM9 11h7M9 15h5" wide />
-          <Btn id={11} label="Scientific details" pressed={panel === "details"} onClick={() => setPanel((p) => (p === "details" ? null : "details"))} d="M12 11v6M12 7.2v.1M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z" />
+          <Btn id={11} label="Scientific details" pressed={panel === "details"} onClick={() => setPanel((p) => (p === "details" ? null : "details"))} d="M12 11v6M12 7.2v.1M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z" wide={share !== undefined} />
           <Btn id={12} label="Keyboard shortcuts and more" pressed={panel === "keys"} onClick={() => setPanel((p) => (p === "keys" ? null : "keys"))} d="M5 12h.1M12 12h.1M19 12h.1" />
-          <Btn id={13} label={full || immersive ? "Leave full screen" : "Full screen"} pressed={full || immersive} onClick={toggleFull} d={full || immersive ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
+          {share && <Btn id={34} label="Share" pressed={panel === "share"} onClick={() => setPanel((p) => (p === "share" ? null : "share"))} d={SHARE_ICON} />}
+          <Btn id={13} label={full ? "Leave full screen" : "Full screen"} pressed={full} onClick={toggleFull} d={full ? FULLSCREEN_ICON.leave : FULLSCREEN_ICON.enter} />
         </div>
       </div>
     </div>
@@ -258,7 +249,7 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
         {drawn && data && (
           <div className="cd-stage" data-on={!loading ? "" : undefined} aria-hidden="true">
             <Suspense fallback={null}>
-              <Film n={n} next={next} data={data} earth={tier === "low" ? earth.low : earth.high} clock={clock} movie={movie} reducedMotion={reducedMotion} tier={tier} still={still} look={look} onReady={onReady} onFrame={onFrame} onStats={onStats} onLost={onLost} />
+              <Film n={n} next={next} data={data} earth={tier === "low" ? earth.low : earth.high} pictures={pictures} clock={clock} movie={movie} reducedMotion={reducedMotion} tier={tier} still={still} look={look} onReady={onReady} onFrame={onFrame} onStats={onStats} onLost={onLost} />
             </Suspense>
           </div>
         )}
@@ -270,11 +261,12 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
         {captions && <p className="cd-caption" ref={caption} hidden />}
         {bar}
         {panel && (
-          <aside className="cd-panel" role="dialog" aria-label={{ notes: "Presenter notes", details: "Scientific details", scenes: "Scenes", keys: "Keyboard shortcuts and more" }[panel]}>
+          <aside className={`cd-panel${panel === "share" ? " cd-panel-share" : ""}`} role="dialog" aria-label={{ notes: "Presenter notes", details: "Scientific details", scenes: "Scenes", keys: "Keyboard shortcuts and more", share: "Share" }[panel]}>
             <button type="button" className="cd-x" data-analytics-id="concept-design-button-14" data-analytics-event="feature_use" onClick={() => setPanel(null)} aria-label="Close">×</button>
             {panel === "notes" && <NotesPanel n={n} />}
             {panel === "details" && <DetailsPanel n={n} onExplore={explore} />}
             {panel === "scenes" && <SceneList n={n} pick={(x) => { go(x); setPanel(null); }} />}
+            {panel === "share" && share && <ShareSheet info={share} here={n > 1 ? { label: `Scene ${n}`, hash: `#${n}` } : null} name="concept-design" />}
             {panel === "keys" && (
               <>
                 <h2>Controls</h2>
@@ -283,17 +275,18 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
                   <button type="button" className="cd-large" data-analytics-id="concept-design-button-16" data-analytics-event="feature_use" onClick={openPresenter}>Open presenter window</button>
                   <button type="button" className="cd-small" aria-pressed={captions} data-analytics-id="concept-design-button-30" data-analytics-event="feature_use" onClick={() => setCaptions((x) => !x)}>{captions ? "Captions off" : "Captions on"}</button>
                   <button type="button" className="cd-small" data-analytics-id="concept-design-button-31" data-analytics-event="feature_use" onClick={() => setPanel("notes")}>Presenter notes</button>
+                  {share && <button type="button" className="cd-small" data-analytics-id="concept-design-button-35" data-analytics-event="feature_use" onClick={() => setPanel("details")}>Scientific details</button>}
                   <button type="button" className="cd-small" data-analytics-id="concept-design-button-32" data-analytics-event="feature_use" onClick={() => { setPanel(null); replay(); }}>Replay this scene</button>
                   {info.explore && <button type="button" className="cd-small" data-analytics-id="concept-design-button-33" data-analytics-event="feature_use" onClick={() => { setPanel(null); explore(); }}>Explore live: {info.explore[1]}</button>}
                 </div>
                 <dl className="cd-keys cd-touch">{TOUCH.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-                <dl className="cd-keys cd-typed">{KEYS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-                <p className="cd-credit">Narration by a synthetic voice. Music and sounds made for this film. Earth imagery: NASA. The valley is fictional.</p>
+                <dl className="cd-keys cd-typed">{KEYS.filter(([k]) => share || k !== "S").map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <p className="cd-credit">Narration by a synthetic voice. Music and sounds made for this film. Earth imagery: NASA. Contains modified Copernicus Sentinel data 2022. The valley at the beginning and at the end is made for the film.</p>
               </>
             )}
           </aside>
         )}
-        {notice && <p className="cd-notice" role="status">{notice === "hidden" ? "Controls hidden. Tap to show them." : notice === "look" ? "Paused. Drag to look around; play to go on." : notice === "sound" ? "The narration could not be loaded. Captions are on." : notice === "elsewhere" ? "The film is playing in another window. This one follows it without sound." : <>This window does not allow full screen. <a href={window.location.href} target="_blank" rel="noopener">Open Concept Design in its own window</a></>}</p>}
+        {(notice || refusal) && <p className="cd-notice" role="status">{refusal === "window" ? <>This window does not allow full screen. <a href={window.location.href} target="_blank" rel="noopener">Open Concept Design in its own window</a></> : refusal === "hidden" ? "Controls hidden. Tap to show them." : notice === "look" ? "Paused. Drag to look around; play to go on." : notice === "sound" ? "The narration could not be loaded. Captions are on." : "The film is playing in another window. This one follows it without sound."}</p>}
         {live && (
           <div className="cd-live" role="dialog" aria-modal="true" aria-label={`Live: ${live[1]}`}>
             <iframe src={live[0]} title={live[1]} allow="fullscreen" onLoad={(e) => { try { e.currentTarget.contentWindow?.addEventListener("keydown", (k) => { if (k.key === "Escape" && !k.defaultPrevented) setLive(null); }); e.currentTarget.focus(); } catch { /* the button remains */ } }} />
@@ -306,7 +299,7 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
 }
 const nRefOf = (r: { current: { n: number } }) => r.current.n, clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const TOUCH: readonly (readonly [string, string])[] = [["Swipe", "Next or previous scene"], ["Tap", "Show or hide the controls"], ["Pause, then drag", "Look around"]];
-const KEYS: readonly (readonly [string, string])[] = [["→", "Next scene"], ["←", "Previous scene"], ["Space", "Pause or play in the film; next scene when presenting"], ["M", "Film or presenter mode"], ["Home  End", "First, last scene"], ["1 4 Enter", "Go to scene 14"], ["P", "Pause or play"], ["R", "Replay the scene"], ["F", "Full screen"], ["C", "Scenes"], ["N", "Presenter notes"], ["D", "Scientific details"], ["T", "Captions"], ["V", "Narration"], ["E", "Explore the live tool of this scene"], ["W", "Presenter window"], ["Drag, wheel", "Look around while paused"], ["Esc", "Close, return to the scene"]];
+const KEYS: readonly (readonly [string, string])[] = [["→", "Next scene"], ["←", "Previous scene"], ["Space", "Pause or play in the film; next scene when presenting"], ["M", "Film or presenter mode"], ["Home  End", "First, last scene"], ["1 4 Enter", "Go to scene 14"], ["P", "Pause or play"], ["R", "Replay the scene"], ["F", "Full screen"], ["C", "Scenes"], ["N", "Presenter notes"], ["D", "Scientific details"], ["T", "Captions"], ["V", "Narration"], ["E", "Explore the live tool of this scene"], ["W", "Presenter window"], ["S", "Share"], ["Drag, wheel", "Look around while paused"], ["Esc", "Close, return to the scene"]];
 
 /** One stroke per scene, in five acts; the width follows the scene's length. */
 function Timeline({ n, go, fill }: { n: number; go: (n: number) => void; fill: React.RefObject<HTMLDivElement | null> }) {

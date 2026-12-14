@@ -17,7 +17,7 @@ export default function ContinueLearning({ tutorialHref = RESEARCH_HREF }: { tut
     );
   }
   return (
-    <a className="ct-nav-cta" href={tutorialHref} data-cta="nav_start">
+    <a className="ct-nav-cta" href={tutorialHref} data-cta="nav_start" aria-label="Explore Research">
       <Icon.Book /> <span>Explore Research</span>
     </a>
   );

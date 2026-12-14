@@ -25,10 +25,16 @@ const c10 = cues(10);
 export const TRADE = (t: number) => (seg(t, c10(2) - 0.1, c10(2, 0.2)) + seg(t, c10(2, 0.36), c10(2, 0.56)) + seg(t, c10(2, 0.7), c10(2, 0.9))) / 3;
 
 /** Scene 8: size of one picture element on the ground, m; 0 while none is drawn. An example, not a camera's data sheet. */
-export const PIXEL = (t: number) => (t < c8(2) ? 0 : t < c8(2, 0.35) ? 80 : t < c8(2, 0.7) ? 40 : t < c8(2, 1) + 0.6 ? 20 : t < c8(3) + 0.8 ? 10 : 0);
+const STEPS = [[c8(2) + 0.5, 80], [c8(2) + 1.3, 40], [c8(2) + 2.0, 20], [c8(2) + 2.7, 10]] as const, SOFT = 0.3;
+export const PIXEL = (t: number) => { let m = 0; for (const [at, size] of STEPS) if (t >= at + SOFT / 2) m = size; return m; };
+/** The two sizes that share the picture while one gives way to the other, and the share of the second. */
+export const PIXELS = (t: number): readonly [number, number, number] => { let a = 10, b = 10, k = 1; for (const [at, size] of STEPS) if (t >= at) { a = b; b = size; k = seg(t, at, at + SOFT); } return [a, b, k]; };
 /** Scene 29: when each layer is spoken of. */
 export const LAYERS = [c29(1, 0.1), c29(1, 0.28), c29(1, 0.42), c29(1, 0.64), c29(1, 0.86)] as const;
 
 /** Points of the current picture that a label can name (stage units). A scene sets its own with every frame. */
 export const MARKS: Record<string, [number, number, number]> = {};
 export const mark = (name: string, v: { x: number; y: number; z: number }) => { const m = (MARKS[name] ??= [0, 0, 0]); m[0] = v.x; m[1] = v.y; m[2] = v.z; };
+
+/** Places in the satellite images, km east and south of their middle: open water, and the road that leaves the town over the flooded fields. */
+export const WATER = [3.75, -0.3] as const, ROAD = [2.5, 3.7] as const;

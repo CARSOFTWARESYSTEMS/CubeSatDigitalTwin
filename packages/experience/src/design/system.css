@@ -275,12 +275,18 @@
   .ct-nav-gm-sep { height: 20px; }
   .ct-nav-brand.gamyaa > span, .ct-nav-brand.evengineer > span:last-of-type { font-size: 16px; }
 }
-/* Between 1041 and 1360 px a co-branded bar gives the pill the space left after the logo (not the
+/* Between 1041 and 1519 px a co-branded bar gives the pill the space left after the logo (not the
    page centre) and tightens its links; every target stays ≥ 44 × 40 px. */
-@media (min-width: 1041px) and (max-width: 1360px) {
+@media (min-width: 1041px) and (max-width: 1519px) {
   .ct-nav.cobrand { grid-template-columns: auto minmax(0, 1fr) auto; }
   .ct-nav.cobrand .ct-nav-pill { justify-self: center; }
   .ct-nav.cobrand .ct-nav-link { padding: 0 11px; font-size: 14px; }
+}
+@media (min-width: 1041px) and (max-width: 1130px) {
+  .ct-nav.cobrand { gap: 8px; }
+  .ct-nav.cobrand .ct-nav-brand { padding-right: 4px; }
+  .ct-nav.cobrand .ct-nav-pill { gap: 0; }
+  .ct-nav.cobrand .ct-nav-link { padding: 0 8px; font-size: 13.5px; }
 }
 .ct-nav-pill { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(14, 16, 20, 0.72); border: 1px solid var(--ct-hair-2); backdrop-filter: var(--ct-blur); -webkit-backdrop-filter: var(--ct-blur); box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7); }
 .ct-nav-link {
@@ -309,6 +315,7 @@
 .ct-nav.compact .ct-nav-pill, .ct-nav.compact .ct-nav-cta { display: none; }
 .ct-nav.compact .ct-nav-menu { display: block; }
 @media (max-width: 1180px) { .ct-nav-cta span { display: none; } .ct-nav-cta { padding: 0 14px; } }
+@media (max-width: 1299px) { .ct-nav.cobrand .ct-nav-cta span { display: none; } .ct-nav.cobrand .ct-nav-cta { padding: 0 14px; } }
 @media (max-width: 1040px) {
   .ct-nav { grid-template-columns: auto auto; justify-content: space-between; }
   .ct-nav-pill, .ct-nav-cta { display: none; }
@@ -435,7 +442,7 @@
 @media (forced-colors: active) { .ct-wa-fab { border: 2px solid ButtonText; } }
 @media print { .ct-wa-fab { display: none; } }
 /* Hidden while the page's own full-screen view is open (the frame is a fixed overlay on some browsers). */
-html:has(:fullscreen) .ct-wa-fab, html:has(.ctk-fs-pinned) .ct-wa-fab { display: none; }
+html:has(:fullscreen) .ct-wa-fab, html:has(.ctk-fs-pinned) .ct-wa-fab, html:has(.ctk-keynote[data-full]) .ct-wa-fab { display: none; }
 
 /* The company name in running text (design/BrandName.tsx): one look on every page, on dark surfaces. */
 .ct-brand-name.ct-brand-name { display: inline; font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--ct-brand-name); }

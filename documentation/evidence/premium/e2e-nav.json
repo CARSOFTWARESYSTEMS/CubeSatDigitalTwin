@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:4180",
- "date": "2026-12-07T09:28:54.735Z",
- "total": 1666,
+ "base": "http://localhost:4173",
+ "date": "2026-12-14T17:32:55.238Z",
+ "total": 330,
  "failed": 0,
  "results": [
   {
@@ -17,9 +17,9 @@
    "name": "1280x800 / → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 16,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -36,9 +36,9 @@
    "name": "1280x800 / → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 16,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -55,9 +55,9 @@
    "name": "1280x800 / → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 16,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -74,9 +74,9 @@
    "name": "1280x800 / → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 16,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -93,9 +93,9 @@
    "name": "1280x800 / → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 16,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -105,6 +105,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 / → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 / → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 / → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 / → Docs: topmost at its centre",
    "pass": true
   },
@@ -112,9 +131,9 @@
    "name": "1280x800 / → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 16,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -131,9 +150,9 @@
    "name": "1280x800 / → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 16,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -155,9 +174,9 @@
    "name": "1280x800 /platform → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 16,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -174,9 +193,9 @@
    "name": "1280x800 /platform → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 16,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -193,9 +212,9 @@
    "name": "1280x800 /platform → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 16,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -212,9 +231,9 @@
    "name": "1280x800 /platform → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 16,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -231,9 +250,9 @@
    "name": "1280x800 /platform → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 16,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -243,6 +262,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /platform → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /platform → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /platform → Docs: topmost at its centre",
    "pass": true
   },
@@ -250,9 +288,9 @@
    "name": "1280x800 /platform → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 16,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -269,9 +307,9 @@
    "name": "1280x800 /platform → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 16,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -293,9 +331,9 @@
    "name": "1280x800 /hardware → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 15.5,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -312,9 +350,9 @@
    "name": "1280x800 /hardware → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 15.5,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -331,9 +369,9 @@
    "name": "1280x800 /hardware → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 15.5,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -350,9 +388,9 @@
    "name": "1280x800 /hardware → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 15.5,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -369,9 +407,9 @@
    "name": "1280x800 /hardware → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 15.5,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -381,6 +419,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /hardware → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /hardware → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 15.5,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /hardware → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /hardware → Docs: topmost at its centre",
    "pass": true
   },
@@ -388,9 +445,9 @@
    "name": "1280x800 /hardware → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 15.5,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -407,9 +464,9 @@
    "name": "1280x800 /hardware → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 15.5,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -431,9 +488,9 @@
    "name": "1280x800 /research → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 16,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -450,9 +507,9 @@
    "name": "1280x800 /research → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 16,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -469,9 +526,9 @@
    "name": "1280x800 /research → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 16,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -488,9 +545,9 @@
    "name": "1280x800 /research → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 16,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -507,9 +564,9 @@
    "name": "1280x800 /research → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 16,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -519,6 +576,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /research → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /research → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /research → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /research → Docs: topmost at its centre",
    "pass": true
   },
@@ -526,9 +602,9 @@
    "name": "1280x800 /research → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 16,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -545,9 +621,9 @@
    "name": "1280x800 /research → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 16,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -569,9 +645,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 391.890625,
     "y": 16,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -588,9 +664,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 473.09375,
     "y": 16,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -607,9 +683,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 561.734375,
     "y": 16,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -626,9 +702,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 647.921875,
     "y": 16,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -645,9 +721,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 755.203125,
     "y": 16,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -657,6 +733,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /research/orientation-energy-autonomy → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /research/orientation-energy-autonomy → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 833.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /research/orientation-energy-autonomy → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /research/orientation-energy-autonomy → Docs: topmost at its centre",
    "pass": true
   },
@@ -664,9 +759,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 947.328125,
     "y": 16,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -683,9 +778,9 @@
    "name": "1280x800 /research/orientation-energy-autonomy → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1005.265625,
     "y": 16,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -707,9 +802,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
-    "y": 15.5,
-    "width": 91.234375,
+    "x": 391.890625,
+    "y": 16,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -726,9 +821,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
-    "y": 15.5,
-    "width": 98.953125,
+    "x": 473.09375,
+    "y": 16,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -745,9 +840,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
-    "y": 15.5,
-    "width": 96.40625,
+    "x": 561.734375,
+    "y": 16,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -764,9 +859,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
-    "y": 15.5,
-    "width": 118.25,
+    "x": 647.921875,
+    "y": 16,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -783,9 +878,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
-    "y": 15.5,
-    "width": 88.4375,
+    "x": 755.203125,
+    "y": 16,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -795,6 +890,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /experiment/eclipse-survival → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 833.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /experiment/eclipse-survival → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /experiment/eclipse-survival → Docs: topmost at its centre",
    "pass": true
   },
@@ -802,9 +916,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
-    "y": 15.5,
-    "width": 67.15625,
+    "x": 947.328125,
+    "y": 16,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -821,9 +935,9 @@
    "name": "1280x800 /experiment/eclipse-survival → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
-    "y": 15.5,
-    "width": 109.40625,
+    "x": 1005.265625,
+    "y": 16,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -845,7 +959,7 @@
    "name": "1280x800 /keynote → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
+    "x": 21.625,
     "y": 77,
     "width": 302,
     "height": 48
@@ -864,7 +978,7 @@
    "name": "1280x800 /keynote → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
+    "x": 21.625,
     "y": 127,
     "width": 302,
     "height": 48
@@ -883,7 +997,7 @@
    "name": "1280x800 /keynote → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
+    "x": 21.625,
     "y": 177,
     "width": 302,
     "height": 48
@@ -902,7 +1016,7 @@
    "name": "1280x800 /keynote → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
+    "x": 21.625,
     "y": 227,
     "width": 302,
     "height": 48
@@ -921,7 +1035,7 @@
    "name": "1280x800 /keynote → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
+    "x": 21.625,
     "y": 277,
     "width": 302,
     "height": 48
@@ -933,6 +1047,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /keynote → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 21.625,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "1280x800 /keynote → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /keynote → Docs: topmost at its centre",
    "pass": true
   },
@@ -940,8 +1073,8 @@
    "name": "1280x800 /keynote → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
-    "y": 327,
+    "x": 21.625,
+    "y": 377,
     "width": 302,
     "height": 48
    }
@@ -959,14 +1092,171 @@
    "name": "1280x800 /keynote → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": -99.8125,
-    "y": 377,
+    "x": 21.625,
+    "y": 427,
     "width": 302,
     "height": 48
    }
   },
   {
    "name": "1280x800 /keynote → Contact Us: mouse click navigates",
+   "pass": true,
+   "at": "/contact"
+  },
+  {
+   "name": "1280x800 /quantum: current page marked",
+   "pass": true,
+   "current": "/quantum"
+  },
+  {
+   "name": "1280x800 /quantum → Platform: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Platform: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 391.890625,
+    "y": 16,
+    "width": 79.203125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Platform: mouse click navigates",
+   "pass": true,
+   "at": "/platform"
+  },
+  {
+   "name": "1280x800 /quantum → Hardware: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Hardware: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 473.09375,
+    "y": 16,
+    "width": 86.640625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Hardware: mouse click navigates",
+   "pass": true,
+   "at": "/hardware"
+  },
+  {
+   "name": "1280x800 /quantum → Research: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Research: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 561.734375,
+    "y": 16,
+    "width": 84.1875,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Research: mouse click navigates",
+   "pass": true,
+   "at": "/research"
+  },
+  {
+   "name": "1280x800 /quantum → Experiments: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Experiments: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 647.921875,
+    "y": 16,
+    "width": 105.28125,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Experiments: mouse click navigates",
+   "pass": true,
+   "at": "/experiment/eclipse-survival"
+  },
+  {
+   "name": "1280x800 /quantum → Keynote: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Keynote: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 755.203125,
+    "y": 16,
+    "width": 76.5,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Keynote: mouse click navigates",
+   "pass": true,
+   "at": "/keynote"
+  },
+  {
+   "name": "1280x800 /quantum → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 833.703125,
+    "y": 16,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
+   "name": "1280x800 /quantum → Docs: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Docs: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 947.328125,
+    "y": 16,
+    "width": 55.9375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Docs: mouse click navigates",
+   "pass": true,
+   "at": "/docs"
+  },
+  {
+   "name": "1280x800 /quantum → Contact Us: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /quantum → Contact Us: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 1005.265625,
+    "y": 16,
+    "width": 96.734375,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /quantum → Contact Us: mouse click navigates",
    "pass": true,
    "at": "/contact"
   },
@@ -983,9 +1273,9 @@
    "name": "1280x800 /docs → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 15.5,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -1002,9 +1292,9 @@
    "name": "1280x800 /docs → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 15.5,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -1021,9 +1311,9 @@
    "name": "1280x800 /docs → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 15.5,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -1040,9 +1330,9 @@
    "name": "1280x800 /docs → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 15.5,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -1059,9 +1349,9 @@
    "name": "1280x800 /docs → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 15.5,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -1071,6 +1361,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /docs → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /docs → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 15.5,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /docs → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /docs → Docs: topmost at its centre",
    "pass": true
   },
@@ -1078,9 +1387,9 @@
    "name": "1280x800 /docs → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 15.5,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -1097,9 +1406,9 @@
    "name": "1280x800 /docs → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 15.5,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -1121,9 +1430,9 @@
    "name": "1280x800 /contact → Platform: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 299.078125,
+    "x": 386.890625,
     "y": 15.5,
-    "width": 91.234375,
+    "width": 79.203125,
     "height": 40
    }
   },
@@ -1140,9 +1449,9 @@
    "name": "1280x800 /contact → Hardware: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 392.3125,
+    "x": 468.09375,
     "y": 15.5,
-    "width": 98.953125,
+    "width": 86.640625,
     "height": 40
    }
   },
@@ -1159,9 +1468,9 @@
    "name": "1280x800 /contact → Research: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 493.265625,
+    "x": 556.734375,
     "y": 15.5,
-    "width": 96.40625,
+    "width": 84.1875,
     "height": 40
    }
   },
@@ -1178,9 +1487,9 @@
    "name": "1280x800 /contact → Experiments: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 591.671875,
+    "x": 642.921875,
     "y": 15.5,
-    "width": 118.25,
+    "width": 105.28125,
     "height": 40
    }
   },
@@ -1197,9 +1506,9 @@
    "name": "1280x800 /contact → Keynote: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 711.921875,
+    "x": 750.203125,
     "y": 15.5,
-    "width": 88.4375,
+    "width": 76.5,
     "height": 40
    }
   },
@@ -1209,6 +1518,25 @@
    "at": "/keynote"
   },
   {
+   "name": "1280x800 /contact → Quantum Lab: topmost at its centre",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /contact → Quantum Lab: target ≥ 40 px",
+   "pass": true,
+   "box": {
+    "x": 828.703125,
+    "y": 15.5,
+    "width": 111.625,
+    "height": 40
+   }
+  },
+  {
+   "name": "1280x800 /contact → Quantum Lab: mouse click navigates",
+   "pass": true,
+   "at": "/quantum"
+  },
+  {
    "name": "1280x800 /contact → Docs: topmost at its centre",
    "pass": true
   },
@@ -1216,9 +1544,9 @@
    "name": "1280x800 /contact → Docs: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 802.359375,
+    "x": 942.328125,
     "y": 15.5,
-    "width": 67.15625,
+    "width": 55.9375,
     "height": 40
    }
   },
@@ -1235,9 +1563,9 @@
    "name": "1280x800 /contact → Contact Us: target ≥ 40 px",
    "pass": true,
    "box": {
-    "x": 871.515625,
+    "x": 1000.265625,
     "y": 15.5,
-    "width": 109.40625,
+    "width": 96.734375,
     "height": 40
    }
   },
@@ -1245,97 +1573,6 @@
    "name": "1280x800 /contact → Contact Us: mouse click navigates",
    "pass": true,
    "at": "/contact"
-  },
-  {
-   "name": "1280x800 / → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 / → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 / → Contact Us: Enter navigates",
-   "pass": true
   },
   {
    "name": "1280x800 /platform → Hardware: reachable with Tab",
@@ -1390,6 +1627,19 @@
    "pass": true
   },
   {
+   "name": "1280x800 /platform → Quantum Lab: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /platform → Quantum Lab: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /platform → Quantum Lab: Enter navigates",
+   "pass": true
+  },
+  {
    "name": "1280x800 /platform → Docs: reachable with Tab",
    "pass": true
   },
@@ -1413,331 +1663,6 @@
   },
   {
    "name": "1280x800 /platform → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /hardware → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /hardware → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /research/orientation-energy-autonomy → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /experiment/eclipse-survival → Contact Us: Enter navigates",
    "pass": true
   },
   {
@@ -1793,6 +1718,19 @@
    "pass": true
   },
   {
+   "name": "1280x800 /keynote → Quantum Lab: reachable with Tab",
+   "pass": true
+  },
+  {
+   "name": "1280x800 /keynote → Quantum Lab: visible focus",
+   "pass": true,
+   "outline": "solid"
+  },
+  {
+   "name": "1280x800 /keynote → Quantum Lab: Enter navigates",
+   "pass": true
+  },
+  {
    "name": "1280x800 /keynote → Docs: reachable with Tab",
    "pass": true
   },
@@ -1816,6072 +1754,6 @@
   },
   {
    "name": "1280x800 /keynote → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /docs → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /docs → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1280x800 /contact → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1280x800 /contact → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /: current page marked",
-   "pass": true,
-   "current": null
-  },
-  {
-   "name": "1366x768 / → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 / → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 / → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 / → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 / → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 / → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 / → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 / → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /platform: current page marked",
-   "pass": true,
-   "current": "/platform"
-  },
-  {
-   "name": "1366x768 /platform → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /platform → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /platform → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /platform → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /platform → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /platform → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /hardware: current page marked",
-   "pass": true,
-   "current": "/hardware"
-  },
-  {
-   "name": "1366x768 /hardware → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /hardware → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /hardware → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /hardware → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /research: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1366x768 /research → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /research → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /research → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /research → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /research → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /research → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /research → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival: current page marked",
-   "pass": true,
-   "current": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /keynote: current page marked",
-   "pass": true,
-   "current": "/keynote"
-  },
-  {
-   "name": "1366x768 /keynote → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /keynote → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /keynote → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /keynote → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /docs: current page marked",
-   "pass": true,
-   "current": "/docs"
-  },
-  {
-   "name": "1366x768 /docs → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /docs → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /docs → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /docs → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /docs → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /docs → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 /contact: current page marked",
-   "pass": true,
-   "current": "/contact"
-  },
-  {
-   "name": "1366x768 /contact → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 342.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1366x768 /contact → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 435.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1366x768 /contact → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 536.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1366x768 /contact → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 634.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1366x768 /contact → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 754.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1366x768 /contact → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 845.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1366x768 /contact → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 914.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1366x768 /contact → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1366x768 / → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 / → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 / → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /platform → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /hardware → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /research/orientation-energy-autonomy → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /experiment/eclipse-survival → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /keynote → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /docs → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1366x768 /contact → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1366x768 /contact → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /: current page marked",
-   "pass": true,
-   "current": null
-  },
-  {
-   "name": "1440x900 / → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 / → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 / → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 / → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 / → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 / → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 / → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 / → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /platform: current page marked",
-   "pass": true,
-   "current": "/platform"
-  },
-  {
-   "name": "1440x900 /platform → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /platform → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /platform → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /platform → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /platform → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /platform → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /hardware: current page marked",
-   "pass": true,
-   "current": "/hardware"
-  },
-  {
-   "name": "1440x900 /hardware → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /hardware → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /hardware → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /hardware → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /research: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1440x900 /research → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /research → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /research → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /research → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /research → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /research → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /research → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival: current page marked",
-   "pass": true,
-   "current": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /keynote: current page marked",
-   "pass": true,
-   "current": "/keynote"
-  },
-  {
-   "name": "1440x900 /keynote → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /keynote → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /keynote → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /keynote → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /docs: current page marked",
-   "pass": true,
-   "current": "/docs"
-  },
-  {
-   "name": "1440x900 /docs → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /docs → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /docs → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /docs → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /docs → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /docs → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 /contact: current page marked",
-   "pass": true,
-   "current": "/contact"
-  },
-  {
-   "name": "1440x900 /contact → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 379.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1440x900 /contact → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 472.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1440x900 /contact → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 573.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1440x900 /contact → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 671.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1440x900 /contact → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 791.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1440x900 /contact → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 882.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1440x900 /contact → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 951.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1440x900 /contact → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1440x900 / → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 / → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 / → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /platform → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /hardware → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /research/orientation-energy-autonomy → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /experiment/eclipse-survival → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /keynote → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /docs → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1440x900 /contact → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1440x900 /contact → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /: current page marked",
-   "pass": true,
-   "current": null
-  },
-  {
-   "name": "1920x1080 / → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 / → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 / → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 / → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 / → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 / → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 / → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 / → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /platform: current page marked",
-   "pass": true,
-   "current": "/platform"
-  },
-  {
-   "name": "1920x1080 /platform → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /platform → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /platform → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /hardware: current page marked",
-   "pass": true,
-   "current": "/hardware"
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /hardware → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /hardware → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /research: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1920x1080 /research → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /research → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /research → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /research → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /research → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /research → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy: current page marked",
-   "pass": true,
-   "current": "/research"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 16,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 16,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 16,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 16,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 16,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 16,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 16,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival: current page marked",
-   "pass": true,
-   "current": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /keynote: current page marked",
-   "pass": true,
-   "current": "/keynote"
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /keynote → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /keynote → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": -98.53125,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /docs: current page marked",
-   "pass": true,
-   "current": "/docs"
-  },
-  {
-   "name": "1920x1080 /docs → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /docs → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /docs → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 /contact: current page marked",
-   "pass": true,
-   "current": "/contact"
-  },
-  {
-   "name": "1920x1080 /contact → Platform: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Platform: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 619.078125,
-    "y": 15.5,
-    "width": 91.234375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Platform: mouse click navigates",
-   "pass": true,
-   "at": "/platform"
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 712.3125,
-    "y": 15.5,
-    "width": 98.953125,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: mouse click navigates",
-   "pass": true,
-   "at": "/hardware"
-  },
-  {
-   "name": "1920x1080 /contact → Research: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Research: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 813.265625,
-    "y": 15.5,
-    "width": 96.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Research: mouse click navigates",
-   "pass": true,
-   "at": "/research"
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 911.671875,
-    "y": 15.5,
-    "width": 118.25,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: mouse click navigates",
-   "pass": true,
-   "at": "/experiment/eclipse-survival"
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1031.921875,
-    "y": 15.5,
-    "width": 88.4375,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: mouse click navigates",
-   "pass": true,
-   "at": "/keynote"
-  },
-  {
-   "name": "1920x1080 /contact → Docs: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Docs: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1122.359375,
-    "y": 15.5,
-    "width": 67.15625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Docs: mouse click navigates",
-   "pass": true,
-   "at": "/docs"
-  },
-  {
-   "name": "1920x1080 /contact → Contact Us: topmost at its centre",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Contact Us: target ≥ 40 px",
-   "pass": true,
-   "box": {
-    "x": 1191.515625,
-    "y": 15.5,
-    "width": 109.40625,
-    "height": 40
-   }
-  },
-  {
-   "name": "1920x1080 /contact → Contact Us: mouse click navigates",
-   "pass": true,
-   "at": "/contact"
-  },
-  {
-   "name": "1920x1080 / → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 / → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 / → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /platform → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /hardware → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /research/orientation-energy-autonomy → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /experiment/eclipse-survival → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Docs: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /keynote → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /docs → Contact Us: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Platform: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Platform: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Platform: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Hardware: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Research: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Research: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Research: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Experiments: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Keynote: Enter navigates",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Docs: reachable with Tab",
-   "pass": true
-  },
-  {
-   "name": "1920x1080 /contact → Docs: visible focus",
-   "pass": true,
-   "outline": "solid"
-  },
-  {
-   "name": "1920x1080 /contact → Docs: Enter navigates",
    "pass": true
   },
   {
@@ -7931,6 +1803,12 @@
    "marked": 2
   },
   {
+   "name": "direct URL /quantum renders with the navigation",
+   "pass": true,
+   "status": 200,
+   "marked": 2
+  },
+  {
    "name": "direct URL /docs renders with the navigation",
    "pass": true,
    "status": 200,
@@ -7948,132 +1826,6 @@
   },
   {
    "name": "navigation from full screen works",
-   "pass": true
-  },
-  {
-   "name": "phone / → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone / → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone / → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone / → Contact Us: tap navigates",
    "pass": true
   },
   {
@@ -8167,6 +1919,24 @@
    "pass": true
   },
   {
+   "name": "phone /platform → Quantum Lab: menu item visible",
+   "pass": true
+  },
+  {
+   "name": "phone /platform → Quantum Lab: target ≥ 44 px tall",
+   "pass": true,
+   "box": {
+    "x": 65,
+    "y": 327,
+    "width": 302,
+    "height": 48
+   }
+  },
+  {
+   "name": "phone /platform → Quantum Lab: tap navigates",
+   "pass": true
+  },
+  {
    "name": "phone /platform → Docs: menu item visible",
    "pass": true
   },
@@ -8175,7 +1945,7 @@
    "pass": true,
    "box": {
     "x": 65,
-    "y": 327,
+    "y": 377,
     "width": 302,
     "height": 48
    }
@@ -8193,895 +1963,13 @@
    "pass": true,
    "box": {
     "x": 65,
-    "y": 377,
+    "y": 427,
     "width": 302,
     "height": 48
    }
   },
   {
    "name": "phone /platform → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 76.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 126.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 176.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 226.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 276.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 326.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /hardware → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 376.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /hardware → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /research/orientation-energy-autonomy → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 76.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 126.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 176.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 226.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 276.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 326.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 376.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /experiment/eclipse-survival → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 77,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 127,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 177,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 227,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 277,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 327,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /keynote → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": -116.53125,
-    "y": 377,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /keynote → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 76.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 126.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 176.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 226.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 276.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 326.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /docs → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 376.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /docs → Contact Us: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Platform: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Platform: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 76.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Platform: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Hardware: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Hardware: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 126.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Hardware: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Research: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Research: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 176.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Research: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Experiments: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Experiments: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 226.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Experiments: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Keynote: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Keynote: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 276.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Keynote: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Docs: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Docs: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 326.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Docs: tap navigates",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Contact Us: menu item visible",
-   "pass": true
-  },
-  {
-   "name": "phone /contact → Contact Us: target ≥ 44 px tall",
-   "pass": true,
-   "box": {
-    "x": 65,
-    "y": 376.5,
-    "width": 302,
-    "height": 48
-   }
-  },
-  {
-   "name": "phone /contact → Contact Us: tap navigates",
    "pass": true
   }
  ]

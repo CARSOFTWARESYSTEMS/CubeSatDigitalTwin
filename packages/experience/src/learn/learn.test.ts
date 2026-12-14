@@ -80,12 +80,13 @@ describe("curriculum registry", () => {
 });
 
 describe("shared navigation table", () => {
-  test("the navigation is Platform | Hardware | Research | Experiments | Keynote | Docs | Contact Us", () => {
-    expect(SITE_LINKS.map((l) => l.label)).toEqual(["Platform", "Hardware", "Research", "Experiments", "Keynote", "Docs", "Contact Us"]);
+  test("the navigation is Platform | Hardware | Research | Experiments | Keynote | Quantum Lab | Docs | Contact Us", () => {
+    expect(SITE_LINKS.map((l) => l.label)).toEqual(["Platform", "Hardware", "Research", "Experiments", "Keynote", "Quantum Lab", "Docs", "Contact Us"]);
     const by = Object.fromEntries(SITE_LINKS.map((l) => [l.label, l.href]));
     expect(by.Research).toBe("/research");
     expect(by.Experiments).toBe("/experiment/eclipse-survival");
     expect(by.Keynote).toBe("/keynote");
+    expect(by["Quantum Lab"]).toBe("/quantum");
     expect(new Set(SITE_LINKS.map((l) => l.href)).size).toBe(SITE_LINKS.length);
     // Course vocabulary is gone from the bar (the Keynote keeps its own chapters: it is a talk).
     for (const l of SITE_LINKS.filter((x) => x.key !== "keynote")) expect(`${l.label} ${l.title}`).not.toMatch(/\b(tutorial|lessons?|chapters?|curriculum)\b/i);
@@ -96,6 +97,7 @@ describe("shared navigation table", () => {
     expect(navKeyFor("/research/what-is-a-digital-twin")).toBe("research");
     expect(navKeyFor("/lesson/what-is-a-digital-twin")).toBe("research");
     expect(navKeyFor("/experiment/eclipse-survival")).toBe("experiment");
+    expect(navKeyFor("/quantum")).toBe("quantum");
     expect(navKeyFor("/docs/battery")).toBe("docs");
     expect(navKeyFor("/about")).toBe("docs");
     expect(navKeyFor("/")).toBeNull();

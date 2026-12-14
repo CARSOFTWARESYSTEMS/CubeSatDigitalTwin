@@ -3,19 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import type { SimulationResult } from "@cubetwin/core";
 import type { FilmData, Story } from "../../../three/src/concept/story";
-import { computeValley, type Valley } from "../../../three/src/concept/valley-field";
 import { useCinemaData } from "../presentation/useCinemaData";
 import { computeStory } from "./data";
 
-interface Made { story: Story; valley: Valley }
+interface Made { story: Story }
 function compute(nominal: SimulationResult): Promise<Made> {
   return new Promise((resolve, reject) => {
-    const local = () => { try { resolve({ story: computeStory(nominal), valley: computeValley() }); } catch (e) { reject(e); } };
+    const local = () => { try { resolve({ story: computeStory(nominal) }); } catch (e) { reject(e); } };
     let done = false, w: Worker | null = null;
     const finish = (f: () => void) => { if (done) return; done = true; w?.terminate(); f(); };
     try {
       w = new Worker(new URL("./film.worker.ts", import.meta.url), { type: "module" });
-      w.onmessage = (e: MessageEvent<Partial<Made>>) => finish(() => (e.data.story && e.data.valley ? resolve({ story: e.data.story, valley: e.data.valley }) : local()));
+      w.onmessage = (e: MessageEvent<Partial<Made>>) => finish(() => (e.data.story ? resolve({ story: e.data.story }) : local()));
       w.onerror = () => finish(local);
       w.postMessage(nominal);
       setTimeout(() => finish(local), 15000);

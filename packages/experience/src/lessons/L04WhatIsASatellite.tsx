@@ -6,7 +6,7 @@
 // the architecture. Every orbital number comes from the engine's closed forms (orbit, eclipse) and the
 // coverage module; they hold for any circular orbit. The integrated simulation itself is specified for
 // LEO (150–2000 km) and is used only there; the study says so.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useId } from "react";
 import { circularSpeed, criticalBetaDeg, eclipseFraction, MU_EARTH, orbitalPeriod, R_EARTH, semiMajorAxis } from "@cubetwin/core";
 import { HardwareStage } from "@cubetwin/three";
 import { coverage, groundTrackSpeed, SIDEREAL_DAY_S } from "../../../core/src/coverage";
@@ -47,6 +47,8 @@ function OrbitAtlas({ focus, minEl, animate, compact, labels = true }: { focus: 
   const k = S / rGeo;
   const W = 2 * S + 60, H = 2 * S + 60, cx = W / 2, cy = H / 2;
   const [phase, setPhase] = useState(0);
+  // The drawing stands twice on the page; each has gradients of its own.
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   useEffect(() => {
     if (!animate) return;
     let raf = 0, last = performance.now();
@@ -65,11 +67,11 @@ function OrbitAtlas({ focus, minEl, animate, compact, labels = true }: { focus: 
     <svg className="l04-atlas" viewBox={`0 0 ${W} ${H}`} role="img"
       aria-label={`Orbits to scale around Earth. ${f.name} at ${(f.alt / 1e3).toFixed(0)} km: period ${(facts.T / 60).toFixed(1)} minutes, footprint ${(100 * facts.cov.areaFraction).toFixed(1)} percent of Earth above ${minEl} degrees elevation.`}>
       <defs>
-        <radialGradient id="l04-earth" cx="38%" cy="35%" r="75%"><stop offset="0" stopColor="#3a78b8" /><stop offset="0.65" stopColor="#123456" /><stop offset="1" stopColor="#09182a" /></radialGradient>
-        <linearGradient id="l04-shadow" x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity="0.55" /><stop offset="1" stopColor="#000" stopOpacity="0.15" /></linearGradient>
+        <radialGradient id={`${uid}-earth`} cx="38%" cy="35%" r="75%"><stop offset="0" stopColor="#3a78b8" /><stop offset="0.65" stopColor="#123456" /><stop offset="1" stopColor="#09182a" /></radialGradient>
+        <linearGradient id={`${uid}-shadow`} x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity="0.55" /><stop offset="1" stopColor="#000" stopOpacity="0.15" /></linearGradient>
       </defs>
       {/* Earth's shadow (cylinder, Sun from the left, β = 0) */}
-      <rect x={cx} y={cy - rE} width={W - cx} height={2 * rE} fill="url(#l04-shadow)" />
+      <rect x={cx} y={cy - rE} width={W - cx} height={2 * rE} fill={`url(#${uid}-shadow)`} />
       {labels && <text x={W - 10} y={cy + rE + 18} textAnchor="end" className="l01-s">Earth's shadow (β = 0°) →</text>}
       {labels && <g className="l04-sun"><line x1={8} y1={cy} x2={46} y2={cy} stroke="var(--ct-solar)" strokeWidth={1.4} /><text x={8} y={cy - 10} className="l01-s" fill="var(--ct-solar)">Sun</text></g>}
       {REGIMES.map((r) => {
@@ -83,7 +85,7 @@ function OrbitAtlas({ focus, minEl, animate, compact, labels = true }: { focus: 
           </g>
         );
       })}
-      <circle cx={cx} cy={cy} r={rE} fill="url(#l04-earth)" stroke="rgba(124,200,255,0.4)" />
+      <circle cx={cx} cy={cy} r={rE} fill={`url(#${uid}-earth)`} stroke="rgba(124,200,255,0.4)" />
       {/* coverage cone of the focused regime */}
       <path d={`M${cx} ${cy - rF} L${ex(-1)} ${ey} A${rE} ${rE} 0 0 1 ${ex(1)} ${ey} Z`} fill={f.color} fillOpacity={0.14} stroke={f.color} strokeOpacity={0.7} />
       <circle cx={cx} cy={cy - rF} r={5} fill="#fff" />

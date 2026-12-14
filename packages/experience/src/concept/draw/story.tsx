@@ -32,7 +32,7 @@ export function Failure({ n }: { n: number }) {
   const s = useStory(), c = cues(n), to = (t: number) => REACH[26](t);
   return (
     <Chart n={n} a={1.1} x={[0, 8]} y={[0.12, 1.03]} bands={s.drain} from={["Battery charge", "Orbits"]}
-      limits={[{ soc: s.reserve, name: `${pc(s.reserve)}: the payload stops`, from: c(3, 0.2) }, { soc: s.safeSoc, name: `${pc(s.safeSoc)}: safe mode`, end: true, from: c(3, 0.6) }]}
+      limits={[{ soc: s.reserve, name: `${pc(s.reserve)}: the payload stops`, from: c(3, 0.2) }, { soc: s.safeSoc, name: `${pc(s.safeSoc)}: safe mode`, from: c(3, 0.6) }]}
       lines={[{ id: "exp", trace: s.expected, colour: DIM, span: (t) => [0, to(t)], name: "Expected", nameAt: [5.9, 0.89], nameFrom: c(2, 0.2) }, { id: "drain", trace: s.drain, colour: WARM, width: 3.4, span: (t) => [0, to(t)], head: true, name: `${s.extraW} W too much`, nameAt: [3.55, 0.74], nameFrom: c(2, 0.4) }]} />
   );
 }

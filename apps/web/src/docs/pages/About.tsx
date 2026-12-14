@@ -2,7 +2,7 @@ import { INTRODUCTION, RESEARCHER } from "../../landing/content";
 import { IMAGES } from "../../seo/images";
 import type { RouteMeta } from "../../seo/routes";
 import { FEATURES } from "../../seo/schema";
-import { PERSON, RESEARCH_LINKS } from "../../seo/site";
+import { COMPANY, DIGITAL_ENGINEERING, PERSON, RESEARCH_LINKS } from "../../seo/site";
 import { FAQ } from "../faq";
 import { Shell } from "../Layout";
 
@@ -43,6 +43,7 @@ export default function About({ meta }: { meta: RouteMeta }) {
               <div>
                 <p className="dx-person-name">{PERSON.name}</p>
                 <p className="dx-person-role"><strong>{PERSON.identity}</strong> | {PERSON.designation.join(" | ")}</p>
+                <p>{PERSON.jobTitle}, {COMPANY.name}, {COMPANY.city}, India.</p>
                 <p>CubeTwin is the research project of {PERSON.name}, whose work spans satellite and space systems, digital twins and cybersecurity.</p>
                 <ul className="dx-links">
                   <li><Ext href={RESEARCHER.profileUrl}>Researcher profile</Ext></li>
@@ -51,6 +52,16 @@ export default function About({ meta }: { meta: RouteMeta }) {
                 </ul>
               </div>
             </div>
+          </section>
+          <section data-analytics-section="about-section-7" id="satellite-digital-engineering" aria-labelledby="about-sde">
+            <h2 id="about-sde">{DIGITAL_ENGINEERING.term}</h2>
+            <p>{DIGITAL_ENGINEERING.definition} {PERSON.name} presents the subject in four ways on this site:</p>
+            <ul>
+              <li><a href="/presentation">Presentation</a>: Satellite Digital Engineering in 49 slides, from first principles to orbit.</li>
+              <li><a href="/concept-design">Concept Design</a>: a narrated 3D film, from an idea on Earth to a mission in space.</li>
+              <li><a href="/keynote">Keynote</a>: orbit, sunlight, eclipse and energy with live engine values.</li>
+              <li><a href="/quantum">Quantum Lab</a>: ten proposed projects on quantum computing for satellite engineering.</li>
+            </ul>
           </section>
           <section data-analytics-section="about-section-4" aria-labelledby="about-checked">
             <h2 id="about-checked">How the work is checked</h2>

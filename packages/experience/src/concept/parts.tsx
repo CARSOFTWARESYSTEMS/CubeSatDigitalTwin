@@ -35,7 +35,7 @@ export function Label({ n, children, small, a, b, at, x, y, tx, ty, side: wide =
   const el = useRef<HTMLDivElement>(null), path = useRef<SVGPathElement>(null), dot = useRef<SVGCircleElement>(null);
   useFrames(n, (f) => {
     const k = during(f.t, a, b, 0.7, 0.4), e = el.current!; show(e, k); if (path.current) path.current.style.opacity = dot.current!.style.opacity = "0"; if (k < 0.002) return;
-    const side = f.tall ? tside ?? wide : wide, X = f.W / 2 + (f.tall ? tx ?? x * 0.3 : x) * f.u, Y = f.H / 2 + (f.tall ? ty ?? y : y) * f.u, rise = (1 - seg(f.t, a, a + 0.8)) * 10 * f.u;
+    const side = f.tall ? tside ?? wide : wide, half = e.offsetWidth, from = side === "mid" ? half / 2 : side === "left" ? 0 : half, gap = 14 * f.u, X = Math.max(gap + from, Math.min(f.W - gap - (half - from), f.W / 2 + (f.tall ? tx ?? x * 0.3 : x) * f.u)), Y = f.H / 2 + (f.tall ? ty ?? y : y) * f.u, rise = (1 - seg(f.t, a, a + 0.8)) * 10 * f.u;
     e.style.transform = `translate(${X.toFixed(1)}px, ${(Y + rise).toFixed(1)}px) translate(${side === "mid" ? "-50%" : side === "left" ? "0" : "-100%"}, -50%)`;
     if (!at || !line || !path.current) return;
     const q = project(f, at(f)); if (!q.on) return;
@@ -88,6 +88,7 @@ export function Chart({ n, a, b, x, y, lines, dots, limits = [], from, className
       {limits.map((l, i) => <span key={l.name} ref={(e) => { lims.current[i] = e; }} className="cd-limit" data-end={l.end || undefined} style={{ top: `${(Y(l.soc) / CH) * 100}%` }}><b>{l.name}</b></span>)}
       {lines.map((l, i) => l.head && <i key={l.id} ref={(e) => { heads.current[i] = e; }} className="cd-dot" style={{ background: l.colour }} />)}
       {lines.map((l, i) => l.name && <span key={l.id} ref={(e) => { names.current[i] = e; }} className="cd-cname" style={{ color: l.colour, left: `${(X(l.nameAt![0]) / CW) * 100}%`, top: `${(Y(l.nameAt![1]) / CH) * 100}%` }}>{l.name}</span>)}
+      {dark[0] && X(dark[0][1]) - X(dark[0][0]) > 0.14 * CW && <span className="cd-band" style={{ left: `${((X(dark[0][0]) + X(dark[0][1])) / 2 / CW) * 100}%` }}>In shadow</span>}
       <span className="cd-axis">{from?.[0] ?? "Battery"}</span><span className="cd-axis end">{from?.[1] ?? "Orbits"}</span>
       {children}
     </div>

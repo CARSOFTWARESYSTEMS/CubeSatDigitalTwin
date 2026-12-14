@@ -1,12 +1,14 @@
 // JSON-LD (schema.org) for every page, as one @graph with stable @id identifiers:
-//   <origin>/#website  <origin>/#organization  <origin>/#researcher  <origin>/#software
+//   <origin>/#website  <origin>/#organization  <origin>/#company  <origin>/#researcher  <origin>/#software
+//   <origin>/#satellite-digital-engineering (the subject, where the page is about it)  <origin>/quantum#lab
 //   <page>#webpage  <page>#breadcrumb  <page>#article  <page>#resource  <page>#faq  <origin>/#image-<key>
 // Every value matches visible content. Deliberately absent: ratings, reviews, offers/prices,
 // certifications, repository links (decision D17), Dataset (the lab package is unreleased),
 // VideoObject (no CubeTwin video exists) and ScholarlyArticle (no publication exists).
 import { IMAGES, type ImageKey } from "./images.ts";
 import { breadcrumbs, ROUTES, type RouteMeta } from "./routes.ts";
-import { CONTENT_REVIEWED, ORGANIZATION, PERSON, PRIMARY_KEYWORDS, RESEARCH_LINKS, SITE } from "./site.ts";
+import { COMPANY, CONTENT_REVIEWED, DIGITAL_ENGINEERING, ORGANIZATION, PERSON, PRIMARY_KEYWORDS, RESEARCH_LINKS, SITE } from "./site.ts";
+import { projectPicture, PROJECTS, QUANTUM_KEYWORDS } from "../quantum/content.ts";
 import { AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, RESEARCH_HREF } from "../../../../packages/experience/src/learn/curriculum.ts";
 
 export interface FaqItem { q: string; a: string }
@@ -26,13 +28,16 @@ export const FEATURES: readonly string[] = [
 
 type Node = Record<string, unknown>;
 
+/** The pages whose subject is Satellite Digital Engineering; each one shows the definition. */
+export const SUBJECT_PAGES: ReadonlySet<string> = new Set(["/about", "/quantum", "/presentation", "/concept-design"]);
+
 export function structuredData(meta: RouteMeta, origin: string | undefined, extras: { faq?: readonly FaqItem[] } = {}): Node {
   const o = origin ?? "";
   const abs = (p: string) => (origin ? new URL(p, `${origin}/`).toString() : p);
   const url = abs(meta.path);
   const ref = (id: string) => ({ "@id": id });
   const ids = {
-    website: `${o}/#website`, org: `${o}/#organization`, person: `${o}/#researcher`, software: `${o}/#software`,
+    website: `${o}/#website`, org: `${o}/#organization`, company: `${o}/#company`, person: `${o}/#researcher`, subject: `${o}/#satellite-digital-engineering`, software: `${o}/#software`,
     webpage: `${url}#webpage`, breadcrumb: `${url}#breadcrumb`, image: (k: ImageKey) => `${o}/#image-${k}`,
   };
 
@@ -55,9 +60,13 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
   };
   const person: Node = {
     "@type": "Person", "@id": ids.person, name: PERSON.name, url: PERSON.profileUrl, sameAs: [PERSON.profileUrl],
-    image: ref(ids.image("portrait")), affiliation: ref(ids.org),
-    knowsAbout: ["Satellite and space systems", "Digital twins", "Cybersecurity"],
-    description: `${PERSON.identity} | ${PERSON.designation.join(" | ")}. Researcher behind CubeTwin.`,
+    image: ref(ids.image("portrait")), jobTitle: PERSON.jobTitle, worksFor: ref(ids.company), affiliation: ref(ids.org),
+    knowsAbout: [...PERSON.knowsAbout],
+    description: `${PERSON.identity} | ${PERSON.designation.join(" | ")}. ${PERSON.jobTitle} of ${COMPANY.name} and researcher behind CubeTwin and the CubeTwin Quantum Lab.`,
+  };
+  const company: Node = {
+    "@type": "Organization", "@id": ids.company, name: COMPANY.name, alternateName: [...COMPANY.alternateNames], url: COMPANY.url,
+    address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: COMPANY.country },
   };
   const software: Node = {
     "@type": "WebApplication", "@id": ids.software, name: SITE.name, alternateName: "CubeSat Digital Twin", url: abs("/"),
@@ -79,7 +88,13 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
     ...(meta.kind === "about" ? { mainEntity: ref(ids.software), author: ref(ids.person) } : {}),
   };
 
-  const graph: Node[] = [website, organization, person, software, webpage];
+  const graph: Node[] = [website, organization, company, person, software, webpage];
+  // Pages that explain Satellite Digital Engineering itself say so: the term, its definition (visible on the page) and who wrote it.
+  if (SUBJECT_PAGES.has(meta.path)) {
+    graph.push({ "@type": "DefinedTerm", "@id": ids.subject, name: DIGITAL_ENGINEERING.term, description: DIGITAL_ENGINEERING.definition, url: abs("/about#satellite-digital-engineering") });
+    webpage.about = [ref(ids.software), ref(ids.subject)];
+    webpage.author = ref(ids.person);
+  }
   if (trail.length) {
     graph.push({
       "@type": "BreadcrumbList", "@id": ids.breadcrumb,
@@ -107,6 +122,23 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
       "@type": "ItemList", name: "Available Research Studies", numberOfItems: AVAILABLE_LESSONS.length,
       itemListElement: AVAILABLE_LESSONS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.title, url: abs(`${RESEARCH_HREF}/${l.slug}`) })),
     };
+  }
+  if (meta.kind === "initiative") {
+    // The Quantum Lab: a proposal. The projects are listed as what they are, proposed research with no result.
+    webpage.keywords = QUANTUM_KEYWORDS.join(", ");
+    webpage.author = ref(ids.person);
+    webpage.mainEntity = ref(`${url}#lab`);
+    graph.push({
+      "@type": "ResearchProject", "@id": `${url}#lab`, name: "CubeTwin Quantum Lab", url, description: meta.description, image: ref(ids.image(meta.image)),
+      parentOrganization: ref(ids.company), member: { "@type": "OrganizationRole", roleName: "Research lead", member: ref(ids.person) },
+      knowsAbout: [...QUANTUM_KEYWORDS, DIGITAL_ENGINEERING.term],
+    }, {
+      "@type": "ItemList", "@id": `${url}#projects`, name: "Proposed research projects", numberOfItems: PROJECTS.length,
+      itemListElement: PROJECTS.map((p, i) => ({
+        "@type": "ListItem", position: i + 1,
+        item: { "@type": "CreativeWork", name: `${p.id}: ${p.title}`, description: `${p.problem} Proposed approach: ${p.approach}`, url: `${url}#${p.id.toLowerCase()}`, image: abs(projectPicture(p.id)), creativeWorkStatus: "Proposed", author: ref(ids.person) },
+      })),
+    });
   }
   const study = meta.path.startsWith(`${RESEARCH_HREF}/`) ? lessonBySlug(meta.path.slice(RESEARCH_HREF.length + 1)) : null;
   if (study) {

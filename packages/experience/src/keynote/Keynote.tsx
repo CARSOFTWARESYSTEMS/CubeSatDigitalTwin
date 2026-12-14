@@ -5,7 +5,7 @@ import { useAnalyticsEvent, useAnalyticsToggle } from "../../../analytics/src/re
 //    three text items. Detail lives in the speaker notes (Presenter view, P).
 //  - URL hash "#3" (chapter 3, its opener) or "#3.4" (its fourth sub-slide), mirrored with replaceState.
 //  - Keys: → ↓ PageDown Space next · ← ↑ PageUp previous · Home/End · 1–9, 0 = chapter 10 ·
-//    F full screen · Esc closes overlays · O overview · D details · T transcript · C captions ·
+//    F full screen · S share · Esc closes overlays · O overview · D details · T transcript · C captions ·
 //    N narration · K autoplay · P presenter window · ? keyboard shortcuts.
 //  - A click on empty space advances; a horizontal swipe moves on touch screens.
 //  - Autoplay pauses on any scientific interaction until resumed.
@@ -18,6 +18,8 @@ import { Ch6Visual, Ch7Visual, Ch8Visual, Ch9Visual } from "./slides-b";
 import { useScenario } from "../useSimulation";
 import { Tex } from "../ui/primitives";
 import { useOneVoice } from "../ui/one-voice";
+import { FULLSCREEN_ICON, usePageFullscreen } from "../ui/page-fullscreen";
+import ShareSheet, { SHARE_ICON } from "../ui/ShareSheet";
 import { setHash, useHash, useMedia, useReducedMotion, useWebGL } from "../ui/capabilities";
 import type { Chapter, ChapterVisualProps, KeynoteLinks, KeynoteProps, Scene, SlideCtx, Step } from "./types";
 
@@ -53,14 +55,14 @@ const toHash = (p: Pos) => `#${p.ch + 1}${p.step ? `.${p.step + 1}` : ""}`;
 
 const presenterUrl = () => `${window.location.pathname}?presenter=1${window.location.hash}`;
 
-export default function Keynote({ earth, links, brand, siteNav, className }: KeynoteProps) {
+export default function Keynote({ earth, links, brand, siteNav, share, className }: KeynoteProps) {
   // The URL hash is the single source of truth for the position (an external store),
   // so deep links, reloads and the presenter window all agree without effects.
   const hash = useHash();
   const pos = useMemo(() => parseHash(hash) ?? { ch: 0, step: 0 }, [hash]);
   const posRef = useRef(pos);
   useEffect(() => { posRef.current = pos; }, [pos]);
-  const [overlay, setOverlay] = useState<null | "overview" | "details" | "transcript" | "help">(null);
+  const [overlay, setOverlay] = useState<null | "overview" | "details" | "transcript" | "help" | "share">(null);
   const [more, setMore] = useState(false);
   // Captions duplicate the on-screen words, so they default off and turn on with narration.
   const [captions, setCaptions] = useState(false);
@@ -129,12 +131,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
 
   const onInteract = useCallback(() => { if (autoplay) setPausedByInteraction(true); }, [autoplay]);
 
-  const toggleFullscreen = useCallback(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void el.requestFullscreen?.().catch(() => undefined);
-  }, []);
+  const { on: full, native: fullNative, notice, toggle: toggleFullscreen, leave: leaveFullscreen } = usePageFullscreen(rootRef);
   const openPresenter = useCallback(() => { window.open(presenterUrl(), "cubetwin-presenter", "width=1100,height=760"); }, []);
   const toggleAutoplay = () => { setAutoplay((a) => !a); setPausedByInteraction(false); };
   const toggleNarration = () => { setNarration((x) => !x); setCaptions(true); };
@@ -152,11 +149,12 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
       else if (k === "End") dispatch({ type: "goto", ch: LAST });
       else if (/^[0-9]$/.test(k)) dispatch({ type: "goto", ch: k === "0" ? 9 : +k - 1 });
       else if (k === "f" || k === "F") toggleFullscreen();
-      else if (k === "Escape") { setOverlay(null); setMore(false); }
+      else if (k === "Escape") { setOverlay(null); setMore(false); leaveFullscreen(); }
       else if (k === "o" || k === "O") setOverlay((o) => (o === "overview" ? null : "overview"));
       else if (k === "d" || k === "D") setOverlay((o) => (o === "details" ? null : "details"));
       else if (k === "t" || k === "T") setOverlay((o) => (o === "transcript" ? null : "transcript"));
       else if (k === "?") setOverlay((o) => (o === "help" ? null : "help"));
+      else if ((k === "s" || k === "S") && share) setOverlay((o) => (o === "share" ? null : "share"));
       else if (k === "c" || k === "C") setCaptions((c) => !c);
       else if (k === "n" || k === "N") { setNarration((x) => !x); setCaptions(true); } // same as the Narration button
       else if (k === "k" || k === "K") { setAutoplay((a) => !a); setPausedByInteraction(false); }
@@ -164,7 +162,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggleFullscreen, dispatch, openPresenter]);
+  }, [toggleFullscreen, leaveFullscreen, dispatch, openPresenter, share]);
 
   // Swipe (ignored when it starts on a canvas or a control, so 3D and sliders keep their gestures).
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -192,14 +190,16 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
     dispatch({ type: "next" });
   };
 
-  // Hide chrome after 2.8 s without pointer movement.
+  // Hide chrome after 2.8 s without pointer movement or touch. A change of full screen shows it for a moment, so that the
+  // way out is seen; a phone without full screen hides it instead, until the next touch.
   useEffect(() => {
     let id = 0;
     const wake = () => { setIdle(false); window.clearTimeout(id); id = window.setTimeout(() => setIdle(true), 2800); };
-    wake();
+    if (full && !fullNative) setIdle(true); else wake();
     window.addEventListener("pointermove", wake);
-    return () => { window.removeEventListener("pointermove", wake); window.clearTimeout(id); };
-  }, []);
+    window.addEventListener("pointerdown", wake);
+    return () => { window.removeEventListener("pointermove", wake); window.removeEventListener("pointerdown", wake); window.clearTimeout(id); };
+  }, [full, fullNative]);
 
   useAnalyticsEvent("section_view", { section_name: `keynote-chapter-${pos.ch + 1}` });
   if (presenter) return <PresenterView pos={pos} facts={facts} dispatch={dispatch} links={links} />;
@@ -213,7 +213,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
 
   return (
     <div ref={rootRef} className={`ctk-keynote ctk-deck${siteNav ? " ctk-has-sitenav" : ""}${idle ? " idle" : ""}${reducedMotion ? " reduced" : ""} ${className ?? ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
-      aria-roledescription="presentation">
+      data-full={full ? "" : undefined} aria-roledescription="presentation">
       <a className="ctk-skip" href="#ctk-transcript-anchor" onClick={(e) => { e.preventDefault(); setOverlay("transcript"); }}>Skip to the text transcript</a>
       <section data-analytics-section="keynote-section-1" key={pos.ch} className="ctk-slide" aria-roledescription="slide" data-kind={scene.kind} data-scene={scene.id} data-steps={steps.length} data-ready={facts ? "" : undefined}
         aria-label={`Chapter ${pos.ch + 1} of 10: ${C.title}${/[.?!]$/.test(C.title) ? "" : "."} Part ${pos.step + 1} of ${steps.length}.`}
@@ -246,9 +246,14 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
               </div>
             )}
           </div>
-          <button data-analytics-id="keynote-button-11" data-analytics-event="feature_use" onClick={toggleFullscreen} aria-label="Full screen">⛶</button>
           {links.exit && !siteNav && <a href={links.exit} className="ctk-exit" aria-label="Leave the keynote">✕</a>}
         </div>
+        {/* Bottom right beside the contact button; on a phone at the top right, beside the menu. */}
+        <div className="ctk-view" role="group" aria-label="Share and full screen">
+          {share && <button type="button" data-analytics-id="keynote-button-18" data-analytics-event="feature_use" onClick={() => setOverlay((o) => (o === "share" ? null : "share"))} aria-label="Share" title="Share" aria-pressed={overlay === "share"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={SHARE_ICON} /></svg></button>}
+          <button type="button" data-analytics-id="keynote-button-11" data-analytics-event="feature_use" onClick={toggleFullscreen} aria-label={full ? "Leave full screen" : "Full screen"} title={full ? "Leave full screen" : "Full screen"} aria-pressed={full}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={full ? FULLSCREEN_ICON.leave : FULLSCREEN_ICON.enter} /></svg></button>
+        </div>
+        {notice && <p className="ctk-notice" role="status">{notice === "hidden" ? "Controls hidden. Tap to show them." : <>This window does not allow full screen. <a href={window.location.href} target="_blank" rel="noopener">Open the Keynote in its own window</a></>}</p>}
         {captions && <div className="ctk-caption">{say}</div>}
         <nav className="ctk-nav" aria-label="Keynote navigation">
           <button data-analytics-id="keynote-button-12" data-analytics-event="feature_use" onClick={() => dispatch({ type: "prev" })} aria-label="Previous">‹</button>
@@ -279,9 +284,10 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
           )}
           {overlay === "details" && <Details ch={C} />}
           {overlay === "transcript" && facts && <Transcript facts={facts} />}
+          {overlay === "share" && share && <div className="ctk-share"><ShareSheet info={share} here={pos.ch + pos.step > 0 ? { label: pos.step ? `Chapter ${pos.ch + 1}, part ${pos.step + 1}` : `Chapter ${pos.ch + 1}`, hash: toHash(pos) } : null} name="keynote" /></div>}
           {overlay === "help" && (
             <dl className="ctk-help">
-              {[["→ / Space / click", "Next"], ["←", "Previous"], ["1–9, 0", "Go to chapter"], ["Home / End", "First / last chapter"], ["F", "Full screen"], ["O", "Overview"], ["D", "Scientific details"], ["T", "Transcript"], ["C", "Captions"], ["N", "Narration"], ["K", "Autoplay"], ["P", "Presenter window"], ["Esc", "Close"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {[["→ / Space / click", "Next"], ["←", "Previous"], ["1–9, 0", "Go to chapter"], ["Home / End", "First / last chapter"], ["F", "Full screen"], ["O", "Overview"], ["D", "Scientific details"], ["T", "Transcript"], ["C", "Captions"], ["N", "Narration"], ["K", "Autoplay"], ["P", "Presenter window"], ...(share ? [["S", "Share"]] : []), ["Esc", "Close"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
           )}
         </div>

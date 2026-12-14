@@ -1,6 +1,6 @@
 // Build-time renderer (Vite SSR build → dist-ssr, driven by prerender.mjs). It turns the
 // information pages into HTML so their content is readable without JavaScript:
-//   hydrate: landing page and the Research page (React hydrates them in the browser)
+//   hydrate: landing page, the Research page and the Quantum Lab (React hydrates them in the browser)
 //   static:  documentation, about, contact, 404 (no JavaScript at all)
 //   client:  3D platform, Keynote, research studies, experiment (browser-rendered; a <noscript> summary)
 import { renderToString } from "react-dom/server";
@@ -12,6 +12,10 @@ import LandingPage from "./landing/LandingPage";
 import { Root } from "./root";
 import { WhatsAppFab } from "./contact/WhatsApp";
 import TutorialPage from "./TutorialPage";
+import QuantumLabPage from "./QuantumLabPage";
+import { QUANTUM_PATH, QUESTIONS } from "./quantum/content";
+import type { FaqItem } from "./seo/schema";
+import { COMPANY, PERSON } from "./seo/site";
 import { AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, RESEARCH_HREF } from "../../../packages/experience/src/learn/curriculum";
 import { LessonNoscript } from "./docs/pages/AppSummaries";
 
@@ -20,12 +24,14 @@ export { llmsTxt, robotsTxt, sitemapXml } from "./seo/files";
 export { headContextFromEnv, indexNowKeyFromEnv, siteUrlFromEnv, trainingPolicyFromEnv } from "./seo/env";
 export { NOT_FOUND, ROUTES } from "./seo/routes";
 export { IMAGES } from "./seo/images";
-export { FAQ };
+/** The questions a page shows, published as FAQPage data from the same text. */
+export const faqFor = (path: string): readonly FaqItem[] | undefined => (path === "/about" ? FAQ : path === QUANTUM_PATH ? QUESTIONS : undefined);
 
 /** HTML for the #root element of a hydrate or static page. */
 export function renderPage(path: string): string {
   if (path === "/") return renderToString(<Root><LandingPage /></Root>);
   if (path === RESEARCH_HREF) return renderToString(<Root><TutorialPage /></Root>);
+  if (path === QUANTUM_PATH) return renderToString(<Root><QuantumLabPage /></Root>);
   // Static pages are not wrapped in Root (no React on the client); the floating button is added here.
   return renderToString(<><DocsPage path={path} /><WhatsAppFab /></>);
 }
@@ -51,7 +57,7 @@ export function llmsFacts() {
       `Research Framework: ${CHAPTERS.length} Research Modules and ${LESSONS.length} Research Studies; ${AVAILABLE_LESSONS.length} are available (simulation-based), ${LESSONS.length - AVAILABLE_LESSONS.length} are planned and not yet published.`,
       "Beyond the registered L1 engine models, available Research Studies add study-level models (for example battery equivalent circuits, multi-node thermal networks and rigid-body attitude dynamics), each covered by automated tests. Not modelled yet: link budgets and fault injection.",
       "Evidence status: simulation-based and numerically verified; no model is experimentally validated and no physical spacecraft is connected.",
-      "Researcher: Sudarshana Karkala (EV.ENGINEER™ | Satellite & Space Systems | Digital Twins | Cybersecurity).",
+      `Researcher: ${PERSON.name}, ${PERSON.jobTitle} of ${COMPANY.name} (${PERSON.identity} | ${PERSON.designation.join(" | ")}).`,
     ],
   };
 }

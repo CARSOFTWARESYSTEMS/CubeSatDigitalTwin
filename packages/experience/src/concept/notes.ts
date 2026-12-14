@@ -5,7 +5,7 @@ import type { RefId } from "./references";
 export interface SceneNotes { point?: string; /** Likely questions with short answers. */ ask?: readonly string[]; science?: readonly string[]; maths?: readonly (readonly [tex: string, meaning: string])[]; computed?: readonly string[]; drawn?: readonly string[]; limits?: readonly string[]; refs?: readonly RefId[] }
 const t = String.raw;
 
-const ORBIT = "Circular orbit at 500 km and 51.6°, Sun direction and eclipse", TWO_BODY = "The orbit is a two-body circle. It has no drag and no precession from the Earth's oblateness.", VALLEY = "The valley, its river and its village. They do not show a real place", FLOW = "The speed and width of the moving light in the wires", PARTS = "Every part, its position and its connections, from the hardware registry", EARTH = "The surface is NASA Blue Marble and night-light imagery, not the weather of a real day", NOFLIGHT = "CT-REF-3U is a reference design. It has not been built, qualified or flown.";
+const ORBIT = "Circular orbit at 500 km and 51.6°, Sun direction and eclipse", TWO_BODY = "The orbit is a two-body circle. It has no drag and no precession from the Earth's oblateness.", VALLEY = "The valley, its river and its village are made for the film. They do not show a real place", REAL = "The flood images are real: Copernicus Sentinel-2, Assam, India, 28 May 2022, 10 m per picture element. CT-REF-3U did not take them", WATER = "The map of the water is made from the colours of that image and has not been checked on the ground. The road above the water was traced by eye", FLOW = "The speed and width of the moving light in the wires", PARTS = "Every part, its position and its connections, from the hardware registry", EARTH = "The surface is NASA Blue Marble and night-light imagery, not the weather of a real day", NOFLIGHT = "CT-REF-3U is a reference design. It has not been built, qualified or flown.";
 
 export const NOTES: Record<number, SceneNotes> = {
   1: { point: "Let the title stand for a moment. The film starts with a problem on Earth and returns to it.", computed: [ORBIT], drawn: [EARTH], limits: [NOFLIGHT] },
@@ -15,19 +15,19 @@ export const NOTES: Record<number, SceneNotes> = {
     science: ["At 500 km the Sun rises about fifteen times a day. The red and blue bands at the limb are sunlight that has passed through the atmosphere on a long, low path."],
     computed: [ORBIT, "Sun-pointing attitude", "The Earth's size and distance, to scale", PARTS], drawn: [EARTH], limits: [NOFLIGHT, TWO_BODY], refs: ["c101", "soa"],
   },
-  3: { point: "Start with people, not with technology. The river is the reason for everything that follows.", drawn: [VALLEY, "Terrain, fields and sunlight come from one height model, so later scenes show the same place"], refs: ["flood"] },
+  3: { point: "Start with people, not with technology. The river is the reason for everything that follows.", drawn: [VALLEY, "Land, houses, trees and light are rendered from one model, so later scenes show the same place. The hills behind it use measured heights (Copernicus DEM)"], refs: ["flood"] },
   4: {
     point: "Nobody in this picture is wrong. Each person simply sees too little.",
     ask: ["Why not use a drone? For one village a drone may be the better answer. A satellite adds regular, wide coverage, also of places that nobody can reach."],
     science: ["A person on flat ground sees a horizon only a few kilometres away. Buildings, trees and rain make it shorter. A flood can be tens of kilometres long."],
     maths: [[t`d\approx\sqrt{2\,R_E\,h}`, "Distance to the horizon from height h. For eyes at 1.7 m it is about 4.7 km."]],
-    drawn: [VALLEY, "The water is a level surface over the height model, not a flow simulation"], refs: ["flood"],
+    drawn: [VALLEY, "The water is a level surface over the model of the land, not a flow simulation"], refs: ["flood"],
   },
   5: {
     point: "The climb is one movement from the rooftops to the edge of space. Let it run without words.",
     ask: ["Can the camera see through the cloud? No. An optical camera needs a clear view. Radar sees through cloud and at night, but needs more power and a larger antenna."],
     science: ["One study of floods in Europe estimates that radar satellites could observe about 58 % of the events and optical satellites about 28 %, mainly because of cloud."],
-    drawn: [VALLEY, "The climb joins the valley to real imagery of the Earth. The two are not the same place", EARTH], limits: ["An optical payload delivers nothing useful under full cloud cover."], refs: ["flood"],
+    drawn: [VALLEY, REAL, "The climb joins three places: the valley of the film, the flood in Assam, and the Earth from orbit, seen over southern India", EARTH], limits: ["An optical payload delivers nothing useful under full cloud cover."], refs: ["flood"],
   },
   6: {
     point: "The region comes first, then the orbit, then the spacecraft. The order matters.",
@@ -40,14 +40,14 @@ export const NOTES: Record<number, SceneNotes> = {
     point: "A concept of operations is a story that everyone in the project can repeat. Tell it in five words: observe, store, contact, downlink, map.",
     ask: ["Is this one real pass? No. The orbit is computed, but the station's place and the target are examples."],
     science: ["A concept of operations describes how the system will be used from the user's point of view, before anyone decides how to build it. It also covers what happens when something fails."],
-    computed: [ORBIT, "Earth-pointing attitude"], drawn: ["The view of the payload, its angle and its light", "The place of the ground station", VALLEY], limits: ["The engine schedules contacts by time. It does not compute them from a station's position."], refs: ["seh"],
+    computed: [ORBIT, "Earth-pointing attitude"], drawn: ["The view of the payload, its angle and its light", "The place of the ground station", REAL, WATER], limits: ["The engine schedules contacts by time. It does not compute them from a station's position."], refs: ["seh"],
   },
   8: {
     point: "A mission without numbers cannot fail, and it cannot succeed either.",
     ask: ["Are 10 metres realistic for a CubeSat? Optically, yes: diffraction at 500 km asks for an aperture of about 3.4 cm. Contrast, pointing and data volume are harder."],
     science: ["The three measures pull against each other. A wider strip needs more pixels or larger ones. Finer detail makes more data. More data needs longer contacts."],
     maths: [[t`\mathrm{GSD}=\frac{p\,h}{f}`, "Size of a picture element on the ground. p: pixel pitch, h: height, f: focal length."], [t`\mathrm{GSD}_{\min}\approx1.22\,\frac{\lambda\,h}{D}`, "Smallest detail that an aperture D can separate at wavelength λ."]],
-    computed: ["Longest wait for a contact: 24 hours divided by four contacts a day"], drawn: ["The strip of 3.4 km and the picture elements of 80, 40, 20 and 10 m are examples on the fictional valley"], limits: ["These are not the data of a real payload."], refs: ["seh", "soa"],
+    computed: ["Longest wait for a contact: 24 hours divided by four contacts a day"], drawn: ["The strip of 3.4 km and the picture elements of 80, 40, 20 and 10 m are examples. The coarser elements are averages of the real image", REAL, WATER], limits: ["The images are not the data of the payload of CT-REF-3U."], refs: ["seh", "soa"],
   },
   9: {
     point: "Nothing is on board because spacecraft usually have it. Each part answers a need of the payload.",
@@ -62,10 +62,10 @@ export const NOTES: Record<number, SceneNotes> = {
     computed: ["Energy balance of four complete runs with payloads of 1.5, 3, 4.5 and 6 W", "Sunlight per orbit, temperature range and contact time of the reference mission"], drawn: [FLOW], limits: ["The thermal model is one node for the whole body. It gives a mean temperature, not that of a component."], refs: ["seh", "soa"],
   },
   11: {
-    point: "Follow one line from the camera to the valley and back. If a part has no line, ask why it is there.",
+    point: "Follow one line from the camera to the ground and back. If a part has no line, ask why it is there.",
     science: ["Image quality depends on pointing, and pointing depends on sensors, wheels, power, software and a stiff structure. A change in one of them reaches the others. Traceability makes that visible before the hardware does."],
     maths: [[t`\Delta x\approx h\,\Delta\theta`, "Shift of the image on the ground for a small pointing error Δθ. At 500 km, 0.1° is about 870 m."]],
-    computed: [PARTS], drawn: ["The order in which the parts light up"], refs: ["seh"],
+    computed: [PARTS], drawn: ["The order in which the parts light up", "The images at the end are real: Copernicus Sentinel-2, Assam, India, 15 February and 28 May 2022. CT-REF-3U did not take them"], refs: ["seh"],
   },
   12: {
     point: "Three words carry the whole second act: shape, connections, behaviour.",
@@ -223,7 +223,7 @@ export const NOTES: Record<number, SceneNotes> = {
     ask: ["Is this telemetry real? No. The received values are the model's values with sensor noise. The columns show how a comparison would look.", "Where does the voltage come from? From the reference cell's open-circuit curve at the model's state of charge, for two cells in series."],
     science: ["Contacts are short, and the Doppler shift changes fastest when the spacecraft is closest. The first packets carry only health data: voltages, temperatures, rates, counters."],
     maths: [[t`\Delta f\approx-f\,\frac{\dot\rho}{c}`, "Doppler shift. ρ̇: speed at which the distance to the station changes, up to about 7 km/s here."]],
-    computed: ["Geometry of the pass and the antennas' pointing", "Predicted charge, temperature and Sun angle at a contact"], drawn: ["The station is representative. The spacecraft is drawn far larger than life", "Received values: prediction plus noise of 12 mV, 0.25 °C and 0.5°"], refs: ["packet", "soa"],
+    computed: ["Geometry of the pass and the antennas' pointing", "Predicted charge, temperature and Sun angle at a contact"], drawn: [VALLEY, "The station is representative. Its pass is shown about thirty times faster than it is, and its compass direction is chosen for the picture", "The spacecraft is drawn far larger than life", "Received values: prediction plus noise of 12 mV, 0.25 °C and 0.5°"], refs: ["packet", "soa"],
   },
   39: {
     point: "Read the orbit and the curve together. The shadow on the Earth is the valley in the line.",
@@ -237,13 +237,13 @@ export const NOTES: Record<number, SceneNotes> = {
     ask: ["Who makes the map? Software on the ground, or people. Water in an optical image is found from its colour, and the result needs checking."],
     science: ["The raw image is corrected for the sensor and the geometry, placed on a map and classified. A common index for open water compares green and near-infrared light."],
     maths: [[t`\mathrm{NDWI}=\frac{\rho_{\mathrm{green}}-\rho_{\mathrm{NIR}}}{\rho_{\mathrm{green}}+\rho_{\mathrm{NIR}}}`, "Water index from two reflectances. Open water is usually above zero."]],
-    computed: ["The route of the data through boards, connector and cable"], drawn: [VALLEY, "The map is made from the height model, not from an image"], limits: ["The picture needs a clear sky.", "CT-REF-3U's reference payload is a sensor board, not this camera."], refs: ["flood", "packet"],
+    computed: ["The route of the data through boards, connector and cable"], drawn: [REAL, WATER], limits: ["The picture needs a clear sky.", "CT-REF-3U's reference payload is a sensor board, not this camera."], refs: ["flood", "packet"],
   },
   41: {
     point: "Other problems need other spacecraft. Keep the last sentence light; the next scene changes the mood.",
     ask: ["Could one CubeSat give internet access? Not continuous access. A few can store and forward short messages. Continuous service needs many satellites, so that one is always in view."],
     science: ["The number of satellites follows from the waiting time that the user accepts. Weather models need temperature and humidity through the air, which needs sounding instruments and not only images."],
-    drawn: ["Twelve satellites in two planes at about 540 km, as an example", "The instruments on the bench are representative and are not part of CT-REF-3U"], refs: ["soa"],
+    drawn: ["Twelve satellites in two planes at about 540 km, as an example", "The instruments on the bench are representative and are not part of CT-REF-3U", "The fields on two dates are real images: Copernicus Sentinel-2, Assam, India, 15 February and 28 May 2022. CT-REF-3U did not take them"], refs: ["soa"],
   },
   42: {
     point: "Say only that something is different. Let the audience recognise the curve from scene 26.",

@@ -4,15 +4,18 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { engineFigures } from "../docs/engine";
+import { CONTACT_COMPANY } from "../contact/contact";
 import { FAQ } from "../docs/faq";
-import { llmsFacts, renderNoscript, renderPage } from "../entry-server";
+import { faqFor, llmsFacts, renderNoscript, renderPage } from "../entry-server";
+import { projectPicture, PROJECTS, QUESTIONS } from "../quantum/content";
+import { SPEAKER } from "../../../../packages/experience/src/presentation/slides";
 import { headContextFromEnv, siteUrlFromEnv } from "./env";
 import { AI_SEARCH_CRAWLERS, AI_TRAINING_CRAWLERS, llmsTxt, robotsTxt, SEARCH_CRAWLERS, sitemapXml } from "./files";
 import { headTags } from "./head";
 import { IMAGES } from "./images";
 import { LEGACY_REDIRECTS, NOT_FOUND, ROUTES } from "./routes";
-import { structuredData } from "./schema";
-import { RESEARCH_LINKS } from "./site";
+import { structuredData, SUBJECT_PAGES } from "./schema";
+import { COMPANY, DIGITAL_ENGINEERING, PERSON, RESEARCH_LINKS } from "./site";
 
 const ORIGIN = "https://cubetwin.ev.engineer";
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -29,6 +32,10 @@ function imageSize(file: string): [number, number] {
     if (chunk === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
     if (chunk === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
   }
+  if (b.readUInt16BE(0) === 0xffd8) {
+    // JPEG: the first start-of-frame segment holds height and width.
+    for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if (b[i] === 0xff && b[i + 1]! >= 0xc0 && b[i + 1]! <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+  }
   throw new Error(`Unrecognised image ${file}`);
 }
 
@@ -38,7 +45,9 @@ describe("route metadata", () => {
   });
   it("keeps titles and descriptions within search-result lengths", () => {
     for (const r of ROUTES) {
-      expect(r.title.length, r.title).toBeLessThanOrEqual(62);
+      // The Quantum Lab carries the owner's exact title (brief of 14 Dec 2026), which is longer.
+      if (r.path === "/quantum") expect(r.title).toBe("CubeTwin Quantum Lab | Quantum Computing for Satellite Engineering | Gamyaa");
+      else expect(r.title.length, r.title).toBeLessThanOrEqual(62);
       expect(r.description.length, r.path).toBeGreaterThanOrEqual(110);
       expect(r.description.length, r.path).toBeLessThanOrEqual(165);
     }
@@ -106,13 +115,13 @@ describe("prerendered pages", () => {
       if (!img.includes("/landing/projects/")) expect(img, path).toMatch(/ width="\d+"/);
     }
   });
-  it("links no repository (decision D17)", () => {
-    for (const [path, html] of rendered) expect(html, path).not.toMatch(/github\.com/i);
+  it("links no repository (decision D17), except Qiskit Aer's own page in the Quantum Lab", () => {
+    for (const [path, html] of rendered) expect(path === "/quantum" ? html.replace("https://github.com/Qiskit/qiskit-aer", "") : html, path).not.toMatch(/github\.com/i);
   });
 });
 
 describe("structured data", () => {
-  const graphs = ROUTES.map((r) => [r, structuredData(r, ORIGIN, { faq: r.path === "/about" ? FAQ : undefined })] as const);
+  const graphs = ROUTES.map((r) => [r, structuredData(r, ORIGIN, { faq: faqFor(r.path) })] as const);
   it("is valid JSON whose @id references all resolve within the page", () => {
     for (const [r, data] of graphs) {
       const json = JSON.parse(JSON.stringify(data)) as { "@graph": Record<string, unknown>[] };
@@ -131,17 +140,42 @@ describe("structured data", () => {
       for (const im of g.filter((n) => n["@type"] === "ImageObject")) expect(String(im.contentUrl)).toMatch(/^https:\/\/cubetwin\.ev\.engineer\//);
     }
   });
-  it("adds TechArticle and BreadcrumbList to documentation and FAQPage only to /about", () => {
+  it("adds TechArticle and BreadcrumbList to documentation and FAQPage only to /about and /quantum", () => {
     for (const [r, data] of graphs) {
       const types = (data["@graph"] as Record<string, unknown>[]).map((n) => n["@type"]);
       expect(types.includes("TechArticle"), r.path).toBe(r.kind === "doc" || r.path.startsWith("/research/"));
       expect(types.includes("BreadcrumbList"), r.path).toBe(r.path !== "/");
-      expect(types.includes("FAQPage"), r.path).toBe(r.path === "/about");
+      expect(types.includes("FAQPage"), r.path).toBe(r.path === "/about" || r.path === "/quantum");
     }
   });
-  it("publishes the same questions and answers that /about shows", () => {
-    const about = renderPage("/about");
-    for (const f of FAQ) { expect(about).toContain(f.q.replace(/'/g, "&#x27;")); expect(about).toContain(f.a.slice(0, 60).replace(/'/g, "&#x27;")); }
+  const text = (html: string) => html.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+  it("publishes the same questions and answers that /about and /quantum show", () => {
+    for (const [path, list] of [["/about", FAQ], ["/quantum", QUESTIONS]] as const) {
+      const shown = text(renderPage(path));
+      for (const f of list) { expect(shown, path).toContain(f.q); expect(shown, path).toContain(f.a); }
+    }
+  });
+  it("names the researcher with the role and company that the Presentation and the contact page show", () => {
+    expect(PERSON.name).toBe(SPEAKER.name);
+    expect(PERSON.jobTitle.replace(" & ", ", ")).toBe(SPEAKER.role);
+    expect(COMPANY.name).toBe(SPEAKER.organisation);
+    expect(COMPANY.name).toBe(CONTACT_COMPANY.name);
+    expect(COMPANY.url).toBe(`${CONTACT_COMPANY.siteUrl}/`);
+    for (const [r, data] of graphs) {
+      const person = (data["@graph"] as Record<string, unknown>[]).find((n) => n["@type"] === "Person")!;
+      expect(person, r.path).toMatchObject({ name: "Sudarshana Karkala", jobTitle: PERSON.jobTitle, worksFor: { "@id": `${ORIGIN}/#company` } });
+    }
+  });
+  it("connects the Quantum Lab and Satellite Digital Engineering with the researcher, on the page and in the data", () => {
+    const q = graphs.find(([r]) => r.path === "/quantum")![1]["@graph"] as Record<string, any>[];
+    expect(q.find((n) => n["@type"] === "ResearchProject")!.member.member["@id"]).toBe(`${ORIGIN}/#researcher`);
+    expect(q.find((n) => n["@id"] === `${ORIGIN}/quantum#projects`)!.itemListElement).toHaveLength(PROJECTS.length);
+    for (const path of SUBJECT_PAGES) {
+      const r = ROUTES.find((x) => x.path === path)!, shown = text(r.render === "client" ? renderNoscript(path)! : renderPage(path));
+      expect(shown, path).toContain(DIGITAL_ENGINEERING.definition);
+      expect(shown, path).toContain(PERSON.name);
+      expect(r.description, path).toContain(PERSON.name);
+    }
   });
   it("makes no claims the site cannot support", () => {
     const all = JSON.stringify(graphs.map(([, d]) => d));
@@ -159,6 +193,14 @@ describe("head tags", () => {
     expect(html).toContain(`<meta property="og:image" content="${ORIGIN}${IMAGES.og.path}" />`);
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
     expect(html).not.toContain("noindex");
+  });
+  it("gives the pages people share their own preview picture, small enough for chat apps", () => {
+    for (const path of ["/keynote", "/presentation", "/concept-design", "/quantum"]) {
+      const r = ROUTES.find((x) => x.path === path)!, im = IMAGES[r.share!];
+      expect(headTags(r, ctx), path).toContain(`<meta property="og:image" content="${ORIGIN}${im.path}" />`);
+      expect([im.width, im.height, im.type], path).toEqual([1200, 630, "image/jpeg"]);
+      expect(readFileSync(`${root}assets${im.path}`).length, path).toBeLessThan(300_000);
+    }
   });
   it("marks the 404 page noindex without canonical or structured data", () => {
     const html = headTags(NOT_FOUND, { ...ctx, noindex: true });
@@ -201,6 +243,7 @@ describe("robots.txt, sitemap.xml and llms.txt", () => {
     expect(xml.match(/<url>/g)?.length).toBe(ROUTES.length);
     expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length).toBe(ROUTES.length);
     for (const [, loc] of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) expect(loc).toMatch(/^https:\/\/cubetwin\.ev\.engineer\/(images|landing)\//);
+    for (const p of PROJECTS) expect(xml).toContain(`${ORIGIN}${projectPicture(p.id)}`);
     expect(xml).not.toMatch(/\/assets\/|\/downloads\/|\.zip|\.map<|\/api\/|404/);
   });
   it("links only existing pages and the owner's verified links from llms.txt", () => {
@@ -211,6 +254,9 @@ describe("robots.txt, sitemap.xml and llms.txt", () => {
       expect(u.origin === ORIGIN ? PATHS.has(u.pathname) || u.pathname === "/sitemap.xml" : owner.has(url!), url).toBe(true);
     }
     expect(txt).not.toMatch(/github/i);
+    for (const p of PROJECTS) expect(txt).toContain(`${p.id}: ${p.title}`);
+    expect(txt).toContain(DIGITAL_ENGINEERING.definition);
+    expect(txt).toContain("Sudarshana Karkala: Co-Founder & CTO of Gamyaa Aero Systems Private Limited");
   });
 });
 

@@ -30,7 +30,7 @@ describe("hosts with sign-in", () => {
 
 describe("gated pages", () => {
   test("the information pages stay public", () => {
-    for (const p of ["", "/", "/research", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) expect(isPublicPath(p)).toBe(true);
+    for (const p of ["", "/", "/research", "/quantum", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) expect(isPublicPath(p)).toBe(true);
   });
 
   test("every interactive page, and any address that would open the platform, is gated", () => {

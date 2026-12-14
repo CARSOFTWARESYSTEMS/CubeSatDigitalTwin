@@ -1,3 +1,4 @@
+import type { ShareInfo } from "../ui/share";
 import type { ReactNode } from "react";
 import type { SimulationResult } from "@cubetwin/core";
 import type { EarthTextures } from "@cubetwin/three";
@@ -42,6 +43,8 @@ export interface KeynoteProps {
    * place of the brand line, in compact form (brand + menu), and in the full-screen presentation too.
    */
   siteNav?: ReactNode;
+  /** The public address and preview for the Share button; without it there is none. */
+  share?: ShareInfo;
   className?: string;
 }
 

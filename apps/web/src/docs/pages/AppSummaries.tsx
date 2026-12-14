@@ -8,11 +8,14 @@ import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
 import { CHAPTERS as TALK } from "../../../../../packages/experience/src/presentation/slides";
 import { ACTS as FILM, CHAPTERS as FILM_CHAPTERS } from "../../../../../packages/experience/src/concept/manifest";
 import { routeMeta } from "../../seo/routes";
+import { COMPANY, DIGITAL_ENGINEERING, PERSON } from "../../seo/site";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
 import { chapterOf, lessonBySlug, lessonHref, moduleLabel, RESEARCH_HREF, studyLabel } from "../../../../../packages/experience/src/learn/curriculum";
 import { LESSONS as GUIDE_LESSONS, STAGES as GUIDE_STAGES, lessonsOf as guideLessonsOf } from "../../../../../packages/experience/src/battery-guide/curriculum";
 
+/** Who made the Presentation and the film, and what their subject is: the words of slide 1 and the shared definition. */
+const SUBJECT = `${DIGITAL_ENGINEERING.definition} By ${PERSON.name}, ${PERSON.jobTitle}, ${COMPANY.name}.`;
 const NEEDS = "This interactive page needs JavaScript; its 3D views also need WebGL.";
 
 function Summary({ path, h1, intro, items, related }: { path: string; h1: string; intro: string; items: string[]; related: [string, string][] }) {
@@ -64,7 +67,7 @@ export function KeynoteSummary() {
 
 export function PresentationSummary() {
   return <Summary path="/presentation" h1="Satellite Digital Engineering: From First Principles to Orbit"
-    intro="A 49-slide presentation on how a CubeSat is engineered, in 15 chapters. Sixteen animated 3D scenes show the CT-REF-3U reference spacecraft; orbit, sunlight, attitude, power, temperature and the computer's schedule come from the CubeTwin simulation engine. Each scene states what is computed and what is only an illustration. Simulated data; no physical spacecraft is connected and nothing is experimentally validated."
+    intro={`A 49-slide presentation on how a CubeSat is engineered, in 15 chapters. Sixteen animated 3D scenes show the CT-REF-3U reference spacecraft; orbit, sunlight, attitude, power, temperature and the computer's schedule come from the CubeTwin simulation engine. Each scene states what is computed and what is only an illustration. Simulated data; no physical spacecraft is connected and nothing is experimentally validated. ${SUBJECT}`}
     items={[
       ...TALK.map((c) => `Chapter ${c.n}: ${c.title}`),
       "Keyboard, click and touch navigation, a link to every slide, presenter notes, scientific details and full screen",
@@ -74,7 +77,7 @@ export function PresentationSummary() {
 
 export function ConceptDesignSummary() {
   return <Summary path="/concept-design" h1="Satellite Digital Engineering: From an Idea on Earth to a Mission in Space"
-    intro="A narrated 3D film in 49 scenes. A flood on Earth asks for a view from above; the film follows the idea through requirements, a digital spacecraft, hardware, tests, launch and a day in orbit, to a fault that engineers find by comparing telemetry with a model. The spacecraft is CT-REF-3U, a reference design: every number comes from the CubeTwin simulation, no physical spacecraft is connected and nothing is experimentally validated."
+    intro={`A narrated 3D film in 49 scenes. A flood on Earth asks for a view from above; the film follows the idea through requirements, a digital spacecraft, hardware, tests, launch and a day in orbit, to a fault that engineers find by comparing telemetry with a model. The spacecraft is CT-REF-3U, a reference design: every number comes from the CubeTwin simulation, no physical spacecraft is connected and nothing is experimentally validated. ${SUBJECT}`}
     items={[
       ...FILM.map((a) => `Act ${a.n}: ${a.title}. ${a.question} Scenes ${a.from} to ${a.to}: ${FILM_CHAPTERS.filter((c) => c.from >= a.from && c.to <= a.to).map((c) => c.title).join(", ")}`),
       "Watch it as a film with narration and captions, or present it scene by scene; pause and turn the 3D view in either",

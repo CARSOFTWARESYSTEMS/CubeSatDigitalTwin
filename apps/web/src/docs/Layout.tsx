@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import { BRAND, DISCLOSURE, MATURITY } from "../landing/content";
 import { breadcrumbs, DOCS_PATH, type RouteMeta } from "../seo/routes";
+import { Icon } from "../../../../packages/experience/src/design/icons";
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import { CONTENT_REVIEWED, PERSON } from "../seo/site";
 
@@ -13,7 +14,7 @@ export const humanDate = (iso: string) =>
 // The shared site navigation (the same component and link table as every other page). Documentation
 // pages ship without JavaScript; the navigation is plain links and a <details> menu, so it still works.
 function SiteHeader({ path }: { path: string }) {
-  return <SiteNav path={path} variant="solid" position="static" cta={<a className="ct-nav-cta" href="/research" data-cta="nav_start"><span>Explore Research</span></a>} />;
+  return <SiteNav path={path} variant="solid" position="static" cta={<a className="ct-nav-cta" href="/research" data-cta="nav_start" aria-label="Explore Research"><Icon.Book /> <span>Explore Research</span></a>} />;
 }
 
 export function Breadcrumbs({ meta }: { meta: RouteMeta }) {
@@ -30,7 +31,7 @@ export function Breadcrumbs({ meta }: { meta: RouteMeta }) {
   );
 }
 
-function SiteFooter() {
+export function SiteFooter() {
   return (
     <footer className="lp-footer dx-footer">
       <div className="lp-wrap lp-footer-grid">
@@ -41,7 +42,7 @@ function SiteFooter() {
         <p className="lp-footer-mark">EV.ENGINEER™</p>
       </div>
       <nav className="lp-wrap dx-footer-links" aria-label="Site">
-        <a href="/">Home</a><a href="/platform">Platform</a><a href="/keynote">Keynote</a><a href="/research">Research</a>
+        <a href="/">Home</a><a href="/platform">Platform</a><a href="/keynote">Keynote</a><a href="/quantum">Quantum Lab</a><a href="/research">Research</a>
         <a href={DOCS_PATH}>Documentation</a><a href={`${DOCS_PATH}/references`}>References</a><a href="/about">About</a><a href="/contact">Contact Us</a>
       </nav>
       <div className="lp-wrap lp-footer-fine">

@@ -6,6 +6,11 @@ import script from "./script.json";
 
 export const TITLE = "Satellite Digital Engineering", SUBTITLE = "From an Idea on Earth to a Mission in Space.";
 export const RESEARCHER = { name: "Sudarshana Karkala", role: "Co-Founder, CTO", company: "Gamyaa Aero Systems Private Limited" } as const;
+/** The last scene: the company's contact details and the founders, as on the Presentation's slide 49. */
+export const CLOSING = {
+  site: "gamyaa.in", href: "https://www.gamyaa.in/", email: "gamyaa.aerosystems@gmail.com", place: "Bengaluru, India",
+  founders: [{ name: "Purushothama Padmanabha", role: "Founder & CEO", phone: "+91 98866 43942" }, { name: "Sudarshana Karkala", role: "Co-Founder & CTO", phone: "+91 98455 61518" }],
+} as const;
 export const LAST = 49, DEMO = 48;
 
 /** What stands behind a picture (the brief's capability classes). No scene is physically validated. */
@@ -47,33 +52,31 @@ export interface SceneInfo {
   /** `line`: each entry on its own line; otherwise they run on as one sentence. */
   stack?: boolean;
   basis: Capability;
-  /** One short clarification in the picture where it could be taken for a record of something real. */
-  tag?: string;
-  /** Time at which the clarification no longer applies. */
-  tagTo?: number;
+  /** Short clarifications in the picture: what is simulated or made for the film, and where a real image comes from. Each with its time in the scene. */
+  tags: readonly (readonly [text: string, from: number, to?: number])[];
   /** Description for screen readers and the still's alternative text. */
   what: string;
   /** Where the audience can look further, live, and come back. */
   explore?: readonly [href: string, label: string];
 }
 
-const s = (n: number, name: string, text: readonly (string | readonly [string, number, number?])[], basis: Capability, what: string, more: Partial<Pick<SceneInfo, "stack" | "tag" | "tagTo" | "explore">> = {}): SceneInfo =>
-  ({ n, name, text: text.map((x) => (typeof x === "string" ? [x, 0.9] as const : x)), basis, what, ...more });
+const s = (n: number, name: string, text: readonly (string | readonly [string, number, number?])[], basis: Capability, what: string, { tag, ...more }: Partial<Pick<SceneInfo, "stack" | "explore">> & { tag?: string | SceneInfo["tags"] } = {}): SceneInfo =>
+  ({ n, name, text: text.map((x) => (typeof x === "string" ? [x, 0.9] as const : x)), basis, what, tags: typeof tag === "string" ? [[tag, 1.2]] : tag ?? [], ...more });
 const HARDWARE = ["/hardware", "Hardware Explorer"] as const, PLATFORM = ["/platform", "CubeTwin platform"] as const, BATTERY = ["/subsystems/battery?ws=hardware&packs=2#battery", "Battery Digital Twin"] as const, OPERATE = ["/subsystems/battery?ws=operate&packs=2#battery", "Battery Digital Twin"] as const, ECLIPSE = ["/experiment/eclipse-survival", "Eclipse experiment"] as const;
-const SIM = "Simulated data", FICTION = "Fictional region";
+const SIM = "Simulated data", FICTION = "Place made for the film", ASSAM = "Assam, India, 28 May 2022. Image: Copernicus Sentinel-2", TWICE = "Assam, India, 15 February and 28 May 2022. Images: Copernicus Sentinel-2";
 
 export const SCENES: readonly SceneInfo[] = [
   s(1, "Opening title", [], "illustrative", "The Earth's limb before sunrise, with the film's title, its subtitle and the researcher's name."),
   s(2, "A satellite in orbit", [], "simulated", "CT-REF-3U, a three-unit CubeSat, comes out of the Earth's shadow. The Sun rises over the limb and lights its solar panels.", { explore: HARDWARE }),
   s(3, "It began on Earth", [["It began on Earth.", 1.4]], "illustrative", "Morning in a river valley: fields, a village, a road and a bridge, seen from the hillside.", { tag: FICTION }),
   s(4, "The problem", [], "illustrative", "The same valley in heavy rain. The river leaves its bed and covers the lower fields and the road. From the village, only the nearest water can be seen.", { tag: FICTION }),
-  s(5, "The bigger picture", [["What if we could see the bigger picture?", cue(5, 0, 0.55)]], "illustrative", "The camera climbs from the valley through rain and cloud until the whole flooded valley, and then the curve of the Earth, is in view.", { tag: FICTION }),
+  s(5, "The bigger picture", [["What if we could see the bigger picture?", cue(5, 0, 0.55)]], "illustrative", "The camera climbs from the valley through rain and cloud until a whole flooded region is in view, in a real satellite image, and then the curve of the Earth.", { tag: [[FICTION, 1.2, 4.4], [ASSAM, 6.4, 11.2]] }),
   s(6, "An idea becomes a mission", ["An idea becomes a mission."], "simulated", "A region marked on the Earth, candidate orbits above it, and the orbit that is chosen."),
-  s(7, "Define the mission", [], "simulated", "One pass told as a story: the spacecraft observes the region, stores the image, meets a ground station later in its orbit and sends the data down."),
-  s(8, "Define success", [["Coverage.", cue(8, 1)], ["Image quality.", cue(8, 2)], ["Data delivery.", cue(8, 3)]], "illustrative", "The valley from above, measured three ways: the strip that one pass covers, the size of one picture element, and the time until the map arrives.", { stack: true, tag: FICTION }),
+  s(7, "Define the mission", [], "simulated", "One pass told as a story: the spacecraft observes the region, stores the image, meets a ground station later in its orbit and sends the data down.", { tag: [[ASSAM, cue(7, 1, 0.32) + 0.5, cue(7, 2) - 0.4], [ASSAM, cue(7, 3) + 0.4]] }),
+  s(8, "Define success", [["Coverage.", cue(8, 1)], ["Image quality.", cue(8, 2)], ["Data delivery.", cue(8, 3)]], "illustrative", "A flooded region in a real satellite image, measured three ways: the strip that one pass covers, the size of one picture element, and the time until the map arrives.", { stack: true, tag: ASSAM }),
   s(9, "What must we build?", ["What must we build?"], "implemented", "The payload alone in space. Each subsystem that it needs arrives in turn and connects, until the spacecraft is complete.", { explore: HARDWARE }),
   s(10, "Analyse before designing", [], "simulated", "The open spacecraft beside four limits of its orbit. A more demanding payload is chosen, and the energy left over in every orbit shrinks.", { explore: PLATFORM }),
-  s(11, "Everything is connected", ["Everything is connected."], "illustrative", "A line runs from the valley to the camera, and on to pointing, power, software and structure. Each need lights the part that answers it."),
+  s(11, "Everything is connected", ["Everything is connected."], "illustrative", "A line runs from the ground to the camera, and on to pointing, power, software and structure. Each need lights the part that answers it.", { tag: [[TWICE, cue(11, 3) + 0.2, cue(11, 4) - 0.6]] }),
   s(12, "Build it digitally first", ["What if we could build it digitally first?"], "implemented", "The spacecraft takes form as a digital model: first its shape, then its connections, then its behaviour.", { explore: PLATFORM }),
   s(13, "CubeTwin", [["CubeTwin", cue(13, 0) - 0.4]], "implemented", "The spacecraft comes out of the dark. A plane passes through it and turns hardware into models, which then run together through one orbit.", { explore: PLATFORM }),
   s(14, "Physics. Mathematics. Data.", [["Physics.", cue(14, 5)], ["Mathematics.", cue(14, 5, 0.42)], ["Data.", cue(14, 5, 0.72)]], "simulated", "Five phenomena and the equation behind each: gravity and the orbit, sunlight and power, stored energy, heat and temperature, rotation and direction."),
@@ -100,18 +103,18 @@ export const SCENES: readonly SceneInfo[] = [
   s(35, "Deployment", [], "illustrative", "In orbit the deployer's door opens, a spring pushes the spacecraft out, and the two drift apart above the Earth.", { tag: "Illustration" }),
   s(36, "Alone in space", [["Alone in space.", 1.4]], "simulated", "The spacecraft tumbles slowly above the night side, with no light on the ground below."),
   s(37, "Bringing the spacecraft to life", [], "simulated", "Power, computer, antennas, then the magnetic coils: the tumble fades and the panels turn to the Sun.", { tag: "Representative sequence" }),
-  s(38, "Hello, Earth", [["Hello, Earth.", cue(38, 1)]], "simulated", "A ground station at dusk turns its antennas to a moving star. The first values arrive beside the values that the model predicts.", { tag: "Simulated telemetry" }),
+  s(38, "Hello, Earth", [["Hello, Earth.", cue(38, 1)]], "simulated", "A ground station at dusk turns its antennas to a moving star. The first values arrive beside the values that the model predicts.", { tag: [[FICTION, 1.2, cue(38, 2) - 0.6], ["Simulated telemetry", cue(38, 2)]] }),
   s(39, "Life in orbit", ["Life in orbit."], "simulated", "One whole orbit: sunlight, shadow and contact, with the battery and the temperature following.", { tag: SIM, explore: PLATFORM }),
-  s(40, "Information from space", [], "illustrative", "Light enters the payload, the image crosses the computer into memory and goes to the radio. On the ground it becomes a map of water and dry roads.", { tag: FICTION }),
-  s(41, "Beyond one mission", [["Connect.", cue(41, 1)], ["Observe.", cue(41, 2)], ["Understand.", cue(41, 3)]], "illustrative", "Other problems and other spacecraft: messages from remote sensors, instruments for the weather, images of fields.", {}),
+  s(40, "Information from space", [], "illustrative", "Light enters the payload, the image crosses the computer into memory and goes to the radio. On the ground it becomes a map of the water and of a road above it, drawn over a real satellite image.", { tag: [[ASSAM, cue(40, 2, 0.5)]] }),
+  s(41, "Beyond one mission", [["Connect.", cue(41, 1)], ["Observe.", cue(41, 2)], ["Understand.", cue(41, 3)]], "illustrative", "Other problems and other spacecraft: messages from remote sensors, instruments for the weather, images of the same fields on two dates.", { tag: [[TWICE, cue(41, 3), cue(41, 4, 0.9)]] }),
   s(42, "Something has gone wrong", [], "simulated", "The same orbit, the same shadow. The received battery values leave the predicted line.", { tag: "Simulated telemetry", explore: OPERATE }),
   s(43, "What went wrong?", ["What went wrong?"], "simulated", "Five explanations, each run through the model and laid over the received values. Only the extra load follows them.", { tag: "Simulated telemetry", explore: OPERATE }),
   s(44, "Understand. Simulate. Recover.", [["Understand.", 0.8], ["Simulate.", cue(44, 0, 0.35)], ["Recover.", cue(44, 3)]], "simulated", "Three answers are tried in the model. One is approved and sent; the load drops and the battery recovers.", { tag: "Simulated. Recovery with a real spacecraft is research", explore: OPERATE }),
   s(45, "Space is not empty", [["Space is not empty.", cue(45, 1) - 0.3]], "illustrative", "The spacecraft alone above the Earth. Then the tracked objects appear, until the orbits around the planet can be seen in points of light.", { tag: "Representative distribution, not a catalogue" }),
   s(46, "Protect the mission", [["Protect the spacecraft.", 0.8], ["Protect the mission.", cue(46, 1)]], "illustrative", "Two orbits cross. Each predicted position carries an ellipsoid of uncertainty, which shrinks as new tracking arrives.", { stack: true, tag: "Illustration" }),
-  s(47, "Back to where it all began", [["Back to where it all began.", 1.6, cue(47, 2) - 0.4], ["Satellite Digital Engineering.", cue(47, 5)]], "illustrative", "The valley after the flood, with the map laid over it. Then the spacecraft's last light over the dark Earth, and a sunrise.", { tag: FICTION, tagTo: cue(47, 2) - 0.4 }),
+  s(47, "Back to where it all began", [["Back to where it all began.", 1.6, cue(47, 2) - 0.4], ["Satellite Digital Engineering.", cue(47, 5)]], "illustrative", "The valley after the flood, with the map laid over it. Then the spacecraft's last light over the dark Earth, and a sunrise.", { tag: [[FICTION, 1.2, cue(47, 2) - 0.4]] }),
   s(48, "Live demo", ["LIVE DEMO"], "implemented", "The words LIVE DEMO, with links to the hardware, the battery twin and the simulation."),
-  s(49, "Thank you", ["Thank you."], "illustrative", "The words Thank you, with the address gamyaa.in, over the dark limb of the Earth."),
+  s(49, "Thank you", ["Thank you."], "illustrative", "The words Thank you, with the company's name and address and the two founders, on a dark blue background."),
 ];
 export const sceneOf = (n: number) => SCENES[n - 1]!;
 

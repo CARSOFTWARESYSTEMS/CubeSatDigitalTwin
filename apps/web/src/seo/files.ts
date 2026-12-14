@@ -1,9 +1,10 @@
 // robots.txt, sitemap.xml (with image entries) and llms.txt, generated from the route table
 // at build time so they always list exactly the pages that exist.
 import { IMAGES, type ImageKey } from "./images.ts";
+import { projectPicture, PROJECTS, QUANTUM_PATH, QUESTIONS } from "../quantum/content.ts";
 import { DOCS_PATH, ROUTES } from "./routes.ts";
 import { RESEARCH_HREF } from "../../../../packages/experience/src/learn/curriculum.ts";
-import { PERSON, RESEARCH_LINKS, SITE } from "./site.ts";
+import { COMPANY, DIGITAL_ENGINEERING, PERSON, RESEARCH_LINKS, SITE } from "./site.ts";
 
 /** Search engines: indexing for classic results and Google AI Overviews / AI Mode (Googlebot), Bing and Copilot (Bingbot). */
 export const SEARCH_CRAWLERS = ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot"] as const;
@@ -38,7 +39,9 @@ export function sitemapXml(siteUrl: string): string {
   const abs = (p: string) => new URL(p, `${siteUrl}/`).toString();
   const urls = ROUTES.map((r) => {
     const keys = [...new Set<ImageKey>([r.image, ...(r.images ?? [])])];
-    const imgs = keys.map((k) => `\n    <image:image><image:loc>${xmlEsc(abs(IMAGES[k].path))}</image:loc></image:image>`).join("");
+    // The Quantum Lab also lists the picture of each project.
+    const files = [...keys.map((k) => IMAGES[k].path as string), ...(r.path === QUANTUM_PATH ? PROJECTS.map((p) => projectPicture(p.id)) : [])];
+    const imgs = files.map((f) => `\n    <image:image><image:loc>${xmlEsc(abs(f))}</image:loc></image:image>`).join("");
     return `  <url>\n    <loc>${xmlEsc(abs(r.path))}</loc>\n    <lastmod>${r.updated}</lastmod>${imgs}\n  </url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
@@ -62,6 +65,15 @@ export function llmsTxt(siteUrl: string | undefined, facts: { summary: string; k
     "## Research",
     line(RESEARCH_HREF),
     ...ROUTES.filter((r) => r.path.startsWith(`${RESEARCH_HREF}/`)).map((r) => line(r.path)),
+    "",
+    "## Quantum Lab (proposed research)",
+    line(QUANTUM_PATH),
+    ...PROJECTS.map((p) => `- [${p.id}: ${p.title}](${abs(`${QUANTUM_PATH}#${p.id.toLowerCase()}`)}): ${p.problem}`),
+    "",
+    `## ${DIGITAL_ENGINEERING.term} and the researcher`,
+    `- ${DIGITAL_ENGINEERING.term}: ${DIGITAL_ENGINEERING.definition}`,
+    `- ${PERSON.name}: ${PERSON.jobTitle} of ${COMPANY.name} (${COMPANY.city}, India). Researcher behind CubeTwin, the CubeTwin Quantum Lab and the ${DIGITAL_ENGINEERING.term} presentation and film.`,
+    ...QUESTIONS.map((x) => `- ${x.q} ${x.a}`),
     "",
     "## Interactive tools",
     line("/platform"), line("/hardware"), line("/keynote"), line("/presentation"), line("/concept-design"), line("/experiment/eclipse-survival"),

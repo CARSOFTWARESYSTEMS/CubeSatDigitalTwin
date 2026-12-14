@@ -13,6 +13,9 @@ import type { ArchitectureFrame } from "./Architecture";
 import type { CinemaEarth } from "../../../three/src/cinema/sky";
 import { setHash, useHash, useReducedMotion, useWebGL } from "../ui/capabilities";
 import { useOneVoice } from "../ui/one-voice";
+import { FULLSCREEN_ICON, usePageFullscreen } from "../ui/page-fullscreen";
+import type { ShareInfo } from "../ui/share";
+import ShareSheet, { SHARE_ICON } from "../ui/ShareSheet";
 import { GamyaaLogo } from "./Logo";
 import { DetailsPanel, hasDetails, hasNotes, NotesPanel } from "./Panels";
 import { SCENE_NOTES } from "./scene-notes";
@@ -29,8 +32,10 @@ export interface PresentationProps {
   earth: { high: CinemaEarth; low: CinemaEarth };
   /** Folder of the static stills shown when WebGL is not available. */
   stills: string;
+  /** The public address and preview for the Share button; without it there is none. */
+  share?: ShareInfo;
 }
-type Panel = "notes" | "details" | "chapters" | "keys";
+type Panel = "notes" | "details" | "chapters" | "keys" | "share";
 
 const FADE_MS = 620, LEAVE_MS = 170, REST_MS = 1400, IDLE_MS = 2600, CHANNEL = "cubetwin-presentation";
 const sceneOf = (s: Slide): SceneId | null => (s.kind === "visual" ? s.scene : null);
@@ -40,17 +45,13 @@ export const slideLabel = (s: Slide): string => {
   return `Slide ${s.n} of ${LAST_SLIDE}. ${s.kind === "visual" ? `${c ? `${c.title} ` : ""}${SCENE_NOTES[s.scene].what}` : textOf(s).join(" ")}`;
 };
 
-type FullscreenElement = HTMLElement & { webkitRequestFullscreen?: () => void };
-type FullscreenDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
-const fullElement = () => document.fullscreenElement ?? (document as FullscreenDocument).webkitFullscreenElement ?? null;
-
 /** Rendering tier from what the device says about itself; the canvas then measures what its GPU can do. */
 function deviceTier(): "high" | "medium" | "low" {
   if (!window.matchMedia("(pointer: coarse)").matches) return "high";
   return Math.min(window.innerWidth, window.innerHeight) < 560 ? "low" : "medium";
 }
 
-export default function Presentation({ earth, stills }: PresentationProps) {
+export default function Presentation({ earth, stills, share }: PresentationProps) {
   const presenter = useMemo(() => new URLSearchParams(window.location.search).get("presenter") === "1", []);
   const hash = useHash();
   const n = parseSlideHash(hash) ?? 1;
@@ -72,10 +73,10 @@ export default function Presentation({ earth, stills }: PresentationProps) {
     return () => { channel.current = null; c.close(); };
   }, [go]);
   if (presenter) return <Suspense fallback={null}><PresenterView n={n} go={go} /></Suspense>;
-  return <Show n={n} go={go} earth={earth} stills={stills} />;
+  return <Show n={n} go={go} earth={earth} stills={stills} share={share} />;
 }
 
-function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } & PresentationProps) {
+function Show({ n, go, earth, stills, share }: { n: number; go: (n: number) => void } & PresentationProps) {
   const slide = SLIDES[n - 1]!, chapter = chapterOf(slide), scene = sceneOf(slide);
   const webgl = useWebGL(), reducedMotion = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -88,8 +89,6 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
   const takeVoice = useOneVoice(useCallback(() => setNarration(false), []));
   useEffect(() => { if (narration) takeVoice(); }, [narration, takeVoice]);
   const [idle, setIdle] = useState(false);
-  const [full, setFull] = useState(false);
-  const [immersive, setImmersive] = useState(false);
   const [lost, setLost] = useState(false);
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState<ReadonlySet<SceneId>>(() => new Set());
@@ -125,36 +124,7 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
   useEffect(() => { setPlaying(true); setProgress(0); }, [n]);
 
   const step = useCallback((d: 1 | -1) => go(n + d), [go, n]);
-  // Full screen, with two ways out when the browser refuses: an iPhone hides the controls instead (its page already fills
-  // the view); an editor's or another page's preview pane offers the presentation in a window of its own.
-  const [notice, setNotice] = useState<"window" | "hidden" | null>(null);
-  const toggleFull = useCallback(() => {
-    const el = root.current as FullscreenElement | null, doc = document as FullscreenDocument;
-    if (!el) return;
-    setNotice(null);
-    if (fullElement()) { void (doc.exitFullscreen ?? doc.webkitExitFullscreen)?.call(doc); return; }
-    if (immersive) { setImmersive(false); return; }
-    let done = false;
-    const refused = () => {
-      if (done || fullElement()) return;
-      done = true;
-      if (window.matchMedia("(pointer: coarse)").matches) { setImmersive(true); setIdle(true); setNotice("hidden"); } else setNotice("window");
-    };
-    const ask = el.requestFullscreen ?? el.webkitRequestFullscreen;
-    if (!ask || doc.fullscreenEnabled === false) { refused(); return; }
-    window.setTimeout(refused, 900); // some panes neither accept nor refuse
-    try { (ask.call(el) as Promise<void> | undefined)?.catch?.(refused); } catch { refused(); }
-  }, [immersive]);
-  useEffect(() => {
-    if (!notice) return;
-    const id = window.setTimeout(() => setNotice(null), notice === "window" ? 9000 : 3200);
-    return () => window.clearTimeout(id);
-  }, [notice]);
-  useEffect(() => {
-    const f = () => { setFull(!!fullElement()); if (fullElement()) setNotice(null); };
-    document.addEventListener("fullscreenchange", f); document.addEventListener("webkitfullscreenchange", f);
-    return () => { document.removeEventListener("fullscreenchange", f); document.removeEventListener("webkitfullscreenchange", f); };
-  }, []);
+  const screen = usePageFullscreen(root), { on: full, native: fullNative, notice, toggle: toggleFull, leave: leaveFull } = screen;
   const openPresenter = useCallback(() => { window.open(`${window.location.pathname}?presenter=1${window.location.hash || "#1"}`, "cubetwin-presentation-presenter", "width=1180,height=820"); }, []);
   const restart = useCallback(() => { setReplay((r) => r + 1); setPlaying(true); setProgress(0); }, []);
 
@@ -172,6 +142,8 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
     window.addEventListener("pointermove", move);
     return () => { window.removeEventListener("pointermove", move); window.clearTimeout(timer.current); };
   }, [wake]);
+  // After a change the controls show for a moment, so that the way out is seen; a phone without full screen hides them instead.
+  useEffect(() => { if (full && !fullNative) setIdle(true); else wake(); }, [full, fullNative, wake]);
 
   const digits = useRef("");
   useEffect(() => {
@@ -188,7 +160,7 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
       else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); step(-1); }
       else if (k === "Home") { e.preventDefault(); go(1); }
       else if (k === "End") { e.preventDefault(); go(LAST_SLIDE); }
-      else if (k === "Escape") { setPanel(null); setImmersive(false); }
+      else if (k === "Escape") { setPanel(null); leaveFull(); }
       else if (k === "f" || k === "F") toggleFull();
       else if (k === "p" || k === "P") setPlaying((x) => !x);
       else if (k === "r" || k === "R") restart();
@@ -197,11 +169,12 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
       else if (k === "c" || k === "C") toggle("chapters");
       else if (k === "v" || k === "V") setNarration((x) => !x);
       else if (k === "w" || k === "W") openPresenter();
+      else if ((k === "s" || k === "S") && share) toggle("share");
       else if (k === "?") toggle("keys");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [demo, go, step, toggleFull, restart, openPresenter]);
+  }, [demo, go, step, toggleFull, leaveFull, restart, openPresenter, share]);
 
   useEffect(() => {
     if (!narration || typeof speechSynthesis === "undefined") return;
@@ -246,12 +219,13 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
         <Btn id={2} label="Next slide" onClick={() => step(1)} disabled={n === LAST_SLIDE} d="M9 5l7 7-7 7" />
         {/* Always in place, so that no button moves between slides; without an animation these two are switched off. */}
         <Btn id={3} label={animated && !playing ? "Resume animation" : "Pause animation"} onClick={() => setPlaying((x) => !x)} disabled={!animated} d={animated && !playing ? "M8 5.5v13l11-6.5z" : "M9 6v12M15 6v12"} />
-        <Btn id={4} label="Replay animation" onClick={restart} disabled={!animated} d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4" />
+        <Btn id={4} label="Replay animation" onClick={restart} disabled={!animated} d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4" wide />
         <Btn id={5} label="Chapters" pressed={panel === "chapters"} onClick={() => setPanel((p) => (p === "chapters" ? null : "chapters"))} d="M5 7h14M5 12h14M5 17h9" />
         <Btn id={6} label="Presenter notes" pressed={panel === "notes"} onClick={() => setPanel((p) => (p === "notes" ? null : "notes"))} disabled={!hasNotes(slide)} d="M6 4h9l4 4v12H6zM9 11h7M9 15h5" />
         <Btn id={7} label="Scientific details" pressed={panel === "details"} onClick={() => setPanel((p) => (p === "details" ? null : "details"))} disabled={!hasDetails(slide)} d="M12 11v6M12 7.2v.1M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z" />
         <Btn id={8} label="Keyboard shortcuts and more" pressed={panel === "keys"} onClick={() => setPanel((p) => (p === "keys" ? null : "keys"))} d="M5 12h.1M12 12h.1M19 12h.1" />
-        <Btn id={9} label={full || immersive ? "Leave full screen" : "Full screen"} pressed={full || immersive} onClick={toggleFull} d={full || immersive ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
+        {share && <Btn id={15} label="Share" pressed={panel === "share"} onClick={() => setPanel((p) => (p === "share" ? null : "share"))} d={SHARE_ICON} />}
+        <Btn id={9} label={full ? "Leave full screen" : "Full screen"} pressed={full} onClick={toggleFull} d={full ? FULLSCREEN_ICON.leave : FULLSCREEN_ICON.enter} />
       </div>
     </div>
   );
@@ -281,7 +255,7 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
       <div className="ps-track" aria-hidden="true" style={{ "--k": (n - 1 + (scene ? progress : 1)) / LAST_SLIDE } as CSSProperties} />
 
       {panel && (
-        <aside className={`ps-panel ps-panel-${panel}`} role="dialog" aria-label={{ notes: "Presenter notes", details: "Scientific details", chapters: "Chapters", keys: "Keyboard shortcuts and more" }[panel]}>
+        <aside className={`ps-panel ps-panel-${panel}`} role="dialog" aria-label={{ notes: "Presenter notes", details: "Scientific details", chapters: "Chapters", keys: "Keyboard shortcuts and more", share: "Share" }[panel]}>
           <button type="button" className="ps-x" data-analytics-id="presentation-button-10" data-analytics-event="feature_use" onClick={() => setPanel(null)} aria-label="Close">×</button>
           {panel === "notes" && <NotesPanel slide={slide} />}
           {panel === "details" && <DetailsPanel slide={slide} />}
@@ -294,15 +268,17 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
               ))}
             </nav>
           )}
+          {panel === "share" && share && <ShareSheet info={share} here={n > 1 ? { label: `Slide ${n}`, hash: `#${n}` } : null} name="presentation" />}
           {panel === "keys" && (
             <>
               <h2>Presenting</h2>
               <div className="ps-actions">
                 <button type="button" data-analytics-id="presentation-button-12" data-analytics-event="feature_use" onClick={openPresenter}>Open presenter window</button>
                 <button type="button" data-analytics-id="presentation-button-13" data-analytics-event="feature_use" aria-pressed={narration} onClick={() => setNarration((x) => !x)}>{narration ? "Narration on" : "Narration off"}</button>
+                <button type="button" className="ps-small" data-analytics-id="presentation-button-16" data-analytics-event="feature_use" disabled={!animated} onClick={() => { setPanel(null); restart(); }}>Replay animation</button>
               </div>
               <dl className="ps-keys">
-                {[["→  Space  click", "Next slide"], ["←", "Previous slide"], ["Home  End", "First, last slide"], ["1 4 Enter", "Go to slide 14"], ["F", "Full screen"], ["P", "Pause or resume the animation"], ["R", "Replay the animation"], ["C", "Chapters"], ["N", "Presenter notes"], ["D", "Scientific details"], ["W", "Presenter window"], ["V", "Narration"], ["Esc", "Close, return from the demo"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                {[["→  Space  click", "Next slide"], ["←", "Previous slide"], ["Home  End", "First, last slide"], ["1 4 Enter", "Go to slide 14"], ["F", "Full screen"], ["P", "Pause or resume the animation"], ["R", "Replay the animation"], ["C", "Chapters"], ["N", "Presenter notes"], ["D", "Scientific details"], ["W", "Presenter window"], ["V", "Narration"], ...(share ? [["S", "Share"]] : []), ["Esc", "Close, return from the demo"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
             </>
           )}
@@ -328,9 +304,9 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
   );
 }
 
-function Btn({ id, label, d, onClick, pressed, disabled }: { id: number; label: string; d: string; onClick: () => void; pressed?: boolean; disabled?: boolean }) {
+function Btn({ id, label, d, onClick, pressed, disabled, wide }: { id: number; label: string; d: string; onClick: () => void; pressed?: boolean; disabled?: boolean; /** Left out on a phone. */ wide?: boolean }) {
   return (
-    <button type="button" data-analytics-id={`presentation-button-${id}`} data-analytics-event="feature_use" aria-label={label} title={label} aria-pressed={pressed} disabled={disabled}
+    <button type="button" data-analytics-id={`presentation-button-${id}`} data-analytics-event="feature_use" data-wide={wide ? "" : undefined} aria-label={label} title={label} aria-pressed={pressed} disabled={disabled}
       onClick={(e) => { if (e.detail > 0) e.currentTarget.blur(); onClick(); }}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
     </button>

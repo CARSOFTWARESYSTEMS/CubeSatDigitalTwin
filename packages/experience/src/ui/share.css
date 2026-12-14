@@ -1,0 +1,29 @@
+/* The Share panel. Neutral greys on the panel of the page it stands in; white is the one accent, as on the site. */
+.sh { display: grid; gap: 18px; font-family: "SF Pro Text", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #f5f7fa; }
+.sh h2 { margin: 0; font: 600 26px/1.2 "SF Pro Display", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.02em; color: #fff; }
+.sh-card { overflow: hidden; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); }
+.sh-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.sh .sh-card p { margin: 0; padding: 14px 16px 16px; display: grid; gap: 4px; font-size: 14px; line-height: 1.45; color: rgba(245, 247, 250, 0.72); }
+.sh-card b { font-size: 15px; font-weight: 600; color: #fff; }
+.sh-from { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.sh-from legend { float: left; margin-right: 10px; padding: 0; font-size: 14px; color: rgba(245, 247, 250, 0.72); }
+.sh-from label { position: relative; cursor: pointer; }
+.sh-from input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sh-from span { display: grid; place-items: center; height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: rgba(245, 247, 250, 0.72); border: 1px solid transparent; white-space: nowrap; }
+.sh-from input:checked + span { color: #fff; border-color: rgba(255, 255, 255, 0.34); background: rgba(255, 255, 255, 0.08); }
+.sh-from input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.sh-link { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(0, 0, 0, 0.35); }
+.sh-link:focus-within { border-color: rgba(255, 255, 255, 0.4); }
+.sh-link input { flex: 1; min-width: 0; height: 40px; padding: 0 4px 0 16px; border: 0; outline: 0; background: none; color: #f5f7fa; font: 400 14px/1 "SF Pro Text", Inter, system-ui, sans-serif; text-overflow: ellipsis; }
+.sh .sh-link button { flex: none; height: 40px; min-width: 104px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #07090c; font: 600 14px/1 "SF Pro Text", Inter, system-ui, sans-serif; cursor: pointer; }
+.sh .sh-link button:hover { background: #e6eaf0; } .sh .sh-link button[data-done] { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sh .sh-said { margin: -10px 0 0 16px; min-height: 18px; font-size: 13px; line-height: 18px; color: rgba(245, 247, 250, 0.72); }
+.sh-ways { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 92px); gap: 6px; }
+.sh .sh-ways :is(a, button) { display: grid; justify-items: center; gap: 8px; padding: 10px 4px; border: 0; border-radius: 14px; background: none; color: rgba(245, 247, 250, 0.84); font: 500 13px/1.2 "SF Pro Text", Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.sh .sh-ways :is(a, button):hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.sh-ways i { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; }
+.sh-ways svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sh-ways button svg { stroke-width: 2.6; }
+.sh :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sh .sh-note { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 1.5; color: rgba(245, 247, 250, 0.62); }
+@media (max-width: 420px) { .sh-from legend { display: none; } .sh .sh-link button { min-width: 92px; padding: 0 14px; } }

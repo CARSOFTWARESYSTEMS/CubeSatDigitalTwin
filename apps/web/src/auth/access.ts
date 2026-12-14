@@ -55,14 +55,14 @@ export function signInSiteFor(host: string | null | undefined): SignInSite | nul
 
 // ── Which pages are gated ──────────────────────────────────────────────────
 //
-// The information pages stay public: home, the Research Framework index, documentation, About,
+// The information pages stay public: home, the Research Framework index, Quantum Lab, documentation, About,
 // Contact and Privacy (their prerendered text, search listing and llms.txt are unchanged). Every
 // interactive page (Platform, Hardware Explorer, Battery Digital Twin, Keynote, each Research
 // Study, the experiment) and any other address that would open the platform needs demo access.
 
 /** True for the pages anyone may open. `path` has no trailing slash ("" is the home page). */
 export function isPublicPath(path: string): boolean {
-  return path === "" || path === "/" || path === "/research"
+  return path === "" || path === "/" || path === "/research" || path === "/quantum"
     || path === "/docs" || path.startsWith("/docs/")
     || path === "/about" || path === "/contact" || path === "/privacy";
 }

@@ -28,7 +28,7 @@ if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.htm
 const NOSCRIPT_STYLE = "<noscript><style>.lp-reveal{opacity:1!important;transform:none!important}</style></noscript>";
 
 function page(meta, { noindex = false } = {}) {
-  let html = template.replace(block, ssr.headTags(meta, { ...ctx, noindex, faq: meta.path === "/about" ? ssr.FAQ : undefined }));
+  let html = template.replace(block, ssr.headTags(meta, { ...ctx, noindex, faq: ssr.faqFor(meta.path) }));
   const lp = meta.kind !== "app" && meta.kind !== "learning" && meta.kind !== "tutorial";
   if (lp) html = html.replace('<html lang="en">', '<html lang="en" class="lp-root">');
   if (meta.render === "hydrate") {

@@ -20,6 +20,7 @@ export const SITE = {
 export const PRIMARY_KEYWORDS: readonly string[] = [
   "CubeSat Digital Twin Research", "Satellite Digital Twin Research", "Spacecraft Engineering Research",
   "Physics-Based Spacecraft Simulation", "Computational Spacecraft Engineering", "Satellite Systems Engineering",
+  "Satellite Digital Engineering",
 ];
 
 /** The date the published text was last reviewed against the code (ISO 8601). Update when content changes. */
@@ -32,6 +33,23 @@ export const PERSON = {
   designation: RESEARCHER.designation as readonly string[],
   profileUrl: RESEARCHER.profileUrl,
   photo: RESEARCHER.photo,
+  /** As on the Presentation's first and last slide (owner's text). */
+  jobTitle: "Co-Founder & CTO",
+  knowsAbout: ["Satellite Digital Engineering", "Satellite and space systems", "CubeSat digital twins", "Digital twins", "Quantum computing for satellite engineering", "Cybersecurity"],
+} as const;
+
+/** The company the researcher works for (contact page, Presentation slide 49; seo.test compares the values). */
+export const COMPANY = {
+  name: "Gamyaa Aero Systems Private Limited",
+  alternateNames: ["Gamyaa", "Gamyaa Aero Systems"],
+  url: "https://aerosystems.gamyaa.in/",
+  city: "Bengaluru", country: "IN",
+} as const;
+
+/** The subject the site teaches, defined once: /quantum, /about, llms.txt and the structured data use this sentence. */
+export const DIGITAL_ENGINEERING = {
+  term: "Satellite Digital Engineering",
+  definition: "Satellite Digital Engineering designs, tests and operates a satellite through connected digital models before and after the hardware exists.",
 } as const;
 
 /** Verified public links supplied by the owner (brief of 5 Dec 2026). */

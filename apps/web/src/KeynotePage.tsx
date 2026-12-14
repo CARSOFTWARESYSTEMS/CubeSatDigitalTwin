@@ -1,5 +1,6 @@
 import { CurriculumMap, Keynote, lessonHref, REFERENCE_LESSON_HREF, RESEARCH_HREF } from "@cubetwin/experience";
 import { EARTH } from "./earth";
+import { shareInfo } from "./share";
 import { siteNav } from "./shell";
 
 // Inside a downloaded lab package the app must not link to the package itself.
@@ -16,6 +17,7 @@ export default function KeynotePage() {
     <Keynote
       earth={EARTH}
       siteNav={siteNav("/keynote", { compact: true })}
+      share={shareInfo("/keynote", window.location.hostname)}
       links={{
         tutorial: RESEARCH_HREF,
         lesson: REFERENCE_LESSON_HREF,

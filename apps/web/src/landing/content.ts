@@ -28,8 +28,9 @@ export const INTRODUCTION_LEAD = "CubeSat Digital Twin is an interactive spacecr
 export const APPROACHES = ["Physics-based", "Mathematical model-based", "Data-driven"] as const;
 
 /** "AI" added at the owner's request (5 Dec 2026); it matches the Keynote: AI assists analysis inside physical bounds.
- *  "Cybersecurity" replaced "Engineering" at the owner's request (7 Dec 2026). */
-export const FOUNDATION = ["Physics", "Mathematics", "Data", "AI", "Cybersecurity", "Research"] as const;
+ *  "Cybersecurity" replaced "Engineering" at the owner's request (7 Dec 2026); "Quantum AI" replaced "AI" and
+ *  "Research" was removed at the owner's request (14 Dec 2026). */
+export const FOUNDATION = ["Physics", "Mathematics", "Data", "Quantum AI", "Cybersecurity"] as const;
 
 /** Researcher: name, designation and link as given by the product owner; photograph from the researcher's own profile page. */
 export const RESEARCHER = {

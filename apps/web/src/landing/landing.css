@@ -202,7 +202,7 @@ a:hover > .lp-arrow, a:hover .lp-card-go .lp-arrow { transform: translate(2px, -
   .lp-eyebrow { font-size: 10.5px; letter-spacing: 0.12em; }
   .lp-grid, .lp-orgs { grid-template-columns: 1fr; }
   .lp-org { padding-right: 0; }
-  /* Six foundation words as a tidy 3 x 2 grid instead of a ragged wrap. */
+  /* The foundation words in three tidy columns instead of a ragged wrap. */
   .lp-foundation p { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 12px 18px; }
   .lp-operator { grid-template-columns: 1fr; }
   .lp-operator .lp-org-desc { grid-column: 1; grid-row: auto; }

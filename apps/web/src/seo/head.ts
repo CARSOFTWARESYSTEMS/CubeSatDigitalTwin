@@ -30,7 +30,7 @@ export function headTags(meta: RouteMeta, ctx: HeadContext = {}): string {
   const abs = (p: string) => (ctx.siteUrl ? new URL(p, `${ctx.siteUrl}/`).toString() : p);
   const tags = [`<title>${esc(meta.title)}</title>`, `<meta name="description" content="${esc(meta.description)}" />`];
   if (!ctx.inPackage) {
-    const og = IMAGES.og;
+    const og = IMAGES[meta.share ?? "og"];
     const article = meta.kind === "doc";
     tags.push(
       `<meta name="robots" content="${ctx.noindex ? "noindex, follow" : ROBOTS_INDEX}" />`,

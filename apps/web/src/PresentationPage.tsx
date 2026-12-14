@@ -1,4 +1,5 @@
 import Presentation from "../../../packages/experience/src/presentation/Presentation";
+import { shareInfo } from "./share";
 
 // NASA imagery served by this site (scripts/build-presentation-earth.py; THIRD_PARTY_NOTICES.md).
 const at = (name: string) => `/earth/presentation/${name}.webp`;
@@ -8,5 +9,5 @@ const EARTH = {
 };
 
 export default function PresentationPage() {
-  return <Presentation earth={EARTH} stills="/presentation/stills" />;
+  return <Presentation earth={EARTH} stills="/presentation/stills" share={shareInfo("/presentation", window.location.hostname)} />;
 }

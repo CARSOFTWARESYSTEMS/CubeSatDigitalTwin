@@ -4,8 +4,9 @@ import "katex/dist/katex.min.css";
 import "../../../packages/experience/src/experience.css";
 // The design system loads last so its tokens re-point the older surfaces (ctk-, lp-, dx-).
 import "../../../packages/experience/src/design/system.css";
-// The Research page is prerendered and hydrated: its styles load with the page, not with its script.
+// The Research page and the Quantum Lab are prerendered and hydrated: their styles load with the page, not with its script.
 import "./tutorial/tutorial.css";
+import "./quantum/quantum.css";
 import "./app.css";
 import "./docs/docs.css";
 // The Contact Us page is static HTML too: its styles must be in the main stylesheet.
@@ -23,6 +24,7 @@ const ExperimentPage = lazy(() => import("./ExperimentPage"));
 const KeynotePage = lazy(() => import("./KeynotePage"));
 const PresentationPage = lazy(() => import("./PresentationPage"));
 const ConceptDesignPage = lazy(() => import("./ConceptDesignPage"));
+const QuantumLabPage = lazy(() => import("./QuantumLabPage"));
 const LessonPage = lazy(() => import("./LessonPage"));
 const TutorialPage = lazy(() => import("./TutorialPage"));
 const HardwarePage = lazy(() => import("./HardwarePage"));
@@ -49,6 +51,7 @@ const Page = path === "" ? (IN_PACKAGE ? App : LandingPage)
   : path === "/keynote" ? KeynotePage
   : path === "/presentation" ? PresentationPage
   : path === "/concept-design" ? ConceptDesignPage
+  : path === "/quantum" ? QuantumLabPage
   : path === "/research" ? TutorialPage
   : path.startsWith("/research/") ? LessonPage
   : path === "/experiment/eclipse-survival" ? ExperimentPage

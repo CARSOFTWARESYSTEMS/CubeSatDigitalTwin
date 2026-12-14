@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
@@ -11,11 +11,12 @@ import { between } from "../../../three/src/cinema/orbit";
 import { FilmClock } from "../../../three/src/concept/clock";
 import { seg } from "../../../three/src/cinema/timeline";
 import { place, shotAt, warp } from "../../../three/src/concept/shots";
+import { picturesOf, turnsOf } from "../../../three/src/concept/pictures";
+import { ROOM } from "../../../three/src/concept/room";
 import { valueAt } from "../../../three/src/concept/story";
-import { heightAt, LOWER, riverX, UPPER } from "../../../three/src/concept/valley-field";
 import { computeStory } from "./data";
 import { DRAWINGS } from "./drawings";
-import { ACTS, CHAPTERS, DEMO, LAST, labelOf, parseHash, SCENES, spokenOf } from "./manifest";
+import { ACTS, CHAPTERS, CLOSING, DEMO, LAST, labelOf, parseHash, RESEARCHER, SCENES, spokenOf } from "./manifest";
 import { MINUTES } from "./minutes";
 import { NOTES } from "./notes";
 import { REFERENCES } from "./references";
@@ -36,7 +37,7 @@ describe("the film's structure", () => {
     for (const s of FILM) {
       const D = durationOf(s.n); expect(s.shots.length, `scene ${s.n}`).toBeGreaterThan(0); expect(s.shots[0]!.at).toBe(0); expect(s.posterS).toBeLessThanOrEqual(D);
       s.shots.forEach((x, i) => { if (i) { expect(x.at, `scene ${s.n}`).toBeGreaterThan(s.shots[i - 1]!.at); expect(x.at).toBeLessThan(D); expect(x.keys, `a later shot of scene ${s.n} needs its own time`).toBeDefined(); } });
-      for (const t of [0, D / 2, D]) { const x = shotAt(s, t); expect(Number.isFinite(x.time)).toBe(true); expect(x.dip).toBeGreaterThanOrEqual(0); expect(x.dip).toBeLessThanOrEqual(1); }
+      for (const t of [0, D / 2, D]) { const x = shotAt(s, t); expect(Number.isFinite(x.time)).toBe(true); expect(x.mix).toBeGreaterThanOrEqual(0); expect(x.mix).toBeLessThanOrEqual(1); }
       for (const [, from, to] of SCENES[s.n - 1]!.text) { expect(from, `scene ${s.n}`).toBeLessThan(D); if (to !== undefined) expect(to).toBeGreaterThan(from); }
     }
   });
@@ -70,8 +71,25 @@ describe("the battery's story", () => {
   it("leaves less energy after each orbit as the payload grows", () => { for (let i = 1; i < s.trade.length; i++) { expect(s.trade[i]!.payloadW).toBeGreaterThan(s.trade[i - 1]!.payloadW); expect(s.trade[i]!.balanceWh).toBeLessThan(s.trade[i - 1]!.balanceWh); } });
 });
 
-describe("the valley", () => {
-  it("has its river below the lower road, and the upper road above both", () => { for (let z = -3000; z <= 3000; z += 250) { expect(heightAt(riverX(z), z)).toBeLessThan(heightAt(LOWER(z), z)); expect(heightAt(UPPER(z), z)).toBeGreaterThan(heightAt(LOWER(z), z)); } });
+describe("framing beside the titles", () => {
+  it("moves a picture only a little, so that nothing leaves the screen", () => {
+    const framed = FILM.flatMap((x) => x.shots.filter((y) => y.frame).map((y) => ({ n: x.n, f: y.frame! }))); expect(framed.length).toBeGreaterThan(8);
+    for (const { n, f } of framed) { expect(Math.abs(f.right ?? 0), `scene ${n}`).toBeLessThanOrEqual(0.2); expect(Math.abs(f.up ?? 0), `scene ${n}`).toBeLessThanOrEqual(0.25); expect(f.wide ?? 1, `scene ${n}`).toBeGreaterThanOrEqual(1); expect(f.wide ?? 1, `scene ${n}`).toBeLessThanOrEqual(1.3); if (f.till) expect(f.till[1]).toBeGreaterThan(f.till[0]); }
+  });
+  it("never moves a landscape or a satellite image, which has no more to show", () => { for (const x of FILM) for (const y of x.shots) if (y.frame) expect(turnsOf(y.def), `scene ${x.n}`).toBe(Infinity); });
+});
+
+describe("landscapes and satellite images", () => {
+  const names = new Set(FILM.flatMap((x) => x.shots.flatMap((y) => [...picturesOf(y.def, "high"), ...picturesOf(y.def, "low")])));
+  it("has a file for every picture that a scene asks for, and none that is too large for a phone", () => {
+    expect(names.size).toBeGreaterThan(30); for (const f of [...names, ...ROOM]) expect(existsSync(`${ASSETS}/plates/${f}.webp`), f).toBe(true);
+    for (const s of FILM) for (const [tier, most] of [["low", 1500], ["high", 2900]] as const) { const kb = [...new Set(s.shots.flatMap((y) => picturesOf(y.def, tier)))].reduce((a, f) => a + statSync(`${ASSETS}/plates/${f}.webp`).size / 1024, 0); expect(kb, `scene ${s.n}, ${tier}`).toBeLessThan(most); }
+  });
+  it("ships no picture that nothing uses", () => { for (const f of readdirSync(`${ASSETS}/plates`)) if (f.endsWith(".webp")) expect(names.has(f.slice(0, -5)) || (ROOM as readonly string[]).includes(f.slice(0, -5)), f).toBe(true); });
+  it("names the source wherever a real image is seen, and says that the film's own place is made", () => {
+    for (const s of FILM) { const ids = s.shots.map((y) => y.def), tags = SCENES[s.n - 1]!.tags.map((x) => x[0]).join(" "), all = ids.flatMap((d) => picturesOf(d, "high")); if (all.includes("sat-flood")) { expect(tags, `scene ${s.n}`).toMatch(/Copernicus Sentinel-2/); expect(JSON.stringify(NOTES[s.n]), `notes ${s.n}`).toMatch(/CT-REF-3U did not take them/); } if (all.some((f) => /^(morning|flood|aerial|after|station)-/.test(f))) expect(tags, `scene ${s.n}`).toMatch(/made for the film/); }
+  });
+  it("does not let a flat picture be turned to its edge", () => { for (const s of FILM) for (const y of s.shots) if (picturesOf(y.def, "high").length) expect(turnsOf(y.def)).toBeLessThanOrEqual(0.05); });
 });
 
 describe("details, notes and references", () => {
@@ -81,7 +99,7 @@ describe("details, notes and references", () => {
   it("names each reference completely, and uses each", () => { const used = new Set(N.flatMap((n) => NOTES[n]!.refs ?? [])); for (const [id, r] of Object.entries(REFERENCES)) { expect(new URL(r.url).protocol).toBe("https:"); expect(r.title && r.by).toBeTruthy(); expect(used.has(id as never), id).toBe(true); } });
   it("says what it must not claim", () => {
     expect(NOTES[2]!.limits!.join(" ")).toMatch(/has not been built, qualified or flown/); expect(NOTES[46]!.limits!.join(" ")).toMatch(/no propulsion/); expect(NOTES[44]!.ask!.join(" ")).toMatch(/Does CubeTwin send commands\? No/); expect(NOTES[29]!.limits!.join(" ")).toMatch(/No system is completely secure/);
-    const words = [...SCENES.flatMap((s) => [...s.text.map((x) => x[0]), s.tag ?? "", s.what]), ...N.flatMap(spokenOf)].join(" "); expect(words).not.toMatch(/flight[- ](proven|qualified)|approved by|certified|endorsed|fully secure|guarantee/i);
+    const words = [...SCENES.flatMap((s) => [...s.text.map((x) => x[0]), ...s.tags.map((x) => x[0]), s.what]), ...N.flatMap(spokenOf)].join(" "); expect(words).not.toMatch(/flight[- ](proven|qualified)|approved by|certified|endorsed|fully secure|guarantee/i);
   });
 });
 
@@ -98,6 +116,10 @@ describe("every frame has a usable camera", () => {
 });
 
 describe("boundaries", () => {
+  it("ends with the same words as the Presentation's slide 49", async () => {
+    const { EMAIL, FOUNDERS, PLACE, SITE, SPEAKER } = await import("../presentation/slides");
+    expect(CLOSING).toEqual({ site: SITE.label, href: SITE.href, email: EMAIL, place: PLACE, founders: FOUNDERS }); expect(RESEARCHER.company).toBe(SPEAKER.organisation);
+  });
   it("does not change or extend the Presentation's and the Keynote's own files", () => { for (const f of ["ConceptDesign.tsx", "Overlays.tsx", "parts.tsx", "concept.css"]) expect(readFileSync(resolve(import.meta.dirname, f), "utf8"), f).not.toMatch(/from "\.\.\/(presentation|keynote)\/|@import/); });
 });
 

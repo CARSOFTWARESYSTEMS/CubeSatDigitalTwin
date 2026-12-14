@@ -4,7 +4,7 @@ import { useContext, useRef } from "react";
 import type { FilmFrame } from "../../../three/src/concept/FilmCanvas";
 import { At, during, show, useFrames } from "./frames";
 import { BrandName } from "../design/BrandName";
-import { DEMO, DEMOS, RESEARCHER, sceneOf, SUBTITLE, TITLE } from "./manifest";
+import { CLOSING, DEMO, DEMOS, RESEARCHER, sceneOf, SUBTITLE, TITLE } from "./manifest";
 import { MINUTES } from "./minutes";
 import { StoryContext } from "./draw/story";
 import { DRAWINGS } from "./drawings";
@@ -24,11 +24,11 @@ export default function Overlays(p: OverlayProps) {
     <main className="cd-over" ref={root}>
       {Drawing && <Drawing n={n} />}
       {s.text.length > 0 && n !== 13 && <h1 className={`cd-head${s.stack ? " stack" : ""}`}>{s.text.map(([x, at, to]) => <At key={x} n={n} a={at} {...(to ? { b: to } : {})} as="span" className={to ? "leaves" : x.startsWith(TITLE) ? "title" : undefined}>{x}</At>)}</h1>}
-      {s.tag && <Tag n={n} text={s.tag} to={s.tagTo} />}
+      {s.tags.map(([text, from, to]) => <Tag key={`${text} ${from}`} n={n} text={text} from={from} to={to} />)}
     </main>
   );
 }
-function Tag({ n, text, to }: { n: number; text: string; to?: number | undefined }) { const ref = useRef<HTMLParagraphElement>(null); useFrames(n, (f) => show(ref.current, 0.92 * during(f.t, 1.2, to))); return <p className="cd-tag" ref={ref}>{text}</p>; }
+function Tag({ n, text, from, to }: { n: number; text: string; from: number; to?: number | undefined }) { const ref = useRef<HTMLParagraphElement>(null); useFrames(n, (f) => show(ref.current, 0.92 * during(f.t, from, to))); return <p className="cd-tag" ref={ref}>{text}</p>; }
 
 function Opening({ onWatch, onPresent }: OverlayProps) {
   return (
@@ -53,4 +53,28 @@ function Demo({ movie, onNext, onExplore }: OverlayProps) {
     </>
   );
 }
-const Bye = () => <div className="cd-mid cd-bye"><h1>Thank you.</h1><a href="https://gamyaa.in" target="_blank" rel="noopener noreferrer">gamyaa.in</a></div>;
+/** The last page: the words, the layout and the background of the Presentation's slide 49 (owner, 14 Dec 2026). A test keeps the words of both pages the same. */
+const Bye = () => (
+  <div className="cd-bye">
+    <div className="cd-bye-mid">
+      <h1>Thank you.</h1>
+      <p className="cd-bye-org"><BrandName>{RESEARCHER.company}</BrandName></p>
+      <p className="cd-bye-site">
+        <a href={CLOSING.href} target="_blank" rel="noopener noreferrer"><span>www.</span>{CLOSING.site}</a><i aria-hidden="true">|</i>
+        <a href={`mailto:${CLOSING.email}`}>{CLOSING.email}</a><i aria-hidden="true">|</i>
+        <b>{CLOSING.place}</b>
+      </p>
+    </div>
+    <div className="cd-bye-founders">
+      {CLOSING.founders.map((f) => (
+        <p key={f.name}>
+          <b>{f.name}</b><span>{f.role}</span>
+          <a href={`tel:${f.phone.replace(/ /g, "")}`}>
+            <svg viewBox="0 0 16 16" width="0.86em" height="0.86em" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true"><rect x="4" y="1" width="8" height="14" rx="1.8" /><path d="M7.2 12.6h1.6" /></svg>
+            {f.phone}
+          </a>
+        </p>
+      ))}
+    </div>
+  </div>
+);

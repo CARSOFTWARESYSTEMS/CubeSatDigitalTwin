@@ -125,6 +125,8 @@ body:has(> #root .ps) .ct-wa-fab { display: none; }
 .ps-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
 .ps-actions button, .ps-return { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(203, 213, 225, 0.3); background: rgba(8, 16, 30, 0.9); color: var(--ink); font: 500 15px/1 var(--text); cursor: pointer; }
 .ps-actions button:hover, .ps-return:hover { border-color: var(--accent); }
+.ps-actions button:disabled { opacity: 0.4; cursor: default; } .ps-small { display: none; }
+.ps-panel-share { width: min(480px, 100%); } .ps.has-panel:has(.ps-panel-share) .ps-logo { right: calc(min(480px, 100%) + 28px); }
 .ps-keys { margin: 0; } .ps-keys div { display: grid; grid-template-columns: 160px 1fr; padding: 8px 0; border-top: 1px solid var(--hair); } .ps-keys dt { color: var(--ink); } .ps-keys dd { margin: 0; }
 
 /* LIVE DEMO: the platform opens over the slide, which keeps its place */
@@ -146,7 +148,7 @@ body:has(> #root .ps) .ct-wa-fab { display: none; }
   .ps-demo h1 { font-size: calc(80 * var(--u)); line-height: 0.98; } .ps-demo nav { bottom: calc(96 * var(--u)); flex-direction: column; align-items: center; gap: 2px; } .ps-demo nav a { font-size: calc(20 * var(--u)); }
   .ps-thanks h1 { font-size: calc(74 * var(--u)); } .ps-org { font-size: calc(21 * var(--u)); margin-top: calc(24 * var(--u)) !important; } .ps-site { font-size: calc(17 * var(--u)); display: grid; gap: calc(4 * var(--u)); justify-items: center; } .ps-site i { display: none; }
   .ps-founders { bottom: calc(84 * var(--u)); } .ps-founders b { font-size: calc(22 * var(--u)); line-height: 1.16; width: min-content; } .ps-founders .ps-speaker:last-child b { justify-self: end; }
-  .ps-bar { flex-direction: column; align-items: stretch; gap: 4px; padding-left: 12px; padding-right: 12px; } .ps-where { padding: 0 8px; } .ps-buttons { justify-content: space-between; gap: 0; } .ps-buttons button { flex: 1 1 0; width: auto; min-width: 0; max-width: 48px; }
+  .ps-bar { flex-direction: column; align-items: stretch; gap: 4px; padding-left: 12px; padding-right: 12px; } .ps-where { padding: 0 8px; } .ps-buttons { justify-content: space-between; gap: 0; } .ps-buttons button { flex: 1 1 0; width: auto; min-width: 0; max-width: 48px; } .ps-buttons [data-wide] { display: none; } .ps-small { display: block; }
   .ps-panel { padding: 26px 22px calc(96px + env(safe-area-inset-bottom)); } .ps.has-panel .ps-logo { display: none; }
 }
 @supports (height: 100dvh) { @media (max-aspect-ratio: 1/1) { .ps { --u: min(100vw / 430, 100dvh / 800); } } }

@@ -50,9 +50,14 @@ function CameraDrift({ enabled }: { enabled: boolean }) {
   return null;
 }
 
-export default function HeroStage({ earth, reducedMotion, visible, compact, onReady }: {
-  earth: EarthTextures; reducedMotion: boolean; visible: boolean; compact: boolean; onReady: () => void;
+/** Where the spacecraft stands in the picture (fractions of the stage, right and down positive) and how close it is. */
+export interface Framing { x: number; y: number; distance: number }
+const LANDING: Record<"wide" | "compact", Framing> = { wide: { x: 0.25, y: -0.04, distance: 1.12 }, compact: { x: 0, y: -0.12, distance: 1.22 } };
+
+export default function HeroStage({ earth, reducedMotion, visible, compact, onReady, framing = LANDING }: {
+  earth: EarthTextures; reducedMotion: boolean; visible: boolean; compact: boolean; onReady: () => void; framing?: Record<"wide" | "compact", Framing>;
 }) {
+  const view = compact ? framing.compact : framing.wide;
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [t, setT] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
@@ -105,7 +110,7 @@ export default function HeroStage({ earth, reducedMotion, visible, compact, onRe
     <div className={`lp-stage-canvas${fading ? " fading" : ""}`}>
       <SpacecraftStage
         result={result} t={t} earth={earth} quality={compact ? "low" : "high"}
-        subjectOffset={compact ? 0 : 0.25} subjectOffsetY={compact ? -0.12 : -0.04} heroDistance={compact ? 1.22 : 1.12}
+        subjectOffset={view.x} subjectOffsetY={view.y} heroDistance={view.distance}
         autoRotate={false} reducedMotion={reducedMotion}
         frameloop={visible ? "always" : "never"} showPowerFlow={false} interactive={false}
         label="The CT-REF-3U reference CubeSat in orbit above Earth, lit by the Sun, rendered live from the CubeTwin engine's trajectory."

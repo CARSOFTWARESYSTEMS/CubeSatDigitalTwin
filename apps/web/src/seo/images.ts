@@ -44,6 +44,27 @@ export const IMAGES = {
     alt: "CubeTwin — CubeSat Digital Twin: the CT-REF-3U reference CubeSat rendered by the CubeTwin engine above Earth, with the line From First Principles to Digital Twins.",
     caption: `CubeTwin — CubeSat Digital Twin. From First Principles to Digital Twins. ${EARTH}`,
   },
+  // Link previews of the pages people share (scripts/build-share-images.mjs).
+  shareQuantum: {
+    path: "/images/seo/cubetwin-share-quantum.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "CubeTwin Quantum Lab: quantum computing for satellite engineering, by Sudarshana Karkala, Gamyaa Aero Systems. The CT-REF-3U CubeSat above Earth.",
+    caption: `CubeTwin Quantum Lab. ${EARTH}`,
+  },
+  sharePresentation: {
+    path: "/images/seo/cubetwin-share-presentation.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "Satellite Digital Engineering, from first principles to orbit: a presentation in 49 slides by Sudarshana Karkala, Gamyaa Aero Systems. The CT-REF-3U CubeSat above Earth.",
+    caption: `Satellite Digital Engineering, the presentation. ${EARTH}`,
+  },
+  shareConcept: {
+    path: "/images/seo/cubetwin-share-concept-design.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "Concept Design, from an idea on Earth to a mission in space: a film in 49 scenes by Sudarshana Karkala, Gamyaa Aero Systems. The CT-REF-3U CubeSat at orbital sunrise.",
+    caption: `Concept Design, the film. ${EARTH}`,
+  },
+  shareKeynote: {
+    path: "/images/seo/cubetwin-share-keynote.jpg", width: 1200, height: 630, type: "image/jpeg",
+    alt: "Digital Twin Keynote on orbit, sunlight, eclipse and energy, by Sudarshana Karkala, Gamyaa Aero Systems. The CT-REF-3U CubeSat above Earth.",
+    caption: `The CubeTwin Keynote. ${EARTH}`,
+  },
   logo: {
     path: "/images/seo/cubetwin-logo.png", width: 512, height: 512, type: "image/png",
     alt: "CubeTwin logo: a 3U CubeSat glyph with blue solar faces and two antennas.",
@@ -53,6 +74,11 @@ export const IMAGES = {
     path: "/landing/hero-poster.webp", width: 1920, height: 1200, type: "image/webp",
     alt: "The CT-REF-3U reference CubeSat in orbit above Earth, lit by the Sun, rendered by the CubeTwin engine.",
     caption: `CT-REF-3U reference spacecraft, rendered by the CubeTwin engine. ${EARTH}`,
+  },
+  quantum: {
+    path: "/images/seo/cubetwin-quantum-lab.webp", width: 1920, height: 1200, type: "image/webp",
+    alt: "The CT-REF-3U reference CubeSat in orbit above Earth, lit by the Sun, rendered by the CubeTwin engine for the Quantum Lab page.",
+    caption: `CT-REF-3U reference spacecraft, rendered by the CubeTwin engine. The quantum work is proposed and runs on the ground, not in the spacecraft. ${EARTH}`,
   },
   portrait: {
     path: "/landing/researcher/sudarshana-karkala.webp", width: 960, height: 1200, type: "image/webp",

@@ -10,8 +10,10 @@ export interface Shot {
   at: number;
   /** [scene time, time of the definition]; without it both are the same. Before the first and after the last key it rests. */
   keys?: readonly (readonly [number, number])[];
-  /** Joined to the shot before without a dip to black. */
+  /** Joined to the shot before at once, without a dissolve. */
   cut?: boolean;
+  /** Moves the whole picture on a wide screen, so that the words stand beside it: to the right and up, in parts of the picture; `wide` shows more of it. It goes back to the middle between the two moments of `till` (time of the 3D scene). */
+  frame?: { right?: number; up?: number; wide?: number; till?: readonly [number, number] };
 }
 export interface FilmScene { n: number; shots: readonly Shot[]; /** The moment shown as a still and under reduced motion. */ posterS: number; /** Follows the scene before without a fade. */ enter?: "fade" | "cut" }
 
@@ -28,18 +30,17 @@ export function warp(keys: readonly (readonly [number, number])[]): (t: number) 
   };
 }
 
-const DIP_OUT = 0.45, DIP_IN = 0.7;
+/** Length of a dissolve, s. */
+export const MIX = 0.8;
 const cache = new WeakMap<Shot, (t: number) => number>();
-/** The shot on screen at scene time t, the time of its definition, how long it has rested after its last key, and the dip between shots. */
-export function shotAt(s: FilmScene, t: number): { shot: Shot; index: number; time: number; rest: number; dip: number } {
+/** The shot on screen at scene time t, the time of its definition, how long it has rested after its last key, how much of the shot before is still to be seen, and whether its last moments are to be kept for the next. */
+export function shotAt(s: FilmScene, t: number): { shot: Shot; index: number; time: number; rest: number; mix: number; last: boolean } {
   let i = 0; while (i < s.shots.length - 1 && t >= s.shots[i + 1]!.at) i++;
   const shot = s.shots[i]!, next = s.shots[i + 1];
   let map = cache.get(shot); if (!map) { map = shot.keys ? warp(shot.keys) : (x) => x; cache.set(shot, map); }
   const ease = (x: number) => { const c = clamp01(x); return c * c * (3 - 2 * c); };
-  let dip = 0;
-  if (next && !next.cut) dip = ease((t - next.at + DIP_OUT) / DIP_OUT);
-  if (i > 0 && !shot.cut) dip = Math.max(dip, 1 - ease((t - shot.at) / DIP_IN));
-  return { shot, index: i, time: map(t), rest: shot.keys ? Math.max(0, t - shot.keys.at(-1)![0]) : 0, dip };
+  const mix = i > 0 && !shot.cut ? 1 - ease((t - shot.at) / MIX) : 0, last = next !== undefined && !next.cut && t > next.at - 0.12;
+  return { shot, index: i, time: map(t), rest: shot.keys ? Math.max(0, t - shot.keys.at(-1)![0]) : 0, mix, last };
 }
 
 /**

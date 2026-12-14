@@ -12,6 +12,7 @@ import type { CinemaProps, CinemaStats } from "../../../three/src/cinema/Cinema"
 import type { ArchitectureFrame } from "./Architecture";
 import type { CinemaEarth } from "../../../three/src/cinema/sky";
 import { setHash, useHash, useReducedMotion, useWebGL } from "../ui/capabilities";
+import { useOneVoice } from "../ui/one-voice";
 import { GamyaaLogo } from "./Logo";
 import { DetailsPanel, hasDetails, hasNotes, NotesPanel } from "./Panels";
 import { SCENE_NOTES } from "./scene-notes";
@@ -84,6 +85,8 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
   const [playing, setPlaying] = useState(true);
   const [replay, setReplay] = useState(0);
   const [narration, setNarration] = useState(false);
+  const takeVoice = useOneVoice(useCallback(() => setNarration(false), []));
+  useEffect(() => { if (narration) takeVoice(); }, [narration, takeVoice]);
   const [idle, setIdle] = useState(false);
   const [full, setFull] = useState(false);
   const [immersive, setImmersive] = useState(false);
@@ -204,8 +207,9 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
     if (!narration || typeof speechSynthesis === "undefined") return;
     const u = new SpeechSynthesisUtterance(slide.kind === "visual" ? SCENE_NOTES[slide.scene].what : textOf(slide).join(" "));
     u.lang = "en"; u.rate = 0.96;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-    return () => speechSynthesis.cancel();
+    // A moment later, so that a narration in another window has stopped first.
+    const id = window.setTimeout(() => { speechSynthesis.cancel(); speechSynthesis.speak(u); }, 150);
+    return () => { window.clearTimeout(id); speechSynthesis.cancel(); };
   }, [narration, slide]);
 
   // Touch: a horizontal swipe changes the slide, a tap shows or hides the controls. Mouse: a click on the slide advances.

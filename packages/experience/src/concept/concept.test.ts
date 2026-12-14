@@ -6,7 +6,11 @@ import { scenarioParameters, simulate } from "@cubetwin/core";
 import narration from "../../../three/src/concept/narration.json";
 import { captionAt, cue, durationOf, FILM_S, leadOf } from "../../../three/src/concept/cues";
 import { FILM } from "../../../three/src/concept/film";
-import { shotAt, warp } from "../../../three/src/concept/shots";
+import { Vector3 } from "three";
+import { between } from "../../../three/src/cinema/orbit";
+import { FilmClock } from "../../../three/src/concept/clock";
+import { seg } from "../../../three/src/cinema/timeline";
+import { place, shotAt, warp } from "../../../three/src/concept/shots";
 import { valueAt } from "../../../three/src/concept/story";
 import { heightAt, LOWER, riverX, UPPER } from "../../../three/src/concept/valley-field";
 import { computeStory } from "./data";
@@ -81,6 +85,34 @@ describe("details, notes and references", () => {
   });
 });
 
+describe("every frame has a usable camera", () => {
+  it("steps over the instants at which the shared camera move ends on a rounding error", () => {
+    const from = new Vector3(0.7, 0.3, -0.5), to = new Vector3(1e7, 2e7, 5e6), D = durationOf(24), at = (own: number) => between(from, to, seg(own, 3.2, 9.6));
+    const all = Array.from({ length: 40000 }, (_, i) => shotAt(FILM[23]!, D - 0.1 + (0.1 * i) / 40000).time), usual = shotAt(FILM[23]!, D - 2).time, bad = all.filter((t) => !Number.isFinite(at(t).x)); expect(bad.length).toBeGreaterThan(0);
+    for (const t of [...bad, usual]) {
+      const st = { cam: { pos: new Vector3() }, craft: { state: { scale: 1, position: new Vector3() } }, begin: () => undefined }; let used = NaN;
+      place(st as never, { update: (x: number) => { used = x; st.cam.pos.copy(at(x)); } }, t); expect(Number.isFinite(st.cam.pos.length()), String(t)).toBe(true); expect(used - t).toBeLessThan(0.006);
+      if (t === usual) expect(used).toBe(t);
+    }
+  });
+});
+
 describe("boundaries", () => {
   it("does not change or extend the Presentation's and the Keynote's own files", () => { for (const f of ["ConceptDesign.tsx", "Overlays.tsx", "parts.tsx", "concept.css"]) expect(readFileSync(resolve(import.meta.dirname, f), "utf8"), f).not.toMatch(/from "\.\.\/(presentation|keynote)\/|@import/); });
+});
+
+describe("the voice and the picture", () => {
+  const voice = () => { const el = { paused: true, ended: false, readyState: 4, currentTime: 0, duration: 10, plays: 0, play() { el.paused = false; el.plays++; return Promise.resolve(); }, pause() { el.paused = true; } }; return el; };
+  const run = (clock: FilmClock, from: number, frames: number, each?: () => void) => { for (let i = 1; i <= frames; i++) { clock.advance(from + i * 20); each?.(); } return from + frames * 20; };
+  it("waits for its first word while the narration is loading, then starts it once", () => {
+    const clock = new FilmClock(), el = voice(); clock.hold = 1.3; let now = run(clock, 1, 200); expect(clock.t).toBe(1.3);
+    clock.hold = null; clock.voice = { el: el as unknown as HTMLMediaElement, lead: 1.3 }; let before = clock.t;
+    now = run(clock, now, 100, () => { if (!el.paused) el.currentTime += 0.02; expect(clock.t).toBeGreaterThanOrEqual(before); before = clock.t; }); expect(el.plays).toBe(1); expect(clock.t).toBeGreaterThan(3);
+    el.ended = true; el.paused = true; run(clock, now, 100); expect(el.plays).toBe(1);
+  });
+  it("goes on without a narration that cannot be loaded", () => { const clock = new FilmClock(); clock.hold = 1.3; const now = run(clock, 1, 200); clock.hold = null; run(clock, now, 100); expect(clock.t).toBeGreaterThan(3); });
+  it("keeps the narration when its start is interrupted", async () => {
+    const clock = new FilmClock(), el = voice(); el.play = () => Promise.reject(Object.assign(new Error("interrupted"), { name: "AbortError" })); clock.voice = { el: el as unknown as HTMLMediaElement, lead: 0 };
+    run(clock, 1, 3); await Promise.resolve(); await Promise.resolve(); expect(clock.voice).not.toBeNull();
+  });
 });

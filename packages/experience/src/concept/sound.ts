@@ -5,7 +5,7 @@
 import type { FilmClock } from "../../../three/src/concept/clock";
 import { durationOf, leadOf, speechOf } from "../../../three/src/concept/cues";
 
-const QUIET = 0.5, FULL = 1;
+const QUIET = 0.5, FULL = 1, PATIENCE_MS = 9000;
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 /** Scenes on the ground with a sound of their own, and the part of the scene after which it is gone. Space has none. */
 export const AIR: Readonly<Record<number, readonly [file: string, until?: number]>> = { 3: ["air-valley"], 4: ["air-rain"], 5: ["air-rain", 0.42], 18: ["air-room"], 19: ["air-room"], 20: ["air-room"], 31: ["air-room"], 32: ["air-room"], 33: ["air-room"] };
@@ -17,9 +17,9 @@ export class Sound {
   /** False where the page may not set a volume (iPhone, iPad): the others then start and stop without a fade. */
   private fades = true;
   private readonly files = new Map<number, Promise<string | null>>();
-  private n = 0; private on = false; private playing = true; private wanted = false; private timer = 0; private open = false;
+  private ask = 0; private wait = 0; private n = 0; private on = false; private playing = true; private wanted = false; private timer = 0; private open = false;
 
-  constructor(private readonly folder: string, private readonly clock: FilmClock) {
+  constructor(private readonly folder: string, private readonly clock: FilmClock, private readonly missing: () => void = () => undefined) {
     if (this.voice) this.voice.preload = "auto";
     for (const a of [this.score, this.air]) if (a) { a.preload = "none"; a.loop = true; a.volume = 0; this.fades = a.volume === 0; }
   }
@@ -37,11 +37,15 @@ export class Sound {
   }
   /** The scene on screen, whether it is spoken, and the one to fetch next. */
   scene(n: number, on: boolean, next: number | null) {
-    this.n = n; this.on = on; const v = this.voice; this.clock.voice = null; v?.pause(); this.level();
+    this.n = n; this.on = on; const v = this.voice, ask = ++this.ask; this.clock.voice = null; this.clock.hold = null; v?.pause(); this.level(); window.clearTimeout(this.wait);
     if (!v || !on || !speechOf(n)) return;
+    // The picture waits for its first word, but not for ever: without it the film goes on with its captions.
+    const without = () => { if (this.ask !== ask) return; this.ask++; this.clock.hold = null; this.files.delete(n); this.missing(); };
+    this.clock.hold = leadOf(n); this.wait = window.setTimeout(without, PATIENCE_MS);
     void this.file(n).then((url) => {
-      if (this.n !== n || !this.on || !url) return;
-      v.src = url; this.clock.voice = { el: v, lead: leadOf(n) }; this.clock.seek(this.clock.t);
+      if (this.ask !== ask) return;
+      window.clearTimeout(this.wait); if (!url) { without(); return; }
+      this.clock.hold = null; v.src = url; this.clock.voice = { el: v, lead: leadOf(n) }; this.clock.seek(this.clock.t);
       if (next && speechOf(next)) void this.file(next);
       for (const [k, p] of this.files) if (k < n - 1 || k > n + 2) { this.files.delete(k); void p.then((u) => { if (u) URL.revokeObjectURL(u); }); }
     });
@@ -69,5 +73,5 @@ export class Sound {
     if (goal === 0 && a.volume === 0) { if (!a.paused) a.pause(); return true; }
     return false;
   }
-  dispose() { window.clearInterval(this.timer); this.clock.voice = null; for (const a of [this.voice, this.score, this.air]) { a?.pause(); a?.removeAttribute("src"); } this.files.forEach((p) => void p.then((u) => { if (u) URL.revokeObjectURL(u); })); this.files.clear(); }
+  dispose() { this.ask++; window.clearTimeout(this.wait); window.clearInterval(this.timer); this.clock.voice = null; this.clock.hold = null; for (const a of [this.voice, this.score, this.air]) { a?.pause(); a?.removeAttribute("src"); } this.files.forEach((p) => void p.then((u) => { if (u) URL.revokeObjectURL(u); })); this.files.clear(); }
 }

@@ -6,6 +6,8 @@ export class FilmClock {
   playing = true;
   /** The narration of this scene while it should be heard, and the scene time of its first sample. */
   voice: { el: HTMLMediaElement; lead: number } | null = null;
+  /** While the narration of this scene is still loading: the scene time of its first word, at which the picture waits. */
+  hold: number | null = null;
   private last = -1;
 
   /** Advances to the refresh at `now` (ms); a second call for the same refresh changes nothing. */
@@ -14,9 +16,10 @@ export class FilmClock {
     const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
     if (!this.playing || dt === 0) return this.t;
     const v = this.voice;
+    if (!v && this.hold !== null && this.t + dt >= this.hold) return (this.t = Math.max(this.t, this.hold));
     if (v && this.t + dt >= v.lead && !v.el.ended) {
       const el = v.el;
-      if (el.paused) { void el.play().catch(() => { this.voice = null; }); }
+      if (el.paused) { void el.play().catch((e: unknown) => { if (this.voice === v && (e as Error | null)?.name !== "AbortError") this.voice = null; }); }
       // Nothing to hear yet (still loading): the picture waits for the voice rather than running ahead of it.
       if (el.readyState < 3) { this.t = Math.min(this.t + dt, v.lead + el.currentTime); return this.t; }
       const drift = v.lead + el.currentTime - this.t;

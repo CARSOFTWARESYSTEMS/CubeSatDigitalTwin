@@ -17,7 +17,7 @@ import type { FilmClock } from "./clock";
 import { feed } from "./feed";
 import { durationOf } from "./cues";
 import { FILM } from "./film";
-import { shotAt } from "./shots";
+import { place, shotAt } from "./shots";
 import type { FilmData } from "./story";
 
 export interface FilmStats { fps: number; worstMs: number; dpr: number; scale: number; rate: number; calls: number; triangles: number; geometries: number; textures: number; instances: number }
@@ -118,9 +118,8 @@ function Director({ p, rig, n, next, data, earth, tier }: { p: MutableRefObject<
     const { stage, pipeline } = world, x = live.current.get(def);
     if (!x || !stage.craft) return false;
     const css = gl.getSize(SIZE); stage.aspect = css.x / Math.max(1, css.y);
-    stage.begin();
     live.current.forEach((y, d) => { y.inst.root.visible = d === def; });
-    x.inst.update(time, stage);
+    place(stage, x.inst, time);
     if (o) {
       // A shot that has come to rest keeps a slow breath of motion; a paused one can be looked at from another side.
       const ease = Math.min(1, o.rest / 2), l = o.look;

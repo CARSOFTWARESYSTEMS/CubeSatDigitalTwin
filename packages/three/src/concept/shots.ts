@@ -1,7 +1,7 @@
 // A scene of the film is one or more shots. A shot is a scene definition (this folder's, or one of the cinema engine's,
 // used as it is) and a map from the film's time to the time of that definition, so that an existing animation can be
 // paced by the narration without being changed.
-import type { SceneDef } from "../cinema/stage";
+import type { SceneDef, SceneInstance, Stage } from "../cinema/stage";
 import { clamp01 } from "../cinema/timeline";
 
 export interface Shot {
@@ -40,4 +40,15 @@ export function shotAt(s: FilmScene, t: number): { shot: Shot; index: number; ti
   if (next && !next.cut) dip = ease((t - next.at + DIP_OUT) / DIP_OUT);
   if (i > 0 && !shot.cut) dip = Math.max(dip, 1 - ease((t - shot.at) / DIP_IN));
   return { shot, index: i, time: map(t), rest: shot.keys ? Math.max(0, t - shot.keys.at(-1)![0]) : 0, dip };
+}
+
+/**
+ * Sets the stage for one moment. A shared camera move ends on a rounding error at some instants, which leaves no usable
+ * position; the instant right after it is good and looks the same.
+ */
+export function place(st: Pick<Stage, "begin" | "cam" | "craft">, inst: Pick<SceneInstance, "update">, time: number) {
+  for (let i = 0; i < 8; i++) {
+    st.begin(); inst.update(time + 0.0007 * i, st as Stage);
+    const p = st.cam.pos, c = st.craft.state; if (Number.isFinite(p.x + p.y + p.z + c.scale + c.position.x + c.position.y + c.position.z)) return;
+  }
 }

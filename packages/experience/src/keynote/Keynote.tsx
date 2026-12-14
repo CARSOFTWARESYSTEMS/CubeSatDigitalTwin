@@ -17,6 +17,7 @@ import { Ch1Visual, Ch2Visual, Ch3Visual, Ch4Visual, Ch5Visual } from "./slides-
 import { Ch6Visual, Ch7Visual, Ch8Visual, Ch9Visual } from "./slides-b";
 import { useScenario } from "../useSimulation";
 import { Tex } from "../ui/primitives";
+import { useOneVoice } from "../ui/one-voice";
 import { setHash, useHash, useMedia, useReducedMotion, useWebGL } from "../ui/capabilities";
 import type { Chapter, ChapterVisualProps, KeynoteLinks, KeynoteProps, Scene, SlideCtx, Step } from "./types";
 
@@ -64,6 +65,7 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
   // Captions duplicate the on-screen words, so they default off and turn on with narration.
   const [captions, setCaptions] = useState(false);
   const [narration, setNarration] = useState(false);
+  const takeVoice = useOneVoice(useCallback(() => setNarration(false), []));
   const [autoplay, setAutoplay] = useState(false);
   const [pausedByInteraction, setPausedByInteraction] = useState(false);
   useAnalyticsToggle(autoplay && !pausedByInteraction, "animation_play", "animation_pause");
@@ -109,12 +111,13 @@ export default function Keynote({ earth, links, brand, siteNav, className }: Key
   // Narration (browser speech synthesis, opt-in; starts only after a user gesture).
   useEffect(() => {
     if (!narration || !say || typeof speechSynthesis === "undefined") return;
-    speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(say);
     u.rate = 0.98;
-    speechSynthesis.speak(u);
-    return () => speechSynthesis.cancel();
+    // A moment later, so that a narration in another window has stopped first.
+    const id = window.setTimeout(() => { speechSynthesis.cancel(); speechSynthesis.speak(u); }, 150);
+    return () => { window.clearTimeout(id); speechSynthesis.cancel(); };
   }, [narration, say]);
+  useEffect(() => { if (narration) takeVoice(); }, [narration, takeVoice]);
 
   // Autoplay: advance after the words have had time to be read; paused by interaction.
   useEffect(() => {

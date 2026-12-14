@@ -16,6 +16,7 @@ import { ACTS, actOf, chapterOf, clampScene, DEMO, labelOf, LAST, parseHash, sce
 import { StoryContext } from "./draw/story";
 import Overlays from "./Overlays";
 import { DetailsPanel, NotesPanel } from "./Panels";
+import { useOneVoice } from "../ui/one-voice";
 import { Sound } from "./sound";
 import { useFilmData } from "./useFilmData";
 import "./concept.css";
@@ -75,16 +76,17 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
   const [mode, setMode] = useState<Mode>("presenter"), [playing, setPlaying] = useState(true), [voice, setVoice] = useState(false), [captions, setCaptions] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null), [live, setLive] = useState<readonly [string, string] | null>(null);
   const [idle, setIdle] = useState(false), [full, setFull] = useState(false), [immersive, setImmersive] = useState(false), [lost, setLost] = useState(false), [turning, setTurning] = useState(false);
-  const [notice, setNotice] = useState<"window" | "hidden" | "look" | "sound" | null>(null);
+  const [notice, setNotice] = useState<"window" | "hidden" | "look" | "sound" | "elsewhere" | null>(null);
   const [ready, setReady] = useState<ReadonlySet<number>>(() => new Set());
   const [tier] = useState(deviceTier);
   const [still, setStill] = useState(() => { const v = new URLSearchParams(window.location.search).get("still"); return v === null || v === "" ? null : Math.max(0, +v || 0); });
   const holds = still !== null;
   useEffect(() => { if (holds) Object.assign(window, { __cdSeek: setStill }); }, [holds]);
   const drawn = webgl && !lost, data = useFilmData();
-  const clock = useMemo(() => new FilmClock(), []), bus = useMemo(() => new FrameBus(), []), sound = useMemo(() => new Sound(audio, clock), [audio, clock]);
+  const clock = useMemo(() => new FilmClock(), []), bus = useMemo(() => new FrameBus(), []), sound = useMemo(() => new Sound(audio, clock, () => { setCaptions(true); setNotice("sound"); }), [audio, clock]);
   const look = useRef({ yaw: 0, pitch: 0, zoom: 1 }), held = useRef(false);
   const movie = mode === "movie", over = panel !== null || live !== null, runs = playing && !live;
+  const heard = useRef(voice); useLayoutEffect(() => { heard.current = voice; }, [voice]);
   const now = useRef({ n, movie, runs }); useLayoutEffect(() => { now.current = { n, movie, runs }; });
 
   // A new scene starts at its beginning. Parent layout effects run after the canvas has taken the new scene, before the next frame.
@@ -99,13 +101,15 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
     document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f);
   }, [clock, sound]);
 
+  // The film plays in one window; another that shows the same page goes along without sound.
+  const takeVoice = useOneVoice(useCallback(() => { if (!heard.current) return; setMode("presenter"); setVoice(false); setNotice("elsewhere"); }, []));
   const step = useCallback((d: 1 | -1) => go(nRefOf(now) + d), [go]);
   const watch = useCallback((from?: number) => {
-    sound.unlock(); setMode("movie"); setVoice(true); setCaptions(true); setPanel(null); setPlaying(true);
+    takeVoice(); sound.unlock(); setMode("movie"); setVoice(true); setCaptions(true); setPanel(null); setPlaying(true);
     const to = from ?? now.current.n; if (to !== now.current.n) go(to); else if (clock.t > leadOf(to) * 0.8) clock.seek(0);
-  }, [clock, go, sound]);
+  }, [clock, go, sound, takeVoice]);
   const present = useCallback(() => { setMode("presenter"); setVoice(false); }, []);
-  const toggleVoice = useCallback(() => { sound.unlock(); setVoice((x) => { if (!x) clock.seek(0); return !x; }); }, [clock, sound]);
+  const toggleVoice = useCallback(() => { if (!heard.current) { takeVoice(); clock.seek(0); } sound.unlock(); setVoice(!heard.current); }, [clock, sound, takeVoice]);
   const pause = useCallback(() => setPlaying((x) => { setNotice(x && !FIXED.has(now.current.n) ? "look" : null); return !x; }), []);
   const replay = useCallback(() => { clock.seek(0); setPlaying(true); setNotice(null); }, [clock]);
   const explore = useCallback((to?: readonly [string, string]) => { const x = to ?? sceneOf(now.current.n).explore; if (x) setLive(x); }, []);
@@ -289,7 +293,7 @@ function Show({ n, go, earth, audio, stills }: { n: number; go: (n: number) => v
             )}
           </aside>
         )}
-        {notice && <p className="cd-notice" role="status">{notice === "hidden" ? "Controls hidden. Tap to show them." : notice === "look" ? "Paused. Drag to look around; play to go on." : notice === "sound" ? "The narration could not be loaded. Captions are on." : <>This window does not allow full screen. <a href={window.location.href} target="_blank" rel="noopener">Open Concept Design in its own window</a></>}</p>}
+        {notice && <p className="cd-notice" role="status">{notice === "hidden" ? "Controls hidden. Tap to show them." : notice === "look" ? "Paused. Drag to look around; play to go on." : notice === "sound" ? "The narration could not be loaded. Captions are on." : notice === "elsewhere" ? "The film is playing in another window. This one follows it without sound." : <>This window does not allow full screen. <a href={window.location.href} target="_blank" rel="noopener">Open Concept Design in its own window</a></>}</p>}
         {live && (
           <div className="cd-live" role="dialog" aria-modal="true" aria-label={`Live: ${live[1]}`}>
             <iframe src={live[0]} title={live[1]} allow="fullscreen" onLoad={(e) => { try { e.currentTarget.contentWindow?.addEventListener("keydown", (k) => { if (k.key === "Escape" && !k.defaultPrevented) setLive(null); }); e.currentTarget.focus(); } catch { /* the button remains */ } }} />

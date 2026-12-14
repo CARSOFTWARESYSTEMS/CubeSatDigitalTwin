@@ -115,7 +115,7 @@ body:has(> #root .cd) .ct-wa-fab { display: none; }
   .cd-demo h1 { font-size: calc(86 * var(--u)); line-height: 0.96; } .cd-bye h1 { font-size: calc(72 * var(--u)); } .cd-bye a { font-size: calc(27 * var(--u)); margin-top: calc(22 * var(--u)); } .cd-twin { font-size: calc(74 * var(--u)); }
   .cd-links { flex-direction: column; bottom: calc(140 * var(--u)); gap: 10px; }
   .cd-caption { bottom: calc(56 * var(--u) + env(safe-area-inset-bottom)); font-size: calc(18 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); width: calc(100% - 24px); } .cd:not(.idle) .cd-caption { transform: translate(-50%, -78px); }
-  .cd-bar { padding-left: 14px; padding-right: 14px; } .cd-row { flex-direction: column; align-items: stretch; gap: 2px; } .cd-buttons { justify-content: space-between; gap: 0; } .cd-buttons button { flex: 1 1 0; min-width: 0; max-width: 46px; } .cd-buttons .cd-mode { flex: 0 0 auto; max-width: none; padding: 0 12px; margin: 0 2px; } .cd-line { gap: 4px; }
+  .cd-bar { padding-left: 14px; padding-right: 14px; } .cd-row { flex-direction: column; align-items: stretch; gap: 2px; } .cd-buttons .cd-mode { height: 44px; } .cd-buttons { justify-content: space-between; gap: 0; } .cd-buttons button { flex: 1 1 0; min-width: 0; max-width: 46px; } .cd-buttons .cd-mode { flex: 0 0 auto; max-width: none; padding: 0 12px; margin: 0 2px; } .cd-line { gap: 4px; }
   .cd-buttons [data-wide], .cd-long, .cd-large { display: none !important; } .cd-short, .cd-small { display: inline-flex !important; align-items: center; } .cd-buttons { width: 100%; }
   .cd-panel { padding: 26px 22px calc(96px + env(safe-area-inset-bottom)); }
 }

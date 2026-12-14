@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { SCENE_IDS, SCENES } from "../../../three/src/cinema/scenes";
 import { GROUND } from "../../../three/src/cinema/sky";
+import { ARCHITECTURE, PILLARS } from "./architecture-data";
 import { hasDetails, hasNotes } from "./Panels";
 import { SCENE_NOTES } from "./scene-notes";
 import { CHAPTERS, SLIDES, textOf } from "./slides";
@@ -37,6 +38,14 @@ describe("presentation", () => {
   it("makes no claim of an operational or validated twin", () => {
     expect(JSON.stringify([SCENE_NOTES, SLIDES])).not.toMatch(/operational digital twin|flight[- ]proven|validated digital twin/i);
     expect(SCENE_NOTES.cubetwin.say).toMatch(/not connected to a spacecraft in orbit/);
+  });
+  it("shows CubeTwin's architecture from the source, with an honest status", () => {
+    const nodes = ARCHITECTURE.flatMap((l) => l.nodes);
+    for (const n of nodes) expect(existsSync(root(n.source)), `${n.label}: ${n.source}`).toBe(true);
+    expect(ARCHITECTURE[0].nodes.every((n) => n.status === "reference"), "the hardware is a design").toBe(true);
+    expect(ARCHITECTURE[1].nodes.every((n) => n.status === "simulation")).toBe(true);
+    expect(nodes.find((n) => n.label === "Hardware connection")!.status).toBe("proposed");
+    expect(PILLARS.map(([name]) => name)).toEqual(["Physics", "Mathematics", "Data", "AI", "Cybersecurity", "Research"]);
   });
   it("has a still of every scene and the same ground close-ups as the script that builds them", () => {
     for (const id of SCENE_IDS) expect(existsSync(root(`assets/presentation/stills/${id}.webp`)), id).toBe(true);

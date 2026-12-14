@@ -8,7 +8,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useAnalyticsEvent } from "../../../analytics/src/react";
 import type { SceneId } from "../../../three/src/cinema/scenes";
-import type { CinemaStats } from "../../../three/src/cinema/Cinema";
+import type { CinemaProps, CinemaStats } from "../../../three/src/cinema/Cinema";
+import type { ArchitectureFrame } from "./Architecture";
 import type { CinemaEarth } from "../../../three/src/cinema/sky";
 import { setHash, useHash, useReducedMotion, useWebGL } from "../ui/capabilities";
 import { GamyaaLogo } from "./Logo";
@@ -20,6 +21,7 @@ import { useCinemaData } from "./useCinemaData";
 import "./presentation.css";
 
 const Cinema = lazy(() => import("../../../three/src/cinema/Cinema"));
+const Architecture = lazy(() => import("./Architecture"));
 const PresenterView = lazy(() => import("./PresenterView"));
 
 export interface PresentationProps {
@@ -227,6 +229,8 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
   }, []);
   const onStats = useCallback((s: CinemaStats) => { (window as unknown as { __ctPresentation?: CinemaStats }).__ctPresentation = s; }, []);
   const onLost = useCallback(() => setLost(true), []);
+  const names = useRef<ArchitectureFrame | null>(null);
+  const onFrame = useCallback<NonNullable<CinemaProps["onFrame"]>>((id, t, stage, size) => { if (id === "cubetwin") names.current?.(t, stage, size); }, []);
 
   const view = SLIDES[shown - 1]!, loading = scene !== null && live && !(ready.has(scene) && data);
   const hidden = idle && !panel, animated = scene !== null && live;
@@ -255,10 +259,11 @@ function Show({ n, go, earth, stills }: { n: number; go: (n: number) => void } &
         <div className="ps-stage" data-on={scene && !loading ? "" : undefined} aria-hidden="true">
           <Suspense fallback={null}>
             <Cinema scene={onStage} prepare={prepare} data={data} earth={tier === "low" ? earth.low : earth.high} active={onStage !== null} playing={playing && !demo} replay={replay} reducedMotion={reducedMotion}
-              tier={tier} still={still} onReady={onReady} onProgress={onProgress} onStats={onStats} onLost={onLost} />
+              tier={tier} still={still} onReady={onReady} onProgress={onProgress} onStats={onStats} onLost={onLost} onFrame={onFrame} />
           </Suspense>
         </div>
       )}
+      {live && data && onStage === "cubetwin" && <Suspense fallback={null}><Architecture frame={names} /></Suspense>}
       {scene && !live && <img className="ps-still" src={`${stills}/${scene}.webp`} alt={SCENE_NOTES[scene].what} />}
       {loading && <div className="ps-loading" role="status"><span>Preparing the engineering model</span></div>}
 

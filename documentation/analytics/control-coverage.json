@@ -3852,10 +3852,19 @@
     "annotated": true
   },
   {
+    "id": "presentation-section-4",
+    "event": "section_view",
+    "file": "packages/experience/src/presentation/Panels.tsx",
+    "line": 45,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
     "id": "presentation-section-1",
     "event": "section_view",
     "file": "packages/experience/src/presentation/Panels.tsx",
-    "line": 72,
+    "line": 91,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -3864,7 +3873,7 @@
     "id": "presentation-button-10",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 276,
+    "line": 281,
     "tag": "button",
     "label": "Close",
     "annotated": true
@@ -3873,7 +3882,7 @@
     "id": "presentation-button-11",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 282,
+    "line": 287,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -3882,7 +3891,7 @@
     "id": "presentation-button-12",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 292,
+    "line": 297,
     "tag": "button",
     "label": "Open presenter window",
     "annotated": true
@@ -3891,7 +3900,7 @@
     "id": "presentation-button-13",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 293,
+    "line": 298,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -3900,7 +3909,7 @@
     "id": "presentation-button-14",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 315,
+    "line": 320,
     "tag": "button",
     "label": "Return to presentation",
     "annotated": true
@@ -3909,7 +3918,7 @@
     "id": "presentation-button-6",
     "event": "feature_use",
     "file": "packages/experience/src/presentation/Presentation.tsx",
-    "line": 324,
+    "line": 329,
     "tag": "button",
     "label": "",
     "annotated": true

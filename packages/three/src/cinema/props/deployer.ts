@@ -1,7 +1,7 @@
 // A generic 3U deployer (after the CubeSat Design Specification's description of one: rails, a pusher plate with a main
 // spring, a door released on command) on a piece of a generic upper stage. No launch provider's hardware is shown.
 // Built along +Z, in mm: the spacecraft's feet rest on the pusher plate at z = 34, the door is at the far end.
-import { DoubleSide, Group, MeshPhysicalMaterial } from "three";
+import { CylinderGeometry, DoubleSide, Group, MeshPhysicalMaterial } from "three";
 import type { CraftMaterials } from "../craftMaterials";
 import type { V3 } from "../timeline";
 import { Kit } from "./kit";
@@ -32,6 +32,17 @@ export function deployer(mats: CraftMaterials) {
   k.lathe(coat, [[0, -60], [500, -60], [640, -120], [700, -230], [706, -260], [706, -1100], [0, -1100]], [0, 0, 0], 0, Math.PI * 2, 128); k.lathe("aluminium", [[520, -62], [520, -8], [560, -8], [560, -20], [534, -22], [534, -66]], [0, 0, 0], 0, Math.PI * 2, 128); k.lathe("aluminiumDark", [[706, -300], [716, -300], [716, -340], [706, -340]], [0, 0, 0], 0, Math.PI * 2, 128);
   k.screws(Array.from({ length: 36 }, (_, j) => { const a = (j / 36) * 2 * Math.PI; return [548 * Math.cos(a), 548 * Math.sin(a), -8] as V3; }), 9);
   k.lathe(foil, [[0, -58], [60, -56], [120, -40], [150, -10], [150, -60]], [-260, 120, 0]); k.box(foil, [230, -60, -20], [190, 150, 80], 12); k.box("anodisedBlack", [60, 290, -30], [230, 120, 60], 8);
+  // The deck is a sandwich panel: threaded inserts on a grid, two seams with their screws, and cables held by clamps.
+  const free = (x: number, y: number) => Math.hypot(x, y) < 486 && !(Math.abs(x + 120) < 100 && Math.abs(y + 210) < 100) && !(Math.abs(x - 230) < 112 && Math.abs(y + 60) < 92) && !(Math.abs(x - 60) < 132 && Math.abs(y - 290) < 77) && Math.hypot(x + 260, y - 120) > 166 && Math.abs(Math.abs(y - 60) - 120) > 10;
+  const at: V3[] = []; for (let x = -8; x <= 8; x++) for (let y = -8; y <= 8; y++) if (free(x * 58, y * 58 + 14)) at.push([x * 58, y * 58 + 14, 0]);
+  k.many(new CylinderGeometry(6.4, 6.8, 0.8, 24).rotateX(Math.PI / 2), coat, at.map((q) => ({ p: [q[0], q[1], -59.8] as V3 }))); k.many(new CylinderGeometry(2.5, 2.5, 0.4, 16).rotateX(Math.PI / 2), "socket", at.map((q) => ({ p: [q[0], q[1], -59.3] as V3 })));
+  const seam: V3[] = []; for (const y of [-60, 180]) { const w = Math.sqrt(500 ** 2 - y ** 2); k.box("socket", [0, y, -59.9], [2 * w, 1.6, 0.4], 0); for (let x = -8; x <= 8; x++) for (const d of [-9, 9]) if (Math.abs(x * 54) < w - 14 && !(Math.abs(x * 54 - 230) < 104 && y < 0) && Math.hypot(x * 54 + 260, y - 120) > 160) seam.push([x * 54, y + d, -60]); }
+  k.screws(seam, 4.4);
+  for (const [x, y] of [[180, 18], [226, 18], [272, 18]] as const) { k.cyl("aluminiumDark", [x, y + 4, -24], 15, 12, "y"); k.cyl("anodisedBlack", [x, y + 14, -24], 12.5, 22, "y"); }
+  const wire = (m: "jacketData" | "jacketPwr" | "coax", pts: readonly V3[], r: number) => k.tube(m, pts, r, 120);
+  wire("coax", [[180, 42, -24], [172, 84, -46], [120, 120, -52], [-30, 128, -52], [-84, 60, -52], [-96, -60, -52], [-104, -118, -40]], 5); wire("coax", [[226, 42, -24], [220, 96, -44], [160, 134, -52], [-34, 141, -52], [-98, 64, -52], [-109, -60, -52], [-116, -118, -40]], 5); wire("coax", [[272, 42, -24], [268, 110, -44], [196, 186, -50], [152, 204, -44], [146, 236, -36]], 5);
+  for (const [x, y, turn] of [[60, 130, 0], [-92, 0, 1]] as const) { k.box("aluminium", [x, y, -46], turn ? [40, 12, 3] : [12, 40, 3], 1); k.screws([turn ? [x - 16, y, -44.5] : [x, y - 16, -44.5], turn ? [x + 16, y, -44.5] : [x, y + 16, -44.5]], 3.4); }
+  k.screws([[144, -128, -60], [316, -128, -60], [316, 8, -60], [144, 8, -60], [-46, 238, -60], [166, 238, -60], [166, 342, -60], [-46, 342, -60]], 7);
   k.into(null); k.box("aluminiumDark", [0, 0, -34], [170, 170, 66], 4);
   return Object.assign(k, {
     /** z: position of the pusher plate (mm); open: door angle, 0–1. */

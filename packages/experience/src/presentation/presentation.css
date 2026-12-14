@@ -26,7 +26,20 @@ body:has(> #root .ps) .ct-wa-fab { display: none; }
 .ps.still .ps-stage { transition: none; }
 .ps-stage canvas { display: block; }
 .ps-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 1/1) { .ps-still[src$="cubetwin.webp"] { object-fit: contain; } } /* it has names at its sides */
 .ps-loading { position: absolute; inset: auto 0 calc(84 * var(--u)); text-align: center; font: 400 max(15px, calc(19 * var(--u)))/1.4 var(--text); color: var(--ink-2); opacity: 0; animation: ps-fade 0.6s 0.7s forwards; }
+
+/* Slide 38: names over the picture, placed by Architecture.tsx */
+.ps-arch { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.ps-stage[data-on] + .ps-arch { opacity: 1; }
+.ps-arch > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ps-arch-head { position: absolute; left: var(--mx); top: calc(52 * var(--u)); display: grid; gap: calc(10 * var(--u)); max-width: calc(470 * var(--u)); opacity: 0; text-wrap: balance; }
+.ps-arch-head b { font-size: calc(40 * var(--u)); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+.ps-arch-head span { font-size: calc(19.5 * var(--u)); line-height: 1.35; letter-spacing: -0.006em; color: var(--ink-2); white-space: pre-line; }
+.ps-arch-name { position: absolute; left: 0; top: 0; font-size: calc(22 * var(--u)); font-weight: 500; line-height: 1.2; letter-spacing: -0.014em; white-space: nowrap; opacity: 0; text-shadow: 0 0 10px rgba(2, 5, 10, 0.9); }
+.ps-arch-foot { position: absolute; left: var(--mx); bottom: max(calc(84 * var(--u)), 80px); margin: 0; display: grid; gap: calc(6 * var(--u)); white-space: nowrap; font-size: calc(19 * var(--u)); line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--ink-2); opacity: 0; }
+.ps-arch-foot[data-read] { grid-template-columns: auto auto; column-gap: calc(26 * var(--u)); }
+.ps-arch-foot svg { width: 0.78em; height: 0.78em; margin-right: 0.6em; vertical-align: -0.05em; overflow: visible; }
 
 /* Text slides */
 .ps-slide { position: absolute; inset: 0; padding: var(--my) var(--mx); display: flex; pointer-events: none; opacity: 1; transition: opacity 0.16s ease; }
@@ -123,6 +136,8 @@ body:has(> #root .ps) .ct-wa-fab { display: none; }
 @media (max-aspect-ratio: 1/1) {
   .ps { --u: min(100vw / 430, 100vh / 800); --mx: calc(30 * var(--u)); --my: calc(40 * var(--u)); }
   .ps-logo { top: calc(26 * var(--u) + env(safe-area-inset-top)); right: calc(26 * var(--u)); height: calc(54 * var(--u)); }
+  .ps-arch-head { top: calc(30 * var(--u) + env(safe-area-inset-top)); right: calc(112 * var(--u)); } .ps-arch-head b { font-size: calc(26 * var(--u)); } .ps-arch-head span { font-size: calc(15 * var(--u)); }
+  .ps-arch-name { font-size: calc(16 * var(--u)); } .ps-arch-foot { left: 0; right: 0; bottom: max(calc(132 * var(--u)), 128px); display: block; text-align: center; font-size: calc(13.5 * var(--u)); } .ps-arch-foot span { margin: 0 calc(7 * var(--u)); } .ps-arch-foot svg { margin-right: 0.45em; }
   .ps-opening { padding-top: calc(150 * var(--u)); padding-bottom: calc(40 * var(--u)); margin-bottom: 22px; }
   .ps-opening h1 { font-size: calc(58 * var(--u)); } .ps-sub { font-size: calc(27 * var(--u)); margin-top: calc(20 * var(--u)) !important; }
   .ps-speaker { font-size: calc(17.5 * var(--u)); } .ps-speaker b { font-size: calc(24 * var(--u)); }
@@ -135,7 +150,7 @@ body:has(> #root .ps) .ct-wa-fab { display: none; }
   .ps-panel { padding: 26px 22px calc(96px + env(safe-area-inset-bottom)); } .ps.has-panel .ps-logo { display: none; }
 }
 @supports (height: 100dvh) { @media (max-aspect-ratio: 1/1) { .ps { --u: min(100vw / 430, 100dvh / 800); } } }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .ps-where em { display: none; } .ps-bar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .ps-arch-foot { bottom: 58px; } .ps-where em { display: none; } .ps-bar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
 @media (max-width: 1100px) { .ps.has-panel .ps-logo { display: none; } }
 
 /* Presenter window */

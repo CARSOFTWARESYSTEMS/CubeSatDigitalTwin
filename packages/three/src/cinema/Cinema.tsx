@@ -1,8 +1,9 @@
 // The presentation's single WebGL canvas. One renderer, one spacecraft and one sky serve all sixteen scenes; only the
 // active scene's extra hardware is in memory, plus the next one while its chapter is being introduced. The loop stops
 // when no scene is shown. Scenes are functions of their own time, so pause, replay and stills are exact.
-// The canvas has the screen's own pixels from the first slide to the last. What adapts to the device is the size of the
-// picture drawn in each frame, which the temporal pass hides; it is chosen while a scene is prepared, before anyone sees it.
+// The canvas has the screen's own pixels from the first slide to the last. What adapts to the device is chosen while a scene
+// is prepared, before anyone sees it: first the size of the picture drawn in each frame, down to a size that still holds the
+// fine detail; below that the scene plays at an even 30 frames per second instead, so a slow GPU never makes it soft.
 import { Canvas, useFrame, useStore, useThree } from "@react-three/fiber";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { NoToneMapping, PCFShadowMap, Vector2, type Object3D, type WebGLRenderer } from "three";
@@ -31,6 +32,8 @@ export interface CinemaProps {
   tier: Tier;
   /** A fixed moment (s) instead of playing: stills and tests. */
   still: number | null;
+  /** Called with every drawn frame: text that follows the picture (slide 38). Not called for a frame that is only measured. */
+  onFrame?: (id: SceneId, t: number, stage: Stage, size: Vector2) => void;
   onReady: (id: SceneId) => void;
   onProgress?: (k: number) => void;
   onStats?: (s: CinemaStats) => void;
@@ -38,17 +41,22 @@ export interface CinemaProps {
 }
 
 const SAMPLES: Record<Tier, number> = { high: 2, medium: 2, low: 2 };
-const SHADOW: Record<Tier, number> = { high: 4096, medium: 2048, low: 1024 };
+const SHADOW: Record<Tier, number> = { high: 3072, medium: 2048, low: 1024 };
 const STEPS: Record<Tier, number> = { high: 10, medium: 9, low: 7 };
 const FADE_IN_S = 0.9;
-/** Largest drawn picture (pixels) and the smallest fraction of the output it may shrink to. */
+/** Largest drawn picture, pixels. */
 const PIXELS: Record<Tier, number> = { high: 4.2e6, medium: 2.2e6, low: 1.3e6 };
-const LEAST = 0.5;
-/** Canvas pixels at most; and the time the temporal pass may take, ms: on a slower GPU it works on fewer pixels than the canvas has. */
+/** Canvas pixels at most. */
 const CANVAS: Record<Tier, number> = { high: 8.4e6, medium: 5e6, low: 3.3e6 };
-const OUTPUT_MS = 2.8, LEAST_MID = 0.5;
-/** GPU time a frame may take: the rest of the 16.7 ms is for the browser. */
-const TARGET_MS = 14;
+/** The smallest drawn picture over the canvas, each way: 1.2 pixels for every CSS pixel, or 2 million. A smaller one hardly saves time. */
+const leastOf = (dpr: number, pixels: number) => Math.min(1, 1.2 / dpr, Math.sqrt(2e6 / pixels));
+/** GPU time, ms, that a frame and its temporal pass may take at each rate: the rest of the interval is for the browser. */
+const BUDGET = { 60: { frame: 14, output: 2.8 }, 30: { frame: 25, output: 6 } } as const;
+type Rate = keyof typeof BUDGET;
+/** The temporal pass works on fewer pixels than the canvas has where it would take longer than that, but not on fewer than this. */
+const LEAST_MID = 0.75;
+/** How a scene is drawn: the picture that is built up over the canvas, the drawn one over that, and the rate. */
+interface Quality { mid: number; scale: number; rate: Rate }
 /** Frames added up at one moment before a paused or still picture is complete. */
 const SETTLE = 40;
 
@@ -69,10 +77,11 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
   const stats = useRef({ n: 0, acc: 0, worst: 0 });
   /** The last frame put on screen, so that it can be repeated (resize) or left alone (nothing moves). */
   const frame = useRef({ n: 0, same: 0, at: -1, id: "", clock: 0, slow: 0, manual: false });
-  /** Size of the drawn picture over the canvas for each scene, and whether it had to be lowered while it played. */
-  const size = useRef(new Map<SceneId, { k: number; slowed: boolean }>());
+  const quality = useRef(new Map<SceneId, Quality>());
   /** Shortest time of the temporal pass so far, ms. Another program can only make a measurement longer, so it is repeated. */
   const output = useRef(1e9);
+  /** How much longer frames took in play than when they were measured, so that the next scenes start at a rate they can keep. Forgotten little by little. */
+  const strain = useRef(1);
   const store = useStore();
 
   useEffect(() => { world.sky.load(earth, Math.min(8, gl.capabilities.getMaxAnisotropy())); }, [world, earth, gl]);
@@ -112,7 +121,8 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
     if (!compose(id, at, fade, FRACTION.set(shift.x / main.width, shift.y / main.height))) return;
     pipeline.render(gl, stage.scene, stage.camera, shift, stage.view, stage.last, stage.view.cutFrom(stage.last));
     stage.last.copy(stage.view);
-  }, [world, gl, compose]);
+    p.current.onFrame?.(id, at, stage, gl.getSize(SIZE));
+  }, [world, gl, compose, p]);
 
   // A change of the window's size clears the canvas: the picture is repeated at once, so no empty frame is shown.
   useEffect(() => store.subscribe((a, b) => {
@@ -122,7 +132,9 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
 
   /** Draws three moments of a scene off screen at two sizes and times them: the largest size that keeps 60 fps follows. */
   const fit = useCallback((id: SceneId) => {
-    const { pipeline, stage } = world, out = gl.getDrawingBufferSize(OUT), most = Math.min(1, Math.sqrt(PIXELS[tier] / (out.x * out.y)) / pipeline.mid), def = SCENES[id];
+    const { pipeline, stage } = world, out = gl.getDrawingBufferSize(OUT), pixels = out.x * out.y, least = leastOf(gl.getPixelRatio(), pixels), def = SCENES[id];
+    const midAt = (rate: Rate) => Math.max(LEAST_MID, Math.min(1, Math.sqrt(BUDGET[rate].output / Math.max(0.2, output.current)))), mostAt = (mid: number) => Math.min(1, Math.sqrt(PIXELS[tier] / pixels) / mid);
+    pipeline.mid = midAt(60); const most = mostAt(pipeline.mid);
     const cost = (scale: number, at: number) => {
       pipeline.scale = scale; let best = 1e9;
       for (let i = 0; i < 5; i++) {
@@ -132,13 +144,19 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
       }
       return best;
     };
-    let k = 1;
+    let found: Quality = { mid: pipeline.mid, scale: most, rate: 60 };
     for (const at of [def.posterS, 0.45 * def.revealS, 0.97 * def.revealS]) {
       const small = cost(most * 0.5, at), large = cost(most, at), per = Math.max(0.01, (large - small) / 0.75), base = Math.max(0, small - 0.25 * per);
-      k = Math.min(k, Math.sqrt(Math.max(0.05, (TARGET_MS - base) / per)));
+      // per: time of the largest picture's pixels; base: everything that does not depend on its size.
+      const at60 = most * Math.sqrt(Math.max(0, (BUDGET[60].frame / strain.current - base) / per)), mid = midAt(30), more = output.current * (mid ** 2 - pipeline.mid ** 2);
+      const at30 = (most * pipeline.mid * Math.sqrt(Math.max(0, (BUDGET[30].frame - base - more) / per))) / mid;
+      const q: Quality = at60 * pipeline.mid >= Math.min(least, most * pipeline.mid) ? { mid: pipeline.mid, scale: Math.min(most, at60), rate: 60 } : { mid, scale: Math.max(least / mid, Math.min(mostAt(mid), at30)), rate: 30 };
+      if (q.rate < found.rate || (q.rate === found.rate && q.scale < found.scale)) found = q;
     }
-    const known = size.current.get(id), now = Math.max(LEAST, Math.min(most, most * k)) * pipeline.mid;
-    size.current.set(id, { k: known ? (known.slowed ? Math.min(known.k, now) : Math.max(known.k, now)) : now, slowed: known?.slowed ?? false });
+    // Another program can only make a measurement longer: the better of two counts.
+    const known = quality.current.get(id);
+    if (!known || found.rate > known.rate || (found.rate === known.rate && found.scale * found.mid > known.scale * known.mid)) quality.current.set(id, found);
+    return found.rate === 30 || found.scale < 0.9 * most;
   }, [world, gl, tier, compose]);
 
   // Builds the current and the next scene, drops the others, and compiles, uploads and measures ahead of use.
@@ -155,7 +173,8 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
         const inst = live.current.get(id)!;
         compose(id, SCENES[id].posterS, 0);
         // How many pixels this GPU can build up from frame to frame.
-        if (output.current > OUTPUT_MS) { const keep = pipeline.scale; output.current = Math.min(output.current, pipeline.outputCost(gl, stage.view)); pipeline.mid = Math.max(LEAST_MID, Math.min(1, Math.sqrt(OUTPUT_MS / Math.max(0.2, output.current)))); pipeline.scale = keep; }
+        const before = { mid: pipeline.mid, scale: pipeline.scale };
+        if (output.current > BUDGET[60].output) { output.current = Math.min(output.current, pipeline.outputCost(gl, stage.view)); pipeline.mid = before.mid; pipeline.scale = before.scale; }
         const out = gl.getDrawingBufferSize(OUT);
         // Shaders depend on the target they are drawn into, so they are compiled for the pipeline's own.
         const keepTarget = gl.getRenderTarget(); gl.setRenderTarget(pipeline.target(out.x, out.y));
@@ -163,7 +182,6 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
         await compiled;
         if (off || live.current.get(id) !== inst) return;
         world.sky.upload(gl);
-        const scale = pipeline.scale;
         // Once with every part of the scene shown, so that nothing is compiled or uploaded in the middle of it.
         compose(id, SCENES[id].posterS, 0);
         const hidden: Object3D[] = [], culled: Object3D[] = [];
@@ -174,10 +192,10 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
         hidden.forEach((o) => { o.visible = false; }); culled.forEach((o) => { o.frustumCulled = true; });
         await all;
         if (off || live.current.get(id) !== inst) return;
-        fit(id);
-        // Below the largest size, a second opinion: a measurement beside other work comes out too long.
-        if (size.current.get(id)!.k < 0.9 * pipeline.mid) { await new Promise((ok) => setTimeout(ok, 120)); if (off || live.current.get(id) !== inst) return; fit(id); }
-        if (shown.current.id && shown.current.id !== id && p.current.scene === shown.current.id) pipeline.scale = scale;
+        quality.current.delete(id); strain.current = 1 + (strain.current - 1) * 0.85;
+        // Below the best, a second opinion: a measurement beside other work comes out too long.
+        if (fit(id)) { await new Promise((ok) => setTimeout(ok, 120)); if (off || live.current.get(id) !== inst) return; fit(id); }
+        if (shown.current.id && shown.current.id !== id && p.current.scene === shown.current.id) Object.assign(pipeline, before);
         warm.current.add(id);
       }
       if (!off) { p.current.onReady(id); invalidate(); }
@@ -200,14 +218,18 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
 
   useFrame(() => {
     const q = p.current, id = q.scene, f = frame.current, { pipeline } = world;
-    // The time of the screen's refresh, not of this call: equal steps give even motion.
-    const now = Number(document.timeline?.currentTime ?? performance.now()), dt = f.clock ? Math.max(0, now - f.clock) / 1000 : 1 / 60; f.clock = now;
     if (!id || !warm.current.has(id) || f.manual) return;
-    const s = shown.current, st = stats.current;
+    const s = shown.current, st = stats.current, best = quality.current.get(id)!;
+    // The time of the screen's refresh, not of this call: equal steps give even motion. Refreshes between two frames are left out evenly.
+    const now = Number(document.timeline?.currentTime ?? performance.now()), dt = f.clock ? Math.max(0, now - f.clock) / 1000 : 1 / 60;
+    if (s.id === id && s.replay === q.replay && dt < (best.rate === 30 ? 0.0265 : 0.0105)) return;
+    f.clock = now;
     if (s.id !== id || s.replay !== q.replay) {
       shown.current = { id, replay: q.replay }; t.current = 0; stats.current = { n: 0, acc: 0, worst: 0 };
       world.stage.last.t = 1e9; // a new shot
-      pipeline.scale = Math.min(1, (size.current.get(id)?.k ?? LEAST) / pipeline.mid);
+      // A picture that stands still has the time for every pixel.
+      if (q.still !== null || q.reducedMotion) { pipeline.mid = 1; pipeline.scale = Math.min(1, Math.sqrt(PIXELS[tier] / (gl.getDrawingBufferSize(OUT).x * OUT.y))); } else { pipeline.mid = best.mid; pipeline.scale = best.scale; }
+      f.slow = 0;
       draw(id, q.still ?? (q.reducedMotion ? SCENES[id].posterS : 0), q.still !== null || q.reducedMotion ? 0 : 1);
       return;
     }
@@ -223,14 +245,12 @@ function Director({ p, rig, scene, prepare, data, earth, tier }: { p: MutableRef
     q.onStats?.({ fps, worstMs: st.worst * 1000, dpr: gl.getPixelRatio(), scale: pipeline.mid * drawn, calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures });
     st.n = 0; st.acc = 0; st.worst = 0;
     if (!moving) return;
-    // The measured size is almost always right; if the device slows down, the picture follows in steps the temporal pass hides.
-    // A laptop that saves power runs its GPU at a third of its speed: then the built picture has to become smaller too.
-    if (fps >= 52) { f.slow = 0; return; }
-    if (++f.slow < 2 && fps > 42) return;
+    // The measurement is almost always right. If the device slows down later (a laptop that saves power runs its GPU at a
+    // third of its speed), the scene goes on at 30 frames with the same picture; only if that is too much does it get smaller.
+    if (fps >= 0.87 * best.rate) { f.slow = 0; return; }
+    if (++f.slow < 2) return;
     f.slow = 0;
-    if (drawn > 0.7 || pipeline.mid <= LEAST_MID) pipeline.scale = Math.max(LEAST, drawn * 0.82);
-    else { pipeline.mid = Math.max(LEAST_MID, pipeline.mid * 0.8); output.current = OUTPUT_MS / pipeline.mid ** 2; }
-    size.current.set(id, { k: pipeline.scale * pipeline.mid, slowed: true });
+    if (best.rate === 60) { best.rate = 30; strain.current = Math.max(strain.current, Math.min(1.7, 66 / fps)); } else pipeline.scale = best.scale = Math.max(Math.min(best.scale, leastOf(gl.getPixelRatio(), gl.getDrawingBufferSize(OUT).x * OUT.y) / pipeline.mid), best.scale * 0.85);
   }, 1);
   return null;
 }

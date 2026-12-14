@@ -1,6 +1,6 @@
 // Generic environmental-test equipment for slide 44: representative shapes at a believable size, not any real facility.
 // Millimetres inside each kit; the spacecraft is placed by the scene at the point each rig names in `seat` (metres).
-import { BoxGeometry, ConeGeometry, CylinderGeometry, DoubleSide, Group, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, ShaderMaterial } from "three";
+import { BoxGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, DoubleSide, Group, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Quaternion, ShaderMaterial, SRGBColorSpace, Vector3 } from "three";
 import type { CraftMaterials } from "../craftMaterials";
 import type { V3 } from "../timeline";
 import { Kit } from "./kit";
@@ -9,10 +9,48 @@ const R4 = (a: number, b: number, z: number): V3[] => [[a, b, z], [-a, b, z], [-
 /** Kits are built with Z up and then stood up (Z → scene Y). */
 const stand = (k: Kit) => { k.group.rotation.x = -Math.PI / 2; return k; };
 
-/** Bench with a conductive mat, a supply and an instrument with a live trace, and an umbilical to the spacecraft. */
-export function bench(mats: CraftMaterials) {
-  const k = stand(new Kit(mats)), mat = k.own(new MeshStandardMaterial({ color: "#15304a", roughness: 0.85 })), top = k.own(new MeshStandardMaterial({ color: "#59626c", roughness: 0.55 })), body = k.own(new MeshPhysicalMaterial({ color: "#262b32", roughness: 0.5, clearcoat: 0.2 })), face = k.own(new MeshPhysicalMaterial({ color: "#3a414a", roughness: 0.45 }));
-  k.box(top, [0, 60, -22], [1500, 760, 36], 6); k.box(mat, [0, -10, -2.6], [760, 430, 3], 1);
+/** The workplace of slides 41 and 44: a bench top with an edge strip and a conductive mat; the mat's surface is at z = -1. */
+function worktop(k: Kit) {
+  const top = k.own(new MeshStandardMaterial({ color: "#48515b", roughness: 0.66 })), edge = k.own(new MeshStandardMaterial({ color: "#23282e", roughness: 0.6 })), mat = k.own(new MeshStandardMaterial({ color: "#24384b", roughness: 0.82 })), line = k.own(new MeshStandardMaterial({ color: "#4d6880", roughness: 0.8 }));
+  k.box(top, [0, 60, -22], [1500, 760, 36], 3); for (const y of [-321, 441]) k.box(edge, [0, y, -22], [1502, 4, 37], 1);
+  k.box(mat, [0, -10, -2.6], [760, 430, 3], 1.4);
+  for (const q of [-1, 1]) { k.box(line, [0, -10 + q * 203, -1.06], [734, 1.2, 0.2], 0); k.box(line, [q * 367, -10, -1.06], [1.2, 406, 0.2], 0); }
+  // The mat's grounding stud, in the corner.
+  k.cyl("stainless", [-350, -196, 0.4], 7, 3); k.cyl("nickel", [-350, -196, 2.6], 3.6, 3);
+}
+
+/** Assembly on the bench: a round turntable with four posts under the lower end plate, and a hex driver.
+ *  `turn` carries what rotates with the spacecraft; the posts' tops are at z = `seatMm`. */
+export function assemblyBench(mats: CraftMaterials) {
+  const k = stand(new Kit(mats)), ring = k.own(new MeshStandardMaterial({ color: "#15191e", roughness: 0.55 })), grip = k.own(new MeshPhysicalMaterial({ color: "#16283a", roughness: 0.45, clearcoat: 0.4 }));
+  worktop(k);
+  const turn = new Group(), seatMm = 28; k.into(turn);
+  k.lathe(ring, [[0, -1], [88, -1], [92, 1], [92, 5], [0, 5]], [0, 0, 0], 0, Math.PI * 2, 128);
+  k.lathe("aluminiumDark", [[0, 5], [96, 5], [98, 6], [98, 16], [97, 17], [0, 17]], [0, 0, 0], 0, Math.PI * 2, 128);
+  k.many(new BoxGeometry(4.2, 0.5, 0.12), ring, Array.from({ length: 72 }, (_, i) => { const a = (i / 72) * 2 * Math.PI, long = i % 6 === 0; return { p: [(long ? 91 : 93) * Math.cos(a), (long ? 91 : 93) * Math.sin(a), 17.03] as V3, s: [long ? 2 : 1, 1, 1] as V3, q: new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), a) }; }));
+  for (const x of [-31, 31]) for (const y of [-31, 31]) { k.cyl("delrin", [x, y, (17 + seatMm) / 2], 5, seatMm - 17); k.cyl("stainless", [x, y, 17.8], 8, 1.6); }
+  k.into(null);
+  // A hex driver beside it.
+  const driver = new Group(); driver.position.set(222, 18, 8.5); driver.rotation.z = 0.62; k.into(driver);
+  k.cyl(grip, [0, 0, 0], 9.5, 78, "x", 8.4, 10); k.cyl("aluminiumDark", [43, 0, 0], 6.4, 9, "x"); k.cyl("stainless", [88, 0, 0], 1.6, 84, "x"); k.cyl("aluminiumDark", [-42, 0, 0], 7.6, 7, "x");
+  k.into(null);
+  return Object.assign(k, { turn, seatMm });
+}
+
+/** The supply's display: output voltage and current. */
+function readout(volts: number, amps: number) {
+  const c = document.createElement("canvas"); c.width = 592; c.height = 176; const g = c.getContext("2d")!;
+  g.fillStyle = "#050d15"; g.fillRect(0, 0, 592, 176);
+  g.fillStyle = "#a6e0ff"; g.font = "600 80px ui-monospace, Menlo, Consolas, monospace"; g.textBaseline = "middle"; g.textAlign = "right"; g.fillText(volts.toFixed(2), 228, 92); g.fillText(amps.toFixed(2), 506, 92);
+  g.fillStyle = "#6f9ab8"; g.font = "500 40px ui-monospace, Menlo, Consolas, monospace"; g.textAlign = "left"; g.fillText("V", 238, 102); g.fillText("A", 516, 102);
+  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+/** Bench with a conductive mat, a supply and an instrument with a live trace, and an umbilical to the spacecraft.
+ *  `volts` and `amps`: what the supply shows. */
+export function bench(mats: CraftMaterials, volts: number, amps: number) {
+  const k = stand(new Kit(mats)), body = k.own(new MeshPhysicalMaterial({ color: "#343b44", roughness: 0.5, clearcoat: 0.2 })), face = k.own(new MeshPhysicalMaterial({ color: "#565f6a", roughness: 0.42 })), slot = k.own(new MeshStandardMaterial({ color: "#0d1014", roughness: 0.9 })), digits = readout(volts, amps);
+  worktop(k);
   const screen = k.own(new ShaderMaterial({ uniforms: { t: { value: 0 }, fault: { value: 0 } }, toneMapped: false,
     vertexShader: "varying vec2 p; void main() { p = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: `varying vec2 p; uniform float t, fault;
@@ -25,13 +63,20 @@ export function bench(mats: CraftMaterials) {
     k.box(body, [0, 60, h / 2 + 6], [w, 240, h], 8); k.box(face, [0, -62, h / 2 + 6], [w - 10, 6, h - 10], 2);
     for (const q of [-1, 1]) k.box("epoxy", [q * (w / 2 - 24), -20, 3], [22, 22, 8], 2);
     if (scope) { const s = k.box(screen, [-w * 0.14, -66, h / 2 + 8], [w * 0.60, 1, h * 0.72], 0); s.geometry = k.keep(new BoxGeometry(w * 0.60, 0.6, h * 0.72)); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) k.cyl(j === 0 ? "aluminium" : "socket", [w * 0.24 + i * 24, -69, h * 0.74 - j * 34], j === 0 ? 9 : 6, 10, "y"); }
-    else { const s = k.box(k.own(new MeshBasicMaterial({ color: "#173c55", toneMapped: false })), [0, -66, h * 0.70], [w * 0.62, 1, h * 0.30], 0); void s; for (const i of [-1, 0, 1]) k.cyl("aluminium", [i * 44, -70, h * 0.34], 12, 12, "y"); }
+    else {
+      k.box("epoxy", [0, -65, h * 0.70], [w * 0.72, 2, h * 0.34], 1); k.box(k.own(new MeshBasicMaterial({ map: digits, toneMapped: false })), [0, -66.4, h * 0.70], [w * 0.66, 0.6, h * 0.29], 0);
+      for (const i of [-1, 0, 1]) { k.cyl("aluminium", [i * 44, -70, h * 0.34], 12, 12, "y", 13); k.box(slot, [i * 44, -76.2, h * 0.34 + 7], [1.6, 0.6, 8], 0); }
+    }
+    // Air slots on both sides and on top, a frame around the front, and the carrying handle.
+    for (const q of [-1, 1]) for (let i = 0; i < 7; i++) k.box(slot, [q * (w / 2 + 0.1), 30 + i * 16, h * 0.55], [0.6, 5, h * 0.45], 0);
+    for (let i = 0; i < 9; i++) k.box(slot, [(i - 4) * 15, 90, h + 6.1], [5, 90, 0.6], 0);
+    for (const q of [-1, 1]) { k.box("epoxy", [q * (w / 2 - 3), -63, h / 2 + 6], [7, 12, h - 2], 2.5); k.box("epoxy", [0, -63, h / 2 + 6 + q * (h / 2 - 3)], [w - 4, 12, 7], 2.5); }
     for (const i of [-1, 0, 1, 2]) k.cyl(i % 2 ? "rbfRed" : "socket", [w * -0.3 + i * 22 + 20, -70, 22], 4.5, 12, "y");
     k.into(null);
   };
   box(-330, 250, 170, 0.22, false); box(305, 330, 220, -0.20, true);
   k.tube("jacketData", [[250, 120, 26], [190, 70, 8], [150, 50, 5], [110, 70, 8], [74, 62, 60], [52, 40, 118]], 3.4, 120); k.tube("jacketPwr", [[-285, 130, 24], [-220, 60, 7], [-150, 60, 5], [-110, 80, 8], [-76, 66, 60], [-52, 40, 118]], 3.0, 120);
-  return Object.assign(k, { seat: [0, 0.1715, 0.012] as V3, screen });
+  const free = k.dispose.bind(k); return Object.assign(k, { seat: [0, 0.1715, 0.012] as V3, screen, dispose: () => { digits.dispose(); free(); } });
 }
 
 /** Electrodynamic shaker with a head plate and an open test pod; `table` is the moving part. */
@@ -57,20 +102,24 @@ export function shaker(mats: CraftMaterials) {
 
 /** Thermal-vacuum chamber, opened towards the viewer: shell, black shroud, platen, lamps. Axis horizontal. */
 export function vacuum(mats: CraftMaterials) {
-  const k = new Kit(mats), shell = k.own(new MeshPhysicalMaterial({ color: "#8d949c", metalness: 1, roughness: 0.4, side: DoubleSide })), black = k.own(new MeshStandardMaterial({ color: "#14171b", roughness: 0.8, metalness: 0.3, side: DoubleSide, emissive: "#000000" })), lamp = k.own(new MeshBasicMaterial({ color: "#000000", toneMapped: false }));
+  const k = new Kit(mats), shell = k.own(new MeshPhysicalMaterial({ color: "#8d949c", metalness: 1, roughness: 0.4, side: DoubleSide })), black = k.own(new MeshStandardMaterial({ color: "#3a424c", roughness: 0.62, metalness: 0.25, side: DoubleSide, emissive: "#000000" })), feed = k.own(new MeshStandardMaterial({ color: "#aab4be", metalness: 0.9, roughness: 0.4 })), lamp = k.own(new MeshBasicMaterial({ color: "#000000", toneMapped: false }));
   // Built along +Z (towards the viewer).
   k.lathe(shell, [[0, -620], [200, -600], [330, -540], [400, -450], [420, -380], [420, 380], [452, 382], [452, 424], [420, 426], [404, 424], [404, -370], [0, -590]], [0, 0, 0], 0, Math.PI * 2, 120);
   k.lathe(black, [[0, -420], [352, -420], [362, -410], [362, 360], [356, 364], [352, 360], [352, -408], [0, -410]], [0, 0, 0], 0, Math.PI * 2, 120);
   for (let i = 0; i < 9; i++) k.lathe(black, [[352, -380 + i * 88], [344, -378 + i * 88], [344, -362 + i * 88], [352, -360 + i * 88]], [0, 0, 0], 0, Math.PI * 2, 96);
-  k.many(new CylinderGeometry(9, 9, 16, 16).rotateX(Math.PI / 2), "stainless", Array.from({ length: 32 }, (_, i) => { const a = (i / 32) * 2 * Math.PI; return { p: [436 * Math.cos(a), 436 * Math.sin(a), 430] as V3 }; }));
+  k.many(new CylinderGeometry(9, 9, 16, 16).rotateX(Math.PI / 2), shell, Array.from({ length: 32 }, (_, i) => { const a = (i / 32) * 2 * Math.PI; return { p: [436 * Math.cos(a), 436 * Math.sin(a), 430] as V3 }; }));
   // Platen with its hole pattern, on rails, and four insulating posts under the spacecraft.
   k.box("aluminium", [0, -190, -20], [470, 22, 700], 3);
   k.many(new CylinderGeometry(4, 4, 0.6, 14), "socket", Array.from({ length: 9 * 13 }, (_, i) => ({ p: [(i % 9 - 4) * 50, -178.8, (Math.floor(i / 9) - 6) * 50 - 20] as V3 })));
   for (const s of [-1, 1]) k.box("aluminiumDark", [s * 190, -214, -20], [24, 26, 720], 2);
   for (const x of [-120, 120]) for (const z of [-34, 34]) { k.cyl("delrin", [x, -149, z], 7, 60, "y"); }
-  for (const s of [-1, 1]) for (const i of [-1, 0, 1]) { const a = Math.PI / 2 + s * 0.62, r = 322, x = r * Math.cos(a), y = r * Math.sin(a); const g = new Group(); k.into(g); g.position.set(x, y, i * 190 - 20); k.box("aluminium", [0, 8, 0], [40, 8, 150], 2); k.cyl(lamp, [0, -2, 0], 5, 130, "z"); g.rotation.z = a - Math.PI / 2; k.into(null); }
+  // Quartz lamps in polished reflectors above the spacecraft, three on each side.
+  for (const s of [-1, 1]) for (const i of [-1, 0, 1]) { const a = Math.PI / 2 + s * 0.60, r = 262, g = new Group(); k.into(g); g.position.set(r * Math.cos(a), r * Math.sin(a), i * 150 - 20); g.rotation.z = a - Math.PI / 2;
+    k.box("aluminium", [0, 13, 0], [46, 2, 128], 0.8); for (const q of [-1, 1]) { const w = k.box("aluminium", [q * 26, 5, 0], [2, 20, 128], 0.8); w.rotation.z = q * 0.6; k.box("delrin", [0, 3, q * 60], [14, 14, 8], 1); } k.cyl(lamp, [0, 0, 0], 4.4, 112, "z"); k.into(null); }
+  // Nitrogen lines along the shroud.
+  for (const a of [0.12, Math.PI - 0.12]) k.cyl(feed, [338 * Math.cos(a), 338 * Math.sin(a), -20], 8, 730, "z");
   k.tube("coax", [[148, -96, 20], [190, -120, 60], [230, -176, 120], [240, -180, 260]], 1.6, 60); k.tube("nylonLine", [[130, -50, 40], [180, -90, 90], [220, -176, 150], [226, -180, 280]], 1.3, 60);
-  return Object.assign(k, { seat: [0, -0.067, 0] as V3, black, lamp });
+  return Object.assign(k, { seat: [0, -0.067, 0] as V3, shell, black, lamp });
 }
 
 /** A corner of an anechoic chamber with absorbers, a horn on its mast, and a foam column for the spacecraft. */
@@ -93,7 +142,7 @@ export function anechoic(mats: CraftMaterials) {
 
 /** Transport case: shell, foam with the spacecraft's cut-out, open lid. */
 export function transportCase(mats: CraftMaterials) {
-  const k = stand(new Kit(mats)), shell = k.own(new MeshPhysicalMaterial({ color: "#1b2027", roughness: 0.6, clearcoat: 0.15 })), foam = k.own(new MeshStandardMaterial({ color: "#262b31", roughness: 1 })), W = 520, D = 280, H = 150;
+  const k = stand(new Kit(mats)), shell = k.own(new MeshPhysicalMaterial({ color: "#2c343e", roughness: 0.5, clearcoat: 0.25 })), foam = k.own(new MeshStandardMaterial({ color: "#5d6772", roughness: 1 })), W = 520, D = 280, H = 150;
   for (const s of [-1, 1]) { k.box(shell, [0, s * (D / 2), H / 2], [W, 12, H], 5); k.box(shell, [s * (W / 2), 0, H / 2], [12, D + 12, H], 5); }
   k.box(shell, [0, 0, 6], [W, D, 12], 3);
   const cut = k.plate(foam, [0, 0, 78], W - 14, D - 14, 118, 6, [[0, 0, 354, 112]]); cut.castShadow = true; k.box(foam, [0, 0, 20], [W - 16, D - 16, 12], 2);

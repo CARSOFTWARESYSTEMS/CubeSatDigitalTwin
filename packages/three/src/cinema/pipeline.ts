@@ -9,15 +9,16 @@ const V = /* glsl */ `varying vec2 vUv; void main() { vUv = position.xy * 0.5 + 
 const DOWN = /* glsl */ `
   varying vec2 vUv; uniform sampler2D src; uniform vec2 px; uniform float uFirst;
   vec3 s(vec2 o) { vec3 c = min(texture2D(src, vUv + o * px).rgb, vec3(60.0)); return c; }
-  float k(vec3 c) { return uFirst > 0.5 ? 1.0 / (1.0 + max(c.r, max(c.g, c.b))) : 1.0; }
+  float k(vec3 c) { return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }
   void main() {
+    if (uFirst > 0.5) { // 4 x 4 pixels in four reads; single bright pixels count less, so the glow does not flicker
+      vec3 a = s(vec2(-1, 1)), b = s(vec2(1, 1)), c = s(vec2(-1, -1)), d = s(vec2(1, -1)); float ka = k(a), kb = k(b), kc = k(c), kd = k(d); vec3 o = (a * ka + b * kb + c * kc + d * kd) / (ka + kb + kc + kd);
+      gl_FragColor = vec4(o * smoothstep(0.9, 2.2, max(o.r, max(o.g, o.b))), 1.0); return;
+    }
     vec3 a = s(vec2(-2, 2)), b = s(vec2(0, 2)), c = s(vec2(2, 2)), d = s(vec2(-2, 0)), e = s(vec2(0)), f = s(vec2(2, 0)), g = s(vec2(-2, -2)), h = s(vec2(0, -2)), i = s(vec2(2, -2));
     vec3 j = s(vec2(-1, 1)), l = s(vec2(1, 1)), m = s(vec2(-1, -1)), n = s(vec2(1, -1));
     vec3 g0 = (j + l + m + n) * 0.25, g1 = (a + b + d + e) * 0.25, g2 = (b + c + e + f) * 0.25, g3 = (d + e + g + h) * 0.25, g4 = (e + f + h + i) * 0.25;
-    float k0 = k(g0) * 0.5, k1 = k(g1) * 0.125, k2 = k(g2) * 0.125, k3 = k(g3) * 0.125, k4 = k(g4) * 0.125;
-    vec3 o = (g0 * k0 + g1 * k1 + g2 * k2 + g3 * k3 + g4 * k4) / (k0 + k1 + k2 + k3 + k4);
-    if (uFirst > 0.5) { float q = max(o.r, max(o.g, o.b)); o *= smoothstep(0.9, 2.2, q); }
-    gl_FragColor = vec4(o, 1.0);
+    gl_FragColor = vec4(g0 * 0.5 + (g1 + g2 + g3 + g4) * 0.125, 1.0);
   }`;
 const UP = /* glsl */ `
   varying vec2 vUv; uniform sampler2D src, low; uniform vec2 px; uniform float spread;
@@ -45,7 +46,7 @@ const GRADE = /* glsl */ `
   // Contrast-adaptive sharpening against the four neighbours; it never goes beyond their range. A picture in motion has
   // fewer frames added up and is a little softer: it gets more.
   vec3 crisp() {
-    vec2 p = 1.0 / full; vec4 x = fine(vUv); vec3 m = x.rgb, a = soft(texture2D(src, vUv + vec2(p.x, 0.0)).rgb), b = soft(texture2D(src, vUv - vec2(p.x, 0.0)).rgb), c = soft(texture2D(src, vUv + vec2(0.0, p.y)).rgb), d = soft(texture2D(src, vUv - vec2(0.0, p.y)).rgb);
+    vec2 p = 1.0 / full; vec4 x; if (full == size) { x = texture2D(src, vUv); x.rgb = soft(x.rgb); } else x = fine(vUv); vec3 m = x.rgb, a = soft(texture2D(src, vUv + vec2(p.x, 0.0)).rgb), b = soft(texture2D(src, vUv - vec2(p.x, 0.0)).rgb), c = soft(texture2D(src, vUv + vec2(0.0, p.y)).rgb), d = soft(texture2D(src, vUv - vec2(0.0, p.y)).rgb);
     vec3 lo = min(m, min(min(a, b), min(c, d))), hi = max(m, max(max(a, b), max(c, d)));
     // In motion an edge has few frames to become smooth: it is evened out along its own direction, never across it.
     vec3 gx = a - b, gy = c - d; vec2 g = vec2(dot(gx, vec3(0.3, 0.6, 0.1)), dot(gy, vec3(0.3, 0.6, 0.1))); float q = length(g), even = smoothstep(0.05, 0.22, q) * (1.0 - smoothstep(6.0, 18.0, x.a));
@@ -69,7 +70,8 @@ const GRADE = /* glsl */ `
 export interface Grade { exposure: number; bloom: number; vignette: number; fade: number; saturation: number }
 export const DEFAULT_GRADE: Grade = { exposure: 1, bloom: 0.22, vignette: 0.45, fade: 0, saturation: 1.06 };
 
-const LEVELS = 6;
+/** Steps of the glow: from a quarter of the picture's width down to a sixty-fourth. */
+const LEVELS = 5;
 
 export class Pipeline {
   readonly grade: Grade = { ...DEFAULT_GRADE };
@@ -99,7 +101,7 @@ export class Pipeline {
     this.release();
     this.size.set(w, h);
     this.temporal.resize(w, h);
-    let x = w, y = h;
+    let x = w >> 1, y = h >> 1;
     for (let i = 0; i < LEVELS; i++) {
       x = Math.max(2, x >> 1); y = Math.max(2, y >> 1);
       const rt = () => new WebGLRenderTarget(x, y, { type: HalfFloatType, format: RGBAFormat, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
@@ -150,14 +152,14 @@ export class Pipeline {
         this.pass(gl, down, rt);
         src = rt.texture; w = rt.width; h = rt.height;
       });
-      for (let i = LEVELS - 2; i >= 1; i--) { // the glow is soft: a quarter of the output's width is enough for its last step
+      for (let i = LEVELS - 2; i >= 0; i--) {
         const low = i === LEVELS - 2 ? this.down[LEVELS - 1]! : this.up[i + 1]!;
         up.uniforms.src!.value = this.down[i]!.texture; up.uniforms.low!.value = low.texture; (up.uniforms.px!.value as Vector2).set(1 / low.width, 1 / low.height);
         this.pass(gl, up, this.up[i]!);
       }
     }
     const u = grade.uniforms;
-    u.src!.value = full.texture; u.glow!.value = this.up[1]!.texture; (u.size!.value as Vector2).copy(s); (u.full!.value as Vector2).set(full.width, full.height);
+    u.src!.value = full.texture; u.glow!.value = this.up[0]!.texture; (u.size!.value as Vector2).copy(s); (u.full!.value as Vector2).set(full.width, full.height);
     for (const k of ["exposure", "bloom", "vignette", "fade", "saturation"] as const) u[k]!.value = this.grade[k];
     if (show) this.pass(gl, grade, null);
     gl.autoClear = auto;

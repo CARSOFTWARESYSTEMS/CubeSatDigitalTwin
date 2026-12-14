@@ -17,7 +17,7 @@ export const SEMANTIC_VALUES = ['cubetwin', 'home', 'platform', 'hardware', 'bat
   'nominal', 'degraded-battery', 'nadir-science', 'reduced-load', 'discharge', 'charge', 'rest', 'pulse', 'orbit-load',
   'Hardware', 'Internal construction', 'Schematic', 'Mathematics', 'Behaviour', 'Firmware', 'Faults', 'Source', 'Verification', 'Overview', 'Specifications', 'Physics', 'Interfaces', 'Telemetry', 'Fidelity', 'References',
   ...Array.from({ length: 10 }, (_, i) => `keynote-chapter-${i + 1}`),
-  'hero_platform', 'hero_keynote', 'hero_presentation', 'researcher_whatsapp', 'researcher_contact_page', 'fab_whatsapp',
+  'hero_platform', 'hero_keynote', 'hero_presentation', 'hero_concept_design', 'researcher_whatsapp', 'researcher_contact_page', 'fab_whatsapp',
   // Demo access (apps/web/src/auth/demoAnalytics.ts): the access status and the sign-in provider. Never an email or a URL.
   'signed_out', 'demo_required', 'granted', 'google'];
 export function analyticsConfig(env: Record<string, string | undefined>, production: boolean, ctas: string[] = [], hosts: string[] = []): AnalyticsConfig {

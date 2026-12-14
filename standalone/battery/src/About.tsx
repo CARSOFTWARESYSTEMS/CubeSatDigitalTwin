@@ -3,6 +3,7 @@
 // package.json (cubetwin) through ./package-info. The links are plain links: the package never contacts them, and nothing
 // opens until the reader chooses.
 import { Fragment, useEffect, type ReactNode } from "react";
+import { BrandName } from "@repo/packages/experience/src/design/BrandName";
 import { LICENCE, LICENCE_IN_FORCE, LICENCE_PATH, ORGANISATION, RESEARCHER, VERSION } from "./package-info";
 import "./about.css";
 
@@ -58,7 +59,7 @@ export default function About({ nav }: { nav?: ReactNode }) {
         <div className="ab-grid">
           <section className="ab-card ct-glass" aria-labelledby="ab-company">
             <p className="ct-eyebrow">Company</p>
-            <h2 className="ct-h3" id="ab-company">{company.name}</h2>
+            <h2 className="ct-h3" id="ab-company"><BrandName>{company.name}</BrandName></h2>
             <p className="ct-small">{company.location}</p>
             <p className="ab-links"><Out className="ct-link ab-link" href={company.url}><Addr text={company.host} /></Out></p>
           </section>
@@ -73,7 +74,7 @@ export default function About({ nav }: { nav?: ReactNode }) {
           <section className="ab-card ct-glass" aria-labelledby="ab-researcher">
             <p className="ct-eyebrow">Researcher</p>
             <h2 className="ct-h3" id="ab-researcher">{researcher.name}</h2>
-            <p className="ct-small">{researcher.designation}<br />{researcher.organisation}</p>
+            <p className="ct-small">{researcher.designation}<br /><BrandName>{researcher.organisation}</BrandName></p>
             <p className="ab-actions">
               <Out className="ct-btn small primary" href={researcher.identity.url}>{researcher.identity.label}</Out>
               <Out className="ct-btn small" href={researcher.profile.url}>{researcher.profile.label}</Out>

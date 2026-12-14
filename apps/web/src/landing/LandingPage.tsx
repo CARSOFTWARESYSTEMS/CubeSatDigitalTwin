@@ -9,12 +9,13 @@ import { IMAGES } from "../seo/images";
 import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
-  APPROACHES, BRAND, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
+  APPROACHES, BRAND, CONCEPT_HREF, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
   PROJECTS_SOURCE, RESEARCHER,
 } from "./content";
 import "./landing.css";
 import { CONTACT_PATH, CONTACT_RESEARCHER, WHATSAPP, WHATSAPP_MESSAGES, whatsappHref } from "../contact/contact";
 import { WhatsAppIcon } from "../contact/WhatsApp";
+import { BrandName } from "../../../../packages/experience/src/design/BrandName";
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
@@ -127,6 +128,7 @@ function Hero() {
           <a className="lp-btn primary" href={PLATFORM_HREF} data-cta="hero_platform">Explore Platform <Arrow /></a>
           <a className="lp-btn ghost" href={KEYNOTE_HREF} data-cta="hero_keynote">Keynote</a>
           <a className="lp-btn ghost" href={PRESENTATION_HREF} data-cta="hero_presentation">Presentation</a>
+          <a className="lp-btn ghost" href={CONCEPT_HREF} data-cta="hero_concept_design">Concept Design</a>
         </div>
       </div>
       <p className="lp-hero-note">CT-REF-3U reference spacecraft, rendered live from the CubeTwin engine · Earth imagery: NASA</p>
@@ -297,7 +299,7 @@ function Ecosystem() {
             <Reveal as="li" key={o.name} className="lp-org" delay={(i % 3) * 70}>
               <External href={o.url} className="lp-org-link">
                 <span className="lp-org-rel">{o.relationship}{o.external && <em>External</em>}</span>
-                <span className="lp-org-name">{o.name} <Arrow external /></span>
+                <span className="lp-org-name"><BrandName>{o.name}</BrandName> <Arrow external /></span>
                 <span className="lp-org-desc">{o.description}</span>
               </External>
             </Reveal>

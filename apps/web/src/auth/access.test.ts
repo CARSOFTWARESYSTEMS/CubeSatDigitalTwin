@@ -8,20 +8,20 @@ import {
 } from "./access";
 
 const EV = "cubetwin.ev.engineer";
-const GAMYAA = "cubetwin.gamyaa.in";
+const gamyaaHost = "cubetwin.gamyaa.in";
 const at = (hostname: string, pathname: string, search = "", hash = ""): PageLocation => ({ hostname, pathname, search, hash });
 
 describe("hosts with sign-in", () => {
   test("each CubeTwin host signs in at its own brand's login host (Intern2026 AUTH_PROVIDERS)", () => {
     expect(SIGN_IN_SITES.map((s) => [s.host, s.loginHost])).toEqual([
       [EV, "login.autonomous.ev.engineer"],
-      [GAMYAA, "login.gamyaa.in"],
+      [gamyaaHost, "login.gamyaa.in"],
     ]);
   });
 
   test("hosts match exactly, ignoring case, a port and a trailing dot", () => {
     expect(signInSiteFor("CubeTwin.EV.Engineer.")?.host).toBe(EV);
-    expect(signInSiteFor(`${GAMYAA}:443`)?.host).toBe(GAMYAA);
+    expect(signInSiteFor(`${gamyaaHost}:443`)?.host).toBe(gamyaaHost);
     for (const h of ["localhost", "127.0.0.1", "cubesat-digital-twin-git-main.vercel.app", `x.${EV}`, `${EV}.evil.example`, "", null]) {
       expect(signInSiteFor(h)).toBeNull();
     }
@@ -82,7 +82,7 @@ describe("session", () => {
   });
 
   test("a session for another host, or any other shape, is no session", () => {
-    expect(parseSession({ authenticated: true, user, roles: ["Admin"], domain: GAMYAA }, EV)).toEqual({ kind: "unavailable" });
+    expect(parseSession({ authenticated: true, user, roles: ["Admin"], domain: gamyaaHost }, EV)).toEqual({ kind: "unavailable" });
     expect(parseSession({ error: "unauthorized_domain" }, EV)).toEqual({ kind: "unavailable" });
     expect(parseSession(null, EV)).toEqual({ kind: "unavailable" });
     expect(parseSession("yes", EV)).toEqual({ kind: "unavailable" });
@@ -120,7 +120,7 @@ describe("session", () => {
 describe("WhatsApp demo-access request", () => {
   test("names the page as https on its host, without ad-click or credential parameters", () => {
     expect(requestUrlFor(at(EV, "/platform", "?view=orbit&utm_source=x&gclid=1&code=2", "#top"))).toBe(`https://${EV}/platform?view=orbit#top`);
-    expect(requestUrlFor(at(GAMYAA, "/hardware"))).toBe(`https://${GAMYAA}/hardware`);
+    expect(requestUrlFor(at(gamyaaHost, "/hardware"))).toBe(`https://${gamyaaHost}/hardware`);
     expect(requestUrlFor(at("localhost", "/platform"))).toBeNull();
   });
 

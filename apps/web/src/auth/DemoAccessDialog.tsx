@@ -9,6 +9,7 @@
 // link, which carries the visitor's email.
 import { useEffect, useId, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { BrandName } from "../../../../packages/experience/src/design/BrandName";
 import { WHATSAPP } from "../contact/contact";
 import type { WhatsAppVisit } from "./demoState";
 
@@ -182,7 +183,7 @@ export function DemoAccessDialog(props: DemoDialogProps) {
           <button type="button" className="ct-demo-close" aria-label="Close" onClick={onClose} data-analytics-id="demo-dialog-close" data-analytics-event="feature_use">
             <CloseIcon />
           </button>
-          <p className="ct-demo-brand" aria-hidden="true">{brand}</p>
+          <p className="ct-demo-brand" aria-hidden="true"><BrandName>{brand}</BrandName></p>
           {body}
         </div>
       )}

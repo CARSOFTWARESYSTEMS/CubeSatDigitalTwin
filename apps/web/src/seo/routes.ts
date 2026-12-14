@@ -78,6 +78,11 @@ export const ROUTES: readonly RouteMeta[] = [
     description: "A 49-slide presentation on CubeSat engineering, from mission and orbit to testing and launch, with 16 animated 3D scenes driven by the CubeTwin simulation engine.",
   },
   {
+    path: "/concept-design", kind: "learning", render: "client", label: "Concept Design", image: "cover", updated: "2026-12-14",
+    title: "Concept Design: From an Idea on Earth to a Mission in Space",
+    description: "A narrated 3D film in 49 scenes: how a need on Earth becomes a CubeSat mission, from concept design to orbit and a simulated recovery. Pause and explore any scene.",
+  },
+  {
     path: `${RESEARCH_HREF}/orientation-energy-autonomy`, kind: "learning", render: "client", label: "Research Study 14: orientation and energy", image: "faceNormals", updated: D,
     title: "Why Spacecraft Orientation Determines Energy | CubeTwin",
     description: "Research Study 14: incidence angle, face geometry and orbit averages. Why a CubeSat's attitude sets its energy budget, from governing equations to verified code.",

@@ -318,7 +318,7 @@
     "id": "access-gate",
     "event": "section_view",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 163,
+    "line": 164,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -327,7 +327,7 @@
     "id": "access-gate-continue",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 341,
+    "line": 342,
     "tag": "button",
     "label": "Continue to Website",
     "annotated": true
@@ -336,7 +336,7 @@
     "id": "access-gate-demo-request",
     "event": "cta_click",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 346,
+    "line": 347,
     "tag": "button",
     "label": "Request Demo Access",
     "annotated": true
@@ -345,7 +345,7 @@
     "id": "access-gate-check-again",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 361,
+    "line": 362,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -354,7 +354,7 @@
     "id": "access-gate-other-account",
     "event": "logout",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 363,
+    "line": 364,
     "tag": "button",
     "label": "Use another account",
     "annotated": true
@@ -363,7 +363,7 @@
     "id": "access-gate-retry",
     "event": "feature_use",
     "file": "apps/web/src/auth/AccessGate.tsx",
-    "line": 395,
+    "line": 396,
     "tag": "button",
     "label": "",
     "annotated": true
@@ -372,7 +372,7 @@
     "id": "demo-dialog-continue",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 124,
+    "line": 125,
     "tag": "button",
     "label": "Continue to Website",
     "annotated": true
@@ -381,7 +381,7 @@
     "id": "demo-dialog-whatsapp-again",
     "event": "demo_whatsapp_clicked",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 128,
+    "line": 129,
     "tag": "button",
     "label": "Open WhatsApp again",
     "annotated": true
@@ -390,7 +390,7 @@
     "id": "demo-dialog-whatsapp",
     "event": "demo_whatsapp_clicked",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 145,
+    "line": 146,
     "tag": "button",
     "label": "Request Demo Access via WhatsApp",
     "annotated": true
@@ -399,7 +399,7 @@
     "id": "demo-dialog-return",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 157,
+    "line": 158,
     "tag": "button",
     "label": "Return to website",
     "annotated": true
@@ -408,7 +408,7 @@
     "id": "demo-dialog-close",
     "event": "feature_use",
     "file": "apps/web/src/auth/DemoAccessDialog.tsx",
-    "line": 182,
+    "line": 183,
     "tag": "button",
     "label": "Close",
     "annotated": true
@@ -480,7 +480,7 @@
     "id": "contact-section-1",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 69,
+    "line": 70,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -489,7 +489,7 @@
     "id": "contact-section-2",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 81,
+    "line": 82,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -498,7 +498,7 @@
     "id": "contact-section-3",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 100,
+    "line": 101,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -507,7 +507,7 @@
     "id": "contact-section-4",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 118,
+    "line": 119,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -516,7 +516,7 @@
     "id": "contact-section-5",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 146,
+    "line": 147,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -525,7 +525,7 @@
     "id": "contact-section-6",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 153,
+    "line": 154,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -534,7 +534,7 @@
     "id": "contact-section-7",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 172,
+    "line": 173,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -543,7 +543,7 @@
     "id": "contact-section-8",
     "event": "section_view",
     "file": "apps/web/src/docs/pages/Contact.tsx",
-    "line": 196,
+    "line": 197,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -624,7 +624,7 @@
     "id": "landing-page-section-1",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 110,
+    "line": 111,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -633,7 +633,7 @@
     "id": "landing-page-section-2",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 140,
+    "line": 142,
     "tag": "section",
     "label": "Project introduction",
     "annotated": true
@@ -642,7 +642,7 @@
     "id": "landing-page-section-3",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 167,
+    "line": 169,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -651,7 +651,7 @@
     "id": "landing-page-section-4",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 232,
+    "line": 234,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -660,7 +660,7 @@
     "id": "landing-page-section-5",
     "event": "section_view",
     "file": "apps/web/src/landing/LandingPage.tsx",
-    "line": 279,
+    "line": 281,
     "tag": "section",
     "label": "",
     "annotated": true
@@ -1617,6 +1617,222 @@
     "line": 50,
     "tag": "button",
     "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-5",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 236,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-14",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 270,
+    "tag": "button",
+    "label": "Close",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-15",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 278,
+    "tag": "button",
+    "label": "Watch from the beginning",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-16",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 279,
+    "tag": "button",
+    "label": "Open presenter window",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-30",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 280,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-31",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 281,
+    "tag": "button",
+    "label": "Presenter notes",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-32",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 282,
+    "tag": "button",
+    "label": "Replay this scene",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-33",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 283,
+    "tag": "button",
+    "label": "Explore live:",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-17",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 296,
+    "tag": "button",
+    "label": "Return to scene",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-18",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 316,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-19",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 334,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-12",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/ConceptDesign.tsx",
+    "line": 343,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-26",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/Overlays.tsx",
+    "line": 38,
+    "tag": "button",
+    "label": "Watch the film",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-27",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/Overlays.tsx",
+    "line": 39,
+    "tag": "button",
+    "label": "Go scene by scene",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-28",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/Overlays.tsx",
+    "line": 50,
+    "tag": "button",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-29",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/Overlays.tsx",
+    "line": 51,
+    "tag": "button",
+    "label": "Continue the film",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-20",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/Panels.tsx",
+    "line": 35,
+    "tag": "button",
+    "label": "Explore live:",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-21",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 24,
+    "tag": "button",
+    "label": "Restart the clock",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-22",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 27,
+    "tag": "button",
+    "label": "Previous",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-23",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 28,
+    "tag": "button",
+    "label": "Next",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-section-1",
+    "event": "section_view",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 32,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-section-2",
+    "event": "section_view",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 33,
+    "tag": "section",
+    "label": "",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-24",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 34,
+    "tag": "button",
+    "label": "Notes",
+    "annotated": true
+  },
+  {
+    "id": "concept-design-button-25",
+    "event": "feature_use",
+    "file": "packages/experience/src/concept/PresenterView.tsx",
+    "line": 34,
+    "tag": "button",
+    "label": "Scientific details",
     "annotated": true
   },
   {

@@ -50,6 +50,7 @@
   --ct-fault: #ff5468;
   --ct-data: #7cc8ff;
   --ct-eclipse: #3a4352;
+  --ct-brand-name: #ffffff;   /* the company name: bright white (owner, 14 Dec 2026) */
 
   /* Type */
   --ct-display: "SF Pro Display", "Inter Display", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -435,3 +436,6 @@
 @media print { .ct-wa-fab { display: none; } }
 /* Hidden while the page's own full-screen view is open (the frame is a fixed overlay on some browsers). */
 html:has(:fullscreen) .ct-wa-fab, html:has(.ctk-fs-pinned) .ct-wa-fab { display: none; }
+
+/* The company name in running text (design/BrandName.tsx): one look on every page, on dark surfaces. */
+.ct-brand-name.ct-brand-name { display: inline; font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--ct-brand-name); }

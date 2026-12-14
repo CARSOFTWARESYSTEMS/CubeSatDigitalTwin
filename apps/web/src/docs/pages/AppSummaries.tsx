@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { COMPONENTS, HARDWARE, REFERENCE_SCENARIOS } from "@cubetwin/core";
 import { SLIDES } from "../../../../../packages/experience/src/keynote/content";
 import { CHAPTERS as TALK } from "../../../../../packages/experience/src/presentation/slides";
+import { ACTS as FILM, CHAPTERS as FILM_CHAPTERS } from "../../../../../packages/experience/src/concept/manifest";
 import { routeMeta } from "../../seo/routes";
 import { engineFigures, num } from "../engine";
 import { Shell } from "../Layout";
@@ -69,6 +70,17 @@ export function PresentationSummary() {
       "Keyboard, click and touch navigation, a link to every slide, presenter notes, scientific details and full screen",
     ]}
     related={[["/keynote", "Keynote"], ["/hardware", "Hardware Explorer"], ["/docs/verification-and-validation", "Verification and validation"], [RESEARCH_HREF, "Research"]]} />;
+}
+
+export function ConceptDesignSummary() {
+  return <Summary path="/concept-design" h1="Satellite Digital Engineering: From an Idea on Earth to a Mission in Space"
+    intro="A narrated 3D film in 49 scenes. A flood on Earth asks for a view from above; the film follows the idea through requirements, a digital spacecraft, hardware, tests, launch and a day in orbit, to a fault that engineers find by comparing telemetry with a model. The spacecraft is CT-REF-3U, a reference design: every number comes from the CubeTwin simulation, no physical spacecraft is connected and nothing is experimentally validated."
+    items={[
+      ...FILM.map((a) => `Act ${a.n}: ${a.title}. ${a.question} Scenes ${a.from} to ${a.to}: ${FILM_CHAPTERS.filter((c) => c.from >= a.from && c.to <= a.to).map((c) => c.title).join(", ")}`),
+      "Watch it as a film with narration and captions, or present it scene by scene; pause and turn the 3D view in either",
+      "Presenter notes, scientific details with equations, assumptions and limits, references and a link to every scene",
+    ]}
+    related={[["/presentation", "Presentation"], ["/keynote", "Keynote"], ["/hardware", "Hardware Explorer"], ["/docs/verification-and-validation", "Verification and validation"]]} />;
 }
 
 export function LessonSummary() {
@@ -135,6 +147,7 @@ export const APP_SUMMARIES: Record<string, () => ReactElement> = {
   "/hardware": HardwareSummary,
   "/keynote": KeynoteSummary,
   "/presentation": PresentationSummary,
+  "/concept-design": ConceptDesignSummary,
   "/research/orientation-energy-autonomy": LessonSummary,
   "/experiment/eclipse-survival": ExperimentSummary,
 };

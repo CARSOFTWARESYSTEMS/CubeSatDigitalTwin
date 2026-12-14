@@ -17,6 +17,7 @@
 // back), so the page opens on Continue to Website after it, not on the click itself. An approval is
 // still the session's roles, granted by an Admin in Intern2026; coming back re-reads them.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BrandName } from "../../../../packages/experience/src/design/BrandName";
 import { Shell } from "../docs/Layout";
 import { routeMeta } from "../seo/routes";
 import {
@@ -178,7 +179,7 @@ function SignedOut({ site, path, label, page, cancelled }: { site: SignInSite; p
     <>
       <p className="ct-gate-kicker">Sign in required</p>
       <h2 id="ct-gate-title">Sign in to open {label}</h2>
-      <p>The interactive CubeTwin pages are for signed-in visitors with demo access. Sign in with Google through {site.brand}; you come straight back to this page, and request demo access there if your account needs it.</p>
+      <p>The interactive CubeTwin pages are for signed-in visitors with demo access. Sign in with Google through <BrandName>{site.brand}</BrandName>; you come straight back to this page, and request demo access there if your account needs it.</p>
       {cancelled && <p className="ct-gate-status" role="status">Sign-in wasn’t completed. You can log in again whenever you’re ready.</p>}
       <div className="ct-gate-actions">
         <a
@@ -194,7 +195,7 @@ function SignedOut({ site, path, label, page, cancelled }: { site: SignInSite; p
         </a>
         <a className="ct-btn" href="/docs">Read the documentation</a>
       </div>
-      <p className="ct-gate-fine">Sign-in is provided by {site.brand} at {site.loginHost}.</p>
+      <p className="ct-gate-fine">Sign-in is provided by <BrandName>{site.brand}</BrandName> at {site.loginHost}.</p>
     </>
   );
 }
@@ -363,7 +364,7 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck,
           <button type="submit" className="ct-btn" data-analytics-id="access-gate-other-account" data-analytics-event="logout">Use another account</button>
         </form>
       </div>
-      <p className="ct-gate-fine">Sign-in is provided by {site.brand}. Once you have sent the request, Continue to Website in the request window opens this page; our team schedules your demo on WhatsApp.</p>
+      <p className="ct-gate-fine">Sign-in is provided by <BrandName>{site.brand}</BrandName>. Once you have sent the request, Continue to Website in the request window opens this page; our team schedules your demo on WhatsApp.</p>
       {href && (
         <DemoAccessDialog
           open={open}

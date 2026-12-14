@@ -32,7 +32,7 @@ export interface SignInSite {
  */
 export const SIGN_IN_SITES: readonly SignInSite[] = [
   { host: "cubetwin.ev.engineer", loginHost: "login.autonomous.ev.engineer", brand: "EV.ENGINEER™" },
-  { host: "cubetwin.gamyaa.in", loginHost: "login.gamyaa.in", brand: "GAMYAA™ AeroSystems" },
+  { host: "cubetwin.gamyaa.in", loginHost: "login.gamyaa.in", brand: "Gamyaa™ AeroSystems" },
 ];
 
 export const AUTH_API = {

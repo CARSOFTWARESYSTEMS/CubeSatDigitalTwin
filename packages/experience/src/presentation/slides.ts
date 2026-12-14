@@ -5,7 +5,7 @@ import type { SceneId } from "../../../three/src/cinema/scenes";
 export const PRESENTATION_PATH = "/presentation";
 export const TITLE = "Satellite Digital Engineering";
 export const SUBTITLE = "From First Principles to Orbit.";
-export const SPEAKER = { name: "Sudarshana Karkala", role: "Co-Founder, CTO", organisation: "GAMYAA Aero Systems Private Limited" } as const;
+export const SPEAKER = { name: "Sudarshana Karkala", role: "Co-Founder, CTO", organisation: "Gamyaa Aero Systems Private Limited" } as const;
 export const SITE = { prefix: "www.", label: "gamyaa.in", href: "https://www.gamyaa.in/" } as const;
 export const EMAIL = "gamyaa.aerosystems@gmail.com";
 export const PLACE = "Bengaluru, India";

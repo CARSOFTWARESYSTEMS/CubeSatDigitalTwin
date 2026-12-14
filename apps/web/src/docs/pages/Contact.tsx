@@ -7,6 +7,7 @@ import { CONSULTATION_AREAS, CONTACT_COMPANY, CONTACT_RESEARCHER, WHATSAPP, WHAT
 import { WhatsAppIcon } from "../../contact/WhatsApp";
 import { IMAGES } from "../../seo/images";
 import type { RouteMeta } from "../../seo/routes";
+import { BrandName } from "../../../../../packages/experience/src/design/BrandName";
 import { Shell } from "../Layout";
 
 const NEW_TAB = <span className="lp-sr"> (opens in a new tab)</span>;
@@ -174,19 +175,19 @@ export default function Contact({ meta }: { meta: RouteMeta }) {
               <div className="cx-panel-person">
                 <span className="cx-panel-badge" aria-hidden="true"><img src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" aria-hidden="true" width={58} height={48} decoding="async" /></span>
                 <div>
-                  <h3 id="cx-company" className="cx-panel-name">{CONTACT_COMPANY.displayName}</h3>
+                  <h3 id="cx-company" className="cx-panel-name"><BrandName>{CONTACT_COMPANY.displayName}</BrandName></h3>
                   <p className="cx-desig"><b>{CONTACT_COMPANY.designation}</b></p>
-                  <p className="cx-panel-role">{CONTACT_COMPANY.role.join(" | ")}</p>
+                  <p className="cx-panel-role"><BrandName>{CONTACT_COMPANY.role.join(" | ")}</BrandName></p>
                 </div>
               </div>
-              <p className="cx-panel-note">{`For company enquiries, contact ${CONTACT_COMPANY.short} by email or phone, or visit its website.`}</p>
+              <p className="cx-panel-note"><BrandName>{`For company enquiries, contact ${CONTACT_COMPANY.short} by email or phone, or visit its website.`}</BrandName></p>
               <dl className="cx-facts">
                 <div><dt>Website</dt><dd><a href={CONTACT_COMPANY.siteUrl} target="_blank" rel="noopener" data-cta="contact_company_site">{CONTACT_COMPANY.siteDisplay}{NEW_TAB}</a></dd></div>
                 <div><dt>Email</dt><dd><a href={`mailto:${CONTACT_COMPANY.email}`} data-cta="contact_company_email">{CONTACT_COMPANY.email}</a></dd></div>
                 <div><dt>Phone</dt><dd><a href={`tel:${CONTACT_COMPANY.phone.e164}`} data-cta="contact_company_phone">{CONTACT_COMPANY.phone.display}</a></dd></div>
               </dl>
               <div className="cx-panel-actions">
-                <a className="cx-btn ghost" href={CONTACT_COMPANY.siteUrl} target="_blank" rel="noopener" data-cta="contact_company">{`Visit ${CONTACT_COMPANY.short}`}{NEW_TAB}</a>
+                <a className="cx-btn ghost" href={CONTACT_COMPANY.siteUrl} target="_blank" rel="noopener" data-cta="contact_company"><span><BrandName>{`Visit ${CONTACT_COMPANY.short}`}</BrandName></span>{NEW_TAB}</a>
               </div>
             </section>
           </div>

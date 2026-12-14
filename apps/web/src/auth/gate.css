@@ -59,7 +59,7 @@
 }
 .ct-demo-close:hover { background: rgba(255, 255, 255, 0.06); color: var(--ct-ink, #f5f6f8); }
 .ct-demo-close:focus-visible { outline: 2px solid var(--ct-ink, #f5f6f8); outline-offset: 2px; }
-.ct-demo-brand { margin: 0 52px 16px 0; font: 600 12px/1.4 var(--ct-mono, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ct-ink-3, #8a919c); }
+.ct-demo-brand { margin: 0 52px 16px 0; font: 600 12px/1.4 var(--ct-mono, monospace); letter-spacing: 0.14em; color: var(--ct-ink-3, #8a919c); }
 .ct-demo-kicker { margin: 0 0 8px; font: 500 12px/1.4 var(--ct-mono, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3, #8a919c); }
 .ct-demo-panel h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ct-ink, #f5f6f8); }
 .ct-demo-panel p { margin: 0 0 12px; color: var(--ct-ink-2, #b9bfc9); line-height: 1.55; font-size: 15px; }

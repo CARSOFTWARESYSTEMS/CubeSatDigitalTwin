@@ -50,7 +50,7 @@ describe("Contact Us", () => {
     for (const a of CONSULTATION_AREAS) expect(html).toContain(a.title);
     expect(html).toContain("Discuss Your Project on WhatsApp");
     expect(html).toContain("Engineering Strategy | Satellite & Space Systems | Digital Twins | Cybersecurity");
-    expect(html).toContain(`${CONTACT_COMPANY.displayName}</h3>`);
+    expect(html).toContain(`<b class="ct-brand-name">Gamyaa</b> Aero Systems</h3>`); // the brand name a little stronger
     expect(html).toContain(`<p class="cx-desig"><b>${CONTACT_COMPANY.designation}</b></p>`); // not a link
     // The researcher's designation, in bold, links to EV.ENGINEER in a new tab (console and card).
     const desig = html.match(/<a href="https:\/\/www\.ev\.engineer"[^>]*>/g) ?? [];
@@ -62,7 +62,7 @@ describe("Contact Us", () => {
     expect(html).toContain(`href="tel:+919886643942"`);
     expect(html).toContain("+91 98866 43942");
     expect(html).not.toContain("gamyaa.in/aerosystems/contact"); // removed at the owner's request
-    expect(html).toContain("Visit Gamyaa AeroSystems");
+    expect(html).toContain(`Visit <b class="ct-brand-name">Gamyaa</b> AeroSystems`);
     expect(html).toContain('aria-current="page"'); // Contact Us is the current destination
   });
 

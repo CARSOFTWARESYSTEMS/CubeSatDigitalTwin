@@ -64,7 +64,7 @@ export function llmsTxt(siteUrl: string | undefined, facts: { summary: string; k
     ...ROUTES.filter((r) => r.path.startsWith(`${RESEARCH_HREF}/`)).map((r) => line(r.path)),
     "",
     "## Interactive tools",
-    line("/platform"), line("/hardware"), line("/keynote"), line("/presentation"), line("/experiment/eclipse-survival"),
+    line("/platform"), line("/hardware"), line("/keynote"), line("/presentation"), line("/concept-design"), line("/experiment/eclipse-survival"),
     "",
     "## Technical documentation",
     line(DOCS_PATH),

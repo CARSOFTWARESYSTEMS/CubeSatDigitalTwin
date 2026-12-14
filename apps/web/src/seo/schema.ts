@@ -120,7 +120,7 @@ export function structuredData(meta: RouteMeta, origin: string | undefined, extr
       abstract: study.question, keywords: PRIMARY_KEYWORDS.join(", "), inLanguage: SITE.language, isAccessibleForFree: true,
     });
   } else if (meta.kind === "learning") {
-    const type = meta.path === "/keynote" || meta.path === "/presentation" ? "Presentation" : "Interactive simulation";
+    const type = meta.path === "/keynote" || meta.path === "/presentation" || meta.path === "/concept-design" ? "Presentation" : "Interactive simulation";
     graph.push({
       "@type": "LearningResource", "@id": `${url}#resource`, name: meta.title.replace(/ \| CubeTwin$/, ""), description: meta.description, url,
       learningResourceType: type, inLanguage: SITE.language, isAccessibleForFree: true, image: ref(ids.image(meta.image)),

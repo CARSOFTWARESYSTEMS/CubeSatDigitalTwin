@@ -14,7 +14,7 @@
 .ps :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* A slide carries the GAMYAA logo and nothing else: the site's floating contact button stays off this page. */
+/* A slide carries the Gamyaa logo and nothing else: the site's floating contact button stays off this page. */
 body:has(> #root .ps) .ct-wa-fab { display: none; }
 
 /* Logo: one position, size and clear space on every slide. The file is 2516 × 1968. */

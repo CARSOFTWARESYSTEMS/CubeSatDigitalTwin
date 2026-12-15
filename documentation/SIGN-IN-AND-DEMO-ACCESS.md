@@ -1,6 +1,6 @@
 # Sign-in and demo access
 
-Decisions D30 and D32 (9 Dec 2026), and D34 (15 Dec 2026). Since D34, CubeTwin's pages open for **members**: people an administrator of Gamyaa™ AeroSystems or EV.ENGINEER™ has given CubeTwin access in Intern2026, permanent or for 7, 30 or 90 days. Everyone else gets one two-minute preview and can request access (section "CubeTwin access" below). **Keynote** keeps the demo-access gate described in the rest of this page: it opens for signed-in visitors who have demo access or have requested it. That request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the Keynote (D32).
+Decisions D30 and D32 (9 Dec 2026), and D34 (15 Dec 2026). Since D34, CubeTwin's pages open for **members**: people an administrator of Gamyaa™ AeroSystems or EV.ENGINEER™ has given CubeTwin access in Intern2026, permanent or for 2, 7, 30 or 90 days. Everyone else gets one two-minute preview and can request access (section "CubeTwin access" below). **Keynote** keeps the demo-access gate described in the rest of this page: it opens for signed-in visitors who have demo access or have requested it. That request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the Keynote (D32).
 
 ## Who signs in where
 
@@ -38,7 +38,7 @@ CubeTwin is one restricted application in Intern2026 (Partner `cubetwin`) for bo
 
 **The preview** is two minutes in all, once per person: `POST /api/auth/preview` keeps its start in a signed HttpOnly cookie and, once signed in, in Intern2026 (`appPreviews`); the earliest start wins. Reloading, another page, signing in or the other domain never restart it. Clearing cookies before signing in gives an anonymous visitor a new one; their account's preview is still the earliest. The countdown runs on the browser's monotonic clock from the server's remaining time, so the device's date changes nothing.
 
-**Request access** (`POST /api/auth/request-access`) creates one request, tied to CubeTwin, which the Gamyaa™ AeroSystems and EV.ENGINEER™ administrators and Platform Admin see in Intern2026 (Admin → Users → CubeTwin, and a notification). Asking again answers "already pending". Signing in or asking opens nothing; an administrator approves with Intern7, Intern30, Intern90 (or Permanent, Platform Admin only). Sign-in returns to the exact page, so after approval the visitor lands where they started.
+**Request access** (`POST /api/auth/request-access`) creates one request, tied to CubeTwin, which the Gamyaa™ AeroSystems and EV.ENGINEER™ administrators and Platform Admin see in Intern2026 (Admin → Users → CubeTwin, and a notification). Asking again answers "already pending". Signing in or asking opens nothing; an administrator approves with Intern2, Intern7, Intern30, Intern90 (or Permanent, Platform Admin only). Sign-in returns to the exact page, so after approval the visitor lands where they started.
 
 The screens are the admin portal's *Access not configured* and *Access request pending* cards in this site's gate style (`gate.css`), with the signed-in email and the company contact email.
 

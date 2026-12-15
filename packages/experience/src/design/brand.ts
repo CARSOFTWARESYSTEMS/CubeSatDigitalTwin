@@ -8,9 +8,11 @@
 //
 // Prerendered HTML carries the default brand; the client switches after hydration through
 // useSyncExternalStore's server snapshot, so there is no hydration mismatch. Static pages (docs,
-// About, Contact) ship no JavaScript, so they always show the default brand.
+// About, Contact, Privacy, 404) ship no app: their HTML carries every host's logo (AllBrandsContext)
+// and one line in <head> (hostBrandScript) marks <html data-brand> on a co-branded host before the
+// page is drawn, so CSS shows that host's logo with no flash (owner's request, 15 Dec 2026).
 // Development only: ?brand=gamyaa, ?brand=evengineer or ?brand=cubetwin previews a brand on localhost for this tab.
-import { useSyncExternalStore } from "react";
+import { createContext, useSyncExternalStore } from "react";
 
 export type Brand = "cubetwin" | "gamyaa" | "evengineer";
 const BRANDS: readonly Brand[] = ["cubetwin", "gamyaa", "evengineer"];
@@ -23,6 +25,20 @@ export const DEFAULT_BRAND: Brand = isBrand(import.meta.env?.VITE_CUBETWIN_BRAND
 
 /** Hosts whose brand differs from the default. Exact host names only. */
 export const BRAND_HOSTS: Readonly<Record<string, Brand>> = { "cubetwin.gamyaa.in": "gamyaa" };
+
+/** The brands some host shows instead of the default, each once. */
+export const HOST_BRANDS: readonly Brand[] = [...new Set(Object.values(BRAND_HOSTS))].filter((b) => b !== DEFAULT_BRAND);
+
+/** Set by the static-page renderer: SiteNav then renders the default logo and every HOST_BRANDS logo,
+ *  each marked data-host-logo, and CSS shows the one <html data-brand> names (default when none). */
+export const AllBrandsContext = createContext(false);
+
+/** The inline <head> script of a static page: on a host listed in BRAND_HOSTS with a brand other than
+ *  the default, it sets <html data-brand="…">. It runs before <body> is parsed; it never throws. */
+export function hostBrandScript(): string {
+  const hosts = Object.fromEntries(Object.entries(BRAND_HOSTS).filter(([, b]) => b !== DEFAULT_BRAND));
+  return `<script>(function(){try{var b=${JSON.stringify(hosts)}[location.hostname.toLowerCase().replace(/\\.$/,"")];if(b)document.documentElement.setAttribute("data-brand",b)}catch(e){}})()</script>`;
+}
 
 export function brandForHost(hostname: string): Brand {
   return BRAND_HOSTS[hostname.toLowerCase().replace(/\.$/, "")] ?? DEFAULT_BRAND;

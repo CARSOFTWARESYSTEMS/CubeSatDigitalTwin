@@ -21,7 +21,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { navKeyFor, SITE_LINKS, type NavLink } from "./nav";
-import { useBrand } from "./brand";
+import { AllBrandsContext, DEFAULT_BRAND, HOST_BRANDS, useBrand, type Brand } from "./brand";
 
 export interface SiteNavProps {
   /** Current pathname; marks the matching destination with aria-current="page". */
@@ -46,6 +46,8 @@ export interface SiteNavProps {
 export default function SiteNav({ path, variant = "overlay", compact, cta, extra, context, links = SITE_LINKS, position = "fixed", className }: SiteNavProps) {
   const current = navKeyFor(path);
   const brand = useBrand();
+  // Static pages (no app on the client) carry every host's logo; CSS shows the right one (brand.ts).
+  const allBrands = useContext(AllBrandsContext);
   const menu = useRef<HTMLDetailsElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -66,28 +68,9 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
   const cls = ["ct-nav", brand !== "cubetwin" ? "cobrand" : "", variant === "solid" || (variant === "auto" && scrolled) ? "solid" : "", compact ? "compact" : "", position === "static" ? "static" : "", className ?? ""].filter(Boolean).join(" ");
   return (
     <header className={cls} data-nav="site">
-      {brand === "gamyaa" ? (
-        <a className="ct-nav-brand gamyaa" href="/" aria-label="Gamyaa CubeTwin home">
-          <img className="ct-nav-gm-mark" src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" width={36} height={30} />
-          <img className="ct-nav-gm-word" src="/brand/gamyaa/gamyaa-wordmark-light.svg" alt="Gamyaa" width={116} height={12} />
-          <i className="ct-nav-gm-sep" aria-hidden="true" />
-          <span>CubeTwin</span>
-          {context && <small className="ct-nav-context">{context}</small>}
-        </a>
-      ) : brand === "evengineer" ? (
-        <a className="ct-nav-brand evengineer" href="/" aria-label="EV.ENGINEER CubeTwin home">
-          <span className="ct-nav-ev-word">EV.ENGINEER<sup>™</sup></span>
-          <i className="ct-nav-gm-sep" aria-hidden="true" />
-          <span>CubeTwin</span>
-          {context && <small className="ct-nav-context">{context}</small>}
-        </a>
-      ) : (
-        <a className="ct-nav-brand" href="/" aria-label="CubeTwin home">
-          <Icon.Mark />
-          <span>CubeTwin</span>
-          {context && <small className="ct-nav-context">{context}</small>}
-        </a>
-      )}
+      {allBrands
+        ? [DEFAULT_BRAND, ...HOST_BRANDS].map((b) => <BrandLink key={b} brand={b} context={context} hostLogo={b === DEFAULT_BRAND ? "default" : b} />)
+        : <BrandLink brand={brand} context={context} />}
       <nav className="ct-nav-pill" aria-label="Main">
         {links.map((l) => (
           <a key={l.key} className="ct-nav-link" href={l.href} title={l.title} data-cta={l.cta} aria-current={current === l.key ? "page" : undefined}>{l.label}</a>
@@ -108,6 +91,35 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
         </details>
       </div>
     </header>
+  );
+}
+
+/** The top-left logo of one brand. hostLogo marks the copies of a static page (see AllBrandsContext). */
+function BrandLink({ brand, context, hostLogo }: { brand: Brand; context?: string; hostLogo?: string }) {
+  const ctx = context && <small className="ct-nav-context">{context}</small>;
+  if (brand === "gamyaa") return (
+    <a className="ct-nav-brand gamyaa" href="/" aria-label="Gamyaa CubeTwin home" data-host-logo={hostLogo}>
+      <img className="ct-nav-gm-mark" src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" aria-hidden="true" width={36} height={30} />
+      <img className="ct-nav-gm-word" src="/brand/gamyaa/gamyaa-wordmark-light.svg" alt="Gamyaa" width={116} height={12} />
+      <i className="ct-nav-gm-sep" aria-hidden="true" />
+      <span>CubeTwin</span>
+      {ctx}
+    </a>
+  );
+  if (brand === "evengineer") return (
+    <a className="ct-nav-brand evengineer" href="/" aria-label="EV.ENGINEER CubeTwin home" data-host-logo={hostLogo}>
+      <span className="ct-nav-ev-word">EV.ENGINEER<sup>™</sup></span>
+      <i className="ct-nav-gm-sep" aria-hidden="true" />
+      <span>CubeTwin</span>
+      {ctx}
+    </a>
+  );
+  return (
+    <a className="ct-nav-brand" href="/" aria-label="CubeTwin home" data-host-logo={hostLogo}>
+      <Icon.Mark />
+      <span>CubeTwin</span>
+      {ctx}
+    </a>
   );
 }
 

@@ -1,7 +1,7 @@
 // Build-time renderer (Vite SSR build → dist-ssr, driven by prerender.mjs). It turns the
 // information pages into HTML so their content is readable without JavaScript:
 //   hydrate: landing page, the Research page and the Quantum Lab (React hydrates them in the browser)
-//   static:  documentation, about, contact, 404 (no JavaScript at all)
+//   static:  documentation, about, contact, privacy, 404 (no app; one inline <head> line picks the host's logo)
 //   client:  3D platform, Keynote, research studies, experiment (browser-rendered; a <noscript> summary)
 import { renderToString } from "react-dom/server";
 import { DocsPage } from "./docs/DocsPage";
@@ -18,12 +18,14 @@ import type { FaqItem } from "./seo/schema";
 import { COMPANY, PERSON } from "./seo/site";
 import { AVAILABLE_LESSONS, CHAPTERS, LESSONS, lessonBySlug, RESEARCH_HREF } from "../../../packages/experience/src/learn/curriculum";
 import { LessonNoscript } from "./docs/pages/AppSummaries";
+import { AllBrandsContext } from "../../../packages/experience/src/design/brand";
 
 export { headTags, SEO_END, SEO_START } from "./seo/head";
 export { llmsTxt, robotsTxt, sitemapXml } from "./seo/files";
 export { headContextFromEnv, indexNowKeyFromEnv, siteUrlFromEnv, trainingPolicyFromEnv } from "./seo/env";
 export { NOT_FOUND, ROUTES } from "./seo/routes";
 export { IMAGES } from "./seo/images";
+export { hostBrandScript } from "../../../packages/experience/src/design/brand";
 /** The questions a page shows, published as FAQPage data from the same text. */
 export const faqFor = (path: string): readonly FaqItem[] | undefined => (path === "/about" ? FAQ : path === QUANTUM_PATH ? QUESTIONS : undefined);
 
@@ -33,7 +35,8 @@ export function renderPage(path: string): string {
   if (path === RESEARCH_HREF) return renderToString(<Root><TutorialPage /></Root>);
   if (path === QUANTUM_PATH) return renderToString(<Root><QuantumLabPage /></Root>);
   // Static pages are not wrapped in Root (no React on the client); the floating button is added here.
-  return renderToString(<><DocsPage path={path} /><WhatsAppFab /></>);
+  // Their menu bar carries every host's logo; hostBrandScript in <head> picks one (design/brand.ts).
+  return renderToString(<AllBrandsContext.Provider value={true}><DocsPage path={path} /><WhatsAppFab /></AllBrandsContext.Provider>);
 }
 
 /** HTML for the <noscript> summary of a client-rendered page, or null. */

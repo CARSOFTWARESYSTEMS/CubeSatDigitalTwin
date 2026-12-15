@@ -23,6 +23,7 @@ const template = readFileSync(join(dist, "index.html"), "utf8");
 const block = new RegExp(`${ssr.SEO_START}[\\s\\S]*?${ssr.SEO_END}`);
 if (!block.test(template)) throw new Error("dist/index.html has no seo block; was it built by vite.config.ts?");
 if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty <div id="root"></div>.');
+if (!template.includes('<meta charset="UTF-8" />')) throw new Error('dist/index.html has no <meta charset="UTF-8" /> (the static pages\' logo line goes after it).');
 
 // Content stays visible without JavaScript: the landing page's scroll reveals start hidden.
 const NOSCRIPT_STYLE = "<noscript><style>.lp-reveal{opacity:1!important;transform:none!important}</style></noscript>";
@@ -35,9 +36,11 @@ function page(meta, { noindex = false } = {}) {
     html = html.replace('<div id="root"></div>', `<div id="root" data-prerender="hydrate" data-path="${meta.path}">${ssr.renderPage(meta.path)}</div>`).replace("</head>", `  ${NOSCRIPT_STYLE}\n  </head>`);
   } else if (meta.render === "static") {
     html = html.replace('<div id="root"></div>', `<div id="root" data-prerender="static">${noindex ? ssr.renderPage("/404") : ssr.renderPage(meta.path)}</div>`)
-      // No JavaScript on static pages: drop the app entry and its preloads; keep the stylesheet.
+      // No app on static pages: drop the app entry and its preloads; keep the stylesheet.
       .replace(/\s*<script type="module"[^>]*><\/script>/g, "")
-      .replace(/\s*<link rel="modulepreload"[^>]*>/g, "");
+      .replace(/\s*<link rel="modulepreload"[^>]*>/g, "")
+      // One inline line marks <html data-brand> on a co-branded host before the page is drawn (design/brand.ts).
+      .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${ssr.hostBrandScript()}`);
   } else {
     const summary = ssr.renderNoscript(meta.path);
     if (summary) html = html.replace('<div id="root"></div>', `<noscript>${summary}</noscript>\n    <div id="root"></div>`);

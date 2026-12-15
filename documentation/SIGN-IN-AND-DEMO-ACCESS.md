@@ -1,6 +1,6 @@
 # Sign-in and demo access
 
-Decisions D30 and D32 (9 Dec 2026). The interactive CubeTwin pages open for signed-in visitors who have demo access or have requested it, on both hosts the site is served from. The request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the pages (D32).
+Decisions D30 and D32 (9 Dec 2026), and D34 (15 Dec 2026). Since D34, CubeTwin's pages open for **members**: people an administrator of Gamyaa™ AeroSystems or EV.ENGINEER™ has given CubeTwin access in Intern2026, permanent or for 7, 30 or 90 days. Everyone else gets one two-minute preview and can request access (section "CubeTwin access" below). **Keynote** keeps the demo-access gate described in the rest of this page: it opens for signed-in visitors who have demo access or have requested it. That request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the Keynote (D32).
 
 ## Who signs in where
 
@@ -17,11 +17,30 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 
 ## Which pages
 
-| Public (unchanged) | Demo access |
-|---|---|
-| `/` · `/research` · `/docs` and `/docs/*` · `/about` · `/contact` · `/privacy` | `/platform` · `/hardware` · `/subsystems/battery` · `/keynote` · `/research/<study>` · `/experiment/eclipse-survival` · any other address that would open the platform |
+| Public | Demo access (unchanged) | CubeTwin access, preview before sign-in | CubeTwin access, sign in first |
+|---|---|---|---|
+| `/quantum` · `/docs` and `/docs/*` · `/about` · `/contact` · `/privacy` | `/keynote` | `/` · `/research` | `/platform` · `/hardware` · `/subsystems/battery` and its guide · `/research/<study>` · `/experiment/eclipse-survival` · `/presentation` · `/concept-design` · any other address that would open the platform |
 
-`isPublicPath` in `apps/web/src/auth/access.ts` holds this table. Localhost, Vercel preview URLs, the lab packages and the Mac app have no sign-in and no gate.
+`isPublicPath` and `protectionFor` in `apps/web/src/auth/access.ts` hold this table. Localhost, Vercel preview URLs, the lab packages and the Mac app have no sign-in and no gate.
+
+## CubeTwin access (`apps/web/src/auth/MembershipGate.tsx`, D34)
+
+CubeTwin is one restricted application in Intern2026 (Partner `cubetwin`) for both hosts, so access, its dates, a suspension and the preview are the same on `cubetwin.ev.engineer` and `cubetwin.gamyaa.in`. Intern2026 decides with its own clock and reports it in the session's `access` field (Intern2026 `docs/auth/multi-domain-sso.md`, "Time-limited access"). An Active, current membership of `gamyaa` or `ev-engineer` also grants it, unless an explicit `cubetwin` membership says otherwise.
+
+| `access.state` | Page |
+|---|---|
+| `granted` | The page. With an end date, a small chip bottom-left (plan · days left; open it for the expiry date). It re-reads the access every minute and when the tab comes back, and closes at the expiry without a reload. |
+| `not_configured`, `pending` | The **preview**: the page with a quiet countdown bottom-left and **Request access**. When it ends: **Access not configured for CubeTwin** (Request access · Sign out) or **Access request pending** (Check again · Sign out; re-checked every minute, the page opens on approval). |
+| `expired` | **Access expired**, with the end date and **Request access again**. No preview. |
+| `rejected` · `suspended` / `blocked` · `revoked` | Its screen (Contact us · Sign out). No preview, no request. |
+| signed out | Home page and Research Framework: the preview, then **Sign in**. Other pages: **Sign in** first, as before. |
+| no `access` field, an error | "Sign-in isn't available right now" (no access). |
+
+**The preview** is two minutes in all, once per person: `POST /api/auth/preview` keeps its start in a signed HttpOnly cookie and, once signed in, in Intern2026 (`appPreviews`); the earliest start wins. Reloading, another page, signing in or the other domain never restart it. Clearing cookies before signing in gives an anonymous visitor a new one; their account's preview is still the earliest. The countdown runs on the browser's monotonic clock from the server's remaining time, so the device's date changes nothing.
+
+**Request access** (`POST /api/auth/request-access`) creates one request, tied to CubeTwin, which the Gamyaa™ AeroSystems and EV.ENGINEER™ administrators and Platform Admin see in Intern2026 (Admin → Users → CubeTwin, and a notification). Asking again answers "already pending". Signing in or asking opens nothing; an administrator approves with Intern7, Intern30, Intern90 (or Permanent, Platform Admin only). Sign-in returns to the exact page, so after approval the visitor lands where they started.
+
+The screens are the admin portal's *Access not configured* and *Access request pending* cards in this site's gate style (`gate.css`), with the signed-in email and the company contact email.
 
 ## What a visitor sees (`apps/web/src/auth/AccessGate.tsx`)
 
@@ -71,6 +90,8 @@ The request button is a button, not a link, and the dialog is excluded from auto
 
 ## Deploy order
 
+For CubeTwin access (D34), in this order: Intern2026's Firestore rules; the `cubetwin` application (`node scripts/register-restricted-app.mjs` in Intern2026, a dry run, then `--apply`); Intern2026; then this site (its `vercel.json` forwards `preview` and `request-access` too). Deploying this site first shows members "Sign-in isn't available right now" until Intern2026 reports `access`. The deploy signs CubeTwin visitors out once.
+
 1. Intern2026 with `cubetwin.ev.engineer` and `cubetwin.gamyaa.in` in `AUTH_PROVIDERS`, live in production. Check:
    `curl https://login.autonomous.ev.engineer/api/auth/app/cubetwin.ev.engineer/session` and
    `curl https://login.gamyaa.in/api/auth/app/cubetwin.gamyaa.in/session`, both `{"authenticated":false}` (not 403).
@@ -79,4 +100,4 @@ The request button is a button, not a link, and the dialog is excluded from auto
 
 If this site goes live before step 1, the gated pages show "Sign-in isn't available right now" until Intern2026 is deployed.
 
-Tests: `apps/web/src/auth/access.test.ts` (hosts, pages, return paths, session parsing, the message, the `vercel.json` rewrites), `apps/web/src/auth/AccessGate.test.tsx` (each state, the dialog, WhatsApp and the return, the User-ID, analytics without personal data) and `apps/web/src/auth/demoState.test.ts` (browser state).
+Tests: `apps/web/src/auth/access.test.ts` (hosts, pages, return paths, session and `access` parsing, the preview and request calls, the message, the `vercel.json` rewrites), `apps/web/src/auth/MembershipGate.test.tsx` (each access state, the preview and its end, Request access, expiry and suspension of an open page, approval while waiting), `apps/web/src/auth/AccessGate.test.tsx` (each state, the dialog, WhatsApp and the return, the User-ID, analytics without personal data) and `apps/web/src/auth/demoState.test.ts` (browser state).

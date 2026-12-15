@@ -1,6 +1,6 @@
 # Sign-in and demo access
 
-Decisions D30 and D32 (9 Dec 2026), and D34 (15 Dec 2026). Since D34, CubeTwin's pages open for **members**: people an administrator of Gamyaa™ AeroSystems or EV.ENGINEER™ has given CubeTwin access in Intern2026, permanent or for 2, 7, 30 or 90 days. Everyone else gets one two-minute preview and can request access (section "CubeTwin access" below). **Keynote** keeps the demo-access gate described in the rest of this page: it opens for signed-in visitors who have demo access or have requested it. That request asks the team for a demo, which they schedule over WhatsApp; it doesn't hold back the Keynote (D32).
+Decisions D30 and D32 (9 Dec 2026), and D34 and D35 (15 Dec 2026). Since D34, CubeTwin's pages open for **members**: people an administrator of Gamyaa™ AeroSystems or EV.ENGINEER™ has given CubeTwin access in Intern2026, permanent or for 2, 7, 30 or 90 days. Everyone else gets one two-minute preview and can request access (section "CubeTwin access" below). Since D35 the **home page** and **Keynote** open for anyone, always, with no sign-in. The demo-access gate described in the rest of this page (`AccessGate.tsx`) is kept in the code for reference but no page uses it now.
 
 ## Who signs in where
 
@@ -17,9 +17,9 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 
 ## Which pages
 
-| Public | Demo access (unchanged) | CubeTwin access, preview before sign-in | CubeTwin access, sign in first |
-|---|---|---|---|
-| `/quantum` · `/docs` and `/docs/*` · `/about` · `/contact` · `/privacy` | `/keynote` | `/` · `/research` | `/platform` · `/hardware` · `/subsystems/battery` and its guide · `/research/<study>` · `/experiment/eclipse-survival` · `/presentation` · `/concept-design` · any other address that would open the platform |
+| Public (anyone, always) | CubeTwin access, preview before sign-in | CubeTwin access, sign in first |
+|---|---|---|
+| `/` (home) · `/keynote` · `/quantum` · `/docs` and `/docs/*` · `/about` · `/contact` · `/privacy` | `/research` | `/platform` · `/hardware` · `/subsystems/battery` and its guide · `/research/<study>` · `/experiment/eclipse-survival` · `/presentation` · `/concept-design` · any other address that would open the platform |
 
 `isPublicPath` and `protectionFor` in `apps/web/src/auth/access.ts` hold this table. Localhost, Vercel preview URLs, the lab packages and the Mac app have no sign-in and no gate.
 
@@ -42,7 +42,7 @@ CubeTwin is one restricted application in Intern2026 (Partner `cubetwin`) for bo
 
 The screens are the admin portal's *Access not configured* and *Access request pending* cards in this site's gate style (`gate.css`), with the signed-in email and the company contact email.
 
-## What a visitor sees (`apps/web/src/auth/AccessGate.tsx`)
+## The former Keynote demo gate (`apps/web/src/auth/AccessGate.tsx`, not used since D35)
 
 | `/api/auth/session` | Page |
 |---|---|

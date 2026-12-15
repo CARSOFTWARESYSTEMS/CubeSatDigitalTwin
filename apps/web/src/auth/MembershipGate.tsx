@@ -282,27 +282,43 @@ export function planLabel(access: Pick<AppAccessInfo, "plan" | "source">): strin
 /**
  * The signed-in member's account: a small chip bottom-left (first name, plan, time left), opening a panel
  * with the name, email, plan, start and expiry dates, time left and Sign out. Shown to every member.
+ * The X, Escape or a click outside closes the panel back to the chip.
  */
 function AccountPanel({ user, access, endsAt }: { user: AuthUser; access: AppAccessInfo; endsAt: number | null }) {
   const left = useCountdown(endsAt ?? 0, 30_000);
   const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => { setOpen(false); toggleRef.current?.focus(); }, []);
   const timed = endsAt !== null && access.expiresAt !== null;
   const plan = planLabel(access);
   const name = user.name.trim() || user.email;
   const first = name.split(/\s+/)[0] ?? name;
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const onDown = (e: PointerEvent) => { if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [open, close]);
   return (
-    <div className={`ct-access-pill ct-access-chip${open ? " is-open" : ""}`}>
-      <button type="button" className="ct-access-chip-toggle" aria-expanded={open} aria-controls="ct-account-panel" onClick={() => setOpen((v) => !v)}
-        aria-label={`Your CubeTwin account: ${name}, ${plan}${timed ? `, ${formatLeft(left)} left` : ""}`}>
-        <span className="ct-access-chip-avatar" aria-hidden="true">{first.charAt(0).toUpperCase()}</span>
-        <span className="ct-access-chip-summary">{first} · {access.plan ?? plan}{timed ? ` · ${formatLeft(left)} left` : ""}</span>
-      </button>
+    <div ref={boxRef} className={`ct-access-pill ct-access-chip${open ? " is-open" : ""}`}>
+      <div className="ct-access-chip-head">
+        <button ref={toggleRef} type="button" className="ct-access-chip-toggle" aria-expanded={open} aria-controls="ct-account-panel" onClick={() => setOpen((v) => !v)}
+          aria-label={`Your CubeTwin account: ${name}, ${plan}${timed ? `, ${formatLeft(left)} left` : ""}`}>
+          <span className="ct-access-chip-avatar" aria-hidden="true">{first.charAt(0).toUpperCase()}</span>
+          <span className="ct-access-chip-summary">{first} · {access.plan ?? plan}{timed ? ` · ${formatLeft(left)} left` : ""}</span>
+        </button>
+        {open && (
+          <button type="button" className="ct-account-close" aria-label="Close your account details" title="Close" onClick={close}
+            data-analytics-id="account-close" data-analytics-event="feature_use">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        )}
+      </div>
       {open && (
         <div className="ct-access-chip-detail" id="ct-account-panel">
           <p className="ct-account-name">{name}</p>

@@ -13,7 +13,7 @@
 // Since 15 Dec 2026 CubeTwin is a time-limited restricted application in Intern2026 (one Partner,
 // `cubetwin`, for both hosts; Intern2026 src/auth/appAccess.ts). The session also reports `access`:
 // granted, not configured, pending, expired, rejected, suspended, blocked or revoked, with the plan
-// (Intern7 / Intern30 / Intern90 / Permanent) and its dates, decided with the server's clock. The
+// (Intern2 / Intern7 / Intern30 / Intern90 / Permanent) and its dates, decided with the server's clock. The
 // home page, Platform, Hardware, Research, the experiment, Presentation and Concept Design open for
 // members only (MembershipGate.tsx); everyone else gets one two-minute preview (POST
 // /api/auth/preview) and can ask for access (POST /api/auth/request-access). Keynote keeps its
@@ -199,7 +199,7 @@ const ACCESS_STATES: readonly AccessState[] = ["granted", "not_configured", "pen
 
 export interface AppAccessInfo {
   state: AccessState;
-  /** Intern7, Intern30, Intern90, Permanent, or null (an organisation member's or no plan). */
+  /** Intern2, Intern7, Intern30, Intern90, Permanent, or null (an organisation member's or no plan). */
   plan: string | null;
   activatedAt: number | null;
   expiresAt: number | null;

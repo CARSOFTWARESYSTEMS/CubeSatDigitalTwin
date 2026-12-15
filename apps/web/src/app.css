@@ -80,3 +80,9 @@ input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .tutorial-crumbs a { color: var(--muted); text-decoration: none; }
 .tutorial-crumbs a:hover { color: var(--text); }
 .tutorial-crumbs [aria-current] { color: var(--text); }
+
+/* The notice a page shows, instead of an empty screen, when it fails to open (boundary.tsx). */
+.ct-page-error { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; color: var(--ct-ink); font-family: var(--ct-text); }
+.ct-page-error h1 { margin: 0; font: 600 28px/1.2 var(--ct-display); letter-spacing: -0.01em; }
+.ct-page-error p { margin: 0; color: var(--ct-ink-2); }
+.ct-page-error div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }

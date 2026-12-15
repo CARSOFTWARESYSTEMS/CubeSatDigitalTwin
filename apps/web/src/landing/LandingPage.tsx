@@ -18,6 +18,7 @@ import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import { Arrow, External, Reveal, useInView } from "./parts";
 import Researcher from "./Researcher";
 import { FooterMark } from "../docs/Layout";
+import { Optional } from "../boundary";
 import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
 const HeroStage = lazy(() => import("./HeroStage"));
@@ -73,10 +74,13 @@ function Hero() {
         {/* The poster is the static picture of the spacecraft (no JavaScript or WebGL needed); once the live render is ready it fades out and the canvas's label takes over. */}
         <img className={`lp-poster${ready ? " hidden" : ""}`} src={IMAGES.heroPoster.path} alt={ready ? "" : IMAGES.heroPoster.alt} aria-hidden={ready || undefined}
           width={IMAGES.heroPoster.width} height={IMAGES.heroPoster.height} decoding="async" fetchPriority="high" />
+        {/* The live render is optional: if its code does not download or WebGL fails, the poster stays and the page carries on. */}
         {webgl && hydrated && (
-          <Suspense fallback={null}>
-            <HeroStage earth={EARTH} reducedMotion={reducedMotion} visible={visible} compact={compact} onReady={() => setReady(true)} />
-          </Suspense>
+          <Optional onError={() => setReady(false)}>
+            <Suspense fallback={null}>
+              <HeroStage earth={EARTH} reducedMotion={reducedMotion} visible={visible} compact={compact} onReady={() => setReady(true)} />
+            </Suspense>
+          </Optional>
         )}
         <div className="lp-scrim" />
       </div>

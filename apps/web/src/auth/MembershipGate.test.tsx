@@ -122,6 +122,26 @@ describe("members", () => {
     expect(named("button", "Sign out")?.closest("form")?.getAttribute("action")).toBe("/api/auth/logout?return=%2Fhardware");
     await act(async () => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
     expect(document.querySelector(".ct-account-name")).toBeNull();
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  const closeX = () => document.querySelector<HTMLElement>('button[aria-label="Close your account details"]');
+
+  test("the account panel closes with its X and with a click outside", async () => {
+    serve({ session: [signedIn(access("granted", { source: "membership", plan: "Intern2", activatedAt: Date.now() - DAY / 2, expiresAt: Date.now() + DAY * 1.5, remainingMs: DAY * 1.5 }))] });
+    await gate("/hardware");
+    const toggle = chip()!.querySelector<HTMLButtonElement>(".ct-access-chip-toggle")!;
+    expect(closeX()).toBeNull();
+    await click(toggle);
+    await click(closeX());
+    expect(document.querySelector(".ct-account-name")).toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
+    expect(closeX()).toBeNull();
+    await click(toggle);
+    expect(document.querySelector(".ct-account-name")).not.toBeNull();
+    await act(async () => { document.body.dispatchEvent(new Event("pointerdown", { bubbles: true })); });
+    expect(document.querySelector(".ct-account-name")).toBeNull();
   });
 
   test("Platform Admin and Permanent: no expiry", async () => {

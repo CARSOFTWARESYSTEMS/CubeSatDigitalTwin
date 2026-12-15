@@ -12,7 +12,6 @@ import "./docs/docs.css";
 // The Contact Us page is static HTML too: its styles must be in the main stylesheet.
 import "./contact/contact.css";
 import LandingPage from "./landing/LandingPage";
-import { AccessGate } from "./auth/AccessGate";
 import { MembershipGate } from "./auth/MembershipGate";
 import { gateFor, protectionFor } from "./auth/access";
 import { Root } from "./root";
@@ -68,8 +67,8 @@ if (title) document.title = title;
 // a server that falls back to the root index.html for other paths (vite preview) must not make
 // React hydrate one page over another's markup.
 // On a host with sign-in (auth/access.ts), CubeTwin's pages open for members (MembershipGate: a two-minute
-// preview, then Request access) and Keynote with demo access (AccessGate), as before; the public pages,
-// previews, localhost and lab packages are unchanged. A hydrated page behind the membership gate renders
+// preview, then Request access). The home page, Keynote and the other public pages open for anyone, as do
+// previews, localhost and lab packages. (AccessGate, Keynote's former demo gate, is no longer used.) A hydrated page behind the membership gate renders
 // as prerendered until the answer, so React attaches to the same markup.
 const gate = IN_PACKAGE ? null : gateFor(window.location.hostname, path);
 const protection = protectionFor(path);
@@ -78,7 +77,6 @@ const hydrate = container.dataset.prerender === "hydrate" && container.dataset.p
 const tree = (
   <Root>
     {!gate ? <Page />
-      : protection === "demo" ? <AccessGate site={gate} path={path}><Page /></AccessGate>
       : <MembershipGate site={gate} path={path} allowAnonymousPreview={protection === "members-open"} renderFirst={hydrate}><Page /></MembershipGate>}
   </Root>
 );

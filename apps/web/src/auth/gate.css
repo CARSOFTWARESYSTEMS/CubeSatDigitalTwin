@@ -135,6 +135,14 @@
 }
 .ct-access-chip-summary { overflow: hidden; text-overflow: ellipsis; }
 .ct-access-chip-toggle { padding-left: 7px; max-width: 100%; }
+.ct-access-chip-head { display: flex; align-items: center; min-width: 0; }
+.ct-access-chip-head .ct-access-chip-toggle { flex: 1 1 auto; min-width: 0; }
+.ct-account-close {
+  flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 4px; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: var(--ct-ink-2, #b9bfc9); cursor: pointer;
+}
+.ct-account-close:hover { background: rgba(255, 255, 255, 0.06); color: var(--ct-ink, #f5f6f8); }
+.ct-account-close:focus-visible { outline: 2px solid var(--ct-ink, #f5f6f8); outline-offset: 2px; }
 .ct-account-name { color: var(--ct-ink, #f5f6f8); font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
 .ct-access-chip-detail .ct-account-email { margin-top: 2px; overflow-wrap: anywhere; }
 .ct-account-facts { display: grid; gap: 6px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--ct-hair-2, rgba(255, 255, 255, 0.14)); }

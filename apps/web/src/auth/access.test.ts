@@ -30,8 +30,8 @@ describe("hosts with sign-in", () => {
 });
 
 describe("gated pages", () => {
-  test("the information pages stay public", () => {
-    for (const p of ["/quantum", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) {
+  test("the home page, Keynote and the information pages are public", () => {
+    for (const p of ["", "/", "/keynote", "/quantum", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) {
       expect(isPublicPath(p)).toBe(true);
       expect(protectionFor(p)).toBe("public");
       expect(gateFor(EV, p)).toBeNull();
@@ -39,16 +39,20 @@ describe("gated pages", () => {
   });
 
   test("every interactive page, and any address that would open the platform, is gated", () => {
-    for (const p of ["", "/", "/research", "/platform", "/hardware", "/subsystems/battery", "/keynote", "/presentation", "/concept-design", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/researchx", "/docsx"]) {
+    for (const p of ["/research", "/platform", "/hardware", "/subsystems/battery", "/keynotex", "/presentation", "/concept-design", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/researchx", "/docsx"]) {
       expect(isPublicPath(p)).toBe(false);
       expect(gateFor(EV, p)?.host).toBe(EV);
       expect(gateFor(gamyaaHost, p)?.host).toBe(gamyaaHost);
     }
   });
 
-  test("Keynote keeps its demo-access gate; the rest need CubeTwin access, the home page and Research Framework with a preview before sign-in", () => {
-    expect(protectionFor("/keynote")).toBe("demo");
-    for (const p of ["", "/", "/research"]) expect(protectionFor(p)).toBe("members-open");
+  test("the home page and Keynote are open to anyone; the rest need CubeTwin access, Research Framework with a preview before sign-in", () => {
+    for (const p of ["", "/", "/keynote"]) {
+      expect(protectionFor(p)).toBe("public");
+      expect(gateFor(EV, p)).toBeNull();
+      expect(gateFor(gamyaaHost, p)).toBeNull();
+    }
+    expect(protectionFor("/research")).toBe("members-open");
     for (const p of ["/platform", "/hardware", "/subsystems/battery", "/subsystems/battery/build", "/presentation", "/concept-design", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/keynotex"]) {
       expect(protectionFor(p)).toBe("members");
     }

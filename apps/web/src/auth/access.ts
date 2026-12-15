@@ -66,17 +66,17 @@ export function signInSiteFor(host: string | null | undefined): SignInSite | nul
 
 // ── Which pages are gated ──────────────────────────────────────────────────
 //
-// Public: Quantum Lab, documentation, About, Contact and Privacy (their prerendered text, search listing
-// and llms.txt are unchanged).
-// Keynote: the demo-access gate, as before (sign in; any role or an approval, or the WhatsApp request).
-// Members (CubeTwin access): every other page — the home page and the Research Framework index (a
-// visitor may start the preview there without signing in: they were public pages), and Platform,
-// Hardware Explorer, Battery Digital Twin, each Research Study, the experiment, Presentation, Concept
-// Design and any other address that would open the platform (sign in first, as before).
+// Public: the home page and Keynote (anyone, always: owner, 15 Dec 2026), Quantum Lab, documentation,
+// About, Contact and Privacy (their prerendered text, search listing and llms.txt are unchanged).
+// Members (CubeTwin access): every other page — the Research Framework index (a visitor may start the
+// preview there without signing in), and Platform, Hardware Explorer, Battery Digital Twin, each Research
+// Study, the experiment, Presentation, Concept Design and any other address that would open the platform
+// (sign in first, as before).
 
 /** True for the pages anyone may open. `path` has no trailing slash ("" is the home page). */
 export function isPublicPath(path: string): boolean {
-  return path === "/quantum"
+  return path === "" || path === "/" || path === "/keynote"
+    || path === "/quantum"
     || path === "/docs" || path.startsWith("/docs/")
     || path === "/about" || path === "/contact" || path === "/privacy";
 }
@@ -84,17 +84,14 @@ export function isPublicPath(path: string): boolean {
 /** How a page is protected on a host with sign-in. */
 export type Protection =
   | "public"
-  /** Keynote: the demo-access gate (AccessGate), unchanged. */
-  | "demo"
-  /** CubeTwin access; the preview starts without signing in (home page, Research Framework index). */
+  /** CubeTwin access; the preview starts without signing in (Research Framework index). */
   | "members-open"
   /** CubeTwin access; sign in first. */
   | "members";
 
 export function protectionFor(path: string): Protection {
   if (isPublicPath(path)) return "public";
-  if (path === "/keynote") return "demo";
-  if (path === "" || path === "/" || path === "/research") return "members-open";
+  if (path === "/research") return "members-open";
   return "members";
 }
 

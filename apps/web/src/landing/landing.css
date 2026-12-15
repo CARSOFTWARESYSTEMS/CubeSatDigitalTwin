@@ -80,6 +80,10 @@ a:hover > .lp-arrow, a:hover .lp-card-go .lp-arrow { transform: translate(2px, -
 .lp-foundation p { margin: 0; padding: 26px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 0; font: 400 clamp(17px, 2vw, 26px)/1.2 var(--display); letter-spacing: 0.06em; color: var(--ink-2); }
 .lp-foundation span { display: inline-flex; align-items: center; }
 .lp-foundation b { font-weight: 400; color: var(--accent); opacity: 0.7; }
+/* A topic that opens a page (content.ts FOUNDATION_LINKS): the same type, a fine underline so it reads as a
+   link; the padding gives a taller target without moving the line. */
+.lp-foundation-link { display: inline-flex; align-items: center; padding: 8px 0; margin: -8px 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(103, 232, 249, 0.45); text-underline-offset: 0.24em; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+.lp-foundation-link:hover, .lp-foundation-link:focus-visible { color: var(--ink); text-decoration-color: rgba(103, 232, 249, 0.9); }
 
 /* Researcher */
 .lp-researcher-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }

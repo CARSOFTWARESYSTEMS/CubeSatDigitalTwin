@@ -9,7 +9,7 @@ import { IMAGES } from "../seo/images";
 import { DOCS_PATH, routeMeta } from "../seo/routes";
 import type { ResearchProject } from "./content";
 import {
-  APPROACHES, BRAND, CONCEPT_HREF, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
+  APPROACHES, BRAND, CONCEPT_HREF, DISCLOSURE, ECOSYSTEM, ECOSYSTEM_OPERATOR, ECOSYSTEM_SOURCE, FOUNDATION, FOUNDATION_LINKS, HERO, INTRODUCTION, INTRODUCTION_LEAD, KEYNOTE_HREF, MATURITY, PLATFORM_HREF, PRESENTATION_HREF, PROJECTS,
   PROJECTS_SOURCE,
 } from "./content";
 import "./landing.css";
@@ -17,6 +17,7 @@ import { BrandName } from "../../../../packages/experience/src/design/BrandName"
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
 import { Arrow, External, Reveal, useInView } from "./parts";
 import Researcher from "./Researcher";
+import { FooterMark } from "../docs/Layout";
 import ContinueLearning from "../../../../packages/experience/src/learn/ContinueLearning";
 
 const HeroStage = lazy(() => import("./HeroStage"));
@@ -115,7 +116,11 @@ function Introduction() {
         </Reveal>
         <Reveal className="lp-foundation" delay={120}>
           <p aria-label={`Scientific foundation: ${FOUNDATION.join(", ")}`}>
-            {FOUNDATION.flatMap((f, i) => (i > 0 ? [<b key={`dot-${f}`} aria-hidden="true">·</b>, <span key={f}>{f}</span>] : [<span key={f}>{f}</span>]))}
+            {FOUNDATION.flatMap((f, i) => {
+              const href = FOUNDATION_LINKS[f];
+              const item = href ? <a key={f} className="lp-foundation-link" href={href}>{f}</a> : <span key={f}>{f}</span>;
+              return i > 0 ? [<b key={`dot-${f}`} aria-hidden="true">·</b>, item] : [item];
+            })}
           </p>
         </Reveal>
       </div>
@@ -252,7 +257,7 @@ function Footer() {
           <p className="lp-footer-name"><strong>{BRAND}</strong></p>
           <p className="lp-footer-tag">From First Principles to Digital Twins.</p>
         </div>
-        <p className="lp-footer-mark">EV.ENGINEER™</p>
+        <FooterMark />
       </div>
       <nav className="lp-wrap lp-footer-nav" aria-label="Site">
         <a href={PLATFORM_HREF}>Platform</a><a href={KEYNOTE_HREF}>Keynote</a><a href="/quantum">Quantum Lab</a><a href="/research">Research</a>

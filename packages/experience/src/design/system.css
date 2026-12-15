@@ -269,12 +269,13 @@
 .ct-nav-gm-sep { width: 1px; height: 24px; background: var(--ct-hair-3); flex: none; display: block; }
 .ct-nav-ev-word { font: 700 calc(var(--ct-cobrand-cap) / 0.705) / 1 var(--ct-display); letter-spacing: 0.14em; color: #f3f5f7; white-space: nowrap; }
 .ct-nav-ev-word sup { font-size: 0.5em; font-weight: 600; letter-spacing: 0; margin-left: 2px; vertical-align: 0.9em; color: var(--ct-ink-2); }
-/* Static pages carry every host's logo (design/brand.ts): the default one, unless the <head> line has set
-   <html data-brand> on a co-branded host; then that brand's logo. */
-.ct-nav-brand[data-host-logo]:not([data-host-logo="default"]), html[data-brand] .ct-nav-brand[data-host-logo="default"] { display: none; }
-html[data-brand="gamyaa"] .ct-nav-brand[data-host-logo="gamyaa"],
-html[data-brand="evengineer"] .ct-nav-brand[data-host-logo="evengineer"],
-html[data-brand="cubetwin"] .ct-nav-brand[data-host-logo="cubetwin"] { display: inline-flex; }
+/* Static pages carry every host's logo and footer mark (design/brand.ts): the default one, unless the <head>
+   line has set <html data-brand> on a co-branded host; then that brand's. Only the others are hidden, so the
+   one shown keeps its own display. */
+html:not([data-brand]) [data-host-brand]:not([data-host-brand="default"]),
+html[data-brand="gamyaa"] [data-host-brand]:not([data-host-brand="gamyaa"]),
+html[data-brand="evengineer"] [data-host-brand]:not([data-host-brand="evengineer"]),
+html[data-brand="cubetwin"] [data-host-brand]:not([data-host-brand="cubetwin"]) { display: none; }
 @media (max-width: 760px) {
   .ct-nav-brand.gamyaa, .ct-nav-brand.evengineer { --ct-cobrand-cap: 10px; gap: 8px; }
   .ct-nav-gm-mark { width: 30px; height: 25px; }

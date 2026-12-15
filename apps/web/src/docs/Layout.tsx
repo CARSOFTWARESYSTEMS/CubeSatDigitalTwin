@@ -1,11 +1,13 @@
 // Shared layout of the documentation, about, contact and 404 pages: the landing page's design
 // tokens (.lp), a header that works without JavaScript, visible breadcrumbs that match the
 // BreadcrumbList JSON-LD, and the landing page's footer text.
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { BRAND, DISCLOSURE, MATURITY } from "../landing/content";
 import { breadcrumbs, DOCS_PATH, type RouteMeta } from "../seo/routes";
 import { Icon } from "../../../../packages/experience/src/design/icons";
 import SiteNav from "../../../../packages/experience/src/design/SiteNav";
+import { BrandName } from "../../../../packages/experience/src/design/BrandName";
+import { AllBrandsContext, DEFAULT_BRAND, HOST_BRANDS, useBrand, type Brand } from "../../../../packages/experience/src/design/brand";
 import { CONTENT_REVIEWED, PERSON } from "../seo/site";
 
 export const humanDate = (iso: string) =>
@@ -31,6 +33,17 @@ export function Breadcrumbs({ meta }: { meta: RouteMeta }) {
   );
 }
 
+/** The brand at the right of the footer: Gamyaa on cubetwin.gamyaa.in, EV.ENGINEER™ elsewhere (design/brand.ts).
+ *  App pages switch after loading; static pages carry both and the <head> line picks one. */
+export function FooterMark() {
+  const brand = useBrand();
+  const all = useContext(AllBrandsContext);
+  const mark = (b: Brand, hostBrand?: string) => (
+    <p key={b} className="lp-footer-mark" data-host-brand={hostBrand}>{b === "gamyaa" ? <BrandName>Gamyaa</BrandName> : "EV.ENGINEER™"}</p>
+  );
+  return all ? <>{[DEFAULT_BRAND, ...HOST_BRANDS].map((b) => mark(b, b === DEFAULT_BRAND ? "default" : b))}</> : mark(brand);
+}
+
 export function SiteFooter() {
   return (
     <footer className="lp-footer dx-footer">
@@ -39,7 +52,7 @@ export function SiteFooter() {
           <p className="lp-footer-name"><strong>{BRAND}</strong></p>
           <p className="lp-footer-tag">From First Principles to Digital Twins.</p>
         </div>
-        <p className="lp-footer-mark">EV.ENGINEER™</p>
+        <FooterMark />
       </div>
       <nav className="lp-wrap dx-footer-links" aria-label="Site">
         <a href="/">Home</a><a href="/platform">Platform</a><a href="/keynote">Keynote</a><a href="/quantum">Quantum Lab</a><a href="/research">Research</a>

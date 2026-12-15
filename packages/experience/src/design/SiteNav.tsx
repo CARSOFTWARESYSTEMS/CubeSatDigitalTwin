@@ -69,7 +69,7 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
   return (
     <header className={cls} data-nav="site">
       {allBrands
-        ? [DEFAULT_BRAND, ...HOST_BRANDS].map((b) => <BrandLink key={b} brand={b} context={context} hostLogo={b === DEFAULT_BRAND ? "default" : b} />)
+        ? [DEFAULT_BRAND, ...HOST_BRANDS].map((b) => <BrandLink key={b} brand={b} context={context} hostBrand={b === DEFAULT_BRAND ? "default" : b} />)
         : <BrandLink brand={brand} context={context} />}
       <nav className="ct-nav-pill" aria-label="Main">
         {links.map((l) => (
@@ -94,11 +94,11 @@ export default function SiteNav({ path, variant = "overlay", compact, cta, extra
   );
 }
 
-/** The top-left logo of one brand. hostLogo marks the copies of a static page (see AllBrandsContext). */
-function BrandLink({ brand, context, hostLogo }: { brand: Brand; context?: string; hostLogo?: string }) {
+/** The top-left logo of one brand. hostBrand marks the copies on a static page (see AllBrandsContext). */
+function BrandLink({ brand, context, hostBrand }: { brand: Brand; context?: string; hostBrand?: string }) {
   const ctx = context && <small className="ct-nav-context">{context}</small>;
   if (brand === "gamyaa") return (
-    <a className="ct-nav-brand gamyaa" href="/" aria-label="Gamyaa CubeTwin home" data-host-logo={hostLogo}>
+    <a className="ct-nav-brand gamyaa" href="/" aria-label="Gamyaa CubeTwin home" data-host-brand={hostBrand}>
       <img className="ct-nav-gm-mark" src="/brand/gamyaa/gamyaa-mark-light.svg" alt="" aria-hidden="true" width={36} height={30} />
       <img className="ct-nav-gm-word" src="/brand/gamyaa/gamyaa-wordmark-light.svg" alt="Gamyaa" width={116} height={12} />
       <i className="ct-nav-gm-sep" aria-hidden="true" />
@@ -107,7 +107,7 @@ function BrandLink({ brand, context, hostLogo }: { brand: Brand; context?: strin
     </a>
   );
   if (brand === "evengineer") return (
-    <a className="ct-nav-brand evengineer" href="/" aria-label="EV.ENGINEER CubeTwin home" data-host-logo={hostLogo}>
+    <a className="ct-nav-brand evengineer" href="/" aria-label="EV.ENGINEER CubeTwin home" data-host-brand={hostBrand}>
       <span className="ct-nav-ev-word">EV.ENGINEER<sup>™</sup></span>
       <i className="ct-nav-gm-sep" aria-hidden="true" />
       <span>CubeTwin</span>
@@ -115,7 +115,7 @@ function BrandLink({ brand, context, hostLogo }: { brand: Brand; context?: strin
     </a>
   );
   return (
-    <a className="ct-nav-brand" href="/" aria-label="CubeTwin home" data-host-logo={hostLogo}>
+    <a className="ct-nav-brand" href="/" aria-label="CubeTwin home" data-host-brand={hostBrand}>
       <Icon.Mark />
       <span>CubeTwin</span>
       {ctx}

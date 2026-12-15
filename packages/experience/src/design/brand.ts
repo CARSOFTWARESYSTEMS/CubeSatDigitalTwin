@@ -29,8 +29,9 @@ export const BRAND_HOSTS: Readonly<Record<string, Brand>> = { "cubetwin.gamyaa.i
 /** The brands some host shows instead of the default, each once. */
 export const HOST_BRANDS: readonly Brand[] = [...new Set(Object.values(BRAND_HOSTS))].filter((b) => b !== DEFAULT_BRAND);
 
-/** Set by the static-page renderer: SiteNav then renders the default logo and every HOST_BRANDS logo,
- *  each marked data-host-logo, and CSS shows the one <html data-brand> names (default when none). */
+/** Set by the static-page renderer: the top-left logo and the footer mark are rendered for the default brand
+ *  and every HOST_BRANDS brand, each marked data-host-brand, and CSS shows the one <html data-brand> names
+ *  (the default when none). */
 export const AllBrandsContext = createContext(false);
 
 /** The inline <head> script of a static page: on a host listed in BRAND_HOSTS with a brand other than

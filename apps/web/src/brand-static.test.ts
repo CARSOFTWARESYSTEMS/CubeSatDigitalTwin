@@ -1,4 +1,4 @@
-// The top-left logo on the static pages (About, Docs, Contact, Privacy, 404) follows the host, as on
+// The top-left logo and the footer mark on the static pages (About, Docs, Contact, Privacy, 404) follows the host, as on
 // the app pages (owner's request, 15 Dec 2026). Static pages ship no app: their HTML carries both logos
 // and one inline <head> line marks <html data-brand> on cubetwin.gamyaa.in (design/brand.ts).
 import { describe, expect, it } from "vitest";
@@ -38,9 +38,26 @@ describe("host logo on static pages", () => {
       const a = logos(renderPage(path));
       expect(a, path).toHaveLength(2);
       expect(a[0], path).toContain('class="ct-nav-brand evengineer"');
-      expect(a[0], path).toContain('data-host-logo="default"');
+      expect(a[0], path).toContain('data-host-brand="default"');
       expect(a[1], path).toContain('class="ct-nav-brand gamyaa"');
-      expect(a[1], path).toContain('data-host-logo="gamyaa"');
+      expect(a[1], path).toContain('data-host-brand="gamyaa"');
+    }
+  });
+
+  it("every static page carries both footer marks: EV.ENGINEER™ by default, Gamyaa on its host", () => {
+    for (const path of ["/about", "/contact", "/docs", "/docs/battery", "/privacy", "/404"]) {
+      const marks = [...renderPage(path).matchAll(/<p class="lp-footer-mark"[^>]*>(.*?)<\/p>/g)];
+      expect(marks.map((m) => m[0].match(/data-host-brand="([a-z]+)"/)?.[1]), path).toEqual(["default", "gamyaa"]);
+      expect(marks[0]![1], path).toBe("EV.ENGINEER™");
+      expect(marks[1]![1], path).toBe('<b class="ct-brand-name">Gamyaa</b>');
+    }
+  });
+
+  it("app pages keep a single footer mark, switched by React after loading", () => {
+    for (const path of ["/", "/quantum"]) {
+      const marks = [...renderPage(path).matchAll(/<p class="lp-footer-mark"[^>]*>/g)];
+      expect(marks, path).toHaveLength(1);
+      expect(marks[0]![0], path).not.toContain("data-host-brand");
     }
   });
 
@@ -48,7 +65,7 @@ describe("host logo on static pages", () => {
     for (const path of ["/", "/research", "/quantum"]) {
       const a = logos(renderPage(path));
       expect(a, path).toHaveLength(1);
-      expect(a[0], path).not.toContain("data-host-logo");
+      expect(a[0], path).not.toContain("data-host-brand");
     }
   });
 });

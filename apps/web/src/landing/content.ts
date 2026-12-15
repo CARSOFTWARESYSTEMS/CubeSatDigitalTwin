@@ -1,6 +1,7 @@
 // Landing-page content. Every project and partner entry is copied from the live
 // source page named beside it (read 4 December 2026); nothing here is invented.
 // Images: assets/landing/** (provenance in THIRD_PARTY_NOTICES.md).
+import { QUANTUM_PATH } from "../quantum/content";
 
 export const PLATFORM_HREF = "/platform";
 export const KEYNOTE_HREF = "/keynote";
@@ -31,6 +32,9 @@ export const APPROACHES = ["Physics-based", "Mathematical model-based", "Data-dr
  *  "Cybersecurity" replaced "Engineering" at the owner's request (7 Dec 2026); "Quantum AI" replaced "AI" and
  *  "Research" was removed at the owner's request (14 Dec 2026). */
 export const FOUNDATION = ["Physics", "Mathematics", "Data", "Quantum AI", "Cybersecurity"] as const;
+/** Topics that open a page: "Quantum AI" opens the Quantum Lab (owner's request, 15 Dec 2026). A relative
+ *  address, so each host (cubetwin.ev.engineer, cubetwin.gamyaa.in) opens its own. */
+export const FOUNDATION_LINKS: Readonly<Partial<Record<(typeof FOUNDATION)[number], string>>> = { "Quantum AI": QUANTUM_PATH };
 
 /** Researcher: name, designation and link as given by the product owner; photograph from the researcher's own profile page. */
 export const RESEARCHER = {

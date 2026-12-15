@@ -111,7 +111,6 @@
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 .ct-preview-dot, .ct-access-chip-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ct-ink, #f5f6f8); }
-.ct-access-chip-dot { background: var(--ct-nominal, #45e0a8); }
 .ct-access-pill-text { white-space: nowrap; }
 .ct-access-pill-time { font-family: var(--ct-mono, ui-monospace, monospace); color: var(--ct-ink, #f5f6f8); font-variant-numeric: tabular-nums; }
 .ct-access-pill-action {
@@ -128,9 +127,22 @@
   display: flex; align-items: center; gap: 8px; padding: 7px 14px; border: 0; border-radius: 999px;
   background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap;
 }
-.ct-access-chip-detail { max-width: 320px; padding: 0 14px 12px; }
+.ct-access-chip-detail { width: min(320px, calc(100vw - 32px - var(--ct-fab-size, 56px) - 16px)); padding: 2px 14px 14px; }
 .ct-access-chip-detail p { margin: 6px 0 0; line-height: 1.45; white-space: normal; }
-.ct-access-chip-detail strong { color: var(--ct-ink, #f5f6f8); font-weight: 600; }
+.ct-access-chip-avatar {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--ct-hair-2, rgba(255, 255, 255, 0.14)); color: var(--ct-ink, #f5f6f8); font-size: 11px; font-weight: 600;
+}
+.ct-access-chip-summary { overflow: hidden; text-overflow: ellipsis; }
+.ct-access-chip-toggle { padding-left: 7px; max-width: 100%; }
+.ct-account-name { color: var(--ct-ink, #f5f6f8); font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
+.ct-access-chip-detail .ct-account-email { margin-top: 2px; overflow-wrap: anywhere; }
+.ct-account-facts { display: grid; gap: 6px; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--ct-hair-2, rgba(255, 255, 255, 0.14)); }
+.ct-account-facts div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: baseline; }
+.ct-account-facts dt { font: 500 10.5px/1.5 var(--ct-mono, ui-monospace, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ct-ink-3, #8b919c); }
+.ct-account-facts dd { margin: 0; color: var(--ct-ink, #f5f6f8); }
+.ct-access-chip-detail .ct-account-note { margin-top: 10px; font-size: 12px; }
+.ct-account-form { margin: 12px 0 0; }
 
 @media (max-width: 560px) {
   .ct-access-pill { font-size: 12px; gap: 8px; }

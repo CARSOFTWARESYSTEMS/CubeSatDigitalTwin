@@ -106,9 +106,12 @@ describe("session", () => {
     const access = { app: "cubetwin", state: "granted", source: "membership", plan: "Intern30", activatedAt: 1_000, expiresAt: 2_000, remainingMs: 900, requestedAt: null, previewMs: 120_000, serverTime: 1_100 };
     expect(parseSession({ authenticated: true, user, roles: ["Viewer"], domain: EV, access }, EV)).toEqual({
       kind: "authenticated", user, roles: ["Viewer"], approved: false,
-      access: { state: "granted", plan: "Intern30", activatedAt: 1_000, expiresAt: 2_000, remainingMs: 900, requestedAt: null, previewMs: 120_000 },
+      access: { state: "granted", source: "membership", plan: "Intern30", activatedAt: 1_000, expiresAt: 2_000, remainingMs: 900, requestedAt: null, previewMs: 120_000 },
     });
     expect(parseAccess({ ...access, plan: null, expiresAt: null, remainingMs: null })).toMatchObject({ state: "granted", plan: null, expiresAt: null, remainingMs: null });
+    expect(parseAccess({ ...access, source: "platform_admin" })?.source).toBe("platform_admin");
+    expect(parseAccess({ ...access, source: "organization" })?.source).toBe("organization");
+    expect(parseAccess({ ...access, source: "owner" })?.source).toBeNull();
     for (const state of ["not_configured", "pending", "expired", "rejected", "suspended", "blocked", "revoked"]) expect(parseAccess({ ...access, state })?.state).toBe(state);
     // Another application's answer, an unknown state or no object: no `access` (the gate treats it as no access).
     expect(parseAccess({ ...access, app: "other" })).toBeNull();

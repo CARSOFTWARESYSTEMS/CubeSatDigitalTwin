@@ -192,8 +192,8 @@ export function MembershipGate({ site, path, allowAnonymousPreview, renderFirst 
         {phase.preview && phase.endsAt !== null
           ? <PreviewPill endsAt={phase.endsAt} site={site} signedIn={phase.user !== null}
               access={phase.access} onAccess={(a) => setPhase({ ...phase, access: a })} />
-          : phase.access && phase.access.expiresAt && phase.endsAt !== null
-            ? <AccessChip access={phase.access} endsAt={phase.endsAt} />
+          : phase.user && phase.access
+            ? <AccountPanel user={phase.user} access={phase.access} endsAt={phase.endsAt} />
             : null}
       </>
     );
@@ -269,21 +269,54 @@ function PreviewPill({ endsAt, site, signedIn, access, onAccess }: {
   );
 }
 
-function AccessChip({ access, endsAt }: { access: AppAccessInfo; endsAt: number }) {
-  const left = useCountdown(endsAt, 30_000);
+/** "Intern30 · 30 days", "Permanent", "Platform Admin", "Organisation Admin". */
+export function planLabel(access: Pick<AppAccessInfo, "plan" | "source">): string {
+  if (access.source === "platform_admin") return "Platform Admin";
+  const days = access.plan?.match(/^Intern(\d+)$/)?.[1];
+  if (access.plan && days) return `${access.plan} · ${days} day${days === "1" ? "" : "s"}`;
+  if (access.plan) return access.plan;
+  if (access.source === "organization") return "Organisation Admin";
+  return "Member";
+}
+
+/**
+ * The signed-in member's account: a small chip bottom-left (first name, plan, time left), opening a panel
+ * with the name, email, plan, start and expiry dates, time left and Sign out. Shown to every member.
+ */
+function AccountPanel({ user, access, endsAt }: { user: AuthUser; access: AppAccessInfo; endsAt: number | null }) {
+  const left = useCountdown(endsAt ?? 0, 30_000);
   const [open, setOpen] = useState(false);
+  const timed = endsAt !== null && access.expiresAt !== null;
+  const plan = planLabel(access);
+  const name = user.name.trim() || user.email;
+  const first = name.split(/\s+/)[0] ?? name;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <div className={`ct-access-pill ct-access-chip${open ? " is-open" : ""}`}>
-      <button type="button" className="ct-access-chip-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}
-        aria-label={`CubeTwin access: ${access.plan ?? "time-limited"}, ${formatLeft(left)} left`}>
-        <span className="ct-access-chip-dot" aria-hidden="true" />
-        <span>{access.plan ?? "Access"} · {formatLeft(left)} left</span>
+      <button type="button" className="ct-access-chip-toggle" aria-expanded={open} aria-controls="ct-account-panel" onClick={() => setOpen((v) => !v)}
+        aria-label={`Your CubeTwin account: ${name}, ${plan}${timed ? `, ${formatLeft(left)} left` : ""}`}>
+        <span className="ct-access-chip-avatar" aria-hidden="true">{first.charAt(0).toUpperCase()}</span>
+        <span className="ct-access-chip-summary">{first} · {access.plan ?? plan}{timed ? ` · ${formatLeft(left)} left` : ""}</span>
       </button>
       {open && (
-        <div className="ct-access-chip-detail">
-          <p>Your CubeTwin access{access.plan ? ` (${access.plan})` : ""} is valid until <strong>{formatDate(access.expiresAt)}</strong>.</p>
-          {access.activatedAt && <p>Activated {formatDate(access.activatedAt)}.</p>}
-          <p>Renewal is by an administrator: when it ends you can ask again here.</p>
+        <div className="ct-access-chip-detail" id="ct-account-panel">
+          <p className="ct-account-name">{name}</p>
+          {user.email && user.email !== name && <p className="ct-account-email">{user.email}</p>}
+          <dl className="ct-account-facts">
+            <div><dt>Plan</dt><dd>{plan}</dd></div>
+            <div><dt>Start</dt><dd>{access.activatedAt ? formatDate(access.activatedAt) : "—"}</dd></div>
+            <div><dt>Expiry</dt><dd>{access.expiresAt ? formatDate(access.expiresAt) : "No expiry"}</dd></div>
+            {timed && <div><dt>Time left</dt><dd>{formatLeft(left)}</dd></div>}
+          </dl>
+          {timed && <p className="ct-account-note">Renewal is by an administrator: when it ends you can ask again here.</p>}
+          <form method="post" action={logoutAction(here())} className="ct-account-form">
+            <button type="submit" className="ct-access-pill-action" data-analytics-id="account-sign-out" data-analytics-event="logout">Sign out</button>
+          </form>
         </div>
       )}
     </div>
@@ -344,7 +377,7 @@ function SignIn({ site, label, page, previewOver }: { site: SignInSite; label: s
 function Facts({ user, extra }: { user: AuthUser; extra?: ReactNode }) {
   return (
     <dl className="ct-gate-facts ct-access-facts">
-      {user.email && <div><dt>Signed in as</dt><dd>{user.email}</dd></div>}
+      {user.email && <div><dt>Signed in as</dt><dd>{user.name.trim() && user.name.trim() !== user.email ? <>{user.name.trim()}<br />{user.email}</> : user.email}</dd></div>}
       {extra}
       <div><dt>Contact</dt><dd><a href={`mailto:${CONTACT_COMPANY.email}`}>{CONTACT_COMPANY.email}</a></dd></div>
     </dl>

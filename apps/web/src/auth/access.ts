@@ -197,8 +197,12 @@ export type AccessState = "granted" | "not_configured" | "pending" | "expired" |
 
 const ACCESS_STATES: readonly AccessState[] = ["granted", "not_configured", "pending", "expired", "rejected", "suspended", "blocked", "revoked"];
 
+/** Why access is granted: an approved plan, a Gamyaa™ AeroSystems / EV.ENGINEER™ Admin role, or Platform Admin. */
+export type AccessSource = "membership" | "organization" | "platform_admin";
+
 export interface AppAccessInfo {
   state: AccessState;
+  source: AccessSource | null;
   /** Intern2, Intern7, Intern30, Intern90, Permanent, or null (an organisation member's or no plan). */
   plan: string | null;
   activatedAt: number | null;
@@ -230,8 +234,10 @@ export function parseAccess(value: unknown): AppAccessInfo | null {
   if (a.app !== "cubetwin" || !ACCESS_STATES.includes(a.state as AccessState)) return null;
   const remaining = typeof a.remainingMs === "number" && Number.isFinite(a.remainingMs) && a.remainingMs >= 0 ? a.remainingMs : null;
   const preview = typeof a.previewMs === "number" && a.previewMs > 0 && a.previewMs <= 10 * 60_000 ? a.previewMs : 120_000;
+  const source = a.source === "membership" || a.source === "organization" || a.source === "platform_admin" ? a.source : null;
   return {
     state: a.state as AccessState,
+    source,
     plan: typeof a.plan === "string" && a.plan !== "" ? a.plan : null,
     activatedAt: time(a.activatedAt),
     expiresAt: time(a.expiresAt),

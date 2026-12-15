@@ -25,11 +25,11 @@ Intern2026 is the authority: `AUTH_PROVIDERS` in its `src/auth/providers.ts` mus
 
 ## CubeTwin access (`apps/web/src/auth/MembershipGate.tsx`, D34)
 
-CubeTwin is one restricted application in Intern2026 (Partner `cubetwin`) for both hosts, so access, its dates, a suspension and the preview are the same on `cubetwin.ev.engineer` and `cubetwin.gamyaa.in`. Intern2026 decides with its own clock and reports it in the session's `access` field (Intern2026 `docs/auth/multi-domain-sso.md`, "Time-limited access"). An Active, current membership of `gamyaa` or `ev-engineer` also grants it, unless an explicit `cubetwin` membership says otherwise.
+CubeTwin is one restricted application in Intern2026 (Partner `cubetwin`) for both hosts, so access, its dates, a suspension and the preview are the same on `cubetwin.ev.engineer` and `cubetwin.gamyaa.in`. Intern2026 decides with its own clock and reports it in the session's `access` field (Intern2026 `docs/auth/multi-domain-sso.md`, "Time-limited access"). An Active **Admin** of `gamyaa` or `ev-engineer` (the people who approve requests) also has it, unless an explicit `cubetwin` membership says otherwise; their Developers, Viewers and other roles need an approved plan like anyone else (owner, 15 Dec 2026).
 
 | `access.state` | Page |
 |---|---|
-| `granted` | The page. With an end date, a small chip bottom-left (plan · days left; open it for the expiry date). It re-reads the access every minute and when the tab comes back, and closes at the expiry without a reload. |
+| `granted` | The page, with the member's account bottom-left (first name · plan · time left). It opens to the name, email, plan, start and expiry dates, time left and **Sign out**; Platform Admin, organisation Admins and Permanent show *No expiry*. It re-reads the access every minute and when the tab comes back, and closes at the expiry without a reload. |
 | `not_configured`, `pending` | The **preview**: the page with a quiet countdown bottom-left and **Request access**. When it ends: **Access not configured for CubeTwin** (Request access · Sign out) or **Access request pending** (Check again · Sign out; re-checked every minute, the page opens on approval). |
 | `expired` | **Access expired**, with the end date and **Request access again**. No preview. |
 | `rejected` · `suspended` / `blocked` · `revoked` | Its screen (Contact us · Sign out). No preview, no request. |

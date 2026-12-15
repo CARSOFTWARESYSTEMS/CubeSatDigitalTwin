@@ -5,13 +5,13 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, test, vi, type Mock } from "vitest";
-import { MembershipGate, RECHECK_MS, formatClock, formatLeft } from "./MembershipGate";
+import { MembershipGate, RECHECK_MS, formatClock, formatLeft, planLabel } from "./MembershipGate";
 import { SIGN_IN_SITES } from "./access";
 
 vi.mock("../../../../packages/analytics/src", () => ({ trackEvent: vi.fn(), setUserId: vi.fn(), clearUserId: vi.fn() }));
 
 const site = SIGN_IN_SITES[1]!; // cubetwin.gamyaa.in
-const user = { id: "u1", name: "Ada", email: "ada@example.com" };
+const user = { id: "u1", name: "Ada Lovelace", email: "ada@example.com" };
 const DAY = 86_400_000;
 const access = (state: string, more: Record<string, unknown> = {}) => ({
   app: "cubetwin", state, source: "membership", plan: null, activatedAt: null, expiresAt: null, remainingMs: null, requestedAt: null, previewMs: 120_000, ...more,
@@ -83,24 +83,58 @@ afterEach(async () => {
 });
 
 describe("members", () => {
-  test("permanent or organisation access: the page itself, no preview, no chip", async () => {
+  const fact = (label: string) =>
+    Array.from(document.querySelectorAll(".ct-account-facts div")).find((d) => d.querySelector("dt")?.textContent === label)?.querySelector("dd")?.textContent ?? null;
+
+  test("organisation Admin: the page itself, no preview; the account panel says no expiry", async () => {
     const f = serve({ session: [signedIn(access("granted", { source: "organization" }))] });
     await gate("/platform");
     expect(page()).toBe(true);
     expect(title()).toBeNull();
     expect(pill()).toBeNull();
-    expect(chip()).toBeNull();
     expect(calls(f, "preview")).toBe(0);
+    expect(chip()?.textContent).toContain("Ada · Organisation Admin");
+    expect(chip()?.textContent).not.toContain("left");
+    await click(chip()!.querySelector("button"));
+    expect(fact("Plan")).toBe("Organisation Admin");
+    expect(fact("Start")).toBe("—");
+    expect(fact("Expiry")).toBe("No expiry");
+    expect(fact("Time left")).toBeNull();
   });
 
-  test("time-limited access: a small chip with the plan, the days left and the expiry date", async () => {
-    serve({ session: [signedIn(access("granted", { plan: "Intern30", activatedAt: Date.now() - 18 * DAY, expiresAt: Date.now() + 12 * DAY, remainingMs: 12 * DAY }))] });
+  test("time-limited access: name, email, plan, start, expiry and time left; Sign out", async () => {
+    const activatedAt = Date.now() - 18 * DAY, expiresAt = Date.now() + 12 * DAY;
+    serve({ session: [signedIn(access("granted", { source: "membership", plan: "Intern30", activatedAt, expiresAt, remainingMs: 12 * DAY }))] });
     await gate("/hardware");
     expect(page()).toBe(true);
-    expect(chip()?.textContent).toContain("Intern30 · 12 days left");
-    await click(chip()!.querySelector("button"));
-    expect(chip()?.textContent).toMatch(/valid until .*2026/);
+    const toggle = chip()!.querySelector("button")!;
+    expect(chip()?.textContent).toContain("Ada · Intern30 · 12 days left");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    await click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(document.querySelector(".ct-account-name")?.textContent).toBe("Ada Lovelace");
+    expect(document.querySelector(".ct-account-email")?.textContent).toBe("ada@example.com");
+    expect(fact("Plan")).toBe("Intern30 · 30 days");
+    expect(fact("Start")).toMatch(/2026/);
+    expect(fact("Expiry")).toMatch(/2026/);
+    expect(fact("Time left")).toBe("12 days");
     expect(chip()?.textContent).toContain("Renewal is by an administrator");
+    expect(named("button", "Sign out")?.closest("form")?.getAttribute("action")).toBe("/api/auth/logout?return=%2Fhardware");
+    await act(async () => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
+    expect(document.querySelector(".ct-account-name")).toBeNull();
+  });
+
+  test("Platform Admin and Permanent: no expiry", async () => {
+    serve({ session: [signedIn(access("granted", { source: "platform_admin" }))] });
+    await gate("/platform");
+    expect(chip()?.textContent).toContain("Ada · Platform Admin");
+    await act(async () => root?.unmount());
+    document.body.innerHTML = "";
+    serve({ session: [signedIn(access("granted", { source: "membership", plan: "Permanent", activatedAt: Date.now() - DAY }))] });
+    await gate("/platform");
+    await click(chip()!.querySelector("button"));
+    expect(fact("Plan")).toBe("Permanent");
+    expect(fact("Expiry")).toBe("No expiry");
   });
 
   test("the access ends while the page is open: it closes at the expiry, saying so, and offers a new request", async () => {
@@ -273,6 +307,14 @@ describe("no usable answer", () => {
 });
 
 describe("formatting", () => {
+  test("plan labels", () => {
+    expect(planLabel({ plan: "Intern2", source: "membership" })).toBe("Intern2 · 2 days");
+    expect(planLabel({ plan: "Intern90", source: "membership" })).toBe("Intern90 · 90 days");
+    expect(planLabel({ plan: "Permanent", source: "membership" })).toBe("Permanent");
+    expect(planLabel({ plan: null, source: "organization" })).toBe("Organisation Admin");
+    expect(planLabel({ plan: "Intern7", source: "platform_admin" })).toBe("Platform Admin");
+  });
+
   test("countdown and time left", () => {
     expect(formatClock(120_000)).toBe("2:00");
     expect(formatClock(59_001)).toBe("1:00");

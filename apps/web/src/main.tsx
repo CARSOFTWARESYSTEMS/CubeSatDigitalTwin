@@ -13,7 +13,8 @@ import "./docs/docs.css";
 import "./contact/contact.css";
 import LandingPage from "./landing/LandingPage";
 import { AccessGate } from "./auth/AccessGate";
-import { gateFor } from "./auth/access";
+import { MembershipGate } from "./auth/MembershipGate";
+import { gateFor, protectionFor } from "./auth/access";
 import { Root } from "./root";
 import { legacyRedirect, routeMeta } from "./seo/routes";
 
@@ -66,12 +67,22 @@ if (title) document.title = title;
 // every other page renders in the browser as before. Hydrate only the route that was prerendered:
 // a server that falls back to the root index.html for other paths (vite preview) must not make
 // React hydrate one page over another's markup.
-// On a host with sign-in (auth/access.ts), the interactive pages open with demo access only; the
-// public pages, previews, localhost and lab packages are unchanged. The gate never wraps a hydrated page.
+// On a host with sign-in (auth/access.ts), CubeTwin's pages open for members (MembershipGate: a two-minute
+// preview, then Request access) and Keynote with demo access (AccessGate), as before; the public pages,
+// previews, localhost and lab packages are unchanged. A hydrated page behind the membership gate renders
+// as prerendered until the answer, so React attaches to the same markup.
 const gate = IN_PACKAGE ? null : gateFor(window.location.hostname, path);
+const protection = protectionFor(path);
 const container = document.getElementById("root")!;
-const tree = <Root>{gate ? <AccessGate site={gate} path={path}><Page /></AccessGate> : <Page />}</Root>;
-if (container.dataset.prerender === "hydrate" && container.dataset.path === (path || "/")) hydrateRoot(container, tree);
+const hydrate = container.dataset.prerender === "hydrate" && container.dataset.path === (path || "/");
+const tree = (
+  <Root>
+    {!gate ? <Page />
+      : protection === "demo" ? <AccessGate site={gate} path={path}><Page /></AccessGate>
+      : <MembershipGate site={gate} path={path} allowAnonymousPreview={protection === "members-open"} renderFirst={hydrate}><Page /></MembershipGate>}
+  </Root>
+);
+if (hydrate) hydrateRoot(container, tree);
 else {
   if (container.dataset.prerender) container.replaceChildren();
   createRoot(container).render(tree);

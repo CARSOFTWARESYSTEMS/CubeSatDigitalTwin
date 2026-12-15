@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
   checkSession, demoRequestHref, demoRequestMessage, gateFor, hasDemoAccess, isPublicPath, loginHref, logoutAction,
-  parseSession, requestUrlFor, returnPathFor, sanitizeReturnPath, signInSiteFor, SIGN_IN_SITES, type PageLocation,
+  parseAccess, parsePreview, parseSession, previewAllowed, protectionFor, requestAccess, requestUrlFor, returnPathFor,
+  sanitizeReturnPath, signInSiteFor, startPreview, SIGN_IN_SITES, type PageLocation,
 } from "./access";
 
 const EV = "cubetwin.ev.engineer";
@@ -30,13 +31,26 @@ describe("hosts with sign-in", () => {
 
 describe("gated pages", () => {
   test("the information pages stay public", () => {
-    for (const p of ["", "/", "/research", "/quantum", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) expect(isPublicPath(p)).toBe(true);
+    for (const p of ["/quantum", "/docs", "/docs/battery", "/about", "/contact", "/privacy"]) {
+      expect(isPublicPath(p)).toBe(true);
+      expect(protectionFor(p)).toBe("public");
+      expect(gateFor(EV, p)).toBeNull();
+    }
   });
 
   test("every interactive page, and any address that would open the platform, is gated", () => {
-    for (const p of ["/platform", "/hardware", "/subsystems/battery", "/keynote", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/researchx", "/docsx"]) {
+    for (const p of ["", "/", "/research", "/platform", "/hardware", "/subsystems/battery", "/keynote", "/presentation", "/concept-design", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/researchx", "/docsx"]) {
       expect(isPublicPath(p)).toBe(false);
       expect(gateFor(EV, p)?.host).toBe(EV);
+      expect(gateFor(gamyaaHost, p)?.host).toBe(gamyaaHost);
+    }
+  });
+
+  test("Keynote keeps its demo-access gate; the rest need CubeTwin access, the home page and Research Framework with a preview before sign-in", () => {
+    expect(protectionFor("/keynote")).toBe("demo");
+    for (const p of ["", "/", "/research"]) expect(protectionFor(p)).toBe("members-open");
+    for (const p of ["/platform", "/hardware", "/subsystems/battery", "/subsystems/battery/build", "/presentation", "/concept-design", "/research/orientation-energy-autonomy", "/experiment/eclipse-survival", "/anything", "/keynotex"]) {
+      expect(protectionFor(p)).toBe("members");
     }
   });
 
@@ -88,6 +102,29 @@ describe("session", () => {
     expect(parseSession("yes", EV)).toEqual({ kind: "unavailable" });
   });
 
+  test("CubeTwin access from the session: read as Intern2026 reports it; anything else is no access", () => {
+    const access = { app: "cubetwin", state: "granted", source: "membership", plan: "Intern30", activatedAt: 1_000, expiresAt: 2_000, remainingMs: 900, requestedAt: null, previewMs: 120_000, serverTime: 1_100 };
+    expect(parseSession({ authenticated: true, user, roles: ["Viewer"], domain: EV, access }, EV)).toEqual({
+      kind: "authenticated", user, roles: ["Viewer"], approved: false,
+      access: { state: "granted", plan: "Intern30", activatedAt: 1_000, expiresAt: 2_000, remainingMs: 900, requestedAt: null, previewMs: 120_000 },
+    });
+    expect(parseAccess({ ...access, plan: null, expiresAt: null, remainingMs: null })).toMatchObject({ state: "granted", plan: null, expiresAt: null, remainingMs: null });
+    for (const state of ["not_configured", "pending", "expired", "rejected", "suspended", "blocked", "revoked"]) expect(parseAccess({ ...access, state })?.state).toBe(state);
+    // Another application's answer, an unknown state or no object: no `access` (the gate treats it as no access).
+    expect(parseAccess({ ...access, app: "other" })).toBeNull();
+    expect(parseAccess({ ...access, state: "approved" })).toBeNull();
+    expect(parseAccess("granted")).toBeNull();
+    expect(parseSession({ authenticated: true, user, roles: [], domain: EV, access: { ...access, state: "owner" } }, EV)).toEqual({ kind: "authenticated", user, roles: [], approved: false });
+    // A preview length out of range falls back to two minutes.
+    expect(parseAccess({ ...access, previewMs: 86_400_000 })?.previewMs).toBe(120_000);
+  });
+
+  test("the preview is for people without access yet or waiting for approval", () => {
+    expect(previewAllowed("not_configured")).toBe(true);
+    expect(previewAllowed("pending")).toBe(true);
+    for (const s of ["granted", "expired", "rejected", "suspended", "blocked", "revoked"] as const) expect(previewAllowed(s)).toBe(false);
+  });
+
   test("demo access is any role for the host's Partner, or approved anywhere in Intern2026; neither is no access", () => {
     expect(hasDemoAccess(["Viewer"], true)).toBe(true);
     expect(hasDemoAccess(["Platform Admin"], true)).toBe(true);
@@ -113,6 +150,46 @@ describe("session", () => {
       expect(await checkSession(EV)).toEqual({ kind: "unavailable" });
       vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("offline"); }));
       expect(await checkSession(EV)).toEqual({ kind: "unavailable" });
+    });
+  });
+
+  describe("preview and request access", () => {
+    afterEach(() => vi.unstubAllGlobals());
+    const reply = (status: number, body: unknown) =>
+      vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })));
+
+    test("the preview is a same-origin POST; its time left comes from the server", async () => {
+      reply(200, { state: "active", startedAt: 1, endsAt: 120_001, remainingMs: 75_000, durationMs: 120_000, serverTime: 45_001 });
+      expect(await startPreview()).toEqual({ state: "active", remainingMs: 75_000, durationMs: 120_000 });
+      expect(vi.mocked(fetch)).toHaveBeenCalledWith("/api/auth/preview", expect.objectContaining({ method: "POST", cache: "no-store", credentials: "same-origin" }));
+    });
+
+    test("an ended, refused or unreadable preview is no preview", async () => {
+      expect(parsePreview({ state: "active", remainingMs: 0 })).toEqual({ state: "expired" });
+      expect(parsePreview({ state: "active" })).toEqual({ state: "error" });
+      expect(parsePreview({ state: "active", remainingMs: 999_999, durationMs: 120_000 })).toEqual({ state: "active", remainingMs: 120_000, durationMs: 120_000 });
+      expect(parsePreview({ state: "expired" })).toEqual({ state: "expired" });
+      expect(parsePreview({ state: "not_needed" })).toEqual({ state: "not_needed" });
+      expect(parsePreview({ state: "unavailable", access: "revoked" })).toEqual({ state: "unavailable", access: "revoked" });
+      expect(parsePreview({ state: "open" })).toEqual({ state: "error" });
+      reply(403, { error: "forbidden_origin" });
+      expect(await startPreview()).toEqual({ state: "error" });
+      vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("offline"); }));
+      expect(await startPreview()).toEqual({ state: "error" });
+    });
+
+    test("a request goes to Intern2026 and reports its result; it never grants anything here", async () => {
+      reply(200, { result: "created", access: { app: "cubetwin", state: "pending", plan: null, requestedAt: 5, previewMs: 120_000 } });
+      expect(await requestAccess()).toEqual({ result: "created", access: expect.objectContaining({ state: "pending", requestedAt: 5 }) });
+      expect(vi.mocked(fetch)).toHaveBeenCalledWith("/api/auth/request-access", expect.objectContaining({ method: "POST", credentials: "same-origin" }));
+      reply(200, { result: "already_pending" });
+      expect(await requestAccess()).toEqual({ result: "already_pending", access: null });
+      reply(401, { error: "not_signed_in" });
+      expect((await requestAccess()).result).toBe("not_signed_in");
+      reply(429, { error: "rate_limited" });
+      expect((await requestAccess()).result).toBe("rate_limited");
+      reply(200, { result: "granted_now" });
+      expect((await requestAccess()).result).toBe("error");
     });
   });
 });
@@ -150,9 +227,9 @@ describe("vercel.json", () => {
   const config = JSON.parse(readFileSync(new URL("../../../../vercel.json", import.meta.url), "utf8")) as { rewrites: Rewrite[] };
   const auth = config.rewrites.filter((r) => r.source.startsWith("/api/auth/"));
 
-  test("rewrites /api/auth/{login,callback,session,logout} on each sign-in host to its login host", () => {
+  test("rewrites /api/auth/{login,callback,session,logout,preview,request-access} on each sign-in host to its login host", () => {
     expect(auth).toEqual(SIGN_IN_SITES.map((s) => ({
-      source: "/api/auth/:action(login|callback|session|logout)",
+      source: "/api/auth/:action(login|callback|session|logout|preview|request-access)",
       has: [{ type: "host", value: { eq: s.host } }],
       destination: `https://${s.loginHost}/api/auth/app/${s.host}/:action`,
     })));

@@ -10,6 +10,15 @@
 // with roles: [] ("Authenticated · No Membership") is no access. Any error or unexpected answer is
 // no access too.
 //
+// Since 15 Dec 2026 CubeTwin is a time-limited restricted application in Intern2026 (one Partner,
+// `cubetwin`, for both hosts; Intern2026 src/auth/appAccess.ts). The session also reports `access`:
+// granted, not configured, pending, expired, rejected, suspended, blocked or revoked, with the plan
+// (Intern7 / Intern30 / Intern90 / Permanent) and its dates, decided with the server's clock. The
+// home page, Platform, Hardware, Research, the experiment, Presentation and Concept Design open for
+// members only (MembershipGate.tsx); everyone else gets one two-minute preview (POST
+// /api/auth/preview) and can ask for access (POST /api/auth/request-access). Keynote keeps its
+// demo-access gate (AccessGate.tsx) unchanged.
+//
 // This is a gate in the browser, not access control: the pages, their scripts and the
 // documentation are public files. Nothing confidential may depend on it.
 //
@@ -39,6 +48,8 @@ export const AUTH_API = {
   login: "/api/auth/login",
   session: "/api/auth/session",
   logout: "/api/auth/logout",
+  preview: "/api/auth/preview",
+  requestAccess: "/api/auth/request-access",
 } as const;
 
 /** Lower case, without a port or a trailing dot; null for anything that is not a bare hostname. */
@@ -55,16 +66,36 @@ export function signInSiteFor(host: string | null | undefined): SignInSite | nul
 
 // ── Which pages are gated ──────────────────────────────────────────────────
 //
-// The information pages stay public: home, the Research Framework index, Quantum Lab, documentation, About,
-// Contact and Privacy (their prerendered text, search listing and llms.txt are unchanged). Every
-// interactive page (Platform, Hardware Explorer, Battery Digital Twin, Keynote, each Research
-// Study, the experiment) and any other address that would open the platform needs demo access.
+// Public: Quantum Lab, documentation, About, Contact and Privacy (their prerendered text, search listing
+// and llms.txt are unchanged).
+// Keynote: the demo-access gate, as before (sign in; any role or an approval, or the WhatsApp request).
+// Members (CubeTwin access): every other page — the home page and the Research Framework index (a
+// visitor may start the preview there without signing in: they were public pages), and Platform,
+// Hardware Explorer, Battery Digital Twin, each Research Study, the experiment, Presentation, Concept
+// Design and any other address that would open the platform (sign in first, as before).
 
 /** True for the pages anyone may open. `path` has no trailing slash ("" is the home page). */
 export function isPublicPath(path: string): boolean {
-  return path === "" || path === "/" || path === "/research" || path === "/quantum"
+  return path === "/quantum"
     || path === "/docs" || path.startsWith("/docs/")
     || path === "/about" || path === "/contact" || path === "/privacy";
+}
+
+/** How a page is protected on a host with sign-in. */
+export type Protection =
+  | "public"
+  /** Keynote: the demo-access gate (AccessGate), unchanged. */
+  | "demo"
+  /** CubeTwin access; the preview starts without signing in (home page, Research Framework index). */
+  | "members-open"
+  /** CubeTwin access; sign in first. */
+  | "members";
+
+export function protectionFor(path: string): Protection {
+  if (isPublicPath(path)) return "public";
+  if (path === "/keynote") return "demo";
+  if (path === "" || path === "/" || path === "/research") return "members-open";
+  return "members";
 }
 
 /** The sign-in site whose gate this page sits behind, or null when the page is open. */
@@ -161,14 +192,54 @@ export interface AuthUser {
   email: string;
 }
 
+/** CubeTwin access as Intern2026 decides it (with its own clock). */
+export type AccessState = "granted" | "not_configured" | "pending" | "expired" | "rejected" | "suspended" | "blocked" | "revoked";
+
+const ACCESS_STATES: readonly AccessState[] = ["granted", "not_configured", "pending", "expired", "rejected", "suspended", "blocked", "revoked"];
+
+export interface AppAccessInfo {
+  state: AccessState;
+  /** Intern7, Intern30, Intern90, Permanent, or null (an organisation member's or no plan). */
+  plan: string | null;
+  activatedAt: number | null;
+  expiresAt: number | null;
+  /** Granted with an end: what is left, by the server's clock. */
+  remainingMs: number | null;
+  requestedAt: number | null;
+  /** The preview's length (two minutes). */
+  previewMs: number;
+}
+
 export type SessionCheck =
   | { kind: "anonymous" }
-  /** `approved`: an Admin has already approved this person somewhere in Intern2026 (it opens nothing there). */
-  | { kind: "authenticated"; user: AuthUser; roles: string[]; approved: boolean }
+  /**
+   * `approved`: an Admin has already approved this person somewhere in Intern2026 (it opens nothing there).
+   * `access`: CubeTwin access, when the login host reports it (absent from a login host without it).
+   */
+  | { kind: "authenticated"; user: AuthUser; roles: string[]; approved: boolean; access?: AppAccessInfo }
   /** No usable answer: the service is not deployed, refused this host, or failed. */
   | { kind: "unavailable" };
 
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
+const time = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null);
+
+/** Reads the session's `access`; null for anything else (fail closed: no access). */
+export function parseAccess(value: unknown): AppAccessInfo | null {
+  if (typeof value !== "object" || value === null) return null;
+  const a = value as Record<string, unknown>;
+  if (a.app !== "cubetwin" || !ACCESS_STATES.includes(a.state as AccessState)) return null;
+  const remaining = typeof a.remainingMs === "number" && Number.isFinite(a.remainingMs) && a.remainingMs >= 0 ? a.remainingMs : null;
+  const preview = typeof a.previewMs === "number" && a.previewMs > 0 && a.previewMs <= 10 * 60_000 ? a.previewMs : 120_000;
+  return {
+    state: a.state as AccessState,
+    plan: typeof a.plan === "string" && a.plan !== "" ? a.plan : null,
+    activatedAt: time(a.activatedAt),
+    expiresAt: time(a.expiresAt),
+    remainingMs: remaining,
+    requestedAt: time(a.requestedAt),
+    previewMs: preview,
+  };
+}
 
 /** Reads a /api/auth/session body. A session for another host, or any other shape, is not a session. */
 export function parseSession(body: unknown, host: string): SessionCheck {
@@ -177,11 +248,13 @@ export function parseSession(body: unknown, host: string): SessionCheck {
   if (value.authenticated === false) return { kind: "anonymous" };
   if (value.authenticated !== true || value.domain !== host) return { kind: "unavailable" };
   const user = (typeof value.user === "object" && value.user !== null ? value.user : {}) as Record<string, unknown>;
+  const access = parseAccess(value.access);
   return {
     kind: "authenticated",
     user: { id: text(user.id), name: text(user.name), email: text(user.email) },
     roles: Array.isArray(value.roles) ? value.roles.filter((role): role is string => typeof role === "string") : [],
     approved: value.approved === true,
+    ...(access ? { access } : {}),
   };
 }
 
@@ -192,6 +265,80 @@ export async function checkSession(host: string, signal?: AbortSignal): Promise<
     return parseSession(await res.json(), host);
   } catch {
     return { kind: "unavailable" };
+  }
+}
+
+// ── CubeTwin access: the preview and the request ──────────────────────────
+
+/** Whether someone in this state may have the preview (once): no access yet, or a request waiting. */
+export function previewAllowed(state: AccessState): boolean {
+  return state === "not_configured" || state === "pending";
+}
+
+export type PreviewAnswer =
+  | { state: "active"; remainingMs: number; durationMs: number }
+  | { state: "expired" }
+  /** A member: no preview needed. */
+  | { state: "not_needed" }
+  /** Expired, rejected, suspended, blocked or revoked: no preview. */
+  | { state: "unavailable"; access: AccessState | null }
+  /** No usable answer. */
+  | { state: "error" };
+
+async function postJson(url: string, signal?: AbortSignal): Promise<{ status: number; body: Record<string, unknown> | null }> {
+  const res = await fetch(url, { method: "POST", cache: "no-store", credentials: "same-origin", headers: { accept: "application/json" }, signal });
+  const json = (res.headers.get("content-type") ?? "").includes("application/json") ? await res.json().catch(() => null) : null;
+  return { status: res.status, body: typeof json === "object" && json !== null ? (json as Record<string, unknown>) : null };
+}
+
+/** Reads a POST /api/auth/preview body. */
+export function parsePreview(body: unknown): PreviewAnswer {
+  if (typeof body !== "object" || body === null) return { state: "error" };
+  const v = body as Record<string, unknown>;
+  switch (v.state) {
+    case "active": {
+      const remaining = typeof v.remainingMs === "number" && Number.isFinite(v.remainingMs) ? Math.max(0, v.remainingMs) : null;
+      const duration = typeof v.durationMs === "number" && v.durationMs > 0 ? v.durationMs : 120_000;
+      if (remaining === null) return { state: "error" };
+      return remaining > 0 ? { state: "active", remainingMs: Math.min(remaining, duration), durationMs: duration } : { state: "expired" };
+    }
+    case "expired": return { state: "expired" };
+    case "not_needed": return { state: "not_needed" };
+    case "unavailable": return { state: "unavailable", access: ACCESS_STATES.includes(v.access as AccessState) ? (v.access as AccessState) : null };
+    default: return { state: "error" };
+  }
+}
+
+/** Starts (or reads) this visitor's preview. Its start is kept by Intern2026; reloading never restarts it. */
+export async function startPreview(signal?: AbortSignal): Promise<PreviewAnswer> {
+  try {
+    const { status, body } = await postJson(AUTH_API.preview, signal);
+    return status === 200 ? parsePreview(body) : { state: "error" };
+  } catch {
+    return { state: "error" };
+  }
+}
+
+export type AccessRequestResult =
+  | "created" | "renewal_requested" | "already_pending" | "already_granted"
+  | "not_allowed" | "requests_closed" | "email_unverified"
+  | "not_signed_in" | "rate_limited" | "error";
+
+const REQUEST_RESULTS: readonly AccessRequestResult[] = [
+  "created", "renewal_requested", "already_pending", "already_granted", "not_allowed", "requests_closed", "email_unverified",
+];
+
+/** Asks Intern2026 for CubeTwin access (or its renewal). It grants nothing: an administrator decides. */
+export async function requestAccess(): Promise<{ result: AccessRequestResult; access: AppAccessInfo | null }> {
+  try {
+    const { status, body } = await postJson(AUTH_API.requestAccess);
+    if (status === 401) return { result: "not_signed_in", access: null };
+    if (status === 429) return { result: "rate_limited", access: null };
+    const result = body?.result;
+    if (status !== 200 || !REQUEST_RESULTS.includes(result as AccessRequestResult)) return { result: "error", access: null };
+    return { result: result as AccessRequestResult, access: parseAccess(body?.access) };
+  } catch {
+    return { result: "error", access: null };
   }
 }
 

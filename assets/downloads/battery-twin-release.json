@@ -1,13 +1,13 @@
 {
   "schema": "cubetwin.battery-release/1",
   "name": "CubeTwin — Battery Digital Twin",
-  "version": "1.1.0",
-  "file": "CubeTwin-Battery-Digital-Twin-v1.1.0.zip",
-  "bytes": 982993,
-  "sha256": "e1f23f575163b416ac0cc4e5116bf816569d6ae00c1f01c6ff7a55e53ad9e0b1",
-  "files": 194,
-  "commit": "b3e02a57b1baa43d6f6f85fbcca5edda04f4d123",
-  "sourceDate": "2026-12-13T15:14:18.000Z",
+  "version": "1.1.1",
+  "file": "CubeTwin-Battery-Digital-Twin-v1.1.1.zip",
+  "bytes": 989501,
+  "sha256": "ebc1df5507ce5b5cf14c36f096212d880a2d4c2abdf10a7d98a367330cfef845",
+  "files": 195,
+  "commit": "ec00429d552b9a4416a9f5ff3e6328f74f5657b4",
+  "sourceDate": "2026-12-19T04:16:35.000Z",
   "workingTree": "clean",
   "node": "^22.12.0 || >=24.0.0",
   "requires": "Node.js 22 LTS (22.12 or later) with npm",
@@ -16,7 +16,7 @@
     "Windows",
     "Linux"
   ],
-  "treeDigestSha256": "b4d840f091e2b87854ab4c9322a5bb5724ac4ed56b7b18b7c3b093ad550fe664",
+  "treeDigestSha256": "c94889f08503c14413f57eb25be25db9bc7e8d44ab87b71bf83881020b7fb130",
   "licence": {
     "name": "CubeTwin Educational Use Licence (Non-Commercial)",
     "version": "1.0",
@@ -34,26 +34,26 @@
     "platform": "darwin arm64",
     "node": "v22.22.2",
     "npm": "10.9.7",
-    "date": "2026-12-13",
+    "date": "2026-12-19",
     "from": "the ZIP, unpacked into an empty temporary folder",
     "steps": [
       {
         "step": "install",
         "command": "npm ci --no-audit --no-fund",
         "ok": true,
-        "seconds": 1.9
+        "seconds": 2.1
       },
       {
         "step": "typecheck",
         "command": "npm run typecheck",
         "ok": true,
-        "seconds": 5.6
+        "seconds": 6.6
       },
       {
         "step": "test",
         "command": "npm test",
         "ok": true,
-        "seconds": 3.3,
+        "seconds": 3.6,
         "testsPassed": 128,
         "testsSkipped": 0
       },
@@ -61,7 +61,7 @@
         "step": "build",
         "command": "npm run build",
         "ok": true,
-        "seconds": 1
+        "seconds": 1.2
       },
       {
         "step": "preview",

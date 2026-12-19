@@ -161,7 +161,7 @@ function GateView({ site, path, view, busy, justSignedIn, cancelled, recheck, on
           <h1>{heading}</h1>
           <div className="dx-lead"><p>{meta.description}</p></div>
         </header>
-        <section className="ct-gate" aria-labelledby="ct-gate-title" aria-busy={busy} data-analytics-section="access-gate">
+        <section className="ct-gate" aria-labelledby="ct-gate-title" aria-busy={busy} data-analytics-section="demo-gate">
           {view.kind === "anonymous" && <SignedOut site={site} path={path} label={meta.label} page={page} cancelled={cancelled} />}
           {view.kind === "authenticated" && (
             <NoAccess site={site} path={path} email={view.user.email} label={meta.label} page={page} busy={busy} justSignedIn={justSignedIn} recheck={recheck} onContinue={onContinue} />
@@ -359,7 +359,7 @@ function NoAccess({ site, path, email, label, page, busy, justSignedIn, recheck,
             Request Demo Access
           </button>
         )}
-        <button type="button" className="ct-btn" onClick={() => void checkAgain()} disabled={busy || checking} data-analytics-id="access-gate-check-again" data-analytics-event="feature_use">{checking ? "Checking…" : "Check access again"}</button>
+        <button type="button" className="ct-btn" onClick={() => void checkAgain()} disabled={busy || checking} data-analytics-id="demo-gate-check-again" data-analytics-event="feature_use">{checking ? "Checking…" : "Check access again"}</button>
         <form method="post" action={logoutAction(page)} className="ct-gate-form">
           <button type="submit" className="ct-btn" data-analytics-id="access-gate-other-account" data-analytics-event="logout">Use another account</button>
         </form>
@@ -393,7 +393,7 @@ function Unavailable({ busy, onCheck }: { busy: boolean; onCheck: () => void }) 
       <h2 id="ct-gate-title">Sign-in isn't available right now</h2>
       <p>We couldn't check your access. Please try again in a moment.</p>
       <div className="ct-gate-actions">
-        <button type="button" className="ct-btn primary" onClick={onCheck} disabled={busy} data-analytics-id="access-gate-retry" data-analytics-event="feature_use">{busy ? "Checking…" : "Try again"}</button>
+        <button type="button" className="ct-btn primary" onClick={onCheck} disabled={busy} data-analytics-id="demo-gate-retry" data-analytics-event="feature_use">{busy ? "Checking…" : "Try again"}</button>
         <a className="ct-btn" href="/docs">Read the documentation</a>
       </div>
     </>

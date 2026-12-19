@@ -58,7 +58,7 @@ export class PageBoundary extends Component<{ children: ReactNode }, { failed: b
         <h1>This page did not open</h1>
         <p>Something stopped it while loading. Reload to try again.</p>
         <div>
-          <button type="button" className="ct-btn primary" onClick={() => window.location.reload()}>Reload</button>
+          <button type="button" className="ct-btn primary" onClick={() => window.location.reload()} data-analytics-id="page-error-reload" data-analytics-event="feature_use">Reload</button>
           <a className="ct-btn" href="/">Home</a>
         </div>
       </main>

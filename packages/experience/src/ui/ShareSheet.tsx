@@ -32,7 +32,7 @@ export default function ShareSheet({ info, here, name }: { info: ShareInfo; here
   };
   const device = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const choice = (on: boolean, label: string) => (
-    <label><input type="radio" name={`${id}-from`} checked={atHere === on} onChange={() => setAtHere(on)} /><span>{label}</span></label>
+    <label><input type="radio" name={`${id}-from`} checked={atHere === on} onChange={() => setAtHere(on)} data-analytics-id="share-from" data-analytics-event="parameter_change" /><span>{label}</span></label>
   );
   return (
     <div className="sh" onKeyDown={(e) => { if (e.key !== "Escape") e.stopPropagation(); }}>

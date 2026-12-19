@@ -275,7 +275,7 @@ function Show({ n, go, earth, stills, share }: { n: number; go: (n: number) => v
               <div className="ps-actions">
                 <button type="button" data-analytics-id="presentation-button-12" data-analytics-event="feature_use" onClick={openPresenter}>Open presenter window</button>
                 <button type="button" data-analytics-id="presentation-button-13" data-analytics-event="feature_use" aria-pressed={narration} onClick={() => setNarration((x) => !x)}>{narration ? "Narration on" : "Narration off"}</button>
-                <button type="button" className="ps-small" data-analytics-id="presentation-button-16" data-analytics-event="feature_use" disabled={!animated} onClick={() => { setPanel(null); restart(); }}>Replay animation</button>
+                <button type="button" className="ps-small" data-analytics-id="presentation-replay-animation" data-analytics-event="feature_use" disabled={!animated} onClick={() => { setPanel(null); restart(); }}>Replay animation</button>
               </div>
               <dl className="ps-keys">
                 {[["→  Space  click", "Next slide"], ["←", "Previous slide"], ["Home  End", "First, last slide"], ["1 4 Enter", "Go to slide 14"], ["F", "Full screen"], ["P", "Pause or resume the animation"], ["R", "Replay the animation"], ["C", "Chapters"], ["N", "Presenter notes"], ["D", "Scientific details"], ["W", "Presenter window"], ["V", "Narration"], ...(share ? [["S", "Share"]] : []), ["Esc", "Close, return from the demo"]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

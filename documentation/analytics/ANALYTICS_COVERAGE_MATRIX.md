@@ -2,18 +2,18 @@
 
 Generated from the route registry and source annotations. Counts describe instrumentation, not confirmed GA4 receipt.
 
-- existingPublishedRoutes: 47
+- existingPublishedRoutes: 51
 - privacyRoutesAdded: 1
-- publishedRoutesInstrumented: 48
+- publishedRoutesInstrumented: 52
 - notFoundFallback: 1
 - redirectPatterns: 3
 - authenticatedRoutes: 0
 - availableStudies: 25
 - plannedStudies: 11
 - hardwareRecords: 518
-- sourceControlAndSectionDefinitions: 370
-- annotatedDefinitions: 370
-- sourceFiles: 56
+- sourceControlAndSectionDefinitions: 507
+- annotatedDefinitions: 507
+- sourceFiles: 79
 - featureFamiliesIdentified: 18
 - featureFamiliesInstrumented: 18
 
@@ -25,10 +25,14 @@ Generated from the route registry and source annotations. Counts describe instru
 | /platform | client | app | Page view, active time, exit; shared UI tracking |
 | /hardware | client | app | Page view, active time, exit; shared UI tracking |
 | /subsystems/battery | client | app | Page view, active time, exit; shared UI tracking |
+| /subsystems/battery/build | client | learning | Page view, active time, exit; shared UI tracking |
 | /keynote | client | learning | Page view, active time, exit; shared UI tracking |
+| /presentation | client | learning | Page view, active time, exit; shared UI tracking |
+| /concept-design | client | learning | Page view, active time, exit; shared UI tracking |
 | /research/orientation-energy-autonomy | client | learning | Page view, active time, exit; shared UI tracking |
 | /experiment/eclipse-survival | client | learning | Page view, active time, exit; shared UI tracking |
 | /research | hydrate | research | Page view, active time, exit; shared UI tracking |
+| /quantum | hydrate | initiative | Page view, active time, exit; shared UI tracking |
 | /docs | static | docs-hub | Page view, active time, exit; shared UI tracking |
 | /docs/cubesat-architecture | static | doc | Page view, active time, exit; shared UI tracking |
 | /docs/orbit-and-eclipse | static | doc | Page view, active time, exit; shared UI tracking |
@@ -95,6 +99,6 @@ Unknown paths use the sanitized /404 category. /tutorial, /lesson and /lesson/:s
 | Keynote | Chapters, controls, autoplay, captions, narration, presenter, transcript | Chapter state + declarative controls |
 | Downloads and search | CSV/JSON exports, linked ZIP/PDF downloads, hardware search | Initiation only; no filenames, file contents or search text |
 
-The machine-readable [control-coverage.json](control-coverage.json) lists every one of the 370 source definitions with its file, line, ID and event. These are definitions, not DOM instance counts or distinct business features; shared widgets can appear several times. Page context disambiguates shared controls. Legacy exported components are included even if no current route renders them. Hooks add semantic lifecycle events beyond the declarative definitions.
+The machine-readable [control-coverage.json](control-coverage.json) lists every one of the 507 source definitions with its file, line, ID and event. These are definitions, not DOM instance counts or distinct business features; shared widgets can appear several times. Page context disambiguates shared controls. Legacy exported components are included even if no current route renders them. Hooks add semantic lifecycle events beyond the declarative definitions.
 
 The local PyBaMM research service is intentionally excluded from production collection because it runs only beside a local app, and local analytics is disabled. Other domains listed in the request (EV charging, parking, human spaceflight) are links or absent, not invented modules. Embedded AutonomousEV packages remain inert unless their host explicitly installs this service; that separate repository is outside this implementation.

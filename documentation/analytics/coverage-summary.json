@@ -1,7 +1,7 @@
 {
-  "existingPublishedRoutes": 47,
+  "existingPublishedRoutes": 51,
   "privacyRoutesAdded": 1,
-  "publishedRoutesInstrumented": 48,
+  "publishedRoutesInstrumented": 52,
   "notFoundFallback": 1,
   "redirectPatterns": 3,
   "routePatterns": [
@@ -12,9 +12,9 @@
   "availableStudies": 25,
   "plannedStudies": 11,
   "hardwareRecords": 518,
-  "sourceControlAndSectionDefinitions": 370,
-  "annotatedDefinitions": 370,
-  "sourceFiles": 56,
+  "sourceControlAndSectionDefinitions": 507,
+  "annotatedDefinitions": 507,
+  "sourceFiles": 79,
   "featureFamiliesIdentified": 18,
   "featureFamiliesInstrumented": 18
 }

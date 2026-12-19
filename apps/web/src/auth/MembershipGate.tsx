@@ -306,6 +306,7 @@ function AccountPanel({ user, access, endsAt }: { user: AuthUser; access: AppAcc
     <div ref={boxRef} className={`ct-access-pill ct-access-chip${open ? " is-open" : ""}`}>
       <div className="ct-access-chip-head">
         <button ref={toggleRef} type="button" className="ct-access-chip-toggle" aria-expanded={open} aria-controls="ct-account-panel" onClick={() => setOpen((v) => !v)}
+          data-analytics-id="account-toggle" data-analytics-event="feature_use"
           aria-label={`Your CubeTwin account: ${name}, ${plan}${timed ? `, ${formatLeft(left)} left` : ""}`}>
           <span className="ct-access-chip-avatar" aria-hidden="true">{first.charAt(0).toUpperCase()}</span>
           <span className="ct-access-chip-summary">{first} · {access.plan ?? plan}{timed ? ` · ${formatLeft(left)} left` : ""}</span>

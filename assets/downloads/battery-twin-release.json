@@ -1,0 +1,81 @@
+{
+  "schema": "cubetwin.battery-release/1",
+  "name": "CubeTwin — Battery Digital Twin",
+  "version": "1.1.0",
+  "file": "CubeTwin-Battery-Digital-Twin-v1.1.0.zip",
+  "bytes": 982993,
+  "sha256": "e1f23f575163b416ac0cc4e5116bf816569d6ae00c1f01c6ff7a55e53ad9e0b1",
+  "files": 194,
+  "commit": "b3e02a57b1baa43d6f6f85fbcca5edda04f4d123",
+  "sourceDate": "2026-12-13T15:14:18.000Z",
+  "workingTree": "clean",
+  "node": "^22.12.0 || >=24.0.0",
+  "requires": "Node.js 22 LTS (22.12 or later) with npm",
+  "platforms": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "treeDigestSha256": "b4d840f091e2b87854ab4c9322a5bb5724ac4ed56b7b18b7c3b093ad550fe664",
+  "licence": {
+    "name": "CubeTwin Educational Use Licence (Non-Commercial)",
+    "version": "1.0",
+    "status": "draft",
+    "copyrightVerified": true,
+    "publicDistribution": false,
+    "commercialEnquiries": "https://cubetwin.gamyaa.in/contact"
+  },
+  "documents": {
+    "licence": "battery-twin/licence.txt",
+    "thirdParty": "battery-twin/third-party-notices.md",
+    "disclaimer": "battery-twin/disclaimer.md"
+  },
+  "verified": {
+    "platform": "darwin arm64",
+    "node": "v22.22.2",
+    "npm": "10.9.7",
+    "date": "2026-12-13",
+    "from": "the ZIP, unpacked into an empty temporary folder",
+    "steps": [
+      {
+        "step": "install",
+        "command": "npm ci --no-audit --no-fund",
+        "ok": true,
+        "seconds": 1.9
+      },
+      {
+        "step": "typecheck",
+        "command": "npm run typecheck",
+        "ok": true,
+        "seconds": 5.6
+      },
+      {
+        "step": "test",
+        "command": "npm test",
+        "ok": true,
+        "seconds": 3.3,
+        "testsPassed": 128,
+        "testsSkipped": 0
+      },
+      {
+        "step": "build",
+        "command": "npm run build",
+        "ok": true,
+        "seconds": 1
+      },
+      {
+        "step": "preview",
+        "command": "npm run preview",
+        "ok": true,
+        "pages": {
+          "/": "ok",
+          "/subsystems/battery": "ok",
+          "/subsystems/battery/build": "ok",
+          "/subsystems/battery/build/battery-cell-anatomy": "ok",
+          "/about": "ok",
+          "/licence": "ok"
+        }
+      }
+    ]
+  }
+}

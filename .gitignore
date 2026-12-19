@@ -13,7 +13,12 @@ __pycache__/
 .tools/
 /artifacts/
 /dist/
-/assets/downloads/
+/assets/downloads/*
+# The Battery Digital Twin release is served by the live site (owner approved hosting it, 19 Dec 2026).
+!/assets/downloads/battery-twin-release.json
+!/assets/downloads/CubeTwin-Battery-Digital-Twin-v*.zip
+!/assets/downloads/CubeTwin-Battery-Digital-Twin-v*.zip.sha256
+!/assets/downloads/battery-twin/
 .venv-pip/
 .hypothesis/
 /apps/web/dist-ssr/

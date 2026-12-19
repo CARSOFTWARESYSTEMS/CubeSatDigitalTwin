@@ -1,0 +1,137 @@
+CubeTwin Educational Use Licence (Non-Commercial)
+Version 1.0
+
+> STATUS: DRAFT, NOT IN FORCE. Prepared on 13 December 2026 for review by the copyright holder and legal
+> counsel. This licence takes effect only when the copyright holder of the Covered Software has approved this
+> text. Until then this package must not be distributed publicly, and its first-party source files
+> remain under the licence recorded for them in the CubeTwin repository, preserved unchanged in
+> licenses/REPOSITORY-LICENSE-MIT.txt. LICENSE-NOTICE.md explains the open points.
+
+Licensor: Gamyaa Aero Systems Private Limited, Bangalore, India, the copyright holder of the Covered Software
+(confirmed by the owner on 13 December 2026; see COPYRIGHT.md).
+
+This licence is source-available for educational use. It is not an open-source licence.
+
+## 1. Definitions
+
+"Package" means CubeTwin — Battery Digital Twin, the standalone source package this licence accompanies, in the
+version stated in its package.json.
+
+"Covered Software" means the first-party material in the Package (source code, documentation, lessons, tests,
+generated datasets and configuration) that the Licensor owns and is entitled to licence on these terms. It does not
+include the Excluded Material described in section 6.
+
+"Educational Use" means non-commercial teaching, learning, study and academic research carried out by students,
+educators and academic researchers, or by educational and academic institutions, that is not intended for or
+directed towards commercial advantage or monetary compensation.
+
+"Commercial Use" means any use intended for or directed towards commercial advantage or monetary compensation,
+including the uses listed in section 3.
+
+"You" means the individual or institution exercising rights under this licence.
+
+## 2. Permitted use
+
+Subject to the terms of this licence, the Licensor grants You a worldwide, royalty-free, non-exclusive,
+non-transferable and non-sublicensable licence, for Educational Use only, to:
+
+- download, install and run the Covered Software;
+- study and understand its source code;
+- learn satellite battery engineering and digital twin development with it;
+- conduct non-commercial classroom experiments and academic research;
+- modify the source code locally for Your own educational purposes, without distributing the modified version;
+- use simulation results in non-commercial academic assignments, theses and research publications, with the
+  attribution described in section 4.
+
+## 3. Prohibited use
+
+You must not, without the Licensor's prior written permission:
+
+- use the Covered Software for Commercial Use of any kind;
+- use it for commercial research and development;
+- use it for corporate product development, prototyping, testing or validation;
+- use it in commercial consulting or paid engineering services;
+- integrate it into commercial software, products or platforms;
+- sell, sublicense or otherwise monetise it;
+- offer it, or software derived from it, as a paid service or software-as-a-service platform;
+- use its source code to develop competing commercial products;
+- republish or redistribute the Covered Software or modified versions of it;
+- remove or alter copyright, attribution, licence or proprietary notices in it;
+- use it for commercial spacecraft development, mission operations or production battery management.
+
+## 4. Attribution
+
+When You use simulation results or describe the Covered Software in academic work, cite it as given in CITATION.cff
+(title, version and authors). Keep every copyright, attribution, licence and notice file of the Package with any copy
+You make for Your own Educational Use.
+
+## 5. Intellectual property and trademarks
+
+The Covered Software is licensed, not sold. This licence grants no ownership of CubeTwin intellectual property and
+no right to use the CubeTwin, Gamyaa, EV.ENGINEER or other names, logos or trademarks, except to state truthfully
+where material comes from (see TRADEMARKS.md). All rights not expressly granted are reserved by the Licensor.
+
+## 6. Excluded material and rights already granted
+
+This licence does not apply to, and does not restrict:
+
+- third-party software, data and fonts, including React, three.js, React Three Fiber, drei, KaTeX, Vite, Vitest,
+  TypeScript, PyBaMM, CasADi, NumPy, SciPy and all their dependencies, which remain under their own licences
+  (THIRD_PARTY_NOTICES.md);
+- material derived from third-party sources, such as the representative open-circuit-voltage table
+  spec/parameters/ocv-lgm50-chen2020.json, which keeps the provenance and terms recorded with it;
+- the CT-REF-3U reference hardware design data, which the hardware registry
+  (packages/core/src/hardware/registry.ts) declares as licensed under CERN-OHL-P-2.0, for as long as that declaration
+  stands;
+- any right You already hold in the same material under another licence, such as a licence under which it was made
+  available to You earlier. Nothing in this licence withdraws or reduces such rights.
+
+## 7. Commercial use and other permissions
+
+Commercial Use, redistribution and any other use not permitted here need a separate written licence from the
+Licensor. Enquiries: https://cubetwin.gamyaa.in/contact
+
+## 8. Engineering disclaimer
+
+CubeTwin — Battery Digital Twin is provided exclusively for educational and non-commercial academic learning
+purposes. The software, hardware representations, mathematical models, simulations and generated results are
+provided "AS IS", without warranties of any kind, to the extent permitted by applicable law.
+
+The software is not represented as flight-qualified, flight-certified or independently validated for
+safety-critical engineering applications. It must not be used for spacecraft flight operations, mission-critical
+decision-making, production battery management, safety certification or commercial engineering validation.
+
+The CT-REF-3U CubeSat is a fictional reference design intended for educational exploration. Representative battery
+parameters and simulation results do not constitute manufacturer-certified battery specifications or actual flight
+telemetry.
+
+## 9. No warranty
+
+To the extent permitted by applicable law, the Covered Software is provided "AS IS" and "AS AVAILABLE", without
+warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose,
+accuracy, non-infringement and uninterrupted or error-free operation. You use it at Your own risk.
+
+## 10. Limitation of liability
+
+To the extent permitted by applicable law, in no event will the Licensor, the authors or contributors be liable for
+any direct, indirect, incidental, special, consequential or exemplary damages, or for any loss of data, profits,
+revenue, equipment or mission, arising out of or in connection with the Covered Software or its use, however caused
+and on any theory of liability, even if advised of the possibility of such damages. Where applicable law does not
+allow a limitation or exclusion of liability, the limitation or exclusion applies to the greatest extent that law
+allows.
+
+## 11. Termination
+
+This licence ends automatically if You breach it. On termination You must stop using the Covered Software and delete
+the copies You hold. Sections 5, 8, 9, 10 and 11 survive termination.
+
+## 12. Governing law
+
+To be set by the Licensor before this licence takes effect.
+
+## Notices
+
+Copyright © 2026 Gamyaa Aero Systems Private Limited, Bangalore, India. All rights reserved, except for the limited
+permissions expressly granted under the applicable licence.
+
+Researcher: Sudarshana Karkala, Co-Founder, CTO, Gamyaa Aero Systems Private Limited, Bangalore, India.

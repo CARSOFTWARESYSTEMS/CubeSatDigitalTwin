@@ -342,7 +342,8 @@ const DOC_FILES = { "licence.txt": LICENCE.file, "third-party-notices.md": "THIR
 const publish = () => {
   writeFileSync(join(OUT, "battery-twin-release.json"), JSON.stringify(release, null, 2) + "\n");
   mkdirSync(join(root, "assets/downloads"), { recursive: true });
-  // One release next to the download: an earlier version's ZIP and checksum go (both folders are build output, ignored by git).
+  // One release next to the download: an earlier version's ZIP and checksum go. release/ is ignored by git; the
+  // battery files in assets/downloads are committed, because the live site is built from git and serves them.
   for (const dir of [OUT, join(root, "assets/downloads")]) {
     for (const f of readdirSync(dir)) if (/^CubeTwin-Battery-Digital-Twin-v[\d.]+\.zip(\.sha256)?$/.test(f) && !f.startsWith(ZIP)) rmSync(join(dir, f));
   }

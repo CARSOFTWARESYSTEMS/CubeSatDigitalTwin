@@ -1,5 +1,19 @@
 # Release notes — CubeTwin — Battery Digital Twin
 
+## 1.1.1 (19 December 2026; offered on cubetwin.gamyaa.in with the owner's approval; the licence is still a draft)
+
+- README: "Run it, step by step" for macOS, Windows and Linux covers installing Node.js 22 LTS, opening a
+  terminal, unzipping, installing the dependencies and starting the app, plus the two commands for next time. On
+  Windows the steps use `Expand-Archive` and `npm.cmd`, so neither Extract All's extra folder nor PowerShell's
+  script policy gets in the way. More troubleshooting: Node.js not found, the wrong folder, the script policy and a
+  page that does not open.
+- About / Contact Us: the company name is set as the Gamyaa brand name.
+- Shared files are updated to the CubeTwin repository's current versions: the navigation bar, brand and
+  design-system styles. The package still has its own three destinations.
+
+Unchanged: the engine, its physics and parameters, the 3D hardware, the Hardware and Operate workspaces, the guide,
+charts, exports and the optional PyBaMM service.
+
 ## 1.1.0 (prepared 13 December 2026; not released — public distribution blocked, see LICENSE-NOTICE.md)
 
 Licence and branding

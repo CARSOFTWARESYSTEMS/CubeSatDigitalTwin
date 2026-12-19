@@ -44,42 +44,137 @@ not experimentally validated (see `docs/VALIDATION-AND-LIMITATIONS.md`).
 Where this release was actually installed, tested and built from a clean folder is recorded next to the download, in
 `battery-twin-release.json` (`verified`), and shown in the twin's Download dialog.
 
-## 1. Check the download
+## Run it, step by step
+
+The first time takes about 15 minutes and needs the internet once, to install the dependencies. After that the app
+runs offline. You type a few commands into a terminal (Terminal on macOS, PowerShell on Windows): copy each line,
+paste it, press Return, and wait until the terminal is ready for the next one.
+
+The steps assume the ZIP is in your Downloads folder. If you downloaded it more than once, your browser may have named
+it `CubeTwin-Battery-Digital-Twin-v1.1.1 (1).zip`: use that name in the unzip line. The folder it unpacks to is
+always `CubeTwin-Battery-Digital-Twin-v1.1.1`.
+
+### macOS
+
+1. **Install Node.js 22 LTS** (once). On <https://nodejs.org/en/download>, choose version 22 (LTS), download the
+   macOS Installer (`.pkg`) and run it.
+2. **Open Terminal**: press ⌘ Space, type `Terminal` and press Return. Check Node.js; it should print v22.12.0 or
+   later:
+
+   ```
+   node -v
+   ```
+
+3. **Unzip the package** and go into its folder:
+
+   ```
+   cd ~/Downloads
+   unzip -o "CubeTwin-Battery-Digital-Twin-v1.1.1.zip"
+   cd CubeTwin-Battery-Digital-Twin-v1.1.1
+   ```
+
+4. **Install the dependencies** (once; about 250 MB, a minute or two):
+
+   ```
+   npm ci
+   ```
+
+5. **Start the app**, then open <http://localhost:5173> in your browser:
+
+   ```
+   npm run dev
+   ```
+
+   Keep Terminal open while you use the app. To stop it, press Ctrl+C in Terminal.
+
+Next time: open Terminal, then run `cd ~/Downloads/CubeTwin-Battery-Digital-Twin-v1.1.1` and `npm run dev`.
+
+### Windows
+
+1. **Install Node.js 22 LTS** (once). On <https://nodejs.org/en/download>, choose version 22 (LTS), download the
+   Windows Installer (`.msi`) and run it with the default options.
+2. **Open PowerShell**: open the Start menu, type `PowerShell` and press Enter. If PowerShell was already open before
+   you installed Node.js, close it and open it again. Check Node.js; it should print v22.12.0 or later:
+
+   ```
+   node -v
+   ```
+
+3. **Unzip the package** and go into its folder:
+
+   ```
+   cd $HOME\Downloads
+   Expand-Archive ".\CubeTwin-Battery-Digital-Twin-v1.1.1.zip" -DestinationPath . -Force
+   cd .\CubeTwin-Battery-Digital-Twin-v1.1.1
+   ```
+
+   File Explorer's Extract All works too, but it puts the package one folder deeper
+   (`CubeTwin-Battery-Digital-Twin-v1.1.1\CubeTwin-Battery-Digital-Twin-v1.1.1`). Run the next commands in the folder
+   that contains `package.json`.
+4. **Install the dependencies** (once; about 250 MB, a minute or two). Type `npm.cmd`, not `npm`: PowerShell may
+   refuse plain `npm` with "running scripts is disabled on this system".
+
+   ```
+   npm.cmd ci
+   ```
+
+5. **Start the app**, then open <http://localhost:5173> in your browser:
+
+   ```
+   npm.cmd run dev
+   ```
+
+   Keep PowerShell open while you use the app. To stop it, press Ctrl+C in PowerShell.
+
+Next time: open PowerShell, then run `cd $HOME\Downloads\CubeTwin-Battery-Digital-Twin-v1.1.1` and `npm.cmd run dev`.
+
+### Linux
+
+1. **Install Node.js 22 LTS** (once), from <https://nodejs.org/en/download> (the page also gives the commands for nvm
+   and other installers). A distribution's own `nodejs` package is often older than 22.12. Check it:
+
+   ```
+   node -v
+   ```
+
+2. **Unzip the package** and go into its folder (if `unzip` is missing, install it, for example
+   `sudo apt install unzip`):
+
+   ```
+   cd ~/Downloads
+   unzip -o "CubeTwin-Battery-Digital-Twin-v1.1.1.zip"
+   cd CubeTwin-Battery-Digital-Twin-v1.1.1
+   ```
+
+3. **Install the dependencies** (once; about 250 MB, a minute or two):
+
+   ```
+   npm ci
+   ```
+
+4. **Start the app**, then open <http://localhost:5173> in your browser. Press Ctrl+C in the terminal to stop it.
+
+   ```
+   npm run dev
+   ```
+
+If port 5173 is busy, Vite picks the next free port and prints the address to open.
+
+## Check the download (optional)
 
 Compare the file's SHA-256 with the value shown next to the download (and in `battery-twin-release.json`):
 
 | System | Command |
 | --- | --- |
-| macOS | `shasum -a 256 CubeTwin-Battery-Digital-Twin-v1.1.0.zip` |
-| Linux | `sha256sum CubeTwin-Battery-Digital-Twin-v1.1.0.zip` |
-| Windows (PowerShell) | `Get-FileHash .\CubeTwin-Battery-Digital-Twin-v1.1.0.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 CubeTwin-Battery-Digital-Twin-v1.1.1.zip` |
+| Linux | `sha256sum CubeTwin-Battery-Digital-Twin-v1.1.1.zip` |
+| Windows (PowerShell) | `Get-FileHash .\CubeTwin-Battery-Digital-Twin-v1.1.1.zip -Algorithm SHA256` |
 
 `RELEASE-MANIFEST.json` inside the package lists the SHA-256 of every file it contains.
 
-## 2. Unzip and install
+## Other commands
 
-| System | Unzip | Then |
-| --- | --- | --- |
-| macOS | double-click the ZIP, or `unzip CubeTwin-Battery-Digital-Twin-v1.1.0.zip` | `cd CubeTwin-Battery-Digital-Twin-v1.1.0` |
-| Linux | `unzip CubeTwin-Battery-Digital-Twin-v1.1.0.zip` | `cd CubeTwin-Battery-Digital-Twin-v1.1.0` |
-| Windows | right-click → Extract All, or `Expand-Archive .\CubeTwin-Battery-Digital-Twin-v1.1.0.zip -DestinationPath .` | `cd .\CubeTwin-Battery-Digital-Twin-v1.1.0` |
-
-Install the exact dependency versions recorded in `package-lock.json` (this step needs the internet once):
-
-```
-npm ci
-```
-
-On Windows, if PowerShell refuses to run `npm` ("running scripts is disabled"), use `npm.cmd ci` (and `npm.cmd` for the
-commands below), or run them from Command Prompt.
-
-## 3. Run
-
-```
-npm run dev
-```
-
-Open <http://localhost:5173>. If that port is busy, Vite picks the next free one and prints it. Stop with Ctrl+C.
+Run them in the package folder. On Windows PowerShell, type `npm.cmd` in place of `npm`.
 
 | Command | What it does |
 | --- | --- |
@@ -156,10 +251,18 @@ runs in the CubeTwin repository, not inside the package.
 
 ## Troubleshooting
 
-- `npm ci` says the lockfile is out of date: you edited `package.json`; restore it, or run `npm install` instead.
+- `node: command not found` (macOS, Linux) or `'node' is not recognized` (Windows): Node.js is not installed, or the
+  terminal was opened before you installed it. Install Node.js 22 LTS, then close the terminal and open it again.
 - `node -v` shows a version below 22.12, or 23: install Node.js 22 LTS.
-- The 3D view says WebGL is off: enable hardware acceleration in the browser settings; the rest of the page works without it.
-- Port 5173 is busy: Vite chooses another port and prints it; or stop the other server.
+- `npm ci` says it cannot find `package.json` (`ENOENT`): the terminal is not in the package folder. `cd` into the
+  folder that contains `package.json`; after Windows Extract All it is one folder deeper.
+- PowerShell says "running scripts is disabled on this system": type `npm.cmd` in place of `npm`, or use Command
+  Prompt.
+- `npm ci` says the lockfile is out of date: you edited `package.json`; restore it, or run `npm install` instead.
+- <http://localhost:5173> does not open: `npm run dev` must still be running in the terminal; open the address it
+  prints. If port 5173 is busy, Vite chooses another port and prints it; or stop the other server.
+- The 3D view says WebGL is off: enable hardware acceleration in the browser settings; the rest of the page works
+  without it.
 
 ## About / Contact Us
 

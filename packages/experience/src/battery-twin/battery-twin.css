@@ -295,6 +295,21 @@
 .bt-dl-details[open] > summary { margin-bottom: 4px; }
 .bt-dl-back { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0 52px 6px 0; padding: 0; border: 0; background: none; color: var(--ct-ink-2); font: 500 14px var(--ct-text); cursor: pointer; }
 .bt-dl-doc { max-height: min(60dvh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 4px 4px 0; }
+/* How to run it: numbered steps, each command in a box with Copy. */
+.bt-dl-os { margin: 2px 0 18px; }
+.bt-dl-steps { display: grid; gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: bt-dl-step; }
+.bt-dl-steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; counter-increment: bt-dl-step; }
+.bt-dl-steps > li::before { content: counter(bt-dl-step); grid-row: 1 / span 3; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--ct-hair-2); font: 500 13px/1 var(--ct-mono); color: var(--ct-ink); }
+.bt-dl-steps > li > * { grid-column: 2; }
+.bt-dl-step { margin: 4px 0 6px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ct-ink); }
+.bt-dl-steps .bt-dl-p { margin-bottom: 8px; }
+.bt-dl-cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 8px 8px 14px; border-radius: 12px; border: 1px solid var(--ct-hair); background: rgba(255, 255, 255, 0.025); }
+.bt-dl-cmd pre { margin: 0; padding: 7px 0; font-size: 13px; line-height: 1.6; color: var(--ct-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* A command that wraps keeps its continuation indented, so it still reads as one line. */
+.bt-dl-cmd pre > span { display: block; padding-left: 2ch; text-indent: -2ch; }
+.bt-dl-inline { padding: 0; border: 0; background: none; color: var(--ct-ink); font: inherit; text-decoration: underline; text-decoration-color: var(--ct-hair-3); text-underline-offset: 4px; cursor: pointer; }
+.bt-dl-inline:hover { text-decoration-color: currentColor; }
+.bt-dl-inline:focus-visible { outline: 2px solid var(--ct-ink); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 560px) {
   .bt-dl-actions .ct-btn { flex: 1 1 0; }
   .bt-dl-doc { max-height: calc(100dvh - 200px); }

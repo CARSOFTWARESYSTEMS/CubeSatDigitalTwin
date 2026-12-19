@@ -1,6 +1,6 @@
 {
   "name": "cubetwin-battery-digital-twin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "CubeTwin — Battery Digital Twin: a satellite battery engineering simulation and educational platform. The CT-REF-3U battery pack (Hardware and Operate workspaces, one to four packs), its interactive engineering guide, experiments, sample datasets and tests. Runs offline; simulation only. For educational, non-commercial use (see LICENSE).",
   "license": "SEE LICENSE IN LICENSE",
